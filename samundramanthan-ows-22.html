@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Scientific Instruments - OWS (1-101)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --slate-950: #020617;
+            --slate-900: #0f172a;
+            --slate-300: #cbd5e1;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--slate-950);
+            background-image: radial-gradient(at 0% 0%, hsla(210, 100%, 20%, 0.3) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, hsla(230, 100%, 15%, 0.3) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--slate-300);
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            box-shadow: 0 20px 40px -10px rgba(56, 189, 248, 0.15), 0 10px 15px -5px rgba(56, 189, 248, 0.1);
+        }
+        .progress-bar-flow {
+            background: linear-gradient(90deg, #0ea5e9, #38bdf8, #0ea5e9);
+            background-size: 200% 100%;
+            animation: flow 2s linear infinite;
+        }
+        @keyframes flow {
+            0% { background-position: 100% 0; }
+            100% { background-position: 0% 0; }
+        }
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(56, 189, 248, 0.15);
+        }
+        .option-btn:active:not(:disabled) {
+            transform: scale(0.98) translateY(0);
+        }
+        .hide { display: none !important; }
+        .slide-in {
+            animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Custom Checkbox for Auto-Next */
+        .toggle-dot {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Decorative Tech Blobs */
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.3;
+            animation: float 10s ease-in-out infinite alternate;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) scale(1) rotate(0deg); }
+            100% { transform: translateY(-20px) scale(1.05) rotate(5deg); }
+        }
+    </style>
+</head>
+<body class="min-h-screen selection:bg-cyan-900 selection:text-cyan-100">
+
+    <!-- Sidebar/Analysis Modal -->
+    <div id="analysis-modal" class="fixed inset-0 z-50 hide">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="toggleAnalysis()"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-xl bg-slate-950 border-l border-cyan-900/50 shadow-2xl flex flex-col slide-in">
+            <div class="p-5 border-b border-cyan-900/50 flex justify-between items-center bg-slate-950 sticky top-0 z-10">
+                <div>
+                    <h2 class="text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">Study Guide</h2>
+                    <p class="text-xs text-slate-400 font-medium">Scientific Instruments OWS (1-101)</p>
+                </div>
+                <button onclick="toggleAnalysis()" class="p-2 bg-slate-900 hover:bg-cyan-950 text-slate-400 hover:text-cyan-400 rounded-xl transition-colors border border-cyan-900/30">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <div id="analysis-list" class="flex-1 overflow-y-auto p-5 space-y-3 no-scrollbar">
+                <!-- Data injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Persistent Header -->
+    <nav class="fixed top-0 inset-x-0 z-40 bg-slate-950/80 backdrop-blur-lg border-b border-cyan-900/30 px-4 h-16 flex items-center justify-between shadow-md">
+        <!-- Clickable Logo taking you Home -->
+        <div class="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity" onclick="location.reload()" title="Go to Homepage">
+            <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center text-white shadow-lg shadow-cyan-900/50">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                </svg>
+            </div>
+            <div class="hidden sm:block">
+                <h1 class="font-bold text-slate-100 text-sm leading-tight">Tech OWS</h1>
+                <p class="text-[10px] text-cyan-400 font-bold uppercase tracking-widest">Scientific Instruments</p>
+            </div>
+        </div>
+        <button onclick="toggleAnalysis()" class="flex items-center gap-2 px-5 py-2.5 bg-slate-800 hover:bg-slate-700 border border-cyan-900/30 text-slate-200 rounded-full text-sm font-bold transition-all transform active:scale-95 shadow-md">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+            Analysis
+        </button>
+    </nav>
+
+    <!-- App Content Wrapper -->
+    <div class="max-w-4xl mx-auto pt-20 pb-12 px-4 relative">
+        
+        <!-- Theme Decorative Background Elements -->
+        <div class="blob bg-blue-700 w-64 h-64 rounded-full top-20 left-0"></div>
+        <div class="blob bg-cyan-900 w-72 h-72 rounded-full bottom-20 right-0" style="animation-delay: 2s"></div>
+
+        <!-- Home Screen -->
+        <main id="home-screen" class="min-h-[80vh] flex flex-col items-center justify-center text-center py-8 relative z-10">
+            <div class="mb-8 slide-in">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-slate-900/80 backdrop-blur border border-cyan-800/50 text-cyan-400 rounded-full text-xs font-bold uppercase tracking-wider mb-5 shadow-lg">
+                    <span class="flex h-2 w-2 rounded-full bg-cyan-500 animate-pulse"></span>
+                    Laboratory & Tech Devices
+                </div>
+                <h2 class="text-4xl md:text-5xl font-black text-slate-100 leading-[1.1] mb-5">
+                    Words Related to <br> 
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">Scientific Instruments</span>
+                </h2>
+                <p class="text-slate-400 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+                    Master the high-yield vocabulary regarding scientific devices, measurement tools, and laboratory equipment. Extracted directly from the PDF (Words 1 to 101).
+                </p>
+            </div>
+            
+            <div class="w-full max-w-md space-y-4 slide-in" style="animation-delay: 0.1s">
+                <button onclick="startQuiz()" class="w-full py-4 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white text-lg font-extrabold rounded-2xl shadow-xl shadow-cyan-900/40 transition-all transform hover:-translate-y-1 active:scale-95 border-b-4 border-cyan-900">
+                    Enter the Lab
+                </button>
+                <div class="flex items-center justify-center gap-6 pt-3 text-slate-500">
+                    <div class="flex flex-col items-center">
+                        <span class="text-slate-300 font-bold">101</span>
+                        <span class="text-[10px] uppercase font-bold tracking-tighter">Words</span>
+                    </div>
+                    <div class="w-px h-8 bg-slate-800"></div>
+                    <div class="flex flex-col items-center">
+                        <span class="text-slate-300 font-bold">1-101</span>
+                        <span class="text-[10px] uppercase font-bold tracking-tighter">Sequence</span>
+                    </div>
+                    <div class="w-px h-8 bg-slate-800"></div>
+                    <div class="flex flex-col items-center">
+                        <span class="text-slate-300 font-bold">Hindi</span>
+                        <span class="text-[10px] uppercase font-bold tracking-tighter">Supported</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Developer Signature -->
+            <div class="mt-16 text-sm text-slate-500 font-medium slide-in" style="animation-delay: 0.2s">
+                Crafted by <span class="font-bold text-cyan-500">Vishal Dobriyal AI Works</span>
+            </div>
+        </main>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="hide slide-in relative z-10">
+            <!-- Progress Bar -->
+            <div class="mb-6">
+                <div class="flex justify-between items-end mb-2">
+                    <div>
+                        <span id="question-count-text" class="text-2xl font-black text-slate-100">1</span>
+                        <span class="text-slate-500 font-bold">/ 101</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-slate-900/80 backdrop-blur p-1.5 px-3 rounded-full border border-cyan-900/50 shadow-sm">
+                        <span class="text-[11px] font-bold text-slate-400 uppercase">Auto Next</span>
+                        <button onclick="toggleAutoNext()" id="auto-next-btn" class="w-10 h-5 bg-slate-700 rounded-full relative transition-colors">
+                            <div id="auto-next-dot" class="absolute top-0.5 left-0.5 w-4 h-4 bg-slate-300 rounded-full shadow-sm toggle-dot"></div>
+                        </button>
+                    </div>
+                </div>
+                <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full progress-bar-flow w-0 transition-all duration-500 rounded-full"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="glass-card rounded-3xl p-5 md:p-8 mb-5">
+                <div class="mb-6">
+                    <div class="text-[10px] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400 uppercase tracking-[0.2em] mb-2">Definition</div>
+                    <h3 id="question-text" class="text-lg md:text-xl font-bold text-slate-100 leading-snug min-h-[3.5rem]"></h3>
+                </div>
+
+                <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                    <!-- Options -->
+                </div>
+
+                <!-- Correct Answer Feedback -->
+                <div id="feedback-box" class="hide mt-3 p-4 bg-slate-900/80 rounded-2xl border-2 border-cyan-900/50 animate-in fade-in slide-in-from-bottom-2">
+                    <div class="flex items-center gap-3">
+                        <div id="feedback-icon" class="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0"></div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span id="feedback-word" class="font-bold text-slate-100 text-lg"></span>
+                                <span id="feedback-hindi" class="px-2 py-0.5 bg-slate-800 border border-slate-700 text-cyan-400 text-[10px] font-bold rounded shadow-sm"></span>
+                            </div>
+                            <p id="feedback-desc" class="text-xs text-slate-400 mt-0.5 italic"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="flex gap-3">
+                <button onclick="prevQuestion()" id="prev-btn" class="flex-1 py-4 bg-slate-900 border border-cyan-900/50 text-slate-400 font-bold rounded-2xl hover:bg-slate-800 hover:text-cyan-300 active:scale-95 transition-all shadow-sm">
+                    Previous
+                </button>
+                <button onclick="nextQuestion()" id="next-btn" class="flex-[2] py-4 bg-gradient-to-r from-slate-200 to-white text-slate-900 font-bold rounded-2xl hover:from-white hover:to-slate-100 active:scale-95 transition-all shadow-lg">
+                    Next Question
+                </button>
+            </div>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="results-screen" class="hide text-center py-10 slide-in relative z-10">
+            <div class="mb-8">
+                <div class="w-24 h-24 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-3xl flex items-center justify-center text-white text-4xl mx-auto shadow-2xl mb-6 shadow-cyan-900/50">🔬</div>
+                <h2 class="text-4xl font-black text-slate-100 mb-2">Analysis Complete!</h2>
+                <p class="text-slate-400 font-medium">You've mastered Scientific Instruments (1-101)</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 mb-10 max-w-sm mx-auto">
+                <div class="bg-slate-900/80 backdrop-blur p-6 rounded-3xl border border-cyan-900/50 shadow-xl">
+                    <div id="score-val" class="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">0</div>
+                    <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-1">Score</div>
+                </div>
+                <div class="bg-slate-900/80 backdrop-blur p-6 rounded-3xl border border-cyan-900/50 shadow-xl">
+                    <div id="accuracy-val" class="text-4xl font-black text-emerald-400">0%</div>
+                    <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-1">Accuracy</div>
+                </div>
+            </div>
+
+            <button onclick="location.reload()" class="w-full max-w-xs py-5 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white text-lg font-extrabold rounded-2xl shadow-xl shadow-cyan-900/50 transition-all active:scale-95">
+                Practice Again
+            </button>
+            
+            <!-- Developer Signature -->
+            <div class="mt-10 text-xs text-slate-600 font-medium">
+                Developed by <span class="font-bold text-cyan-600">Vishal Dobriyal AI Works</span>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Data for "Words Related to Scientific Instruments" (1-101)
+        const rawData = [
+            ["Altimeter", "An instrument used in aircrafts for measuring altitudes.", "ऊंचाई मापने का यंत्र"],
+            ["Ammeter", "An instrument used to measure electrical current.", "विद्युत धारा मापने का यंत्र"],
+            ["Anemometer", "An instrument used for measuring the force and velocity of wind.", "वायु की गति मापने का यंत्र"],
+            ["Audiometer", "An instrument used to measure the intensity of sound.", "ध्वनि की तीव्रता मापने का यंत्र"],
+            ["Barometer", "An instrument used for measuring atmospheric pressure.", "वायुमंडलीय दबाव मापने का यंत्र"],
+            ["Binoculars", "An optical instrument used to view distant objects.", "दूरबीन"],
+            ["Bolometer", "An instrument used for measuring heat radiation.", "ऊष्मीय विकिरण मापने का यंत्र"],
+            ["Calorimeter", "An instrument used for measuring quantities of heat.", "ऊष्मा की मात्रा मापने का यंत्र"],
+            ["Cardiogram", "An instrument used to trace the movements of the heart.", "हृदय की गति मापने का यंत्र (ECG)"],
+            ["Chronometer", "An instrument kept on ships for measuring accurate time.", "समुद्र में समय/देशांतर मापने का यंत्र"],
+            ["Colorimeter", "An instrument for comparing intensities of color.", "रंगों की तीव्रता मापने का यंत्र"],
+            ["Commutator", "An instrument used to reverse the direction of electric current.", "विद्युत धारा की दिशा बदलने का उपकरण"],
+            ["Crescograph", "An instrument used for measuring growth in plants.", "पौधों की वृद्धि मापने का यंत्र"],
+            ["Cyclotron", "An apparatus used for accelerating charged particles.", "आवेशित कणों को त्वरित करने वाला उपकरण"],
+            ["Dilatometer", "An instrument that measures changes in volume of substances.", "पदार्थों के आयतन में परिवर्तन मापने का यंत्र"],
+            ["Dynamo", "A machine that converts mechanical energy into electrical energy.", "यांत्रिक ऊर्जा को विद्युत ऊर्जा में बदलने वाला यंत्र"],
+            ["Electrometer", "An instrument used for measuring electrical potential.", "विद्युत मापने का यंत्र"],
+            ["Electroscope", "An instrument used to detect the presence of an electric charge.", "विद्युत आवेश की उपस्थिति का पता लगाने वाला यंत्र"],
+            ["Endoscope", "An instrument used to examine internal parts of the body.", "शरीर के आंतरिक भागों की जांच करने वाला यंत्र"],
+            ["Fathometer", "An instrument used to measure the depth of the ocean.", "समुद्र की गहराई मापने का यंत्र"],
+            ["Fluxmeter", "An instrument used to measure magnetic flux.", "चुंबकीय प्रवाह मापने का यंत्र"],
+            ["Galvanometer", "An instrument used for measuring small electric currents.", "अल्प विद्युत धारा मापने का यंत्र"],
+            ["Gramophone", "An instrument for reproducing recorded sound.", "रिकॉर्ड की गई ध्वनि को फिर से उत्पन्न करने वाला यंत्र"],
+            ["Hydrometer", "An instrument used for measuring the specific gravity of liquids.", "तरल पदार्थों का विशिष्ट गुरुत्व मापने का यंत्र"],
+            ["Hydrophone", "An instrument used for measuring sound under water.", "पानी के भीतर ध्वनि मापने का यंत्र"],
+            ["Hygrometer", "An instrument used for measuring humidity in the air.", "वायु में आर्द्रता मापने का यंत्र"],
+            ["Hygroscope", "An instrument that shows the changes in atmospheric humidity.", "वायुमंडलीय आर्द्रता में परिवर्तन दिखाने वाला यंत्र"],
+            ["Kymograph", "An instrument used to graphically record physiological movements.", "शारीरिक गतिविधियों को ग्राफिक रूप से रिकॉर्ड करने वाला यंत्र"],
+            ["Lactometer", "An instrument used to determine the purity of milk.", "दूध की शुद्धता/घनत्व मापने का यंत्र"],
+            ["Machmeter", "An instrument that determines the speed of an aircraft relative to the speed of sound.", "ध्वनि की गति के सापेक्ष विमान की गति मापने का यंत्र"],
+            ["Magnetometer", "An instrument used to compare magnetic moments and fields.", "चुंबकीय क्षेत्रों को मापने का यंत्र"],
+            ["Manometer", "An instrument used to measure the pressure of gases.", "गैसों का दबाव मापने का यंत्र"],
+            ["Micrometer", "An instrument used to measure minute distances or angles.", "छोटी दूरियों या कोणों को मापने का यंत्र"],
+            ["Microphone", "An instrument that converts sound waves into electrical energy.", "ध्वनि तरंगों को विद्युत ऊर्जा में बदलने वाला यंत्र"],
+            ["Microscope", "An instrument used to obtain a magnified view of small objects.", "सूक्ष्मदर्शी / छोटी वस्तुओं को बड़ा करके देखने का यंत्र"],
+            ["Nephelometer", "An instrument used for measuring the scattering of light by particles suspended in a liquid.", "तरल में निलंबित कणों द्वारा प्रकाश के प्रकीर्णन को मापने का यंत्र"],
+            ["Odometer", "An instrument attached to the wheel of a vehicle to measure the distance travelled.", "पहिए वाले वाहन द्वारा तय की गई दूरी मापने का यंत्र"],
+            ["Ohmmeter", "An instrument used to measure electrical resistance.", "विद्युत प्रतिरोध मापने का यंत्र"],
+            ["Ondometer", "An instrument used to measure the frequency of electromagnetic waves.", "विद्युत चुम्बकीय तरंगों की आवृत्ति मापने का यंत्र"],
+            ["Optometer", "An instrument used for testing the vision of eyes.", "आंखों की दृष्टि का परीक्षण करने वाला यंत्र"],
+            ["Oscillograph", "An instrument used to record electrical or mechanical oscillations.", "विद्युत या यांत्रिक दोलनों को रिकॉर्ड करने वाला यंत्र"],
+            ["Pedometer", "An instrument used to measure the distance walked.", "पैदल चलने की दूरी मापने का यंत्र"],
+            ["Periscope", "An optical instrument used for viewing objects above eye level.", "आंखों के स्तर से ऊपर की वस्तुओं को देखने का परिदर्शी यंत्र"],
+            ["Phonograph", "An instrument used for reproducing sound.", "ध्वनि उत्पन्न करने वाला यंत्र"],
+            ["Photometer", "An instrument that compares the luminous intensity of the sources of light.", "प्रकाश स्रोतों की चमकदार तीव्रता की तुलना करने वाला यंत्र"],
+            ["Planimeter", "An instrument used to measure the area of a plane figure.", "समतल आकृति का क्षेत्रफल मापने का यंत्र"],
+            ["Polygraph", "An instrument that simultaneously records changes in physiological processes (lie detector).", "झूठ पकड़ने वाली मशीन"],
+            ["Pyknometer", "An instrument used to determine the density and coefficient of expansion of liquids.", "तरल पदार्थों के घनत्व को निर्धारित करने वाला यंत्र"],
+            ["Pyrheliometer", "An instrument used for measuring solar radiation.", "सौर विकिरण मापने का यंत्र"],
+            ["Pyrometer", "An instrument used for measuring very high temperatures.", "बहुत उच्च तापमान (जैसे सूर्य का) मापने का यंत्र"],
+            ["Quadrant", "An instrument used to measure altitudes and angles in navigation and astronomy.", "नेविगेशन में ऊंचाई और कोण मापने का यंत्र"],
+            ["Radar", "An apparatus used to detect the direction and range of approaching planes by radio waves.", "रेडियो तरंगों से विमान का पता लगाने वाला यंत्र"],
+            ["Radiometer", "An instrument used to measure the emission of radiant energy.", "विकिरण ऊर्जा के उत्सर्जन को मापने का यंत्र"],
+            ["Rain Gauge", "An apparatus used for recording rainfall at a particular place.", "वर्षा मापने का यंत्र"],
+            ["Refractometer", "An instrument used to measure the refractive index.", "अपवर्तनांक मापने का यंत्र"],
+            ["Saccharimeter", "An instrument used to measure the amount of sugar in a solution.", "घोल में चीनी की मात्रा मापने का यंत्र"],
+            ["Salinometer", "An instrument used to determine salinity of solutions.", "घोल की लवणता निर्धारित करने वाला यंत्र"],
+            ["Seismograph", "An instrument used for recording the intensity and origin of earthquakes.", "भूकंप की तीव्रता मापने का यंत्र"],
+            ["Sextant", "An instrument used by navigators for measuring the altitude of celestial bodies.", "खगोलीय पिंडों की ऊंचाई मापने का यंत्र"],
+            ["Spectroscope", "An instrument used for spectrum analysis.", "स्पेक्ट्रम विश्लेषण के लिए प्रयुक्त यंत्र"],
+            ["Speedometer", "An instrument placed in a vehicle to record its speed.", "वाहन की गति का संकेत देने वाला यंत्र"],
+            ["Spherometer", "An instrument used to measure the curvatures of spherical surfaces.", "गोलाकार सतहों की वक्रता मापने का यंत्र"],
+            ["Sphygmomanometer", "An instrument used to measure blood pressure.", "रक्तचाप (BP) मापने का यंत्र"],
+            ["Stereoscope", "An optical device to view two-dimensional pictures as three-dimensional.", "चित्रों को त्रि-आयामी (3D) के रूप में देखने का यंत्र"],
+            ["Stethoscope", "An instrument used by doctors for listening to the sound of the heart and lungs.", "हृदय और फेफड़ों की आवाज़ सुनने का यंत्र"],
+            ["Stroboscope", "An instrument used to view rapidly moving objects.", "तेजी से चलती वस्तुओं को देखने का यंत्र"],
+            ["Tachometer", "An instrument used to measure the rotational speed of a shaft or disk.", "शाफ्ट या मोटर की घूर्णी गति मापने का यंत्र"],
+            ["Teleprinter", "A machine that receives and prints telegraphic messages.", "टेलीग्राफ संदेश प्राप्त करने और प्रिंट करने वाला यंत्र"],
+            ["Telescope", "An optical instrument used for viewing distant celestial objects.", "दूर की खगोलीय वस्तुओं को देखने का यंत्र (दूरदर्शी)"],
+            ["Theodolite", "An instrument used in surveying to measure horizontal and vertical angles.", "क्षैतिज और ऊर्ध्वाधर कोण मापने का यंत्र"],
+            ["Thermometer", "An instrument used for measuring temperature.", "तापमान मापने का यंत्र (थर्मामीटर)"],
+            ["Thermostat", "An instrument used to automatically regulate temperature.", "तापमान को स्वचालित रूप से नियंत्रित करने वाला यंत्र"],
+            ["Tonometer", "An instrument used to measure pitch or tension (especially inside the eye).", "स्वरमान या आंखों का तनाव मापने का यंत्र"],
+            ["Transponder", "An electronic device that receives a radio signal and automatically transmits a different signal.", "रेडियो सिग्नल प्राप्त कर प्रसारित करने वाला यंत्र"],
+            ["Udometer", "Another name for a rain gauge, used for measuring rainfall.", "वर्षा मापने का यंत्र"],
+            ["Venturimeter", "An instrument used to measure the rate of flow of liquids.", "तरल पदार्थों के प्रवाह की दर मापने का यंत्र"],
+            ["Vernier", "An instrument used for measuring small sub-divisions of scale.", "पैमाने के छोटे उप-विभाजनों को मापने का यंत्र"],
+            ["Viscometer", "An instrument used to measure the viscosity of liquids.", "तरल पदार्थों की चिपचिपाहट (श्यानता) मापने का यंत्र"],
+            ["Voltmeter", "An instrument used to measure electric potential difference between two points.", "दो बिंदुओं के बीच विद्युत वोल्टेज को मापने का यंत्र"],
+            ["Wattmeter", "An instrument used to measure electric power.", "विद्युत शक्ति मापने का यंत्र"],
+            ["Wavemeter", "An instrument used to measure the wavelength of a radio wave.", "रेडियो तरंग की तरंग दैर्ध्य मापने का यंत्र"],
+            ["Zymometer", "An instrument used to measure degree of fermentation.", "किण्वन की डिग्री मापने का यंत्र"],
+            ["Actinometer", "An instrument to measure the heating power of radiation.", "विकिरण की तापन शक्ति मापने का यंत्र"],
+            ["Ceilometer", "An instrument used to measure the height of a cloud base.", "बादल के आधार की ऊंचाई मापने का यंत्र"],
+            ["Densimeter", "An instrument used to measure the density of a liquid.", "तरल का घनत्व मापने का यंत्र"],
+            ["Serimeter", "An instrument for testing the quality of silk thread.", "रेशम के धागे की गुणवत्ता जांचने का यंत्र"],
+            ["Eudiometer", "An instrument for measuring air purity or volume of gases.", "गैस आयतन-मापी / वायु की शुद्धता मापने का यंत्र"],
+            ["Inclinometer", "An instrument for measuring inclination to the horizontal of an axis.", "कोण नापने का यंत्र"],
+            ["Phototachometer", "An instrument for measuring the speed of light.", "प्रकाश की गति मापने का यंत्र"],
+            ["Spirograph", "An instrument recording movements of breathing.", "श्वास-गति को अंकित करनेवाला यंत्र"],
+            ["Cryometer", "An instrument for measuring low temperatures.", "निम्नतापमापी"],
+            ["Cryoscope", "An instrument for determining freezing points of substances.", "हिमांकमापी"],
+            ["Respirometer", "An instrument that measures respiration.", "श्वसनमापी"],
+            ["Proctoscope", "An instrument for examining the rectum.", "मलाशय की जांच के लिए उपकरण"],
+            ["Tachometer (Rep)", "An instrument for measuring speed of rotation (Repeated).", "चक्कर मापी यंत्र"],
+            ["Xanthometer", "An instrument for measuring the colour of sea or lake water.", "जैथोमीटर (पानी का रंग मापने का यंत्र)"],
+            ["Tomograph", "An instrument for viewing a section of an object using X-rays.", "एक्स-रे का उपयोग करके शरीर के क्रॉस-सेक्शन देखने की तकनीक"],
+            ["Magnetograph", "An instrument for recording measurements of magnetic fields.", "चुंबकत्व लेखी"],
+            ["Magnetometer (Rep)", "An instrument for measuring intensity of magnetic fields.", "चुंबकत्व मापी"],
+            ["Hydrometer (Rep)", "An instrument for measuring specific gravity of liquids.", "आर्द्रतामापी / द्रवघनत्वमापी"],
+            ["Hydroscope", "An instrument for viewing under water.", "पानी की सतह के नीचे अवलोकन करने का उपकरण"]
+        ];
+
+        let questions = [];
+        let currentIdx = 0;
+        let score = 0;
+        let userAnswers = new Array(101).fill(null); // Exactly 101 elements
+        let autoNext = false;
+        let autoNextTimer = null;
+
+        function init() {
+            questions = rawData.map((item, idx) => {
+                const word = item[0];
+                const meaning = item[1];
+                const hindi = item[2];
+                let options = [word];
+                while(options.length < 4) {
+                    let r = rawData[Math.floor(Math.random() * rawData.length)][0];
+                    if(!options.includes(r)) options.push(r);
+                }
+                options.sort(() => Math.random() - 0.5);
+                // ID numbered exactly 1-101 matching the sequence
+                return { id: idx + 1, word, meaning, hindi, options };
+            });
+            renderAnalysis();
+        }
+
+        function toggleAnalysis() {
+            document.getElementById('analysis-modal').classList.toggle('hide');
+        }
+
+        function renderAnalysis() {
+            const list = document.getElementById('analysis-list');
+            list.innerHTML = questions.map(q => `
+                <div class="bg-slate-900 rounded-2xl p-4 border border-cyan-900/30 shadow-sm hover:border-cyan-700 hover:shadow-md transition-all">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-[10px] font-extrabold text-cyan-400 uppercase bg-cyan-950/50 px-2 py-0.5 rounded border border-cyan-900/50">Word ${q.id}</span>
+                        <span class="px-2 py-0.5 bg-slate-800 text-slate-300 text-xs font-bold rounded-lg border border-slate-700 ${!q.hindi ? 'hide' : ''}">${q.hindi}</span>
+                    </div>
+                    <div class="text-lg font-extrabold text-slate-100">${q.word}</div>
+                    <p class="text-sm text-slate-400 mt-1 leading-snug">${q.meaning}</p>
+                </div>
+            `).join('');
+        }
+
+        function toggleAutoNext() {
+            autoNext = !autoNext;
+            const btn = document.getElementById('auto-next-btn');
+            const dot = document.getElementById('auto-next-dot');
+            if(autoNext) {
+                btn.classList.replace('bg-slate-700', 'bg-cyan-500');
+                dot.style.transform = 'translateX(16px)';
+                dot.classList.replace('bg-slate-300', 'bg-white');
+            } else {
+                btn.classList.replace('bg-cyan-500', 'bg-slate-700');
+                dot.style.transform = 'translateX(0px)';
+                dot.classList.replace('bg-white', 'bg-slate-300');
+                if(autoNextTimer) clearTimeout(autoNextTimer);
+            }
+        }
+
+        function startQuiz() {
+            document.getElementById('home-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.remove('hide');
+            loadQuestion(0);
+        }
+
+        function loadQuestion(idx) {
+            currentIdx = idx;
+            const q = questions[idx];
+            document.getElementById('question-count-text').innerText = idx + 1;
+            document.getElementById('progress-bar').style.width = `${((idx + 1) / questions.length) * 100}%`;
+            document.getElementById('question-text').innerText = q.meaning;
+            
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            
+            q.options.forEach(opt => {
+                const hasAnswered = userAnswers[idx] !== null;
+                const isCorrect = opt === q.word;
+                const isSelected = userAnswers[idx] === opt;
+                
+                let style = "option-btn p-4 rounded-2xl border-2 font-bold text-left text-sm sm:text-base ";
+                if(hasAnswered) {
+                    if(isCorrect) style += "bg-emerald-900/30 border-emerald-500 text-emerald-400";
+                    else if(isSelected) style += "bg-rose-900/40 border-rose-500 text-rose-400";
+                    else style += "bg-slate-800 border-slate-700 text-slate-500 opacity-40";
+                } else {
+                    style += "bg-slate-800 border-slate-700 hover:border-cyan-500 text-slate-300 hover:text-cyan-100";
+                }
+
+                const btn = document.createElement('button');
+                btn.className = style;
+                btn.innerText = opt;
+                btn.disabled = hasAnswered;
+                btn.onclick = () => selectOption(opt);
+                container.appendChild(btn);
+            });
+
+            const feedback = document.getElementById('feedback-box');
+            const feedbackHindi = document.getElementById('feedback-hindi');
+            if(userAnswers[idx]) {
+                feedback.classList.remove('hide');
+                document.getElementById('feedback-word').innerText = q.word;
+                
+                if(q.hindi) {
+                    feedbackHindi.innerText = q.hindi;
+                    feedbackHindi.classList.remove('hide');
+                } else {
+                    feedbackHindi.classList.add('hide');
+                }
+                
+                document.getElementById('feedback-desc').innerText = q.meaning;
+                const icon = document.getElementById('feedback-icon');
+                if(userAnswers[idx] === q.word) {
+                    icon.className = "w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 bg-emerald-600 shadow-md";
+                    icon.innerHTML = '<svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>';
+                    feedback.className = "mt-3 p-4 bg-emerald-900/20 rounded-2xl border-2 border-emerald-900/50 animate-in fade-in slide-in-from-bottom-2";
+                } else {
+                    icon.className = "w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 bg-rose-600 shadow-md";
+                    icon.innerHTML = '<svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>';
+                    feedback.className = "mt-3 p-4 bg-rose-900/20 rounded-2xl border-2 border-rose-900/50 animate-in fade-in slide-in-from-bottom-2";
+                }
+            } else {
+                feedback.classList.add('hide');
+            }
+
+            document.getElementById('prev-btn').disabled = idx === 0;
+            document.getElementById('next-btn').innerText = idx === questions.length - 1 ? "Finish Quiz" : "Next Question";
+        }
+
+        function selectOption(opt) {
+            if(userAnswers[currentIdx]) return;
+            userAnswers[currentIdx] = opt;
+            if(opt === questions[currentIdx].word) score++;
+            loadQuestion(currentIdx);
+            
+            // Snappy 0.5s auto-next
+            if(autoNext && currentIdx < questions.length - 1) {
+                autoNextTimer = setTimeout(nextQuestion, 500);
+            }
+        }
+
+        function nextQuestion() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            if(currentIdx < questions.length - 1) {
+                loadQuestion(currentIdx + 1);
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function prevQuestion() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            if(currentIdx > 0) loadQuestion(currentIdx - 1);
+        }
+
+        function finishQuiz() {
+            document.getElementById('quiz-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            document.getElementById('score-val').innerText = `${score}/101`;
+            document.getElementById('accuracy-val').innerText = `${Math.round((score/101)*100)}%`;
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

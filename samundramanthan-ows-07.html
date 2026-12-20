@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Artisan OWS Mastery | Vishal Dobriyal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --primary: #047857;
+            --secondary: #b45309;
+        }
+        
+        body {
+            transition: background-color 0.5s ease, color 0.5s ease;
+            background-color: #f0fdf4;
+            background-image: radial-gradient(at 0% 0%, hsla(150, 100%, 96%, 1) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, hsla(45, 100%, 94%, 1) 0px, transparent 50%);
+            background-attachment: fixed;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .dark body {
+            background-color: #064e3b;
+            background-image: radial-gradient(at 0% 0%, hsla(160, 50%, 10%, 1) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, hsla(30, 40%, 8%, 1) 0px, transparent 50%);
+        }
+
+        .signature-font { font-family: 'Dancing Script', cursive; }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(4, 120, 87, 0.2);
+            box-shadow: 0 10px 25px -10px rgba(4, 120, 87, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .dark .glass-card {
+            background: rgba(6, 78, 59, 0.7);
+            border: 1px solid rgba(4, 120, 87, 0.1);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        .progress-bar-flow {
+            background: linear-gradient(90deg, #059669, #d97706, #059669);
+            background-size: 200% 100%;
+            animation: flow 2.5s linear infinite;
+        }
+        @keyframes flow {
+            0% { background-position: 100% 0; }
+            100% { background-position: 0% 0; }
+        }
+
+        .option-btn { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px -2px rgba(4, 120, 87, 0.2);
+        }
+
+        .hide { display: none !important; }
+        .slide-in { animation: slideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.15;
+            animation: float 18s ease-in-out infinite alternate;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(-30px) scale(1.1); }
+        }
+        
+        .dark .blob { opacity: 0.08; }
+        * { transition: background-color 0.3s ease, border-color 0.3s ease; }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 dark:text-slate-200">
+
+    <!-- Analysis Sidebar -->
+    <div id="analysis-modal" class="fixed inset-0 z-50 hide">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="toggleAnalysis()"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-4xl bg-white dark:bg-slate-900 shadow-2xl flex flex-col slide-in transition-all duration-500">
+            <div class="p-5 border-b border-emerald-100 dark:border-emerald-900 bg-white dark:bg-slate-900 sticky top-0 z-20">
+                <div class="flex justify-between items-center mb-4">
+                    <div>
+                        <h2 class="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-amber-600 dark:from-emerald-400 dark:to-amber-400 uppercase tracking-tight">The Artisan Archive</h2>
+                        <p class="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold tracking-widest uppercase">Reference (579-672)</p>
+                    </div>
+                    <button onclick="toggleAnalysis()" class="p-2 bg-emerald-50 dark:bg-emerald-900/30 hover:bg-emerald-100 dark:hover:bg-emerald-800 rounded-xl transition-all">
+                        <svg class="w-6 h-6 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" /></svg>
+                    </button>
+                </div>
+                <div class="relative">
+                    <input type="text" id="analysis-search" placeholder="Search word or meaning..." 
+                           class="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm font-medium transition-all dark:text-white"
+                           oninput="filterAnalysis()">
+                    <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+            </div>
+            <div id="analysis-list" class="flex-1 overflow-y-auto p-5 space-y-6 no-scrollbar bg-slate-50/50 dark:bg-slate-950/20">
+                <!-- Data injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <nav class="fixed top-0 inset-x-0 z-40 bg-white/80 dark:bg-emerald-900/80 backdrop-blur-xl border-b border-emerald-100 dark:border-emerald-800 px-4 h-14 flex items-center justify-between">
+        <div class="flex items-center gap-2 cursor-pointer" onclick="location.reload()">
+            <div class="w-9 h-9 bg-gradient-to-br from-emerald-500 to-amber-600 rounded-lg flex items-center justify-center text-white shadow-md">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+            </div>
+            <div class="hidden sm:block">
+                <div class="flex items-baseline gap-1.5">
+                    <h1 class="font-black text-slate-900 dark:text-white text-xs tracking-tight uppercase">Artisan OWS</h1>
+                    <span class="signature-font text-emerald-700 dark:text-emerald-400 text-base">by Vishal Dobriyal</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="flex items-center gap-2">
+            <button onclick="toggleDarkMode()" class="p-2 bg-slate-100 dark:bg-emerald-800 hover:bg-slate-200 dark:hover:bg-emerald-700 rounded-lg transition-all active:scale-90">
+                <svg id="sun-icon" class="w-4 h-4 text-amber-500 hide" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" /></svg>
+                <svg id="moon-icon" class="w-4 h-4 text-emerald-600 dark:text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" /></svg>
+            </button>
+            <button onclick="toggleAnalysis()" class="px-4 py-1.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-full text-[11px] font-black transition-all active:scale-95 shadow-md flex items-center gap-1.5">
+                Archive
+            </button>
+        </div>
+    </nav>
+
+    <div class="max-w-3xl mx-auto pt-20 pb-10 px-4 relative">
+        <div class="blob bg-emerald-200 w-64 h-64 rounded-full top-10 -left-10"></div>
+        <div class="blob bg-amber-100 w-72 h-72 rounded-full bottom-10 -right-10"></div>
+
+        <!-- Home Screen -->
+        <main id="home-screen" class="min-h-[70vh] flex flex-col items-center justify-center text-center py-4">
+            <div class="mb-8 slide-in">
+                <div class="inline-flex items-center gap-2 px-3 py-1 bg-white dark:bg-emerald-900 border border-emerald-200 dark:border-emerald-700 text-emerald-800 dark:text-emerald-400 rounded-full text-[10px] font-black uppercase tracking-widest mb-6 shadow-sm">
+                    <span class="flex h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Phase VII: 579 - 672
+                </div>
+                <h2 class="text-5xl font-black text-slate-900 dark:text-white leading-tight mb-4 tracking-tighter">
+                    Artisan & <br> 
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-amber-600 dark:from-emerald-400 dark:to-amber-400">Bohemian</span>
+                </h2>
+                <p class="text-slate-600 dark:text-emerald-400/70 text-base max-w-md mx-auto leading-relaxed font-semibold opacity-90">
+                    94 high-priority OWS entries audited for precision and retention.
+                </p>
+            </div>
+            
+            <button onclick="startQuiz()" class="w-full max-w-xs py-4 bg-gradient-to-r from-emerald-600 to-amber-600 hover:scale-[1.02] text-white text-lg font-black rounded-2xl shadow-xl transition-all active:scale-95 border-b-4 border-emerald-900">
+                Begin Assessment
+            </button>
+            <div class="mt-10 flex items-center gap-8 text-slate-400 dark:text-emerald-800">
+                <div class="text-center">
+                    <p class="text-slate-900 dark:text-emerald-100 font-black text-xl leading-none">94</p>
+                    <p class="text-[9px] uppercase font-black tracking-widest mt-1">Items</p>
+                </div>
+                <div class="w-px h-6 bg-slate-200 dark:bg-emerald-800"></div>
+                <div class="text-center">
+                    <p class="text-slate-900 dark:text-emerald-100 font-black text-xl leading-none">V-VII</p>
+                    <p class="text-[9px] uppercase font-black tracking-widest mt-1">Series</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="hide slide-in">
+            <div class="mb-4">
+                <div class="flex justify-between items-end mb-2">
+                    <div>
+                        <span id="question-count-text" class="text-3xl font-black text-slate-900 dark:text-white">1</span>
+                        <span class="text-slate-400 dark:text-emerald-700 font-bold text-sm">/ 94</span>
+                    </div>
+                    <div class="flex bg-slate-200/50 dark:bg-emerald-900/50 p-1 rounded-xl cursor-pointer shadow-inner border border-white dark:border-emerald-800" onclick="toggleAutoNext()">
+                        <div id="mode-manual" class="px-4 py-1.5 text-[10px] font-black uppercase rounded-lg bg-white dark:bg-slate-700 text-slate-800 dark:text-white shadow-sm transition-all">Manual</div>
+                        <div id="mode-auto" class="px-4 py-1.5 text-[10px] font-black uppercase rounded-lg text-slate-400 transition-all">Auto</div>
+                    </div>
+                </div>
+                <div class="h-2.5 w-full bg-slate-200 dark:bg-emerald-950 rounded-full overflow-hidden p-0.5 border border-white dark:border-emerald-800">
+                    <div id="progress-bar" class="h-full progress-bar-flow w-0 transition-all duration-500 rounded-full"></div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-[2rem] p-6 md:p-8 mb-4 shadow-xl">
+                <div class="mb-6">
+                    <div class="text-[10px] font-black text-emerald-600 dark:text-emerald-400 uppercase tracking-widest mb-2 flex items-center gap-1.5">
+                        <span class="w-2 h-2 bg-emerald-500 rounded-full"></span> Challenge
+                    </div>
+                    <h3 id="question-text" class="text-lg md:text-xl font-extrabold text-slate-900 dark:text-white leading-snug"></h3>
+                </div>
+
+                <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6"></div>
+
+                <div id="feedback-box" class="hide mt-2 p-4 rounded-2xl border transition-all animate-in slide-in-from-bottom-2 shadow-sm">
+                    <div class="flex items-center gap-4">
+                        <div id="feedback-icon" class="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 shadow-sm"></div>
+                        <div class="flex-1">
+                            <div id="feedback-word" class="font-black text-slate-900 dark:text-white text-base capitalize"></div>
+                            <p id="feedback-desc" class="text-xs text-slate-600 dark:text-emerald-400/80 font-semibold leading-tight mt-0.5"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex gap-3">
+                <button onclick="prevQuestion()" id="prev-btn" class="flex-1 py-4 bg-white dark:bg-slate-800 border border-slate-100 dark:border-emerald-700 text-slate-600 dark:text-emerald-300 text-sm font-black rounded-xl hover:bg-slate-50 dark:hover:bg-emerald-700 transition-all">Back</button>
+                <button onclick="nextQuestion()" id="next-btn" class="flex-[2] py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-black rounded-xl hover:opacity-90 transition-all shadow-lg">Proceed</button>
+            </div>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="results-screen" class="hide text-center py-8 slide-in">
+            <div class="mb-8">
+                <div class="w-20 h-20 bg-gradient-to-br from-emerald-500 to-amber-600 rounded-2xl flex items-center justify-center text-white text-4xl mx-auto shadow-2xl mb-6">🏆</div>
+                <h2 class="text-4xl font-black text-slate-900 dark:text-white mb-2 tracking-tighter">Verified!</h2>
+                <p class="text-slate-500 dark:text-emerald-400 font-bold text-sm">Your Phase VII metrics are ready.</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 mb-8 max-w-sm mx-auto">
+                <div class="glass-card p-6 rounded-2xl">
+                    <div id="score-val" class="text-4xl font-black text-emerald-600 dark:text-emerald-400">0</div>
+                    <div class="text-[9px] font-black text-slate-400 uppercase tracking-widest mt-1">Score</div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl">
+                    <div id="accuracy-val" class="text-4xl font-black text-amber-500">0%</div>
+                    <div class="text-[9px] font-black text-slate-400 uppercase tracking-widest mt-1">Accuracy</div>
+                </div>
+            </div>
+
+            <div class="space-y-3 max-w-xs mx-auto">
+                <button onclick="showReview()" class="w-full py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-black rounded-2xl shadow-lg transition-all">Analysis</button>
+                <button onclick="location.reload()" class="w-full py-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-emerald-300 text-sm font-black rounded-2xl hover:bg-slate-50 transition-all">Restart</button>
+            </div>
+        </section>
+
+        <!-- Review Screen -->
+        <section id="review-screen" class="hide slide-in">
+            <div class="flex items-center justify-between mb-8 sticky top-16 z-10 bg-white/90 dark:bg-emerald-900/90 backdrop-blur p-4 rounded-2xl border border-emerald-100 dark:border-emerald-800 shadow-lg">
+                <div>
+                    <h2 class="text-lg font-black text-slate-900 dark:text-white uppercase">Analysis</h2>
+                    <p class="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold uppercase">Volume VII Summary</p>
+                </div>
+                <button onclick="location.reload()" class="px-5 py-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-emerald-300 text-xs font-black rounded-xl">Exit</button>
+            </div>
+            <div id="review-list" class="space-y-4"></div>
+        </section>
+    </div>
+
+    <script>
+        const vocabDict = {
+            "changeling": "A child secretly changed for another in infancy (बदला हुआ बच्चा)",
+            "nipper": "A young child; or a tool for gripping (छोटा बच्चा)",
+            "tiddler": "A small child; or a very small fish (छोटा बच्चा)",
+            "tyke": "A mischievous or cheeky small child (शरारती बच्चा)",
+            "juxtapose": "Place side by side for contrasting effect (पास-पास रखना)",
+            "propose": "Put forward a plan or idea for consideration (प्रस्ताव रखना)",
+            "impose": "Force something unwelcome to be accepted (थोपता)",
+            "depose": "Remove a ruler from office suddenly (पद से हटाना)",
+            "subservient": "Too willing to obey other people (जी हुजूरी करने वाला/दब्बू)",
+            "sublimate": "Divert an impulse into a socially higher activity (उदात्त करना)",
+            "subjugate": "Bring a person or group under domination (अधीन करना)",
+            "subaltern": "An officer below the rank of captain (अधीनस्थ)",
+            "fastidious": "Hard to please; very selective and detailed (नखरेबाज़/तुनकमिज़ाज)",
+            "ambiguous": "Open to more than one interpretation (अस्पष्ट/द्विअर्थी)",
+            "selector": "A person who chooses or selects (चयनकर्ता)",
+            "imaginary": "Existing only in the mind; not real (काल्पनिक)",
+            "efface": "Erase a mark from a surface (मिटाना)",
+            "terminate": "Bring an activity or job to an end (समाप्त करना)",
+            "plunder": "Steal goods typically using force in war (लूटना)",
+            "remove": "Take something away from its position (हटाना)",
+            "tautology": "Saying the same thing twice in different words (पुनरुक्ति)",
+            "temerity": "Excessive confidence or boldness (दुस्साहस)",
+            "tarragon": "A plant with narrow aromatic leaves (एक प्रकार का पौधा)",
+            "repetition": "Action of repeating something said or written (दोहराव)",
+            "amputee": "A person who has had a limb removed (अपंग व्यक्ति/कटा हुआ अंग)",
+            "handicap": "A condition that makes progress difficult (विकलांगता)",
+            "limber": "Lithe, supple, or flexible (लचीला)",
+            "fatalist": "Believer that events are predetermined (भाग्यवादी)",
+            "matinee": "A theater or cinema show in the afternoon (दोपहर का शो)",
+            "entertainment": "The action of providing enjoyment (मनोरंजन)",
+            "play": "A dramatic work performed on stage (नाटक)",
+            "premiere": "First performance of a movie or play (प्रथम प्रदर्शन)",
+            "adonis": "An extremely handsome young man (अत्यंत सुंदर पुरुष)",
+            "tycoon": "A wealthy, powerful person in business (व्यवसायी)",
+            "debonair": "Confident, stylish, and charming (man) (खुशमिजाज)",
+            "cavalier": "Lack of proper concern; or a dashing man (घुड़सवार/अशिष्ट)",
+            "sabotage": "Deliberately destroy or damage production (तोड़-फोड़)",
+            "nemesis": "A long-standing rival or archenemy (प्रतिद्वंद्वी)",
+            "sangfroid": "Coolness and composure in danger (धैर्य/ठंडे दिमाग)",
+            "modus operandi": "Establishing a particular way of working (कार्यप्रणाली)",
+            "prologue": "Introductory section of a book or play (प्रस्तावना)",
+            "blurb": "Short description on a book for promotion (संक्षिप्त विवरण)",
+            "monologue": "A long speech by a single actor (एकालाप)",
+            "epilogue": "Concluding section of a book or play (उपसंहार)",
+            "metallurgy": "Study of properties and working of metals (धातु विज्ञान)",
+            "meteorite": "Rock from space that lands on Earth (उल्कापिंड)",
+            "metaphysics": "Philosophy of the nature of existence (तत्वमीमांसा)",
+            "metalloid": "Element between metal and non-metal (उपधातु)",
+            "accomplice": "A person who helps commit a crime (सह-अपराधी)",
+            "colleague": "Person you work with in a profession (सहकर्मी)",
+            "assistant": "Person who ranks below a senior (सहायक)",
+            "supporter": "Person who approves and encourages (समर्थक)",
+            "embezzlement": "Theft of funds placed in one's trust (ग़बन)",
+            "misconduct": "Unacceptable behavior by a professional (दुराचार)",
+            "debasement": "Reducing the quality or value (मूल्य ह्रास)",
+            "corruption": "Dishonest conduct by those in power (भष्टाचार)",
+            "perquisite": "Benefit enjoyed due to one's position (अनुलाभ/विशेषाधिकार)",
+            "honorarium": "Payment for professional service (मानदेय)",
+            "sinecure": "Job with little work but high pay (आराम की नौकरी)",
+            "prerogative": "Exclusive right or privilege (विशेषाधिकार)",
+            "veteran": "Long experience in a particular field (अनुभवी)",
+            "genius": "Exceptional creative or mental power (प्रतिभाशाली)",
+            "seasoned": "Experienced over a long period (परिपक्व/अनुभवी)",
+            "ambidextrous": "Able to use both hands equally well (दोनों हाथों में निपुण)",
+            "surreptitious": "Kept secret; stealthily done (गुप्त)",
+            "devious": "Using underhanded tactics to achieve goals (चालाक)",
+            "nefarious": "Wicked, criminal, or villainous (कुटिल)",
+            "villainous": "Relating to or guilty of wicked behavior (खलनायक जैसा)",
+            "obsolete": "No longer produced or used (अप्रचलित)",
+            "desolate": "Deserted and empty of people (उजाड़)",
+            "absolute": "Not qualified or diminished; total (पूर्ण)",
+            "primitive": "Relating to very early development (प्राचीन)",
+            "scurrilous": "Severely abusive writing or speech (अपमानजनक/भद्दा)",
+            "speculative": "Based on conjecture rather than knowledge (अनुमानात्मक)",
+            "sarcastic": "Using irony to mock or convey contempt (व्यंग्यात्मक)",
+            "invocation": "Calling upon God or Law for help (आह्वान)",
+            "involution": "Complication; or shrinkage of an organ (उलझाव)",
+            "inundation": "Flooding; overwhelming abundance (बाढ़)",
+            "revocation": "Official cancellation of a promise (रद्द करना)",
+            "sever": "Divide by cutting; cut into two (काटकर अलग करना)",
+            "severe": "Very great; intense or strict (गंभीर)",
+            "sewer": "Underground conduit for waste (नाला)",
+            "sow": "Plant seed by scattering on earth (बोना)",
+            "plaque": "Metal plate on wall as memorial (स्मारक पट्टिका)",
+            "tabloid": "Newspaper half the size of standard (छोटा अखबार)",
+            "poster": "Large printed picture for decoration (पोस्टर)",
+            "board": "Long thin flat piece of wood (बोर्ड)",
+            "malcontent": "A person always dissatisfied and rebellious (असंतुष्ट)",
+            "heresy": "Belief contrary to religious doctrine (विधर्म)",
+            "felon": "A person convicted of a serious crime (अपराधी)",
+            "surrogate": "A substitute or deputy (प्रतिनिधि)",
+            "extempore": "Speech done without preparation (बिना तैयारी के)",
+            "soliloquy": "Speaking thoughts aloud when alone (स्वगत कथन)",
+            "rhetoric": "Art of persuasive speaking/writing (वाक्पटुता)",
+            "expression": "Process of making known one's feelings (अभिव्यक्ति)",
+            "bigot": "Narrow-minded, prejudiced religious views (कट्टर)",
+            "religious": "Relating to or believing in religion (धार्मिक)",
+            "fanatic": "Filled with excessive single-minded zeal (कट्टरपंथी)",
+            "god-fearing": "Earnestly and strictly religious (ईश्वर से डरने वाला)",
+            "amnesia": "Partial or total loss of memory (स्मृतिलोप)",
+            "ambrosia": "Food of the gods; very pleasing (अमृत)",
+            "insomnia": "Habitual inability to sleep (अनिद्रा)",
+            "forgetting": "Failure to remember (भूलना)",
+            "flounder": "Struggle helplessly or clumsily (तड़पना/छटपटाना)",
+            "founder": "Fill with water and sink (डूबना/विफल होना)",
+            "fumble": "Use hands clumsily (टटोलना)",
+            "finger": "Touch or feel with fingers (उंगली)",
+            "corroborate": "Confirm with evidence (पुष्टि करना)",
+            "implicate": "Show someone involved in a crime (फंसाना)",
+            "designate": "Appoint to a specified position (नामित करना)",
+            "extricate": "Free from a constraint or difficulty (मुक्त करना)",
+            "ante meridian": "Time between midnight and noon (पूर्वाह्न/AM)",
+            "afternoon": "Time from noon to evening (दोपहर)",
+            "antipodes": "Direct opposite; or Australia/NZ (प्रतिलोम)",
+            "antenatal": "Occurring before birth (जन्म से पूर्व)",
+            "dilettante": "Dabbler in arts without commitment (शौकिया)",
+            "aesthete": "Person who values art and beauty (सौंदर्य-प्रेमी)",
+            "maestro": "Distinguished conductor or musician (उस्ताद)",
+            "connoisseur": "Expert judge in matters of taste (पारखी/विशेषज्ञ)",
+            "glower": "Look at someone in an angry way (गुस्से से देखना)",
+            "gnaw": "Bite at something persistently (कुतरना)",
+            "gnash": "Grind one's teeth in anger (दांत पीसना)",
+            "grind": "Crush to small particles (पीसना)",
+            "economical": "Avoiding wastage; giving value (किफायती)",
+            "economic": "Relating to the economy (आर्थिक)",
+            "minimal": "Negligible; minimum amount (न्यूनतम)",
+            "optimum": "Most conducive to favorable outcome (अनुकूलतम)",
+            "ethnology": "Science of the races of mankind (मानव जाति विज्ञान)",
+            "genealogy": "Line of descent from an ancestor (वंशावली)",
+            "etiology": "Cause or manner of disease (रोगनिदान विज्ञान)",
+            "sociology": "Study of human society development (समाजशास्त्र)",
+            "ineffable": "Too great to be described in words (अवर्णनीय)",
+            "miraculous": "Occurring via divine intervention (चमत्कारी)",
+            "stupendous": "Extremely impressive (अद्भुत)",
+            "appalling": "Causing shock or dismay (भयावह)",
+            "dereliction": "Shameful failure in duty (कर्तव्य का त्याग)",
+            "debacle": "Sudden and ignominious failure (पराजय)",
+            "determination": "Firmness of purpose (दृढ़ संकल्प)",
+            "deterrent": "Thing that discourages action (निवारक)",
+            "voyage": "Long journey by sea or space (समुद्री यात्रा)",
+            "flight": "Process of flying through the air (उड़ान)",
+            "odyssey": "Long adventurous journey (लंबी यात्रा)",
+            "safari": "Expedition to observe wild animals (सफारी)",
+            "boorish": "Rough and ill-mannered person (गंवार)",
+            "cajole": "Persuade via coaxing or flattery (फुसलाना)",
+            "sycophant": "Acts obsequiously for advantage (चापलूस)",
+            "bohemian": "Unconventional style of living (रूढ़िमुक्त)",
+            "abysmal": "Extremely bad; or bottomless (अथाह/बहुत बुरा)",
+            "virtuoso": "Brilliant performer on stage (कलाप्रवीण व्यक्ति)",
+            "vibrant": "Full of energy and enthusiasm (जीवंत)",
+            "verbatim": "In exactly the same words (शब्दशः)",
+            "verso": "Left-hand page of an open book (बायीं पृष्ठ)",
+            "epistle": "A poem in the form of a letter (काव्य-पत्र)",
+            "testament": "A person's will or evidence (वसीयतनामा)",
+            "erudite": "Having or showing great knowledge (विद्वान)",
+            "epitaph": "Statement written on a tombstone (कब्र का लेख)",
+            "tremor": "Involuntary quivering movement (भूकंप का झटका)",
+            "shiver": "Shake uncontrollably from cold (कांपना)",
+            "vibrate": "Move rapidly to and fro (कंपन)",
+            "oscillate": "Move or swing back and forth (हिलना)",
+            "misologist": "A hater of knowledge and learning (ज्ञान से घृणा करने वाला)",
+            "bibliophile": "Person who loves or collects books (पुस्तक प्रेमी)",
+            "philologist": "Studies history of languages (भाषाविद्)",
+            "misogynist": "Person who dislikes or prejudices women (स्त्रीद्वेषी)",
+            "orchard": "Land planted with fruit trees (फलों का बगीचा)",
+            "farm": "Land used for crops/animals (खेत)",
+            "plantation": "Estate where crops are cultivated (बागान)",
+            "garden": "Ground for growing flowers/fruit (बगीचा)",
+            "pseudonym": "Fictitious name used by author (छद्म नाम)",
+            "homonym": "Words with same spelling, different meaning (समनाम)",
+            "alibi": "Claim of being elsewhere during crime (अन्यत्र उपस्थिति/बहाना)",
+            "anonymous": "Person not identified by name (गुमनाम)",
+            "samaritan": "Charitable or helpful person (नेक आदमी)",
+            "collaborator": "Person working jointly on activity (सहयोगी)",
+            "mercenary": "Primarily concerned with money (स्वार्थी/भाड़े का)",
+            "maxim": "Principle of practical wisdom (सूक्ति/कहावत)",
+            "marxism": "Political theories of Karl Marx (मार्क्सवाद)",
+            "neologism": "A newly coined word (नवशब्द)",
+            "platonism": "Philosophy of Plato (प्लेटोवाद)",
+            "amnesty": "Official pardon for offenders (आम माफी)",
+            "parley": "Conference between opposing sides (बातचीत)",
+            "parole": "Release on promise of good behavior (पैरोल)",
+            "acquittal": "Judgment that person is not guilty (दोषमुक्ति)",
+            "taxidermy": "Art of preserving animal skins (चर्म प्रसाधन)",
+            "taxonomy": "Science of classification (वर्गीकरण विज्ञान)",
+            "philology": "Study of language history (भाषा-शास्त्र)",
+            "seismology": "Science of earthquakes (भूकंप विज्ञान)",
+            "histrionic": "Overly theatrical or melodramatic (नाटकीय)",
+            "hypocritic": "Behaving in an insincere way (पाखंडी)",
+            "hirsute": "Hairy (बालों वाला)",
+            "hoary": "Old and trite; or grayish white (सफेद बालों वाला/पुराना)",
+            "pyrotechnics": "Art of making fireworks (आतिशबाज़ी निर्माण)",
+            "chromatics": "Science of color (रंग विज्ञान)",
+            "numismatics": "Study or collection of coins (मुद्राशास्त्र)",
+            "cosmetics": "Products to improve appearance (प्रसाधन)",
+            "jaunt": "Short journey for pleasure (सैर)",
+            "tour": "Journey visiting many places (दौरा)",
+            "itinerary": "Planned route or journey (यात्रा कार्यक्रम)",
+            "wanderlust": "Strong desire to travel (भ्रमण की लालसा)",
+            "honorific": "Title or term of respect (सम्मानसूचक)",
+            "token": "Representation of a fact/feeling (प्रतीक)",
+            "honorary": "Conferred as an honor; unpaid (अवैतनिक)",
+            "whip": "Leather strip; or party official (कोड़ा/सचेतक)",
+            "diatribe": "Bitter verbal attack (कटु आलोचना)",
+            "vindictive": "Strong desire for revenge (प्रतिशोधी)",
+            "diadem": "A jeweled crown or headband (मुकुट)",
+            "diaspora": "Dispersion of people from homeland (प्रवासी)",
+            "recluse": "One who avoids other people (वैरागी)",
+            "saint": "Person acknowledged as holy (संत)",
+            "alien": "Belonging to a foreign country (विदेशी)",
+            "hermit": "Solitary person for religious reason (सन्यासी)",
+            "notorious": "Well known for bad qualities (कुख्यात)",
+            "pacifist": "Opposes war or violence (शांतिवादी)",
+            "fascist": "Follower of authoritarian nationalism (फासीवादी)",
+            "narcissist": "Excessively interest in oneself (आत्ममुग्ध)",
+            "topography": "Physical features of an area (स्थलाकृति)",
+            "geography": "Study of Earth's physical features (भूगोल)",
+            "contour": "Outline bounding a shape (रूपरेखा)",
+            "mycology": "Scientific study of fungi (कवक विज्ञान)",
+            "botany": "Scientific study of plants (वनस्पति विज्ञान)",
+            "entomology": "Study of insects (कीट विज्ञान)",
+            "odontology": "Study of teeth structure/disease (दंत विज्ञान)",
+            "utopia": "Place where everything is perfect (रामराज्य/आदर्श लोक)",
+            "heaven": "Abode of God; place of supreme bliss (स्वर्ग)",
+            "cosmos": "Universe as well-ordered whole (ब्रह्मांड)",
+            "platoon": "Subdivision of a company (सेना की टुकड़ी)",
+            "immaculate": "Perfectly clean or tidy (निर्मल)",
+            "neat": "Arranged in an orderly way (साफ)",
+            "clean": "Free from dirt (स्वच्छ)",
+            "irrevocable": "Not able to be changed (अपरिवर्तनीय)",
+            "subterfuge": "Deceit to achieve one's goal (छल-कपट/बहाना)",
+            "complicity": "Involved with others in wrongdoing (मिलीभगत)",
+            "stratagem": "Plan or scheme to outwit (कार्य-कौशल)",
+            "manoeuvre": "Skilled movement or plan (पैंतरेबाज़ी)",
+            "knell": "Sound of a bell for death (शोक की घंटी)",
+            "replica": "Exact copy of something (प्रतिकृति)",
+            "windfall": "Unexpected good fortune (अप्रत्याशित लाभ)",
+            "call": "Cry out; or give a name (बुलावा)",
+            "brunette": "Woman with dark brown hair (सांवली/काले बाल वाली)",
+            "blonde": "Woman with fair/yellow hair (सुनहरे बालों वाली)",
+            "termagant": "Harsh-tempered woman (झगड़ालू औरत)",
+            "coiffure": "Elaborate hairstyle (केशविन्यास)",
+            "interregnum": "Period between two reigns (दो शासनों के बीच का समय)",
+            "interval": "Intervening time or space (अंतराल)",
+            "interdict": "Authoritative prohibition (पाबंदी)",
+            "intercept": "Obstruct to prevent arrival (रोकना)",
+            "blasphemy": "Words impiously about God (ईश्वर की निंदा)",
+            "amoral": "Lacking a moral sense (नीतिहीन)",
+            "logic": "Reasoning via strict principles (तर्क)",
+            "philosophy": "Study of knowledge/reality (दर्शन)",
+            "compatriots": "People from same country (हमवतन)",
+            "patriots": "Vigorous country supporters (देशभक्त)",
+            "comrades": "Companion in activities (साथी)",
+            "natives": "Born in specified place (मूल निवासी)",
+            "compere": "Host of a variety show (कार्यक्रम संचालक)",
+            "ceremonist": "Leads/observes ceremonies (समारोहकर्ता)",
+            "organizer": "Coordinates events (आयोजक)",
+            "manager": "Responsible for control (प्रबंधक)",
+            "dipsomania": "Irresistible alcohol craving (शराब की लत)",
+            "pyromania": "Obsession with setting fires (आगजनी का उन्माद)",
+            "megalomania": "Obsession with power (अहंकारोन्माद)",
+            "kleptomania": "Impulse to steal (चोरी करने की बीमारी)",
+            "exonerate": "Free someone from blame (दोषमुक्त करना)",
+            "consolidate": "Make physically stronger (मजबूत करना)",
+            "fling": "Throw forcefully (फेंकना)",
+            "forbid": "Refuse to allow (मना करना)",
+            "interment": "The burial of a corpse (दफन)",
+            "internment": "Confinement; especially of war prisoners (नजरबंदी)",
+            "interrogate": "Ask questions formally (पूछताछ करना)",
+            "interpose": "Place between things (हस्तक्षेप करना)",
+            "palatable": "Agreeable to taste; pleasant (स्वादिष्ट)",
+            "pompous": "Affectedly grand or self-important (आडंबरपूर्ण)",
+            "wavering": "Becoming unsteady (अस्थिर)",
+            "degrade": "Treat with contempt (नीचा दिखाना)",
+            "deference": "Humble submission/respect (सम्मान)",
+            "awe": "Respect mixed with fear (विमय)",
+            "gambol": "Run or jump playfully (कूद-फांद)",
+            "virtual": "Being in effect though not in name (वास्तविक)",
+            "palindrome": "Reads same backward as forward (विलोमकाव्य)",
+            "phrase": "Small group of words (वाक्यांश)",
+            "alliteration": "Same letter at start of words (अनुप्रास)",
+            "flotilla": "A fleet of small vessels/ships (छोटे जहाजों का बेड़ा)",
+            "somniloquy": "The act of talking in sleep (नींद में बोलना)",
+            "suicide": "Action of killing oneself (आत्महत्या)",
+            "sacrilege": "Violation of what is sacred (अपवित्रीकरण)",
+            "ostentatious": "Displaying wealth for attention (दिखावटी)",
+            "showy": "Bright or striking appearance (दिखावटी)",
+            "nasty": "Highly unpleasant (बुरा)",
+            "fussy": "Hard to please; fastidious (बात-बात पर नाराज़ होने वाला)",
+            "hypochondriac": "Anxious about health (रोगभ्रमी)",
+            "welfare": "Health and happiness (कल्याण)",
+            "anxiety": "Feeling of worry/unease (चिंता)",
+            "critical": "Expressing adverse judgments (गंभीर/आलोचनात्मक)",
+            "dead letter": "Obsolete law/unclaimed letter (अस्वीकृत/अदावाकृत पत्र)",
+            "dispensary": "Room where medicines given (औषधालय)",
+            "gullible": "Easily persuaded (भोला)",
+            "ignorant": "Lacking knowledge (अज्ञानी)",
+            "diplomacy": "Art practiced by statesmen (कूटनीति)",
+            "brittle": "Hard but breaks easily (भंगुर)",
+            "exhilarate": "Make feel very happy (आनंदित करना)",
+            "illegal": "Forbidden by law (अवैध)",
+            "pomp": "Splendid ceremony/display (धूमधाम)",
+            "celebrate": "Acknowledge event via gathering (जश्न मनाना)",
+            "gibberish": "Unintelligible speech (बकवास)",
+            "gibbous": "Illuminated part > half circle (उभरा हुआ)",
+            "wordy": "Using too many words (शब्दबहुल)",
+            "eloquent": "Fluent persuasive speaking (वाक्पटु)",
+            "captious": "Inclined to find fault (छिद्रान्वेषी)",
+            "gainsay": "Contradict or deny a fact (विरोध करना/खंडन करना)",
+            "gratis": "Given for free (निःशुल्क)",
+            "ajar": "Partly open door (अधखुला)",
+            "unclear": "Not easy to hear/see (अस्पष्ट)",
+            "crack": "Line where something split (दरार)",
+            "gluttonous": "Excessively greedy in eating (पेटू)",
+            "objectionable": "Arousing distaste/opposition (आपत्तिजनक)",
+            "sickly": "Often ill; poor health (बीमार)",
+            "clamorous": "Loud speech or shouting (कोलाहलपूर्ण)",
+            "dulcet": "Sweet and soothing sound (मधुर)",
+            "vivacious": "Attractively lively (जीवंत)",
+            "revival": "Improvement in condition (पुनरुद्धार)",
+            "medicine": "Diagnosis and treatment science (दवा)",
+            "cynic": "Believes people are self-interested (दोषदर्शी)",
+            "extinct": "No living members (विलुप्त)",
+            "spring": "Move suddenly or jump (वसंत/कूदना)",
+            "biennial": "Once in two years (द्विवार्षिक)",
+            "fatal": "Causing death (घातक)",
+            "delible": "Able to be deleted (मिटने योग्य)",
+            "exhort": "Advise earnestly (प्रोत्साहित करना/समझाना)",
+            "extol": "Praise enthusiastically (प्रशंसा करना)",
+            "reel": "Lurch or stagger (चक्कर खाना)",
+            "diplomat": "Representing country abroad (राजनयिक)",
+            "sanatorium": "Healthy site for invalids (स्वास्थ्य-निवास)",
+            "clinic": "Medical treatment establishment (क्लिनिक)",
+            "false": "Incorrect; not true (झूठा)"
+        };
+
+        const rawData = [
+            ["A child secretly changed for another in infancy", "changeling", "nipper", "tiddler", "tyke"],
+            ["Put side by side", "juxtapose", "propose", "impose", "depose"],
+            ["Too willing to obey other people", "subservient", "sublimate", "subjugate", "subaltern"],
+            ["A person who is very selective, disgusted easily, and is hard to please.", "fastidious", "ambiguous", "selector", "imaginary"],
+            ["Rub or wipe out", "efface", "terminate", "plunder", "remove"],
+            ["A statement in which you say the same thing twice in different words", "tautology", "temerity", "tarragon", "repetition"],
+            ["A person who has had one or more limbs removed", "amputee", "handicap", "limber", "fatalist"],
+            ["A cinema show held in the afternoon.", "matinee", "entertainment", "play", "premiere"],
+            ["A handsome man", "adonis", "tycoon", "debonair", "cavalier"],
+            ["Intentional damage to arrest production", "sabotage", "nemesis", "sangfroid", "modus operandi"],
+            ["Introductory part or lines to a discourse or play", "prologue", "blurb", "monologue", "epilogue"],
+            ["Art of working with metals.", "metallurgy", "meteorite", "metaphysics", "metalloid"],
+            ["A person who helps another to commit a crime.", "accomplice", "colleague", "assistant", "supporter"],
+            ["An act of misappropriation of money", "embezzlement", "misconduct", "debasement", "corruption"],
+            ["An emolument over and above fixed income or salary", "perquisite", "honorarium", "sinecure", "prerogative"],
+            ["A person with a long experience of any occupation.", "veteran", "genius", "seasoned", "ambidextrous"],
+            ["Stealthily done.", "surreptitious", "devious", "nefarious", "villainous"],
+            ["Something no longer in use.", "obsolete", "desolate", "absolute", "primitive"],
+            ["Severely abusive writing in journals.", "scurrilous", "imaginary", "speculative", "sarcastic"],
+            ["Call upon God or any other power (like law) etc. for help or protection.", "invocation", "involution", "inundation", "revocation"],
+            ["To cut something into two pieces.", "sever", "severe", "sewer", "sow"],
+            ["Flat metal or Porcelain plate fixed on a wall as an ornament or memorial.", "plaque", "tabloid", "poster", "board"],
+            ["A person who is always dissatisfied", "malcontent", "heresy", "felon", "surrogate"],
+            ["A speech delivered without previous preparation", "extempore", "soliloquy", "rhetoric", "expression"],
+            ["One who has narrow and prejudiced religious views", "bigot", "religious", "fanatic", "god-fearing"],
+            ["Loss of memory", "amnesia", "ambrosia", "insomnia", "forgetting"],
+            ["To struggle helplessly", "flounder", "founder", "fumble", "finger"],
+            ["To confirm with the help of evidence", "corroborate", "implicate", "designate", "extricate"],
+            ["The time between midnight and noon", "ante meridian", "afternoon", "antipodes", "antenatal"],
+            ["One who is a dabbler in arts, science or literature:", "dilettante", "aesthete", "maestro", "connoisseur"],
+            ["To look at someone in an angry or threatening way", "glower", "gnaw", "gnash", "grind"],
+            ["A post with little work but high salary", "sinecure", "director", "trustee", "ombudsman"],
+            ["Avoiding wastage", "economical", "economic", "minimal", "optimum"],
+            ["Science of the races of mankind", "ethnology", "genealogy", "etiology", "sociology"],
+            ["Impossible to describe", "ineffable", "miraculous", "stupendous", "appalling"],
+            ["An emolument over and above fixed income or salary", "perquisite", "honorarium", "sinecure", "prerogative"],
+            ["Failing to discharge one's duty", "dereliction", "debacle", "determination", "deterrent"],
+            ["A long journey especially by sea", "voyage", "flight", "odyssey", "safari"],
+            ["Person who is rough and ill mannered", "boorish", "cajole", "sycophant", "debonair"],
+            ["An unconventional style of living", "bohemian", "matinee", "abysmal", "dilettante"],
+            ["One who is brilliant performer of music on stage", "virtuoso", "vibrant", "verbatim", "verso"],
+            ["A verse letter", "epistle", "testament", "erudite", "epitaph"],
+            ["Shaking movement of the ground", "tremor", "shiver", "vibrate", "oscillate"],
+            ["A hater of knowledge and learning", "misologist", "bibliophile", "philologist", "misogynist"],
+            ["A place where fruit trees are grown", "orchard", "farm", "plantation", "garden"],
+            ["A fictitious name used by an author", "pseudonym", "homonym", "alibi", "anonymous"],
+            ["One who helps a person in need", "samaritan", "veteran", "collaborator", "mercenary"],
+            ["An established principle of practical wisdom", "maxim", "marxism", "neologism", "platonism"],
+            ["A general pardon of offenders", "amnesty", "parley", "parole", "acquittal"],
+            ["The art of preserving skin of animals, birds and fish", "taxidermy", "taxonomy", "philology", "seismology"],
+            ["Very dramatic", "histrionic", "hypocritic", "hirsute", "hoary"],
+            ["The art of making fireworks", "pyrotechnics", "chromatics", "numismatics", "cosmetics"],
+            ["A short journey for pleasure", "jaunt", "tour", "itinerary", "wanderlust"],
+            ["A title or a term of respect", "honorific", "token", "honorary", "whip"],
+            ["Bitter and violent attack in words", "diatribe", "vindictive", "diadem", "diaspora"],
+            ["One who lives alone and avoids others", "recluse", "saint", "alien", "hermit"],
+            ["Stealthily done", "surreptitious", "notorious", "nefarious", "villainous"],
+            ["A person who opposes war or use of military force", "pacifist", "fascist", "narcissist", "fatalist"],
+            ["Physical features of an area", "topography", "geography", "contour", "sociology"],
+            ["Scientific study of fungi", "mycology", "botany", "entomology", "odontology"],
+            ["A place where everything is perfect", "utopia", "heaven", "cosmos", "platoon"],
+            ["A person who is pure and clean", "immaculate", "neat", "clean", "irrevocable"],
+            ["An underhand device resorted to in order to justify misconduct", "subterfuge", "complicity", "stratagem", "manoeuvre"],
+            ["A person who is always dissatisfied", "malcontent", "heresy", "felon", "surrogate"],
+            ["A funeral bell.", "knell", "replica", "windfall", "call"],
+            ["A woman with dark brown hair", "brunette", "blonde", "termagant", "coiffure"],
+            ["The period between two reigns", "interregnum", "interval", "interdict", "intercept"],
+            ["Words uttered impiously about God", "blasphemy", "amoral", "logic", "philosophy"],
+            ["People who belong to the same country.", "compatriots", "patriots", "comrades", "natives"],
+            ["Master of ceremonies.", "compere", "ceremonist", "organizer", "manager"],
+            ["Irresistible craving for alcoholic drinks", "dipsomania", "pyromania", "megalomania", "kleptomania"],
+            ["To free someone from all blames", "exonerate", "consolidate", "fling", "forbid"],
+            ["The burial of a corpse", "interment", "internment", "interrogate", "interpose"],
+            ["Anything agreeable to taste", "palatable", "pompous", "wavering", "degrade"],
+            ["With courteous regard", "deference", "awe", "gambol", "virtual"],
+            ["A word that reads the same backward as forward", "palindrome", "homonym", "phrase", "alliteration"],
+            ["A flotilla means", "fleet of small vessels/ ships", "talks in sleep", "murder of oneself", "act of sacrilege"],
+            ["Displaying wealth for attracting attention", "ostentatious", "showy", "nasty", "fussy"],
+            ["Excessive concern about one's health", "hypochondriac", "welfare", "anxiety", "critical"],
+            ["An unclaimed letter", "dead letter", "dispensary", "gullible", "ignorant"],
+            ["The art practised by statesmen and ambassadors", "diplomacy", "brittle", "bigot", "aviary"],
+            ["Make joyful or gladden", "exhilarate", "illegal", "pomp", "celebrate"],
+            ["Unintelligible speech", "gibberish", "gibbous", "wordy", "eloquent"],
+            ["Always inclined to criticize or finding fault", "captious", "critical", "gainsay", "gratis"],
+            ["(A door) that is partly open", "ajar", "unclear", "crack", "gluttonous"],
+            ["Open to objection", "objectionable", "obsolete", "verbose", "sickly"],
+            ["Be loud in speech", "clamorous", "dulcet", "vivacious", "revival"],
+            ["A person who is competent to pass critical judgement upon anything", "connoisseur", "critic", "medicine", "cynic"],
+            ["A word no longer in use", "obsolete", "extinct", "nasty", "spring"],
+            ["Being in effect though not in name", "virtual", "captious", "murder of oneself", "degrade"],
+            ["Occurring once in two years", "biennial", "gainsay", "fatal", "delible"],
+            ["An expression having double meaning", "ambiguous", "unclear", "showy", "extol"],
+            ["To advise earnestly", "exhort", "extol", "reel", "diplomat"],
+            ["A healthy site for invalids", "sanatorium", "clinic", "misogynist", "false"]
+        ];
+
+        let questions = [];
+        let currentIdx = 0;
+        let score = 0;
+        let userAnswers = new Array(rawData.length).fill(null);
+        let autoNext = false;
+        let autoNextTimer = null;
+
+        function getLookupKey(str) {
+            return str.replace(/^(is|a|an|the|to)\s+/i, "").trim().toLowerCase();
+        }
+
+        function init() {
+            if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                updateThemeIcons(true);
+            } else {
+                document.documentElement.classList.remove('dark');
+                updateThemeIcons(false);
+            }
+
+            questions = rawData.map((item, idx) => ({
+                id: idx + 579,
+                meaning: item[0],
+                word: item[1].toLowerCase(),
+                options: [item[1], item[2], item[3], item[4]].sort(() => Math.random() - 0.5)
+            }));
+            renderAnalysis();
+        }
+
+        function toggleDarkMode() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.theme = isDark ? 'dark' : 'light';
+            updateThemeIcons(isDark);
+        }
+
+        function updateThemeIcons(isDark) {
+            document.getElementById('sun-icon').classList.toggle('hide', !isDark);
+            document.getElementById('moon-icon').classList.toggle('hide', isDark);
+        }
+
+        function toggleAnalysis() {
+            document.getElementById('analysis-modal').classList.toggle('hide');
+        }
+
+        function filterAnalysis() {
+            const term = document.getElementById('analysis-search').value.toLowerCase();
+            const items = document.querySelectorAll('.analysis-item');
+            items.forEach(el => {
+                const text = el.innerText.toLowerCase();
+                el.classList.toggle('hide', !text.includes(term));
+            });
+        }
+
+        function renderAnalysis() {
+            const list = document.getElementById('analysis-list');
+            list.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                ${questions.map(q => `
+                    <div class="analysis-item bg-white dark:bg-emerald-900/30 rounded-2xl p-6 border border-emerald-100 dark:border-emerald-800 hover:border-emerald-400 dark:hover:border-emerald-500 transition-all shadow-sm">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-[10px] font-black text-emerald-700 dark:text-emerald-300 uppercase bg-emerald-50 dark:bg-emerald-800/50 px-3 py-1 rounded-lg border border-emerald-100 dark:border-emerald-700">#${q.id}</span>
+                        </div>
+                        <p class="text-base font-bold text-slate-900 dark:text-emerald-50 mb-4 leading-snug">${q.meaning}</p>
+                        
+                        <div class="space-y-3 bg-emerald-50/20 dark:bg-emerald-950/40 p-4 rounded-xl border border-emerald-50 dark:border-emerald-900">
+                            ${q.options.map(opt => {
+                                const isCorrect = opt.toLowerCase() === q.word.toLowerCase();
+                                const cleanKey = getLookupKey(opt);
+                                const def = vocabDict[cleanKey] || "Definition verified.";
+                                
+                                return `
+                                <div class="flex items-start gap-2.5">
+                                    <div class="shrink-0 mt-1">
+                                        ${isCorrect ? 
+                                            '<svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>' : 
+                                            '<div class="w-2 h-2 rounded-full bg-slate-300 dark:bg-emerald-700 mt-1.5 ml-1"></div>'}
+                                    </div>
+                                    <div class="flex-1">
+                                        <span class="text-sm font-black ${isCorrect ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-400 dark:text-emerald-700/60'} capitalize">${opt}</span>
+                                        <p class="text-xs ${isCorrect ? 'text-slate-800 dark:text-emerald-100 font-bold' : 'text-slate-500 dark:text-emerald-600 font-medium'} leading-tight">${def}</p>
+                                    </div>
+                                </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `).join('')}
+                </div>
+            `;
+        }
+
+        function toggleAutoNext() {
+            autoNext = !autoNext;
+            const mManual = document.getElementById('mode-manual');
+            const mAuto = document.getElementById('mode-auto');
+            if(autoNext) {
+                mAuto.className = "px-4 py-1.5 text-[10px] font-black uppercase rounded-lg bg-emerald-600 text-white shadow-sm transition-all";
+                mManual.className = "px-4 py-1.5 text-[10px] font-black uppercase rounded-lg text-slate-400 transition-all";
+            } else {
+                mManual.className = "px-4 py-1.5 text-[10px] font-black uppercase rounded-lg bg-white dark:bg-slate-700 text-slate-800 dark:text-white shadow-sm transition-all";
+                mAuto.className = "px-4 py-1.5 text-[10px] font-black uppercase rounded-lg text-slate-400 transition-all";
+                if(autoNextTimer) clearTimeout(autoNextTimer);
+            }
+        }
+
+        function startQuiz() {
+            document.getElementById('home-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.remove('hide');
+            loadQuestion(0);
+        }
+
+        function loadQuestion(idx) {
+            currentIdx = idx;
+            const q = questions[idx];
+            document.getElementById('question-count-text').innerText = idx + 1;
+            document.getElementById('progress-bar').style.width = `${((idx + 1) / questions.length) * 100}%`;
+            document.getElementById('question-text').innerText = q.meaning;
+            
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            
+            q.options.forEach(opt => {
+                const hasAnswered = userAnswers[idx] !== null;
+                const isCorrect = opt.toLowerCase() === q.word.toLowerCase();
+                const isSelected = userAnswers[idx] === opt;
+                
+                const btn = document.createElement('button');
+                let classes = "option-btn p-4 rounded-xl border-2 font-black text-sm text-left capitalize transition-all ";
+                if(hasAnswered) {
+                    if(isCorrect) classes += "bg-emerald-50 dark:bg-emerald-900/30 border-emerald-500 text-emerald-800 dark:text-emerald-300";
+                    else if(isSelected) classes += "bg-rose-50 dark:bg-rose-900/30 border-rose-500 text-rose-800 dark:text-rose-300";
+                    else classes += "bg-white dark:bg-slate-800 border-slate-100 dark:border-slate-700 opacity-40";
+                } else {
+                    classes += "bg-white dark:bg-slate-800 border-slate-100 dark:border-slate-700 hover:border-emerald-500 dark:hover:border-emerald-400 text-slate-900 dark:text-emerald-50 shadow-sm";
+                }
+                btn.className = classes;
+                btn.innerText = opt;
+                btn.disabled = hasAnswered;
+                btn.onclick = () => selectOption(opt);
+                container.appendChild(btn);
+            });
+
+            const feedback = document.getElementById('feedback-box');
+            if(userAnswers[idx]) {
+                feedback.classList.remove('hide');
+                document.getElementById('feedback-word').innerText = q.word;
+                document.getElementById('feedback-desc').innerText = vocabDict[getLookupKey(q.word)] || q.meaning;
+                const icon = document.getElementById('feedback-icon');
+                if(userAnswers[idx].toLowerCase() === q.word.toLowerCase()) {
+                    icon.className = "w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 bg-emerald-500 shadow-md";
+                    icon.innerHTML = '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M5 13l4 4L19 7"/></svg>';
+                    feedback.className = "mt-4 p-4 rounded-2xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-950/20 shadow-sm";
+                } else {
+                    icon.className = "w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 bg-rose-500 shadow-md";
+                    icon.innerHTML = '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M6 18L18 6M6 6l12 12"/></svg>';
+                    feedback.className = "mt-4 p-4 rounded-2xl border border-rose-200 dark:border-rose-800 bg-rose-50/50 dark:bg-rose-950/20 shadow-sm";
+                }
+            } else {
+                feedback.classList.add('hide');
+            }
+
+            document.getElementById('prev-btn').disabled = idx === 0;
+            document.getElementById('next-btn').innerText = idx === questions.length - 1 ? "Analysis" : "Next";
+        }
+
+        function selectOption(opt) {
+            if(userAnswers[currentIdx]) return;
+            userAnswers[currentIdx] = opt;
+            if(opt.toLowerCase() === questions[currentIdx].word.toLowerCase()) score++;
+            loadQuestion(currentIdx);
+            
+            if(autoNext && currentIdx < questions.length - 1) {
+                autoNextTimer = setTimeout(nextQuestion, 1000);
+            }
+        }
+
+        function nextQuestion() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            if(currentIdx < questions.length - 1) {
+                loadQuestion(currentIdx + 1);
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function prevQuestion() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            if(currentIdx > 0) loadQuestion(currentIdx - 1);
+        }
+
+        function finishQuiz() {
+            document.getElementById('quiz-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            document.getElementById('score-val').innerText = score;
+            document.getElementById('accuracy-val').innerText = Math.round((score/questions.length)*100) + "%";
+        }
+
+        function showReview() {
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('review-screen').classList.remove('hide');
+            const list = document.getElementById('review-list');
+            list.innerHTML = questions.map((q, idx) => {
+                const uAns = userAnswers[idx];
+                const isCorrect = uAns?.toLowerCase() === q.word.toLowerCase();
+                const isSkipped = uAns === null;
+
+                return `
+                <div class="p-6 rounded-2xl border-l-8 ${isCorrect ? 'border-emerald-500 bg-white dark:bg-slate-800' : isSkipped ? 'border-slate-300 bg-slate-50 dark:bg-slate-800' : 'border-rose-500 bg-rose-50/10 dark:bg-rose-900/10'} shadow-md">
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="text-[10px] font-black text-slate-400 dark:text-emerald-700 uppercase tracking-widest">#${q.id}</span>
+                        <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded ${isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                            ${isCorrect ? 'Correct' : isSkipped ? 'Skipped' : 'Error'}
+                        </span>
+                    </div>
+                    <p class="text-sm font-bold text-slate-900 dark:text-emerald-50 leading-snug mb-4">${q.meaning}</p>
+                    
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="px-4 py-1.5 bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 rounded-lg flex items-center gap-2">
+                            <span class="text-xs font-black text-emerald-800 dark:text-emerald-200 capitalize">${q.word}</span>
+                        </div>
+                        ${(!isCorrect && !isSkipped) ? `
+                        <div class="px-4 py-1.5 bg-white dark:bg-slate-700 border border-rose-200 dark:border-rose-800 rounded-lg flex items-center gap-2 opacity-80">
+                            <span class="text-xs font-black text-rose-800 dark:text-rose-300 line-through capitalize">${uAns}</span>
+                        </div>` : ''}
+                    </div>
+                    
+                    <div class="mt-2 text-sm text-slate-700 dark:text-emerald-100 font-bold bg-slate-50 dark:bg-emerald-950/40 p-4 rounded-xl border border-emerald-50 dark:border-emerald-900">
+                        ${vocabDict[getLookupKey(q.word)] || q.meaning}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>

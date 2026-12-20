@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nature & Wildlife - OWS (1-40)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --slate-900: #0f172a;
+            --slate-800: #1e293b;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f0fdf4; /* Light emerald background */
+            background-image: radial-gradient(at 0% 0%, hsla(160, 100%, 94%, 1) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, hsla(45, 100%, 90%, 1) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--slate-800);
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.15), 0 5px 10px -5px rgba(16, 185, 129, 0.05);
+        }
+        .progress-bar-flow {
+            background: linear-gradient(90deg, #10b981, #f59e0b, #10b981);
+            background-size: 200% 100%;
+            animation: flow 2s linear infinite;
+        }
+        @keyframes flow {
+            0% { background-position: 100% 0; }
+            100% { background-position: 0% 0; }
+        }
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px -3px rgba(16, 185, 129, 0.1);
+        }
+        .option-btn:active:not(:disabled) {
+            transform: scale(0.98) translateY(0);
+        }
+        .hide { display: none !important; }
+        .slide-in {
+            animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .toggle-dot {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(60px);
+            z-index: -1;
+            opacity: 0.3;
+            animation: float 12s ease-in-out infinite alternate;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) scale(1) rotate(0deg); }
+            100% { transform: translateY(-20px) scale(1.1) rotate(10deg); }
+        }
+    </style>
+</head>
+<body class="min-h-screen selection:bg-emerald-200 selection:text-emerald-900">
+
+    <!-- Sidebar/Analysis Modal -->
+    <div id="analysis-modal" class="fixed inset-0 z-50 hide">
+        <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm" onclick="toggleAnalysis()"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-lg bg-white shadow-2xl flex flex-col slide-in">
+            <div class="p-4 border-b border-emerald-100 flex justify-between items-center bg-white sticky top-0 z-10">
+                <div>
+                    <h2 class="text-lg font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-amber-500">Study Guide</h2>
+                    <p class="text-[10px] text-slate-500 font-medium">Nature & Wildlife OWS (1-40)</p>
+                </div>
+                <button onclick="toggleAnalysis()" class="p-2 bg-slate-50 hover:bg-emerald-50 text-slate-600 hover:text-emerald-600 rounded-xl transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <div id="analysis-list" class="flex-1 overflow-y-auto p-4 space-y-2 no-scrollbar">
+                <!-- Data injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Persistent Header -->
+    <nav class="fixed top-0 inset-x-0 z-40 bg-white/80 backdrop-blur-lg border-b border-white/50 px-4 h-14 flex items-center justify-between shadow-sm">
+        <div class="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity" onclick="location.reload()" title="Go to Homepage">
+            <div class="w-8 h-8 bg-gradient-to-br from-emerald-500 to-amber-500 rounded-lg flex items-center justify-center text-white shadow-md shadow-emerald-200">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+            <div class="hidden sm:block">
+                <h1 class="font-bold text-slate-900 text-xs leading-tight">Nature OWS</h1>
+                <p class="text-[9px] text-emerald-600 font-bold uppercase tracking-widest">Flora & Fauna</p>
+            </div>
+        </div>
+        <button onclick="toggleAnalysis()" class="flex items-center gap-1.5 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-amber-300 rounded-full text-xs font-bold transition-all transform active:scale-95 shadow-md">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+            Study Guide
+        </button>
+    </nav>
+
+    <!-- App Content Wrapper (More Compact) -->
+    <div class="max-w-3xl mx-auto pt-16 pb-8 px-4 relative">
+        
+        <!-- Theme Decorative Background Elements -->
+        <div class="blob bg-emerald-300 w-48 h-48 rounded-full top-16 left-0"></div>
+        <div class="blob bg-amber-200 w-56 h-56 rounded-full bottom-10 right-0" style="animation-delay: 2s"></div>
+
+        <!-- Home Screen -->
+        <main id="home-screen" class="min-h-[75vh] flex flex-col items-center justify-center text-center py-6 relative z-10">
+            <div class="mb-6 slide-in">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/60 backdrop-blur border border-emerald-200 text-emerald-800 rounded-full text-[10px] font-bold uppercase tracking-wider mb-4 shadow-sm">
+                    <span class="flex h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Young Ones & Habitats
+                </div>
+                <h2 class="text-3xl md:text-4xl font-black text-slate-900 leading-[1.1] mb-3">
+                    Words Related to <br> 
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-amber-500">Nature & Wildlife</span>
+                </h2>
+                <p class="text-slate-600 text-sm md:text-base max-w-xl mx-auto leading-relaxed">
+                    Compact module covering the specific names for animal offspring and their natural habitats. (Words 1 to 40).
+                </p>
+            </div>
+            
+            <div class="w-full max-w-sm space-y-3 slide-in" style="animation-delay: 0.1s">
+                <button onclick="startQuiz()" class="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-amber-500 hover:from-emerald-700 hover:to-amber-600 text-white text-base font-extrabold rounded-xl shadow-lg shadow-emerald-200 transition-all transform hover:-translate-y-0.5 active:scale-95 border-b-4 border-emerald-800">
+                    Start Learning
+                </button>
+                <div class="flex items-center justify-center gap-5 pt-2 text-slate-500">
+                    <div class="flex flex-col items-center">
+                        <span class="text-slate-800 font-bold text-sm">40</span>
+                        <span class="text-[9px] uppercase font-bold tracking-tighter">Words</span>
+                    </div>
+                    <div class="w-px h-6 bg-emerald-200/50"></div>
+                    <div class="flex flex-col items-center">
+                        <span class="text-slate-800 font-bold text-sm">Review</span>
+                        <span class="text-[9px] uppercase font-bold tracking-tighter">Added</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="hide slide-in relative z-10">
+            <!-- Progress Bar -->
+            <div class="mb-4">
+                <div class="flex justify-between items-end mb-1.5">
+                    <div>
+                        <span id="question-count-text" class="text-xl font-black text-slate-900">1</span>
+                        <span class="text-slate-500 font-bold text-sm">/ 40</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-white/80 backdrop-blur p-1 px-2.5 rounded-full border border-emerald-100 shadow-sm">
+                        <span class="text-[9px] font-bold text-slate-600 uppercase">Auto Next</span>
+                        <button onclick="toggleAutoNext()" id="auto-next-btn" class="w-8 h-4 bg-slate-200 rounded-full relative transition-colors">
+                            <div id="auto-next-dot" class="absolute top-0.5 left-0.5 w-3 h-3 bg-white rounded-full shadow-sm toggle-dot"></div>
+                        </button>
+                    </div>
+                </div>
+                <div class="h-1.5 w-full bg-emerald-100/50 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full progress-bar-flow w-0 transition-all duration-500 rounded-full"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="glass-card rounded-2xl p-4 md:p-6 mb-4">
+                <div class="mb-4">
+                    <div class="text-[9px] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-amber-500 uppercase tracking-[0.2em] mb-1.5">Definition</div>
+                    <h3 id="question-text" class="text-base md:text-lg font-bold text-slate-800 leading-snug min-h-[2.5rem]"></h3>
+                </div>
+
+                <!-- Tighter Grid -->
+                <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4">
+                    <!-- Options -->
+                </div>
+
+                <!-- Correct Answer Feedback -->
+                <div id="feedback-box" class="hide mt-2 p-3 bg-emerald-50/50 rounded-xl border border-emerald-100 animate-in fade-in slide-in-from-bottom-2">
+                    <div class="flex items-center gap-2.5">
+                        <div id="feedback-icon" class="w-8 h-8 rounded-lg flex items-center justify-center text-white shrink-0"></div>
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <span id="feedback-word" class="font-bold text-slate-900 text-sm"></span>
+                                <span id="feedback-hindi" class="px-1.5 py-0.5 bg-white border border-emerald-200 text-emerald-700 text-[9px] font-bold rounded shadow-sm"></span>
+                            </div>
+                            <p id="feedback-desc" class="text-[11px] text-slate-600 mt-0.5 italic leading-tight"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="flex gap-2">
+                <button onclick="prevQuestion()" id="prev-btn" class="flex-1 py-3 bg-white border border-emerald-200 text-slate-600 text-sm font-bold rounded-xl hover:bg-emerald-50 active:scale-95 transition-all shadow-sm">
+                    Previous
+                </button>
+                <button onclick="nextQuestion()" id="next-btn" class="flex-[2] py-3 bg-slate-900 text-amber-400 text-sm font-bold rounded-xl hover:bg-slate-800 active:scale-95 transition-all shadow-md">
+                    Next Question
+                </button>
+            </div>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="results-screen" class="hide text-center py-6 slide-in relative z-10">
+            <div class="mb-6">
+                <div class="w-20 h-20 bg-gradient-to-br from-emerald-500 to-amber-500 rounded-2xl flex items-center justify-center text-white text-3xl mx-auto shadow-xl mb-4 shadow-emerald-200">🌿</div>
+                <h2 class="text-3xl font-black text-slate-900 mb-1">Quiz Complete!</h2>
+                <p class="text-slate-600 text-sm font-medium">You've mastered Nature & Wildlife</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 mb-6 max-w-xs mx-auto">
+                <div class="bg-white/90 backdrop-blur p-4 rounded-2xl border border-emerald-100 shadow-md">
+                    <div id="score-val" class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-amber-500">0</div>
+                    <div class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mt-1">Score</div>
+                </div>
+                <div class="bg-white/90 backdrop-blur p-4 rounded-2xl border border-emerald-100 shadow-md">
+                    <div id="accuracy-val" class="text-3xl font-black text-emerald-500">0%</div>
+                    <div class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mt-1">Accuracy</div>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-3 max-w-xs mx-auto">
+                <button onclick="showReview()" class="w-full py-3 bg-slate-900 hover:bg-slate-800 text-amber-400 text-sm font-extrabold rounded-xl shadow-md transition-all active:scale-95">
+                    View Detailed Analysis
+                </button>
+                <button onclick="location.reload()" class="w-full py-3 bg-white border border-emerald-200 hover:bg-emerald-50 text-slate-700 text-sm font-extrabold rounded-xl shadow-sm transition-all active:scale-95">
+                    Practice Again
+                </button>
+            </div>
+        </section>
+
+        <!-- BRAND NEW: Detailed Review Screen -->
+        <section id="review-screen" class="hide slide-in relative z-10">
+            <div class="flex items-center justify-between mb-4 glass-card p-3 rounded-2xl sticky top-16 z-20">
+                <h2 class="text-lg font-black text-slate-900">Performance Review</h2>
+                <button onclick="location.reload()" class="px-3 py-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200 text-xs font-bold rounded-lg transition-colors">
+                    Back Home
+                </button>
+            </div>
+            <div id="review-list" class="space-y-2.5">
+                <!-- Generated Review Items -->
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Data for "Animal Young Ones & Homes" (1-40)
+        const rawData = [
+            ["Calf", "The young one of a cow, elephant, or whale.", "बछड़ा"],
+            ["Foal", "The young one of a horse or related animal.", "बछेड़ा (घोड़े का बच्चा)"],
+            ["Colt", "A young uncastrated male horse.", "बछेड़ा (नर)"],
+            ["Filly", "A young female horse.", "बछेड़ी (मादा)"],
+            ["Cub", "The young one of a lion, tiger, or bear.", "शावक"],
+            ["Kitten", "The young one of a cat.", "बिलौटा"],
+            ["Puppy", "The young one of a dog.", "पिल्ला"],
+            ["Kid", "The young one of a goat.", "मेमना (बकरी का)"],
+            ["Lamb", "The young one of a sheep.", "मेमना (भेड़ का)"],
+            ["Fawn", "The young one of a deer.", "हिरन का बच्चा"],
+            ["Piglet", "The young one of a pig.", "सुअर का बच्चा"],
+            ["Duckling", "The young one of a duck.", "बतख का बच्चा"],
+            ["Gosling", "The young one of a goose.", "हंस का बच्चा"],
+            ["Cygnet", "The young one of a swan.", "हंस का शावक"],
+            ["Chick", "The young one of a hen or bird.", "चूजा"],
+            ["Tadpole", "The young, aquatic larval stage of a frog.", "मेंढक का डिंभक"],
+            ["Caterpillar", "The young larval stage of a butterfly or moth.", "इल्ली"],
+            ["Maggot", "The legless, grub-like larva of a housefly.", "भुनगा (मक्खी का लारवा)"],
+            ["Joey", "The young one of a kangaroo.", "कंगारू का बच्चा"],
+            ["Squab", "A young, unfledged pigeon.", "कबूतर का बच्चा"],
+            ["Owlet", "The young one of an owl.", "उल्लू का बच्चा"],
+            ["Eaglet", "The young one of an eagle.", "गरुड़ का बच्चा"],
+            ["Nymph", "The young, immature form of some insects like cockroaches.", "कीट डिंभ"],
+            ["Fry", "The recently hatched or young form of a fish.", "मछली का बच्चा"],
+            ["Leveret", "The young one of a hare.", "खरगोश का बच्चा"],
+            ["Burrow", "A hole or tunnel dug by a rabbit as a dwelling.", "बिल (खरगोश का)"],
+            ["Den", "The home or resting place of a wild animal like a lion.", "गुफा / माँद"],
+            ["Drey", "The nest of a squirrel, typically built in a tree.", "गिलहरी का घोंसला"],
+            ["Form", "The shallow resting place or home of a hare.", "खरगोश का घर"],
+            ["Hive", "A structure in which bees are kept or live.", "मधुमक्खी का छत्ता"],
+            ["Hole", "A hollow place in the ground where a mouse lives.", "चूहे का बिल"],
+            ["Hutch", "A box or cage for keeping rabbits.", "खरगोश का पिंजरा"],
+            ["Kennel", "A small shelter or house for a dog.", "कुत्ता घर"],
+            ["Lair", "A wild animal's resting place, especially one that is hidden.", "जंगली जानवर की माँद"],
+            ["Lodge", "The dome-shaped home constructed by a beaver.", "ऊदबिलाव का घर"],
+            ["Pen", "A small enclosure for livestock like sheep or cows.", "मवेशियों का बाड़ा"],
+            ["Sty", "An enclosure where pigs are kept.", "सूअरखाना"],
+            ["Stable", "A building set apart for keeping horses.", "तबेला"],
+            ["Coop", "A small cage or enclosure for keeping poultry or hens.", "मुर्गियों का दरबा"],
+            ["Byre", "A cowshed or farm building for keeping cows.", "गौशाला"]
+        ];
+
+        let questions = [];
+        let currentIdx = 0;
+        let score = 0;
+        let userAnswers = new Array(40).fill(null); 
+        let autoNext = false;
+        let autoNextTimer = null;
+
+        function init() {
+            questions = rawData.map((item, idx) => {
+                const word = item[0];
+                const meaning = item[1];
+                const hindi = item[2];
+                let options = [word];
+                while(options.length < 4) {
+                    let r = rawData[Math.floor(Math.random() * rawData.length)][0];
+                    if(!options.includes(r)) options.push(r);
+                }
+                options.sort(() => Math.random() - 0.5);
+                return { id: idx + 1, word, meaning, hindi, options };
+            });
+            renderAnalysis();
+        }
+
+        function toggleAnalysis() {
+            document.getElementById('analysis-modal').classList.toggle('hide');
+        }
+
+        function renderAnalysis() {
+            const list = document.getElementById('analysis-list');
+            list.innerHTML = questions.map(q => `
+                <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 shadow-sm hover:border-emerald-200 transition-all">
+                    <div class="flex justify-between items-start mb-1.5">
+                        <span class="text-[9px] font-extrabold text-emerald-600 uppercase bg-emerald-100/50 px-1.5 py-0.5 rounded border border-emerald-100">Word ${q.id}</span>
+                        <span class="px-1.5 py-0.5 bg-white text-slate-600 text-[10px] font-bold rounded border border-slate-200 ${!q.hindi ? 'hide' : ''}">${q.hindi}</span>
+                    </div>
+                    <div class="text-sm font-extrabold text-slate-900">${q.word}</div>
+                    <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">${q.meaning}</p>
+                </div>
+            `).join('');
+        }
+
+        function toggleAutoNext() {
+            autoNext = !autoNext;
+            const btn = document.getElementById('auto-next-btn');
+            const dot = document.getElementById('auto-next-dot');
+            if(autoNext) {
+                btn.classList.replace('bg-slate-200', 'bg-emerald-500');
+                dot.style.transform = 'translateX(16px)';
+            } else {
+                btn.classList.replace('bg-emerald-500', 'bg-slate-200');
+                dot.style.transform = 'translateX(0px)';
+                if(autoNextTimer) clearTimeout(autoNextTimer);
+            }
+        }
+
+        function startQuiz() {
+            document.getElementById('home-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.remove('hide');
+            loadQuestion(0);
+        }
+
+        function loadQuestion(idx) {
+            currentIdx = idx;
+            const q = questions[idx];
+            document.getElementById('question-count-text').innerText = idx + 1;
+            document.getElementById('progress-bar').style.width = `${((idx + 1) / questions.length) * 100}%`;
+            document.getElementById('question-text').innerText = q.meaning;
+            
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            
+            q.options.forEach(opt => {
+                const hasAnswered = userAnswers[idx] !== null;
+                const isCorrect = opt === q.word;
+                const isSelected = userAnswers[idx] === opt;
+                
+                let style = "option-btn py-3 px-4 rounded-xl border-2 font-bold text-left text-sm ";
+                if(hasAnswered) {
+                    if(isCorrect) style += "bg-emerald-50 border-emerald-400 text-emerald-700";
+                    else if(isSelected) style += "bg-rose-50 border-rose-400 text-rose-700";
+                    else style += "bg-white border-slate-100 opacity-50";
+                } else {
+                    style += "bg-white border-slate-200 hover:border-emerald-400 text-slate-700";
+                }
+
+                const btn = document.createElement('button');
+                btn.className = style;
+                btn.innerText = opt;
+                btn.disabled = hasAnswered;
+                btn.onclick = () => selectOption(opt);
+                container.appendChild(btn);
+            });
+
+            const feedback = document.getElementById('feedback-box');
+            const feedbackHindi = document.getElementById('feedback-hindi');
+            if(userAnswers[idx]) {
+                feedback.classList.remove('hide');
+                document.getElementById('feedback-word').innerText = q.word;
+                
+                if(q.hindi) {
+                    feedbackHindi.innerText = q.hindi;
+                    feedbackHindi.classList.remove('hide');
+                } else {
+                    feedbackHindi.classList.add('hide');
+                }
+                
+                document.getElementById('feedback-desc').innerText = q.meaning;
+                const icon = document.getElementById('feedback-icon');
+                if(userAnswers[idx] === q.word) {
+                    icon.className = "w-8 h-8 rounded-lg flex items-center justify-center text-white shrink-0 bg-emerald-500 shadow-sm";
+                    icon.innerHTML = '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>';
+                    feedback.className = "mt-2 p-3 bg-emerald-50/80 rounded-xl border border-emerald-100 animate-in fade-in slide-in-from-bottom-2";
+                } else {
+                    icon.className = "w-8 h-8 rounded-lg flex items-center justify-center text-white shrink-0 bg-rose-500 shadow-sm";
+                    icon.innerHTML = '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>';
+                    feedback.className = "mt-2 p-3 bg-rose-50/80 rounded-xl border border-rose-100 animate-in fade-in slide-in-from-bottom-2";
+                }
+            } else {
+                feedback.classList.add('hide');
+            }
+
+            document.getElementById('prev-btn').disabled = idx === 0;
+            document.getElementById('next-btn').innerText = idx === questions.length - 1 ? "Finish Quiz" : "Next Question";
+        }
+
+        function selectOption(opt) {
+            if(userAnswers[currentIdx]) return;
+            userAnswers[currentIdx] = opt;
+            if(opt === questions[currentIdx].word) score++;
+            loadQuestion(currentIdx);
+            
+            if(autoNext && currentIdx < questions.length - 1) {
+                autoNextTimer = setTimeout(nextQuestion, 500);
+            }
+        }
+
+        function nextQuestion() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            if(currentIdx < questions.length - 1) {
+                loadQuestion(currentIdx + 1);
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function prevQuestion() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            if(currentIdx > 0) loadQuestion(currentIdx - 1);
+        }
+
+        function finishQuiz() {
+            document.getElementById('quiz-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            document.getElementById('score-val').innerText = `${score}/40`;
+            document.getElementById('accuracy-val').innerText = `${Math.round((score/40)*100)}%`;
+        }
+
+        // BRAND NEW: Detailed Review Feature
+        function showReview() {
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('review-screen').classList.remove('hide');
+            
+            const list = document.getElementById('review-list');
+            list.innerHTML = questions.map((q, idx) => {
+                const uAns = userAnswers[idx];
+                const isCorrect = uAns === q.word;
+                const isUnanswered = uAns === null;
+
+                let statusBadge = '';
+                let borderClass = '';
+                
+                if (isCorrect) {
+                    statusBadge = `<span class="text-[10px] font-black text-emerald-600 uppercase tracking-widest bg-emerald-100 px-2 py-0.5 rounded">Correct</span>`;
+                    borderClass = 'border-l-4 border-l-emerald-500 bg-white';
+                } else if (isUnanswered) {
+                    statusBadge = `<span class="text-[10px] font-black text-slate-500 uppercase tracking-widest bg-slate-200 px-2 py-0.5 rounded">Skipped</span>`;
+                    borderClass = 'border-l-4 border-l-slate-400 bg-white';
+                } else {
+                    statusBadge = `<span class="text-[10px] font-black text-rose-600 uppercase tracking-widest bg-rose-100 px-2 py-0.5 rounded">Incorrect</span>`;
+                    borderClass = 'border-l-4 border-l-rose-500 bg-rose-50/30';
+                }
+
+                return `
+                <div class="p-4 rounded-xl shadow-sm border border-slate-100 ${borderClass} relative overflow-hidden">
+                    <div class="flex justify-between items-center mb-1.5">
+                        <span class="text-xs font-extrabold text-slate-400">Q${idx + 1}</span>
+                        ${statusBadge}
+                    </div>
+                    <p class="text-sm font-medium text-slate-800 mb-3">${q.meaning}</p>
+                    
+                    <div class="flex flex-wrap gap-2 items-center">
+                        <div class="px-2.5 py-1 bg-emerald-50 border border-emerald-200 rounded flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            <span class="text-xs font-bold text-emerald-700">${q.word}</span>
+                        </div>
+                        ${(!isCorrect && !isUnanswered) ? `
+                        <div class="px-2.5 py-1 bg-white border border-rose-200 rounded flex items-center gap-1.5 opacity-80">
+                            <svg class="w-3.5 h-3.5 text-rose-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            <span class="text-xs font-bold text-rose-500 line-through">${uAns}</span>
+                        </div>` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>People & Professions - OWS (1-107)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --slate-800: #1e293b;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fffbeb; /* Light amber background */
+            background-image: radial-gradient(at 0% 0%, hsla(38, 100%, 90%, 1) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, hsla(350, 100%, 94%, 1) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--slate-800);
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 20px 40px -10px rgba(245, 158, 11, 0.15), 0 10px 15px -5px rgba(245, 158, 11, 0.05);
+        }
+        .progress-bar-flow {
+            background: linear-gradient(90deg, #ea580c, #f43f5e, #ea580c);
+            background-size: 200% 100%;
+            animation: flow 2s linear infinite;
+        }
+        @keyframes flow {
+            0% { background-position: 100% 0; }
+            100% { background-position: 0% 0; }
+        }
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(245, 158, 11, 0.1);
+        }
+        .option-btn:active:not(:disabled) {
+            transform: scale(0.98) translateY(0);
+        }
+        .hide { display: none !important; }
+        .slide-in {
+            animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Custom Checkbox for Auto-Next */
+        .toggle-dot {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Decorative Human/Abstract Blobs */
+        .blob {
+            position: absolute;
+            filter: blur(70px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: float 12s ease-in-out infinite alternate;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) scale(1) rotate(0deg); }
+            100% { transform: translateY(-30px) scale(1.15) rotate(15deg); }
+        }
+    </style>
+</head>
+<body class="min-h-screen selection:bg-amber-200 selection:text-amber-900">
+
+    <!-- Sidebar/Analysis Modal -->
+    <div id="analysis-modal" class="fixed inset-0 z-50 hide">
+        <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm" onclick="toggleAnalysis()"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-xl bg-white shadow-2xl flex flex-col slide-in">
+            <div class="p-5 border-b border-amber-100 flex justify-between items-center bg-white sticky top-0 z-10">
+                <div>
+                    <h2 class="text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-rose-600">Study Guide</h2>
+                    <p class="text-xs text-slate-500 font-medium">People & Professions OWS (1-107)</p>
+                </div>
+                <button onclick="toggleAnalysis()" class="p-2 bg-slate-50 hover:bg-amber-50 text-slate-600 hover:text-amber-600 rounded-xl transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <div id="analysis-list" class="flex-1 overflow-y-auto p-5 space-y-3 no-scrollbar">
+                <!-- Data injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Persistent Header -->
+    <nav class="fixed top-0 inset-x-0 z-40 bg-white/70 backdrop-blur-lg border-b border-white/50 px-4 h-16 flex items-center justify-between shadow-sm">
+        <!-- Clickable Logo taking you Home -->
+        <div class="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity" onclick="location.reload()" title="Go to Homepage">
+            <div class="w-10 h-10 bg-gradient-to-br from-amber-500 to-rose-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-amber-200">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+            </div>
+            <div class="hidden sm:block">
+                <h1 class="font-bold text-slate-900 text-sm leading-tight">Professional OWS</h1>
+                <p class="text-[10px] text-amber-600 font-bold uppercase tracking-widest">People & Roles</p>
+            </div>
+        </div>
+        <button onclick="toggleAnalysis()" class="flex items-center gap-2 px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-full text-sm font-bold transition-all transform active:scale-95 shadow-md hover:shadow-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+            Analysis
+        </button>
+    </nav>
+
+    <!-- App Content Wrapper -->
+    <div class="max-w-4xl mx-auto pt-20 pb-12 px-4 relative">
+        
+        <!-- Theme Decorative Background Elements -->
+        <div class="blob bg-amber-300 w-64 h-64 rounded-full top-20 left-0"></div>
+        <div class="blob bg-rose-300 w-72 h-72 rounded-full bottom-20 right-0" style="animation-delay: 2s"></div>
+
+        <!-- Home Screen -->
+        <main id="home-screen" class="min-h-[80vh] flex flex-col items-center justify-center text-center py-8 relative z-10">
+            <div class="mb-8 slide-in">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/60 backdrop-blur border border-amber-200 text-amber-800 rounded-full text-xs font-bold uppercase tracking-wider mb-5 shadow-sm">
+                    <span class="flex h-2 w-2 rounded-full bg-amber-500 animate-pulse"></span>
+                    Human Traits & Occupations
+                </div>
+                <h2 class="text-4xl md:text-5xl font-black text-slate-900 leading-[1.1] mb-5">
+                    Words Related to <br> 
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-rose-600">People & Professions</span>
+                </h2>
+                <p class="text-slate-600 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+                    Master the critical vocabulary regarding human roles, behaviors, and occupations. Extracted directly from the new PDF (Words 1 to 107).
+                </p>
+            </div>
+            
+            <div class="w-full max-w-md space-y-4 slide-in" style="animation-delay: 0.1s">
+                <button onclick="startQuiz()" class="w-full py-4 bg-gradient-to-r from-amber-600 to-rose-600 hover:from-amber-700 hover:to-rose-700 text-white text-lg font-extrabold rounded-2xl shadow-xl shadow-amber-200 transition-all transform hover:-translate-y-1 active:scale-95">
+                    Start Learning Now
+                </button>
+                <div class="flex items-center justify-center gap-6 pt-3 text-slate-500">
+                    <div class="flex flex-col items-center">
+                        <span class="text-slate-800 font-bold">107</span>
+                        <span class="text-[10px] uppercase font-bold tracking-tighter">Words</span>
+                    </div>
+                    <div class="w-px h-8 bg-amber-200/50"></div>
+                    <div class="flex flex-col items-center">
+                        <span class="text-slate-800 font-bold">1-107</span>
+                        <span class="text-[10px] uppercase font-bold tracking-tighter">Sequence</span>
+                    </div>
+                    <div class="w-px h-8 bg-amber-200/50"></div>
+                    <div class="flex flex-col items-center">
+                        <span class="text-slate-800 font-bold">Hindi</span>
+                        <span class="text-[10px] uppercase font-bold tracking-tighter">Supported</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Developer Signature -->
+            <div class="mt-16 text-sm text-slate-400 font-medium slide-in" style="animation-delay: 0.2s">
+                Crafted by <span class="font-bold text-amber-600">Vishal Dobriyal AI Works</span>
+            </div>
+        </main>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="hide slide-in relative z-10">
+            <!-- Progress Bar -->
+            <div class="mb-6">
+                <div class="flex justify-between items-end mb-2">
+                    <div>
+                        <span id="question-count-text" class="text-2xl font-black text-slate-900">1</span>
+                        <span class="text-slate-500 font-bold">/ 107</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white/80 backdrop-blur p-1.5 px-3 rounded-full border border-amber-100 shadow-sm">
+                        <span class="text-[11px] font-bold text-slate-600 uppercase">Auto Next</span>
+                        <button onclick="toggleAutoNext()" id="auto-next-btn" class="w-10 h-5 bg-slate-200 rounded-full relative transition-colors">
+                            <div id="auto-next-dot" class="absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow-sm toggle-dot"></div>
+                        </button>
+                    </div>
+                </div>
+                <div class="h-2 w-full bg-amber-100/50 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full progress-bar-flow w-0 transition-all duration-500 rounded-full"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="glass-card rounded-3xl p-5 md:p-8 mb-5">
+                <div class="mb-6">
+                    <div class="text-[10px] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-rose-600 uppercase tracking-[0.2em] mb-2">Definition</div>
+                    <h3 id="question-text" class="text-lg md:text-xl font-bold text-slate-800 leading-snug min-h-[3.5rem]"></h3>
+                </div>
+
+                <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                    <!-- Options -->
+                </div>
+
+                <!-- Correct Answer Feedback -->
+                <div id="feedback-box" class="hide mt-3 p-4 bg-amber-50/50 rounded-2xl border-2 border-amber-100 animate-in fade-in slide-in-from-bottom-2">
+                    <div class="flex items-center gap-3">
+                        <div id="feedback-icon" class="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0"></div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span id="feedback-word" class="font-bold text-slate-900 text-lg"></span>
+                                <span id="feedback-hindi" class="px-2 py-0.5 bg-white border border-amber-200 text-amber-700 text-[10px] font-bold rounded shadow-sm"></span>
+                            </div>
+                            <p id="feedback-desc" class="text-xs text-slate-600 mt-0.5 italic"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="flex gap-3">
+                <button onclick="prevQuestion()" id="prev-btn" class="flex-1 py-4 bg-white border border-amber-200 text-slate-600 font-bold rounded-2xl hover:bg-amber-50 active:scale-95 transition-all shadow-sm">
+                    Previous
+                </button>
+                <button onclick="nextQuestion()" id="next-btn" class="flex-[2] py-4 bg-gradient-to-r from-slate-800 to-slate-900 text-white font-bold rounded-2xl hover:from-slate-700 hover:to-slate-800 active:scale-95 transition-all shadow-lg">
+                    Next Question
+                </button>
+            </div>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="results-screen" class="hide text-center py-10 slide-in relative z-10">
+            <div class="mb-8">
+                <div class="w-24 h-24 bg-gradient-to-br from-amber-400 to-rose-600 rounded-3xl flex items-center justify-center text-white text-4xl mx-auto shadow-2xl mb-6 shadow-amber-300">👥</div>
+                <h2 class="text-4xl font-black text-slate-900 mb-2">Quiz Complete!</h2>
+                <p class="text-slate-600 font-medium">You've mastered People & Professions (1-107)</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 mb-10 max-w-sm mx-auto">
+                <div class="bg-white/90 backdrop-blur p-6 rounded-3xl border border-amber-100 shadow-xl shadow-amber-50">
+                    <div id="score-val" class="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-rose-600">0</div>
+                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">Score</div>
+                </div>
+                <div class="bg-white/90 backdrop-blur p-6 rounded-3xl border border-amber-100 shadow-xl shadow-amber-50">
+                    <div id="accuracy-val" class="text-4xl font-black text-emerald-500">0%</div>
+                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">Accuracy</div>
+                </div>
+            </div>
+
+            <button onclick="location.reload()" class="w-full max-w-xs py-5 bg-gradient-to-r from-amber-600 to-rose-600 hover:from-amber-700 hover:to-rose-700 text-white text-lg font-extrabold rounded-2xl shadow-xl shadow-amber-200 transition-all active:scale-95">
+                Practice Again
+            </button>
+            
+            <!-- Developer Signature -->
+            <div class="mt-10 text-xs text-slate-500 font-medium">
+                Developed by <span class="font-bold text-amber-700">Vishal Dobriyal AI Works</span>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Data strictly extracted from "One Word Substitution Lesson.pdf" (People and Professions 1-107)
+        const rawData = [
+            ["Anaesthetist", "A person trained to administer medicine which produces insensitivity to pain.", "चेतनाशून्य करने वाला"],
+            ["Cardiologist", "A physician who specialises in treating heart diseases.", "हृदयरोग विशेषज्ञ"],
+            ["Dermatologist", "A medical specialist in the treatment of skin diseases.", "त्वचा विशेषज्ञ"],
+            ["Nephrologist", "A doctor who specializes in kidney diseases.", "किडनी रोग विशेषज्ञ"],
+            ["Oncologist", "A specialist in the diagnosis and treatment of tumors and cancer.", "कैंसर विशेषज्ञ"],
+            ["Paediatrician", "A doctor who specialises in the care and treatment of babies and young children.", "शिशु चिकित्सक"],
+            ["Orthopaedist", "A doctor who specialises in the treatment of bones, spine, and joint muscles.", "हड्डी विशेषज्ञ"],
+            ["Ophthalmologist", "A doctor who specialises in the treatment of functions and diseases of the eye.", "नेत्र-विशेषज्ञ"],
+            ["Neurologist", "A doctor who specialises in treating disorders of the nervous system.", "तंत्रिका-विज्ञान का विशेषज्ञ"],
+            ["Gynaecologist", "A doctor who specialises in the cure of women, especially regarding reproductive organs.", "स्त्रीरोग विशेषज्ञ"],
+            ["Obstetrician", "A doctor who specialises in delivering babies and related medical problems.", "प्रसूति विशेषज्ञ"],
+            ["Cartographer", "A person who draws or produces maps.", "नक्शाकार"],
+            ["Choreographer", "A person who teaches the art of dancing and composes steps.", "नृत्य प्रशिक्षक"],
+            ["Curator", "One who is in charge of a museum or a cricket pitch.", "संग्रहालय अध्यक्ष"],
+            ["Lexicographer", "A person who writes and compiles dictionaries.", "कोश लेखक"],
+            ["Jockey", "A professional rider in horse races.", "घुड़ दौड़ का पेशेवर घुडसवार"],
+            ["Sculptor", "An artist who carves figures in stone, clay, etc.", "मूर्तिकार"],
+            ["Confectioner", "A person whose trade is making or selling sweets and pastries.", "हलवाई"],
+            ["Connoisseur", "An expert who has special skill in judging art, music, etc.", "पारखी"],
+            ["Florist", "A person who deals in and sells flowers.", "पुष्पविक्रेता"],
+            ["Astronaut", "A person who is trained to travel in a spacecraft.", "अन्तरिक्ष यात्री"],
+            ["Cobbler", "A person whose job is mending shoes.", "मोची"],
+            ["Philatelist", "A person who collects or studies postage stamps.", "टिकट संग्रही"],
+            ["Lapidist", "A person who cuts, polishes, or engraves precious stones.", "रत्न तराशने वाला"],
+            ["Stevedore", "A person employed at a dock to load and unload ships.", "जहाज़ से माल उतारने चढ़ाने वाला मज़दूर"],
+            ["Chauffeur", "A person employed to drive a motor car.", "मोटर चालक"],
+            ["Drover", "A person who deals in cattle or drives them to market.", "चरवाहा"],
+            ["Oculist", "A medical doctor specializing in the treatment of eye diseases.", "नेत्र विशेषज्ञ"],
+            ["Optician", "A person qualified to test eyesight and sell spectacles.", "चश्मा बनाने वाला"],
+            ["Physician", "A person qualified to practice medicine and attend to sick people.", "चिकित्सक/वैद्य"],
+            ["Surgeon", "A medical practitioner qualified to treat diseases by performing operations.", "शल्य चिकित्सक"],
+            ["Dentist", "A person qualified to attend to and treat the teeth.", "दन्त चिकित्सक"],
+            ["Psychologist", "An expert who studies the working of the human mind.", "मनोचिकित्सक"],
+            ["Audiologist", "A professional who treats deaf or mute patients to help them communicate.", "श्रवण विज्ञानी"],
+            ["Paleopathologist", "A scientist who studies ancient diseases.", "रोगविज्ञानी"],
+            ["Architect", "A person who designs buildings.", "शिल्पकार"],
+            ["Draper", "A person who deals in cloth and dry goods.", "वस्र-विक्रेता"],
+            ["Stenographer", "A person whose job is to transcribe speech by shorthand.", "आशुलिपिक"],
+            ["Veterinarian", "A doctor who treats diseases in animals.", "पशु चिकित्सक"],
+            ["Compositor", "A person who sets type for printing books.", "अक्षर संयोजक"],
+            ["Pediatrician", "A doctor who treats problems of infants, children, and babies.", "शिशुचिकित्सक"],
+            ["Fruiterer", "A person who deals in and sells fruit.", "फल विक्रेता"],
+            ["Juggler", "An entertainer who performs tricks by sleight of hand.", "मदारी"],
+            ["Tanner", "A person whose occupation is converting raw animal skin into leather.", "चर्मशोधक"],
+            ["Pilot", "A person who flies an aeroplane.", "विमान चालक"],
+            ["Acrobat", "An entertainer who performs daring gymnastic feats.", "कलाबाज़"],
+            ["Usurer", "A person who lends money at an exorbitant interest rate.", "सूदखोर"],
+            ["Scavenger", "A person who cleans the street or collects discarded items.", "सफ़ाई कामगार"],
+            ["Conjuror", "A person who performs magic tricks by sleight of hand.", "जादूगर"],
+            ["Astrodome", "A transparent dome on top of an airplane for making celestial observations.", "खगोलगुम्बद"],
+            ["Usurper", "A person who wrongfully or illegally seizes and holds the place of another.", "जबर्दस्ती कब्ज़ा करने वाला"],
+            ["Malingerer", "A person who pretends to be ill to escape duty or work.", "जी चुराने वाला"],
+            ["Introvert", "A person who is more interested in himself and focused inward.", "अंतर्मुखी व्यक्ति"],
+            ["Extrovert", "A person who is more interested in others; an outgoing person.", "बहिर्मुखी व्यक्ति"],
+            ["Dotage", "Old age when a man behaves like a fool; weakness from age.", "सठियापा/ मतिक्षीणता"],
+            ["Itinerant", "A person who travels from place to place.", "भ्रमणकारी"],
+            ["Evasive", "A person who does not take a definite stand and avoids commitment.", "टालने वाला"],
+            ["Disciple", "A person who works in return for being taught the trade; a follower.", "शागिर्द / अनुयायी"],
+            ["Bumpkin", "An unsophisticated person who comes from a village and is considered stupid.", "गँवार"],
+            ["Poet", "A person who writes poetry.", "कवि"],
+            ["Author", "A person who writes books or documents.", "लेखक"],
+            ["Novelist", "A person who writes novels.", "उपन्यासकार"],
+            ["Meticulous", "A person who is very careful and particular about details.", "अतिसावधान"],
+            ["Philistine", "A person who does not care for literature and the arts.", "संस्कृति विमुख"],
+            ["Exorcist", "An expert supposedly able to expel evil spirits.", "ओझा"],
+            ["Aesthete", "A person who loves nature, art, and beauty.", "सौंदर्यप्रेमी"],
+            ["Mediocre", "A person who is of average quality, neither highly intelligent nor completely dull.", "औसत प्रतिभा"],
+            ["Imposter", "A person pretending to be somebody he is not to deceive others.", "पाखंडी"],
+            ["Recluse", "A person who lives alone and avoids other people.", "एकांतवासी/बैरागी"],
+            ["Polyglot", "A person who knows and speaks many languages.", "बहुभाषी"],
+            ["Malcontent", "A person who is always dissatisfied and rebellious.", "असंतुष्ट व्यक्ति"],
+            ["Cynic", "A person who believes that human nature is evil or self-interested.", "निंदक"],
+            ["Parvenu", "A person of obscure origin who has suddenly gained new wealth.", "अल्प समय में बहुत धनी"],
+            ["Dandy", "A man who pays too much attention to his clothes and appearance.", "वस्त्र की ओर विशेष ध्यान देनेवाला मनुष्य"],
+            ["Bursar", "A person who manages financial affairs or holds a scholarship at a university.", "कोषाध्यक्ष"],
+            ["Epicurean", "A person whose attitude is to eat, drink, and be merry.", "स्वादलोलुप"],
+            ["Pagan", "A person who does not believe in any mainstream religion.", "मूर्तिपूजक"],
+            ["Rebut", "To claim or prove that opposing arguments are false.", "खंडन करना"],
+            ["Butler", "A man who works in a very large house as a chief servant.", "नौकर"],
+            ["Bookworm", "A person who reads a lot.", "किताबी कीड़ा"],
+            ["Beautician", "A person who runs a beauty parlour or provides beauty treatments.", "सौंदर्य प्रसाधिका"],
+            ["Barbarian", "A person who is uncivilized or brutish.", "जंगली / असभ्य / बर्बर"],
+            ["Astronaut", "A person trained to travel in space (Repeated).", "अन्तरिक्ष यात्री"],
+            ["Atheist", "A person who does not believe in God.", "नास्तिक"],
+            ["Editor", "A person who directs the preparation of a newspaper or magazine.", "सम्पादक"],
+            ["Glutton", "A person who eats too much.", "पेटू"],
+            ["Herbivorous", "Animals which live on herbs and plants.", "शाकाहारी"],
+            ["Carnivorous", "An animal that eats flesh.", "मांसाहारी"],
+            ["Omnivorous", "An animal or person who eats both plants and flesh.", "सर्वाहारी"],
+            ["Graminivorous", "An animal that eats grasses.", "घास खानेवाला"],
+            ["Cannibal", "A person who eats human flesh or an animal that eats its own species.", "आदमखोर / नरभक्षी"],
+            ["Frugivore", "An animal that eats mostly fruits.", "फलभक्षी"],
+            ["Omnipresent", "One who is present everywhere at the same time.", "सर्वव्यापी"],
+            ["Omnipotent", "One who has unlimited power.", "सर्वशक्तिमान"],
+            ["Omniscient", "One who knows everything.", "सर्वज्ञ"],
+            ["Orator", "A proficient and eloquent public speaker.", "वक्ता"],
+            ["Optimist", "A person who looks at the bright side of things.", "आशावादी"],
+            ["Pessimist", "A person who always expects bad things to happen.", "निराशावादी"],
+            ["Octogenarian", "A person who is between eighty and eighty-nine years old.", "अस्सीतिवर्षीय व्यक्ति"],
+            ["Nonagenarian", "A person who is between ninety and ninety-nine years old.", "नब्बे से निन्यान्वे वर्ष के व्यक्ति"],
+            ["Sexagenarian", "A person who is between sixty and sixty-nine years old.", "साठ वर्ष का व्यक्ति"],
+            ["Septuagenarian", "A person who is between seventy and seventy-nine years old.", "सप्तति वर्षीय"],
+            ["Polygraph", "A machine designed to detect lies.", "बहुलेखी"],
+            ["Solicitor", "A legal advisor or member of the legal profession.", "वकील"],
+            ["Spectator", "A person who watches a show, game, or event.", "दर्शक"],
+            ["Samaritan", "A charitable person who helps others.", "नेक आदमी"],
+            ["Spokesman", "A person who speaks on behalf of a group or others.", "प्रवक्ता"]
+        ];
+
+        let questions = [];
+        let currentIdx = 0;
+        let score = 0;
+        let userAnswers = new Array(107).fill(null);
+        let autoNext = false;
+        let autoNextTimer = null;
+
+        function init() {
+            questions = rawData.map((item, idx) => {
+                const word = item[0];
+                const meaning = item[1];
+                const hindi = item[2];
+                let options = [word];
+                while(options.length < 4) {
+                    let r = rawData[Math.floor(Math.random() * rawData.length)][0];
+                    if(!options.includes(r)) options.push(r);
+                }
+                options.sort(() => Math.random() - 0.5);
+                // ID numbered exactly 1-107 matching the PDF
+                return { id: idx + 1, word, meaning, hindi, options };
+            });
+            renderAnalysis();
+        }
+
+        function toggleAnalysis() {
+            document.getElementById('analysis-modal').classList.toggle('hide');
+        }
+
+        function renderAnalysis() {
+            const list = document.getElementById('analysis-list');
+            list.innerHTML = questions.map(q => `
+                <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm hover:border-amber-300 hover:shadow-md transition-all">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-[10px] font-extrabold text-amber-600 uppercase bg-amber-50 px-2 py-0.5 rounded">Word ${q.id}</span>
+                        <span class="px-2 py-0.5 bg-slate-50 text-slate-700 text-xs font-bold rounded-lg border border-slate-200 ${!q.hindi ? 'hide' : ''}">${q.hindi}</span>
+                    </div>
+                    <div class="text-lg font-extrabold text-slate-900">${q.word}</div>
+                    <p class="text-sm text-slate-600 mt-1 leading-snug">${q.meaning}</p>
+                </div>
+            `).join('');
+        }
+
+        function toggleAutoNext() {
+            autoNext = !autoNext;
+            const btn = document.getElementById('auto-next-btn');
+            const dot = document.getElementById('auto-next-dot');
+            if(autoNext) {
+                btn.classList.replace('bg-slate-200', 'bg-amber-600');
+                dot.style.transform = 'translateX(16px)';
+            } else {
+                btn.classList.replace('bg-amber-600', 'bg-slate-200');
+                dot.style.transform = 'translateX(0px)';
+                if(autoNextTimer) clearTimeout(autoNextTimer);
+            }
+        }
+
+        function startQuiz() {
+            document.getElementById('home-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.remove('hide');
+            loadQuestion(0);
+        }
+
+        function loadQuestion(idx) {
+            currentIdx = idx;
+            const q = questions[idx];
+            document.getElementById('question-count-text').innerText = idx + 1;
+            document.getElementById('progress-bar').style.width = `${((idx + 1) / questions.length) * 100}%`;
+            document.getElementById('question-text').innerText = q.meaning;
+            
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            
+            q.options.forEach(opt => {
+                const hasAnswered = userAnswers[idx] !== null;
+                const isCorrect = opt === q.word;
+                const isSelected = userAnswers[idx] === opt;
+                
+                let style = "option-btn p-4 rounded-2xl border-2 font-bold text-left text-sm sm:text-base ";
+                if(hasAnswered) {
+                    if(isCorrect) style += "bg-emerald-50 border-emerald-500 text-emerald-700";
+                    else if(isSelected) style += "bg-rose-50 border-rose-500 text-rose-700";
+                    else style += "bg-white border-slate-100 opacity-50";
+                } else {
+                    style += "bg-white border-slate-200 hover:border-amber-400 text-slate-700";
+                }
+
+                const btn = document.createElement('button');
+                btn.className = style;
+                btn.innerText = opt;
+                btn.disabled = hasAnswered;
+                btn.onclick = () => selectOption(opt);
+                container.appendChild(btn);
+            });
+
+            const feedback = document.getElementById('feedback-box');
+            const feedbackHindi = document.getElementById('feedback-hindi');
+            if(userAnswers[idx]) {
+                feedback.classList.remove('hide');
+                document.getElementById('feedback-word').innerText = q.word;
+                
+                if(q.hindi) {
+                    feedbackHindi.innerText = q.hindi;
+                    feedbackHindi.classList.remove('hide');
+                } else {
+                    feedbackHindi.classList.add('hide');
+                }
+                
+                document.getElementById('feedback-desc').innerText = q.meaning;
+                const icon = document.getElementById('feedback-icon');
+                if(userAnswers[idx] === q.word) {
+                    icon.className = "w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 bg-emerald-500 shadow-md";
+                    icon.innerHTML = '<svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>';
+                } else {
+                    icon.className = "w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 bg-rose-500 shadow-md";
+                    icon.innerHTML = '<svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>';
+                }
+            } else {
+                feedback.classList.add('hide');
+            }
+
+            document.getElementById('prev-btn').disabled = idx === 0;
+            document.getElementById('next-btn').innerText = idx === questions.length - 1 ? "Finish Quiz" : "Next Question";
+        }
+
+        function selectOption(opt) {
+            if(userAnswers[currentIdx]) return;
+            userAnswers[currentIdx] = opt;
+            if(opt === questions[currentIdx].word) score++;
+            loadQuestion(currentIdx);
+            
+            // Snappy 0.5s auto-next
+            if(autoNext && currentIdx < questions.length - 1) {
+                autoNextTimer = setTimeout(nextQuestion, 500);
+            }
+        }
+
+        function nextQuestion() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            if(currentIdx < questions.length - 1) {
+                loadQuestion(currentIdx + 1);
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function prevQuestion() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            if(currentIdx > 0) loadQuestion(currentIdx - 1);
+        }
+
+        function finishQuiz() {
+            document.getElementById('quiz-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            document.getElementById('score-val').innerText = `${score}/107`;
+            document.getElementById('accuracy-val').innerText = `${Math.round((score/107)*100)}%`;
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Groups & Collections - OWS (1-54)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --slate-950: #020617;
+            --slate-900: #0f172a;
+            --slate-300: #cbd5e1;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--slate-950);
+            background-image: radial-gradient(at 0% 0%, hsla(220, 80%, 20%, 0.3) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, hsla(260, 80%, 15%, 0.3) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--slate-300);
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            box-shadow: 0 20px 40px -10px rgba(59, 130, 246, 0.15), 0 10px 15px -5px rgba(59, 130, 246, 0.1);
+        }
+        .progress-bar-flow {
+            background: linear-gradient(90deg, #3b82f6, #6366f1, #3b82f6);
+            background-size: 200% 100%;
+            animation: flow 2s linear infinite;
+        }
+        @keyframes flow {
+            0% { background-position: 100% 0; }
+            100% { background-position: 0% 0; }
+        }
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.15);
+        }
+        .option-btn:active:not(:disabled) {
+            transform: scale(0.98) translateY(0);
+        }
+        .hide { display: none !important; }
+        .slide-in {
+            animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Custom Checkbox for Auto-Next */
+        .toggle-dot {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Decorative Network Blobs */
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.3;
+            animation: float 10s ease-in-out infinite alternate;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) scale(1) rotate(0deg); }
+            100% { transform: translateY(-20px) scale(1.05) rotate(5deg); }
+        }
+    </style>
+</head>
+<body class="min-h-screen selection:bg-blue-900 selection:text-blue-100">
+
+    <!-- Sidebar/Analysis Modal -->
+    <div id="analysis-modal" class="fixed inset-0 z-50 hide">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="toggleAnalysis()"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-xl bg-slate-950 border-l border-blue-900/50 shadow-2xl flex flex-col slide-in">
+            <div class="p-5 border-b border-blue-900/50 flex justify-between items-center bg-slate-950 sticky top-0 z-10">
+                <div>
+                    <h2 class="text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-500">Study Guide</h2>
+                    <p class="text-xs text-slate-400 font-medium">Groups & Collections OWS (1-54)</p>
+                </div>
+                <button onclick="toggleAnalysis()" class="p-2 bg-slate-900 hover:bg-blue-950 text-slate-400 hover:text-blue-400 rounded-xl transition-colors border border-blue-900/30">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <div id="analysis-list" class="flex-1 overflow-y-auto p-5 space-y-3 no-scrollbar">
+                <!-- Data injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Persistent Header -->
+    <nav class="fixed top-0 inset-x-0 z-40 bg-slate-950/80 backdrop-blur-lg border-b border-blue-900/30 px-4 h-16 flex items-center justify-between shadow-md">
+        <!-- Clickable Logo taking you Home -->
+        <div class="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity" onclick="location.reload()" title="Go to Homepage">
+            <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-900/50">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                </svg>
+            </div>
+            <div class="hidden sm:block">
+                <h1 class="font-bold text-slate-100 text-sm leading-tight">Collection OWS</h1>
+                <p class="text-[10px] text-blue-400 font-bold uppercase tracking-widest">Groups & Units</p>
+            </div>
+        </div>
+        <button onclick="toggleAnalysis()" class="flex items-center gap-2 px-5 py-2.5 bg-slate-800 hover:bg-slate-700 border border-blue-900/30 text-slate-200 rounded-full text-sm font-bold transition-all transform active:scale-95 shadow-md">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+            Analysis
+        </button>
+    </nav>
+
+    <!-- App Content Wrapper -->
+    <div class="max-w-4xl mx-auto pt-20 pb-12 px-4 relative">
+        
+        <!-- Theme Decorative Background Elements -->
+        <div class="blob bg-blue-700 w-64 h-64 rounded-full top-20 left-0"></div>
+        <div class="blob bg-indigo-900 w-72 h-72 rounded-full bottom-20 right-0" style="animation-delay: 2s"></div>
+
+        <!-- Home Screen -->
+        <main id="home-screen" class="min-h-[80vh] flex flex-col items-center justify-center text-center py-8 relative z-10">
+            <div class="mb-8 slide-in">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-blue-950/80 backdrop-blur border border-blue-800/50 text-blue-400 rounded-full text-xs font-bold uppercase tracking-wider mb-5 shadow-lg">
+                    <span class="flex h-2 w-2 rounded-full bg-blue-500 animate-pulse"></span>
+                    Collective Nouns & Flocks
+                </div>
+                <h2 class="text-4xl md:text-5xl font-black text-slate-100 leading-[1.1] mb-5">
+                    Words Related to <br> 
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-500">Groups & Collections</span>
+                </h2>
+                <p class="text-slate-400 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+                    Master the high-yield vocabulary regarding groups of animals, people, objects, and institutions. Extracted strictly for SSC preparation (Words 1 to 54).
+                </p>
+            </div>
+            
+            <div class="w-full max-w-md space-y-4 slide-in" style="animation-delay: 0.1s">
+                <button onclick="startQuiz()" class="w-full py-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-lg font-extrabold rounded-2xl shadow-xl shadow-blue-900/40 transition-all transform hover:-translate-y-1 active:scale-95 border-b-4 border-indigo-800">
+                    Gather Knowledge
+                </button>
+                <div class="flex items-center justify-center gap-6 pt-3 text-slate-500">
+                    <div class="flex flex-col items-center">
+                        <span class="text-slate-300 font-bold">54</span>
+                        <span class="text-[10px] uppercase font-bold tracking-tighter">Words</span>
+                    </div>
+                    <div class="w-px h-8 bg-slate-800"></div>
+                    <div class="flex flex-col items-center">
+                        <span class="text-slate-300 font-bold">1-54</span>
+                        <span class="text-[10px] uppercase font-bold tracking-tighter">Sequence</span>
+                    </div>
+                    <div class="w-px h-8 bg-slate-800"></div>
+                    <div class="flex flex-col items-center">
+                        <span class="text-slate-300 font-bold">Hindi</span>
+                        <span class="text-[10px] uppercase font-bold tracking-tighter">Supported</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Developer Signature -->
+            <div class="mt-16 text-sm text-slate-500 font-medium slide-in" style="animation-delay: 0.2s">
+                Crafted by <span class="font-bold text-blue-500">Vishal Dobriyal AI Works</span>
+            </div>
+        </main>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="hide slide-in relative z-10">
+            <!-- Progress Bar -->
+            <div class="mb-6">
+                <div class="flex justify-between items-end mb-2">
+                    <div>
+                        <span id="question-count-text" class="text-2xl font-black text-slate-100">1</span>
+                        <span class="text-slate-500 font-bold">/ 54</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-slate-900/80 backdrop-blur p-1.5 px-3 rounded-full border border-blue-900/50 shadow-sm">
+                        <span class="text-[11px] font-bold text-slate-400 uppercase">Auto Next</span>
+                        <button onclick="toggleAutoNext()" id="auto-next-btn" class="w-10 h-5 bg-slate-700 rounded-full relative transition-colors">
+                            <div id="auto-next-dot" class="absolute top-0.5 left-0.5 w-4 h-4 bg-slate-300 rounded-full shadow-sm toggle-dot"></div>
+                        </button>
+                    </div>
+                </div>
+                <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full progress-bar-flow w-0 transition-all duration-500 rounded-full"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="glass-card rounded-3xl p-5 md:p-8 mb-5">
+                <div class="mb-6">
+                    <div class="text-[10px] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-500 uppercase tracking-[0.2em] mb-2">Definition</div>
+                    <h3 id="question-text" class="text-lg md:text-xl font-bold text-slate-100 leading-snug min-h-[3.5rem]"></h3>
+                </div>
+
+                <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                    <!-- Options -->
+                </div>
+
+                <!-- Correct Answer Feedback -->
+                <div id="feedback-box" class="hide mt-3 p-4 bg-slate-900/80 rounded-2xl border-2 border-blue-900/50 animate-in fade-in slide-in-from-bottom-2">
+                    <div class="flex items-center gap-3">
+                        <div id="feedback-icon" class="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0"></div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span id="feedback-word" class="font-bold text-slate-100 text-lg"></span>
+                                <span id="feedback-hindi" class="px-2 py-0.5 bg-slate-800 border border-slate-700 text-blue-400 text-[10px] font-bold rounded shadow-sm"></span>
+                            </div>
+                            <p id="feedback-desc" class="text-xs text-slate-400 mt-0.5 italic"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="flex gap-3">
+                <button onclick="prevQuestion()" id="prev-btn" class="flex-1 py-4 bg-slate-900 border border-blue-900/50 text-slate-400 font-bold rounded-2xl hover:bg-slate-800 hover:text-blue-300 active:scale-95 transition-all shadow-sm">
+                    Previous
+                </button>
+                <button onclick="nextQuestion()" id="next-btn" class="flex-[2] py-4 bg-gradient-to-r from-slate-200 to-white text-slate-900 font-bold rounded-2xl hover:from-white hover:to-slate-100 active:scale-95 transition-all shadow-lg">
+                    Next Question
+                </button>
+            </div>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="results-screen" class="hide text-center py-10 slide-in relative z-10">
+            <div class="mb-8">
+                <div class="w-24 h-24 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-3xl flex items-center justify-center text-white text-4xl mx-auto shadow-2xl mb-6 shadow-blue-900/50">🧩</div>
+                <h2 class="text-4xl font-black text-slate-100 mb-2">Collection Complete!</h2>
+                <p class="text-slate-400 font-medium">You've mastered Groups & Collections (1-54)</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 mb-10 max-w-sm mx-auto">
+                <div class="bg-slate-900/80 backdrop-blur p-6 rounded-3xl border border-blue-900/50 shadow-xl">
+                    <div id="score-val" class="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">0</div>
+                    <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-1">Score</div>
+                </div>
+                <div class="bg-slate-900/80 backdrop-blur p-6 rounded-3xl border border-blue-900/50 shadow-xl">
+                    <div id="accuracy-val" class="text-4xl font-black text-emerald-400">0%</div>
+                    <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-1">Accuracy</div>
+                </div>
+            </div>
+
+            <button onclick="location.reload()" class="w-full max-w-xs py-5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-lg font-extrabold rounded-2xl shadow-xl shadow-blue-900/50 transition-all active:scale-95">
+                Practice Again
+            </button>
+            
+            <!-- Developer Signature -->
+            <div class="mt-10 text-xs text-slate-600 font-medium">
+                Developed by <span class="font-bold text-blue-500">Vishal Dobriyal AI Works</span>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Data for "Words Related to Groups / Collections" (1-54)
+        const rawData = [
+            ["Agenda", "A list of items to be discussed at a formal meeting.", "कार्यसूची"],
+            ["Alliance", "A state of relationship formed between states or powers for mutual benefit.", "गठबंधन"],
+            ["Anthology", "A published collection of poems or other pieces of writing.", "साहित्यिक संग्रह"],
+            ["Archipelago", "An extensive group or collection of islands.", "द्वीपसमूह"],
+            ["Bale", "A large bundle of paper, hay, or cotton bound tightly for storage or transport.", "गठरी"],
+            ["Band", "A group of musicians, or a group of followers/people.", "मंडली"],
+            ["Batch", "A quantity of goods produced at one time, or a group of students.", "घान / समूह"],
+            ["Battery", "A group of guns, artillery, or missile launchers operated together.", "तोपखाना"],
+            ["Bevy", "A large group of girls, ladies, or birds (like swans).", "स्त्रियों या पक्षियों का दल"],
+            ["Block", "A quantity of things of the same kind, or a group of buildings.", "समूह"],
+            ["Bouquet", "An attractively arranged bunch of flowers.", "गुलदस्ता"],
+            ["Brood", "A family of young animals, especially birds, produced at one hatching.", "बच्चों का झुंड"],
+            ["Cache", "A hidden store of things, such as weapons or valuables.", "गुप्त भंडार"],
+            ["Caravan", "A group of people, especially traders or pilgrims, traveling together across a desert.", "काफिला"],
+            ["Caucus", "A closed political meeting of the members of a political party.", "दल की बैठक"],
+            ["Choir", "An organized group of singers, typically one that takes part in church services.", "गायक मंडली"],
+            ["Clique", "A small, exclusive group of people who do not readily allow others to join them.", "गुट"],
+            ["Cloud", "A visible mass of condensed water vapor, or a large swarm of locusts/insects.", "बादल / टिड्डियों का दल"],
+            ["Cluster", "A group of similar things (like stars, grapes, or islands) positioned closely together.", "गुच्छा"],
+            ["Code", "A systematic collection of laws, rules, or regulations.", "संहिता"],
+            ["Colony", "A group of people of one nationality or ethnic group living in a foreign city/country.", "उपनिवेश"],
+            ["Constellation", "A group of stars forming a recognized pattern or shape.", "नक्षत्र"],
+            ["Congregation", "A group of people assembled for religious worship.", "धार्मिक सभा"],
+            ["Convoy", "A group of vehicles or ships traveling together, typically accompanied by armed troops.", "रक्षक दल / काफिला"],
+            ["Cortege", "A solemn procession, especially for a funeral.", "जुलूस"],
+            ["Coterie", "A small, exclusive group of people with shared interests or tastes.", "मंडली"],
+            ["Covey", "A small flock of birds, especially partridges.", "पक्षियों का झुंड"],
+            ["Crew", "A group of people who work on and operate a ship, aircraft, or train.", "नाविक दल / कर्मीदल"],
+            ["Crowd", "A large number of people gathered together in a disorganized or unruly way.", "भीड़"],
+            ["Curriculum", "The subjects comprising a course of study in a school or college.", "पाठ्यक्रम"],
+            ["Fleet", "A group of ships, or a group of vehicles operating under one commander.", "बेड़ा"],
+            ["Flight", "A group of birds flying together, or a series of steps between floors.", "उड़ान / दल"],
+            ["Flotilla", "A small fleet of ships or boats.", "छोटा बेड़ा"],
+            ["Galaxy", "A system of millions or billions of stars, together with gas and dust.", "आकाशगंगा"],
+            ["Gallery", "A room or building for the display of works of art, or a collection of brilliant people.", "दीर्घा"],
+            ["Garland", "A wreath of flowers and leaves, worn on the head or hung as a decoration.", "माला"],
+            ["Glossary", "An alphabetical list of terms or words found in or relating to a specific subject.", "शब्दावली"],
+            ["Grove", "A small wood, orchard, or group of trees.", "उपवन"],
+            ["Hamlet", "A small settlement or village, generally smaller than a town.", "छोटा गाँव"],
+            ["Horde", "A large, unorganized group of people, typically an invading or migrating army.", "गिरोह / झुंड"],
+            ["Junta", "A military or political group that rules a country after taking power by force.", "सैनिक शासन"],
+            ["League", "A collection of people, countries, or groups that combine for a particular purpose.", "संघ"],
+            ["Litter", "A group of young animals (puppies, kittens) born to an animal at one time.", "एक ही बार में जन्मे बच्चे"],
+            ["Menagerie", "A collection of wild animals kept in captivity for exhibition.", "वन्य पशुशाला"],
+            ["Mob", "A large crowd of people, especially one that is disorderly and intent on causing trouble or violence.", "उग्र भीड़"],
+            ["Pack", "A group of wild animals, especially wolves or hounds, hunting together.", "शिकारी कुत्तों/भेड़ियों का झुंड"],
+            ["Posse", "A body of men summoned by a sheriff to enforce the law.", "पुलिस दल"],
+            ["Pride", "A group of lions forming a social unit.", "शेरों का झुंड"],
+            ["Rabble", "A disorderly crowd; a mob of noisy people.", "भीड़-भाड़ / कोलाहल करने वाली भीड़"],
+            ["Shoal", "A large number of fish swimming together.", "मछलियों का झुंड"],
+            ["Swarm", "A large or dense group of insects, especially flying ones (like bees).", "कीड़ों का झुंड"],
+            ["Syndicate", "A group of individuals or organizations combined to promote a common business interest.", "व्यापारिक संघ"],
+            ["Troupe", "A group of dancers, actors, or other entertainers who tour to different venues.", "कलाकारों की मंडली"],
+            ["Volley", "A number of bullets, arrows, or other projectiles discharged at one time.", "बौछार"]
+        ];
+
+        let questions = [];
+        let currentIdx = 0;
+        let score = 0;
+        let userAnswers = new Array(54).fill(null); // Exactly 54 elements
+        let autoNext = false;
+        let autoNextTimer = null;
+
+        function init() {
+            questions = rawData.map((item, idx) => {
+                const word = item[0];
+                const meaning = item[1];
+                const hindi = item[2];
+                let options = [word];
+                while(options.length < 4) {
+                    let r = rawData[Math.floor(Math.random() * rawData.length)][0];
+                    if(!options.includes(r)) options.push(r);
+                }
+                options.sort(() => Math.random() - 0.5);
+                // ID numbered exactly 1-54
+                return { id: idx + 1, word, meaning, hindi, options };
+            });
+            renderAnalysis();
+        }
+
+        function toggleAnalysis() {
+            document.getElementById('analysis-modal').classList.toggle('hide');
+        }
+
+        function renderAnalysis() {
+            const list = document.getElementById('analysis-list');
+            list.innerHTML = questions.map(q => `
+                <div class="bg-slate-900 rounded-2xl p-4 border border-blue-900/30 shadow-sm hover:border-blue-700 hover:shadow-md transition-all">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-[10px] font-extrabold text-blue-400 uppercase bg-blue-950/50 px-2 py-0.5 rounded border border-blue-900/50">Word ${q.id}</span>
+                        <span class="px-2 py-0.5 bg-slate-800 text-slate-300 text-xs font-bold rounded-lg border border-slate-700 ${!q.hindi ? 'hide' : ''}">${q.hindi}</span>
+                    </div>
+                    <div class="text-lg font-extrabold text-slate-100">${q.word}</div>
+                    <p class="text-sm text-slate-400 mt-1 leading-snug">${q.meaning}</p>
+                </div>
+            `).join('');
+        }
+
+        function toggleAutoNext() {
+            autoNext = !autoNext;
+            const btn = document.getElementById('auto-next-btn');
+            const dot = document.getElementById('auto-next-dot');
+            if(autoNext) {
+                btn.classList.replace('bg-slate-700', 'bg-blue-500');
+                dot.style.transform = 'translateX(16px)';
+                dot.classList.replace('bg-slate-300', 'bg-white');
+            } else {
+                btn.classList.replace('bg-blue-500', 'bg-slate-700');
+                dot.style.transform = 'translateX(0px)';
+                dot.classList.replace('bg-white', 'bg-slate-300');
+                if(autoNextTimer) clearTimeout(autoNextTimer);
+            }
+        }
+
+        function startQuiz() {
+            document.getElementById('home-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.remove('hide');
+            loadQuestion(0);
+        }
+
+        function loadQuestion(idx) {
+            currentIdx = idx;
+            const q = questions[idx];
+            document.getElementById('question-count-text').innerText = idx + 1;
+            document.getElementById('progress-bar').style.width = `${((idx + 1) / questions.length) * 100}%`;
+            document.getElementById('question-text').innerText = q.meaning;
+            
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            
+            q.options.forEach(opt => {
+                const hasAnswered = userAnswers[idx] !== null;
+                const isCorrect = opt === q.word;
+                const isSelected = userAnswers[idx] === opt;
+                
+                let style = "option-btn p-4 rounded-2xl border-2 font-bold text-left text-sm sm:text-base ";
+                if(hasAnswered) {
+                    if(isCorrect) style += "bg-emerald-900/30 border-emerald-500 text-emerald-400";
+                    else if(isSelected) style += "bg-rose-900/40 border-rose-500 text-rose-400";
+                    else style += "bg-slate-800 border-slate-700 text-slate-500 opacity-40";
+                } else {
+                    style += "bg-slate-800 border-slate-700 hover:border-blue-500 text-slate-300 hover:text-blue-100";
+                }
+
+                const btn = document.createElement('button');
+                btn.className = style;
+                btn.innerText = opt;
+                btn.disabled = hasAnswered;
+                btn.onclick = () => selectOption(opt);
+                container.appendChild(btn);
+            });
+
+            const feedback = document.getElementById('feedback-box');
+            const feedbackHindi = document.getElementById('feedback-hindi');
+            if(userAnswers[idx]) {
+                feedback.classList.remove('hide');
+                document.getElementById('feedback-word').innerText = q.word;
+                
+                if(q.hindi) {
+                    feedbackHindi.innerText = q.hindi;
+                    feedbackHindi.classList.remove('hide');
+                } else {
+                    feedbackHindi.classList.add('hide');
+                }
+                
+                document.getElementById('feedback-desc').innerText = q.meaning;
+                const icon = document.getElementById('feedback-icon');
+                if(userAnswers[idx] === q.word) {
+                    icon.className = "w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 bg-emerald-600 shadow-md";
+                    icon.innerHTML = '<svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>';
+                    feedback.className = "mt-3 p-4 bg-emerald-900/20 rounded-2xl border-2 border-emerald-900/50 animate-in fade-in slide-in-from-bottom-2";
+                } else {
+                    icon.className = "w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 bg-rose-600 shadow-md";
+                    icon.innerHTML = '<svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>';
+                    feedback.className = "mt-3 p-4 bg-rose-900/20 rounded-2xl border-2 border-rose-900/50 animate-in fade-in slide-in-from-bottom-2";
+                }
+            } else {
+                feedback.classList.add('hide');
+            }
+
+            document.getElementById('prev-btn').disabled = idx === 0;
+            document.getElementById('next-btn').innerText = idx === questions.length - 1 ? "Finish Quiz" : "Next Question";
+        }
+
+        function selectOption(opt) {
+            if(userAnswers[currentIdx]) return;
+            userAnswers[currentIdx] = opt;
+            if(opt === questions[currentIdx].word) score++;
+            loadQuestion(currentIdx);
+            
+            // Snappy 0.5s auto-next
+            if(autoNext && currentIdx < questions.length - 1) {
+                autoNextTimer = setTimeout(nextQuestion, 500);
+            }
+        }
+
+        function nextQuestion() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            if(currentIdx < questions.length - 1) {
+                loadQuestion(currentIdx + 1);
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function prevQuestion() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            if(currentIdx > 0) loadQuestion(currentIdx - 1);
+        }
+
+        function finishQuiz() {
+            document.getElementById('quiz-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            document.getElementById('score-val').innerText = `${score}/54`;
+            document.getElementById('accuracy-val').innerText = `${Math.round((score/54)*100)}%`;
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>USSC OWS Part 5 - USSC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #eff6ff;
+            --slate-800: #1e293b;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+            color: var(--slate-800);
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 1);
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+        .progress-bar-flow {
+            background: linear-gradient(90deg, #3b82f6, #60a5fa, #3b82f6);
+            background-size: 200% 100%;
+            animation: flow 2s linear infinite;
+        }
+        @keyframes flow {
+            0% { background-position: 100% 0; }
+            100% { background-position: 0% 0; }
+        }
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:active {
+            transform: scale(0.97);
+        }
+        .hide { display: none !important; }
+        .slide-in {
+            animation: slideIn 0.4s ease-out forwards;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Custom Checkbox for Auto-Next */
+        .toggle-dot {
+            transition: transform 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen selection:bg-blue-100 selection:text-blue-700">
+
+    <!-- Sidebar/Analysis Modal -->
+    <div id="analysis-modal" class="fixed inset-0 z-50 hide">
+        <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="toggleAnalysis()"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-xl bg-white shadow-2xl flex flex-col slide-in">
+            <div class="p-5 border-b flex justify-between items-center bg-white sticky top-0 z-10">
+                <div>
+                    <h2 class="text-xl font-extrabold text-slate-900">Study Guide</h2>
+                    <p class="text-xs text-slate-500 font-medium">100 One Word Substitutions</p>
+                </div>
+                <button onclick="toggleAnalysis()" class="p-2 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <div id="analysis-list" class="flex-1 overflow-y-auto p-5 space-y-4 no-scrollbar">
+                <!-- Data injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Persistent Header -->
+    <nav class="fixed top-0 inset-x-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200 px-4 h-16 flex items-center justify-between">
+        <div class="<div class="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity" onclick="location.reload()">">
+            <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-200">
+                <span class="text-xl font-black">U</span>
+            </div>
+            <div class="hidden sm:block">
+                <h1 class="font-bold text-slate-900 text-sm leading-tight">USSC OWS</h1>
+                <p class="text-[10px] text-blue-600 font-bold uppercase tracking-widest">Part 5 (401-500)</p>
+            </div>
+        </div>
+        <button onclick="toggleAnalysis()" class="flex items-center gap-2 px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-full text-sm font-bold transition-all transform active:scale-95 shadow-md">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+            Analysis
+        </button>
+    </nav>
+
+    <!-- App Content Wrapper -->
+    <div class="max-w-4xl mx-auto pt-20 pb-12 px-4">
+        
+        <!-- Home Screen -->
+        <main id="home-screen" class="min-h-[80vh] flex flex-col items-center justify-center text-center py-12">
+            <div class="mb-10 slide-in">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 text-blue-600 rounded-full text-xs font-bold uppercase tracking-wider mb-6">
+                    <span class="flex h-2 w-2 rounded-full bg-blue-600 animate-pulse"></span>
+                    SSC Exam Preparation
+                </div>
+                <h2 class="text-4xl md:text-6xl font-black text-slate-900 leading-[1.1] mb-6">
+                    Master One Word <br> <span class="text-blue-600">Substitutions</span>
+                </h2>
+                <p class="text-slate-500 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
+                    Improve your vocabulary with the most repeated OWS from SSC exams. The final set of high-yield words (201-300) from the new batch with refined explanations.
+                </p>
+            </div>
+            
+            <div class="w-full max-w-md space-y-4 slide-in" style="animation-delay: 0.1s">
+                <button onclick="startQuiz()" class="w-full py-5 bg-blue-600 hover:bg-blue-700 text-white text-lg font-extrabold rounded-2xl shadow-xl shadow-blue-200 transition-all transform hover:-translate-y-1 active:scale-95">
+                    Start Learning Now
+                </button>
+                <div class="flex items-center justify-center gap-6 pt-4 text-slate-400">
+                    <div class="flex flex-col items-center">
+                        <span class="text-slate-800 font-bold">100</span>
+                        <span class="text-[10px] uppercase font-bold tracking-tighter">Words</span>
+                    </div>
+                    <div class="w-px h-8 bg-slate-200"></div>
+                    <div class="flex flex-col items-center">
+                        <span class="text-slate-800 font-bold">Part 5</span>
+                        <span class="text-[10px] uppercase font-bold tracking-tighter">Final Batch</span>
+                    </div>
+                    <div class="w-px h-8 bg-slate-200"></div>
+                    <div class="flex flex-col items-center">
+                        <span class="text-slate-800 font-bold">Hindi</span>
+                        <span class="text-[10px] uppercase font-bold tracking-tighter">Supported</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Developer Signature -->
+            <div class="mt-16 text-sm text-slate-400 font-medium slide-in" style="animation-delay: 0.2s">
+                Crafted by <span class="font-bold text-blue-600">Vishal Dobriyal AI Works</span>
+            </div>
+        </main>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="hide slide-in">
+            <!-- Progress Bar -->
+            <div class="mb-8">
+                <div class="flex justify-between items-end mb-3">
+                    <div>
+                        <span id="question-count-text" class="text-2xl font-black text-slate-900">1</span>
+                        <span class="text-slate-400 font-bold">/ 100</span>
+                    </div>
+                    <div class="flex items-center gap-3 bg-white p-1.5 px-3 rounded-full border border-slate-200 shadow-sm">
+                        <span class="text-[11px] font-bold text-slate-500 uppercase">Auto Next</span>
+                        <button onclick="toggleAutoNext()" id="auto-next-btn" class="w-10 h-6 bg-slate-200 rounded-full relative transition-colors">
+                            <div id="auto-next-dot" class="absolute top-1 left-1 w-4 h-4 bg-white rounded-full shadow-sm toggle-dot"></div>
+                        </button>
+                    </div>
+                </div>
+                <div class="h-2.5 w-full bg-slate-200 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full progress-bar-flow w-0 transition-all duration-500 rounded-full"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="glass-card rounded-3xl p-6 md:p-10 mb-6">
+                <div class="mb-10">
+                    <div class="text-[10px] font-bold text-blue-600 uppercase tracking-[0.2em] mb-3">Definition</div>
+                    <h3 id="question-text" class="text-xl md:text-2xl font-bold text-slate-800 leading-snug min-h-[4rem]"></h3>
+                </div>
+
+                <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                    <!-- Options -->
+                </div>
+
+                <!-- Correct Answer Feedback -->
+                <div id="feedback-box" class="hide mt-4 p-5 rounded-2xl border-2 animate-in fade-in slide-in-from-bottom-2">
+                    <div class="flex items-center gap-4">
+                        <div id="feedback-icon" class="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0"></div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span id="feedback-word" class="font-bold text-slate-900 text-lg"></span>
+                                <span id="feedback-hindi" class="px-2 py-0.5 bg-blue-100 text-blue-700 text-xs font-bold rounded"></span>
+                            </div>
+                            <p id="feedback-desc" class="text-sm text-slate-500 mt-1 italic"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="flex gap-4">
+                <button onclick="prevQuestion()" id="prev-btn" class="flex-1 py-4 bg-white border border-slate-200 text-slate-600 font-bold rounded-2xl hover:bg-slate-50 active:scale-95 transition-all">
+                    Previous
+                </button>
+                <button onclick="nextQuestion()" id="next-btn" class="flex-[2] py-4 bg-slate-900 text-white font-bold rounded-2xl hover:bg-slate-800 active:scale-95 transition-all shadow-lg">
+                    Next Question
+                </button>
+            </div>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="results-screen" class="hide text-center py-10 slide-in">
+            <div class="mb-8">
+                <div class="w-24 h-24 bg-blue-600 rounded-3xl flex items-center justify-center text-white text-4xl mx-auto shadow-2xl mb-6">🏆</div>
+                <h2 class="text-4xl font-black text-slate-900 mb-2">Quiz Finished!</h2>
+                <p class="text-slate-500 font-medium">You've completed USSC OWS Part 5 (401-500)</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 mb-10 max-w-sm mx-auto">
+                <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+                    <div id="score-val" class="text-3xl font-black text-blue-600">0</div>
+                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">Score</div>
+                </div>
+                <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+                    <div id="accuracy-val" class="text-3xl font-black text-green-500">0%</div>
+                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">Accuracy</div>
+                </div>
+            </div>
+
+            <button onclick="location.reload()" class="w-full max-w-xs py-5 bg-blue-600 text-white text-lg font-extrabold rounded-2xl shadow-xl shadow-blue-100 transition-all active:scale-95">
+                Practice Again
+            </button>
+            
+            <!-- Developer Signature -->
+            <div class="mt-10 text-xs text-slate-400 font-medium">
+                Developed by <span class="font-bold text-blue-600">Vishal Dobriyal AI Works</span>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        const rawData = [
+            ["Quorum", "The minimum number of members required to conduct a formal meeting.", "कोरम"],
+            ["Mint", "A facility where coins are officially produced by the government.", "टकसाल"],
+            ["Behemoth", "Something enormous in size, power, or appearance.", "विशालकाय वस्तु"],
+            ["Multitasking", "The ability to handle or perform multiple tasks simultaneously.", "एक साथ कई कार्य करने की क्षमता"],
+            ["Extempore", "Spoken or performed without any prior preparation.", "बिना तैयारी के भाषण देना"],
+            ["Hypocrite", "A person who pretends to have virtues or beliefs that they do not actually possess.", "पाखंडी"],
+            ["Mythomania", "An abnormal tendency to lie excessively or exaggerate.", "झूठ बोलने की प्रवृत्ति"],
+            ["Epidemic", "A widespread occurrence of an infectious disease in a community at a particular time.", "महामारी"],
+            ["Reluctant", "Unwilling and hesitant; disinclined to do something.", "अनिच्छुक"],
+            ["Overwhelm", "To overpower someone completely with emotions or forces.", "अभिभूत करना"],
+            ["Adorable", "Inspiring great affection; highly lovable and charming.", "प्यारा"],
+            ["Omnivore", "An animal or person that eats both plants and meat.", "सर्वाहारी"],
+            ["Magnificent", "Impressively beautiful, elaborate, or extravagant; striking.", "भव्य"],
+            ["Pergola", "An archway in a garden or park consisting of a framework covered with climbing plants.", "छायादार मंडप"],
+            ["Archive", "A collection of historical documents or records.", "अभिलेखागार"],
+            ["Limelight", "The focus of public attention or interest.", "सुर्खियों में"],
+            ["Mendicant", "A person who lives entirely by begging.", "भिखारी"],
+            ["Diagnosis", "The identification of the nature of an illness or other problem by examination of the symptoms.", "निदान"],
+            ["Posthumous", "Published, occurring, or awarded after a person's death.", "मरणोपरांत प्रकाशित पुस्तक"],
+            ["Tricky", "Requiring care and skill because it is difficult or awkward to handle.", "जटिल"],
+            ["Communication", "The successful conveying or sharing of ideas and feelings.", "संचार"],
+            ["Abscond", "To leave hurriedly and secretly, typically to avoid detection or arrest.", "फरार होना"],
+            ["Abolish", "To formally put an end to a system, practice, or institution.", "समाप्त करना"],
+            ["Acoustics", "The branch of physics concerned with the properties of sound.", "ध्वनिकी"],
+            ["Impeachment", "A formal charge of misconduct made against a holder of a public office.", "महाभियोग"],
+            ["Divisor", "A number by which another number is to be divided.", "भाजक"],
+            ["Bibliophile", "A person who collects or has a great love of books.", "पुस्तकप्रेमी"],
+            ["Swarm", "A large or dense group of flying insects, especially bees.", "झुंड"],
+            ["Speak", "To say something in order to convey information or express a feeling.", "बोलना"],
+            ["Biennial", "Taking place every other year (every two years).", "द्विवार्षिक"],
+            ["Misanthrope", "A person who dislikes humankind and avoids human society.", "मानवद्वेषी"],
+            ["Elegy", "A poem of serious reflection, typically a lament for the dead.", "शोकगीत"],
+            ["Patricide", "The act of killing one's own father.", "पितृहत्याकारी"],
+            ["Bibliography", "A list of the books referred to in a scholarly work, typically printed as an appendix.", "ग्रंथसूची"],
+            ["Theology", "The study of the nature of God and religious belief.", "धर्मशास्त्र"],
+            ["Post mortem", "An examination of a dead body to determine the cause of death.", "शव परीक्षण"],
+            ["Evacuate", "To remove someone from a place of danger to a safer place.", "निकाला गया"],
+            ["Hermit", "A person living in solitude as a religious discipline.", "संन्यासी"],
+            ["Usurer", "A person who lends money at unreasonably high rates of interest.", "सूदखोर"],
+            ["Perseverance", "Persistence in doing something despite difficulty or delay in achieving success.", "दृढ़ता"],
+            ["Boutique", "A small store selling fashionable clothes or accessories.", "फैशनेबल दुकान"],
+            ["Hesitate", "To pause before saying or doing something, especially through uncertainty.", "हिचकिचाना"],
+            ["Eternity", "Infinite or unending time.", "अनंतता"],
+            ["Contagious", "A disease spread from one person or organism to another by direct or indirect contact.", "संक्रामक"],
+            ["Cosmopolitan", "Familiar with and at ease in many different countries and cultures.", "विश्वनागरिक"],
+            ["Reservoir", "A large natural or artificial lake used as a source of water supply.", "जलाशय"],
+            ["Grind", "To reduce something to small particles or powder by crushing it.", "पीसना"],
+            ["Plagiarism", "The practice of taking someone else's work or ideas and passing them off as one's own.", "साहित्यिक चोरी"],
+            ["Malfunction", "A failure to function normally or satisfactorily.", "खराबी"],
+            ["Cartographer", "A person who draws or produces maps.", "मानचित्रकार"],
+            ["Inflammable", "A substance that is easily set on fire.", "ज्वलनशील"],
+            ["Hearse", "A vehicle for conveying the coffin at a funeral.", "शववाहिनी"],
+            ["Stress", "A state of mental or emotional strain or tension.", "तनाव"],
+            ["Directory", "A book offering an alphabetical or classified listing of names, addresses, and other facts.", "निर्देशिका"],
+            ["Magnanimous", "Very generous or forgiving, especially toward a rival or someone less powerful.", "उदार"],
+            ["Orthopaedist", "A medical specialist focused on the treatment of the musculoskeletal system.", "अस्थिविशेषज्ञ"],
+            ["Conformist", "A person who conforms to accepted behavior or established practices.", "अनुरूपतावादी"],
+            ["Joy", "A feeling of great pleasure and happiness.", "आनंद"],
+            ["Franchise", "The right to vote in public, political elections.", "मताधिकार"],
+            ["Monk", "A member of a religious community of men typically living under vows of poverty, chastity, and obedience.", "भिक्षु"],
+            ["Squabble", "A noisy quarrel about something trivial.", "तकरार"],
+            ["Kennel", "A small shelter for a dog.", "पिंजरा"],
+            ["Kin", "One's family and relations.", "रिश्तेदार"],
+            ["Involuntary", "Done without will or conscious control.", "अनैच्छिक"],
+            ["Respectable", "Regarded by society to be good, proper, or correct.", "सम्माननीय"],
+            ["Ingenious", "Clever, original, and inventive (of a person or idea).", "कुशाग्र"],
+            ["Ambience", "The character and atmosphere of a place.", "माहौल"],
+            ["Dermatology", "The branch of medicine concerned with the diagnosis and treatment of skin disorders.", "त्वचाशास्त्र"],
+            ["Dexterous", "Showing or having skill, especially with the hands.", "निपुण"],
+            ["Caravan", "A group of people, especially traders or pilgrims, traveling together across a desert.", "काफिला"],
+            ["Charismatic", "Exercising a compelling charm which inspires devotion in others.", "करिश्माई"],
+            ["Jurisprudence", "The theory or philosophy of law.", "न्यायशास्त्र"],
+            ["Livestock", "Farm animals regarded as an asset.", "पशुधन"],
+            ["Regalia", "The emblems or insignia of royalty, such as the crown or scepter.", "शाही पोशाक"],
+            ["Virtuoso", "A person highly skilled in music or another artistic pursuit.", "कला-विशारद"],
+            ["Alimony", "A husband's or wife's provision for a spouse after separation or divorce.", "भरण-पोषण"],
+            ["Anagram", "A word, phrase, or name formed by rearranging the letters of another.", "विपर्यय"],
+            ["Fatalist", "Someone who feels that no matter what they do, the outcome will be the same because it's predetermined.", "भाग्यवाद"],
+            ["Charity", "The voluntary giving of help, typically in the form of money, to those in need.", "दान"],
+            ["Aristocracy", "The highest class in certain societies, especially those holding hereditary titles or offices.", "अभिजात्य"],
+            ["Installment", "A sum of money due as one of several equal payments for something, spread over an agreed period of time.", "किस्त"],
+            ["Pacifist", "A person who believes that war and violence are unjustifiable.", "शांतिवादी"],
+            ["Novice", "A person new to or inexperienced in a field or situation.", "नौसिखिया"],
+            ["Teetotaller", "A person who never drinks alcohol.", "मद्यत्यागी"],
+            ["Epitome", "A person or thing that is a perfect example of a particular quality or type.", "प्रतिमान"],
+            ["Flexible", "Capable of bending easily without breaking.", "लचीला"],
+            ["Procrastinate", "To delay or postpone action; put off doing something.", "टालमटोल करना"],
+            ["Harsh", "Unpleasantly rough or jarring to the senses.", "कठोर"],
+            ["Flaw", "A mark, fault, or other imperfection that mars a substance or object.", "दोष"],
+            ["Ignorant", "Lacking knowledge or awareness in general; uneducated or unsophisticated.", "अज्ञानी"],
+            ["Abdication", "An act of formally relinquishing monarchical authority.", "त्याग"],
+            ["Leisure", "Time when one is not working or occupied; free time.", "अवकाश"],
+            ["Ballad", "A poem or song narrating a story in short stanzas.", "गाथा"],
+            ["Catalyst", "A substance that increases the rate of a chemical reaction without itself undergoing any permanent chemical change.", "उत्प्रेरक"],
+            ["Nostalgia", "A sentimental longing or wistful affection for the past.", "अतीत की याद"],
+            ["Corpus", "A collection of written texts, especially the entire works of a particular author or a body of writing on a particular subject.", "ग्रंथसंग्रह"],
+            ["Dialect", "A particular form of a language which is peculiar to a specific region or social group.", "बोली"],
+            ["Anthropologist", "An expert in or student of anthropology (the study of human societies and cultures and their development).", "मानवशास्त्री"],
+            ["Ill health", "A state of poor physical or mental condition.", "अस्वस्थता"],
+            ["Anarchist", "A person who believes in or tries to bring about a state of lawlessness.", "अराजकतावादी"]
+        ];
+
+        let questions = [];
+        let currentIdx = 0;
+        let score = 0;
+        let userAnswers = new Array(100).fill(null);
+        let autoNext = false;
+        let autoNextTimer = null;
+
+        function init() {
+            questions = rawData.map((item, idx) => {
+                const word = item[0];
+                const meaning = item[1];
+                const hindi = item[2];
+                let options = [word];
+                while(options.length < 4) {
+                    let r = rawData[Math.floor(Math.random() * rawData.length)][0];
+                    if(!options.includes(r)) options.push(r);
+                }
+                options.sort(() => Math.random() - 0.5);
+                return { id: idx + 401, word, meaning, hindi, options };
+            });
+            renderAnalysis();
+        }
+
+        function toggleAnalysis() {
+            document.getElementById('analysis-modal').classList.toggle('hide');
+        }
+
+        function renderAnalysis() {
+            const list = document.getElementById('analysis-list');
+            list.innerHTML = questions.map(q => `
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-[10px] font-extrabold text-blue-600 uppercase">#${q.id}</span>
+                        <span class="px-2 py-0.5 bg-white text-slate-800 text-xs font-bold rounded-lg border shadow-sm">${q.hindi}</span>
+                    </div>
+                    <div class="text-lg font-extrabold text-slate-900">${q.word}</div>
+                    <p class="text-sm text-slate-500 mt-1 leading-snug">${q.meaning}</p>
+                </div>
+            `).join('');
+        }
+
+        function toggleAutoNext() {
+            autoNext = !autoNext;
+            const btn = document.getElementById('auto-next-btn');
+            const dot = document.getElementById('auto-next-dot');
+            if(autoNext) {
+                btn.classList.replace('bg-slate-200', 'bg-blue-600');
+                dot.style.transform = 'translateX(16px)';
+            } else {
+                btn.classList.replace('bg-blue-600', 'bg-slate-200');
+                dot.style.transform = 'translateX(0px)';
+                if(autoNextTimer) clearTimeout(autoNextTimer);
+            }
+        }
+
+        function startQuiz() {
+            document.getElementById('home-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.remove('hide');
+            loadQuestion(0);
+        }
+
+        function loadQuestion(idx) {
+            currentIdx = idx;
+            const q = questions[idx];
+            document.getElementById('question-count-text').innerText = idx + 1;
+            document.getElementById('progress-bar').style.width = `${((idx + 1) / questions.length) * 100}%`;
+            document.getElementById('question-text').innerText = q.meaning;
+            
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            
+            q.options.forEach(opt => {
+                const hasAnswered = userAnswers[idx] !== null;
+                const isCorrect = opt === q.word;
+                const isSelected = userAnswers[idx] === opt;
+                
+                let style = "option-btn p-4 rounded-2xl border-2 font-bold text-left text-sm sm:text-base ";
+                if(hasAnswered) {
+                    if(isCorrect) style += "bg-green-50 border-green-500 text-green-700";
+                    else if(isSelected) style += "bg-red-50 border-red-500 text-red-700";
+                    else style += "bg-white border-slate-100 opacity-60";
+                } else {
+                    style += "bg-white border-slate-100 hover:border-blue-500 hover:bg-blue-50";
+                }
+
+                const btn = document.createElement('button');
+                btn.className = style;
+                btn.innerText = opt;
+                btn.disabled = hasAnswered;
+                btn.onclick = () => selectOption(opt);
+                container.appendChild(btn);
+            });
+
+            const feedback = document.getElementById('feedback-box');
+            if(userAnswers[idx]) {
+                feedback.classList.remove('hide');
+                document.getElementById('feedback-word').innerText = q.word;
+                document.getElementById('feedback-hindi').innerText = q.hindi;
+                document.getElementById('feedback-desc').innerText = q.meaning;
+                const icon = document.getElementById('feedback-icon');
+                if(userAnswers[idx] === q.word) {
+                    icon.className = "w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 bg-green-500";
+                    icon.innerHTML = '<svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>';
+                } else {
+                    icon.className = "w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 bg-red-500";
+                    icon.innerHTML = '<svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>';
+                }
+            } else {
+                feedback.classList.add('hide');
+            }
+
+            document.getElementById('prev-btn').disabled = idx === 0;
+            document.getElementById('next-btn').innerText = idx === questions.length - 1 ? "Finish Quiz" : "Next Question";
+        }
+
+        function selectOption(opt) {
+            if(userAnswers[currentIdx]) return;
+            userAnswers[currentIdx] = opt;
+            if(opt === questions[currentIdx].word) score++;
+            loadQuestion(currentIdx);
+            if(autoNext && currentIdx < questions.length - 1) {
+                autoNextTimer = setTimeout(nextQuestion, 500);
+            }
+        }
+
+        function nextQuestion() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            if(currentIdx < questions.length - 1) {
+                loadQuestion(currentIdx + 1);
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function prevQuestion() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            if(currentIdx > 0) loadQuestion(currentIdx - 1);
+        }
+
+        function finishQuiz() {
+            document.getElementById('quiz-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            document.getElementById('score-val').innerText = `${score}/100`;
+            document.getElementById('accuracy-val').innerText = `${Math.round((score/100)*100)}%`;
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
