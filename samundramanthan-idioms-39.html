@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Idioms Mastery | English With Rani Ma'am</title>
+    
+    <!-- Theme Management -->
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        }
+    </script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { 
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        stone: {
+                            850: '#24201e',
+                            900: '#1c1917',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --stone-900: #1c1917;
+            --stone-800: #292524;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fafaf9;
+            /* Lush Forest 4-Color Blended Gradient Background */
+            background-image: radial-gradient(at 0% 0%, hsla(150, 100%, 95%, 1) 0px, transparent 50%),
+                              radial-gradient(at 100% 0%, hsla(170, 100%, 94%, 1) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, hsla(130, 100%, 94%, 1) 0px, transparent 50%),
+                              radial-gradient(at 0% 100%, hsla(80, 100%, 94%, 1) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--stone-800);
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.5s ease, color 0.5s ease;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        html.dark body {
+            background-color: #1c1917;
+            background-image: radial-gradient(at 0% 0%, hsla(150, 100%, 15%, 1) 0px, transparent 50%),
+                              radial-gradient(at 100% 0%, hsla(170, 100%, 12%, 1) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, hsla(130, 100%, 12%, 1) 0px, transparent 50%),
+                              radial-gradient(at 0% 100%, hsla(80, 100%, 15%, 1) 0px, transparent 50%);
+            color: #fafaf9;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.15), inset 0 1px 0 rgba(255,255,255,0.5);
+            transition: background-color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+        }
+        html.dark .glass-card {
+            background: rgba(41, 37, 36, 0.55);
+            border-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+        }
+        
+        .progress-bar-flow {
+            /* Forest Flow */
+            background: linear-gradient(90deg, #059669, #10b981, #14b8a6, #84cc16, #059669);
+            background-size: 300% 100%;
+            animation: flow 3s linear infinite;
+        }
+        @keyframes flow {
+            0% { background-position: 100% 0; }
+            100% { background-position: 0% 0; }
+        }
+        
+        .option-btn { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px -3px rgba(16, 185, 129, 0.2);
+        }
+        .option-btn:active:not(:disabled) { transform: scale(0.98) translateY(0); }
+
+        .hide { display: none !important; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .slide-in { animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(15px); filter: blur(4px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+        
+        .animate-in { animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .bounce-in { animation: bounceIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        @keyframes bounceIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .bookmark-active {
+            color: #10b981 !important; /* emerald-500 */
+            fill: #10b981 !important;
+            filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.4));
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(60px);
+            z-index: -1;
+            opacity: 0.3;
+            animation: float 12s ease-in-out infinite alternate;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) scale(1) rotate(0deg); }
+            100% { transform: translateY(-20px) scale(1.1) rotate(10deg); }
+        }
+
+        .q-highlight {
+            color: #047857; /* emerald-700 */
+            text-decoration-line: underline;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 4px;
+            font-weight: 700;
+        }
+        html.dark .q-highlight {
+            color: #34d399; /* emerald-400 */
+        }
+        
+        @keyframes bombShake {
+            0%, 100% { transform: rotate(-8deg) scale(1.15); filter: drop-shadow(0 0 6px rgba(239,68,68,0.8)); }
+            50% { transform: rotate(8deg) scale(1.15); filter: drop-shadow(0 0 10px rgba(239,68,68,1)); }
+        }
+        .bomb-danger {
+            animation: bombShake 0.25s infinite;
+            color: #ef4444 !important; /* red-500 */
+        }
+    </style>
+</head>
+<body class="selection:bg-emerald-200 selection:text-emerald-900">
+
+    <div class="blob bg-emerald-400 w-72 h-72 rounded-full top-10 left-10 dark:bg-emerald-900/40"></div>
+    <div class="blob bg-teal-400 w-80 h-80 rounded-full bottom-10 right-10 dark:bg-teal-900/40" style="animation-delay: -3s"></div>
+    <div class="blob bg-green-400 w-64 h-64 rounded-full top-1/2 left-1/3 dark:bg-green-900/40" style="animation-delay: -7s"></div>
+    <div class="blob bg-lime-400 w-72 h-72 rounded-full bottom-1/4 right-1/4 dark:bg-lime-900/40" style="animation-delay: -11s"></div>
+
+    <!-- Transparent Background Decorations -->
+    <div id="decorations" class="fixed inset-0 pointer-events-none overflow-hidden z-0 flex items-center justify-center opacity-70 dark:opacity-40 transition-opacity duration-500">
+        <div class="absolute w-[45rem] h-[45rem] md:w-[70rem] md:h-[70rem] text-emerald-600/10 dark:text-emerald-500/10 animate-[spin_150s_linear_infinite]" style="top: -10%; left: -10%;">
+            <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.5">
+                <circle cx="100" cy="100" r="12" fill="currentColor" fill-opacity="0.1"/>
+                <circle cx="100" cy="100" r="28" stroke-dasharray="2 4"/>
+                <circle cx="100" cy="100" r="32" stroke-width="0.2"/>
+                <g transform="translate(100 100)">
+                    <path d="M 0,-12 Q 15,-35 0,-55 Q -15,-35 0,-12 Z" fill="currentColor" fill-opacity="0.05"/>
+                    <path d="M 0,-12 Q 15,-35 0,-55 Q -15,-35 0,-12 Z" transform="rotate(45)" fill="currentColor" fill-opacity="0.05"/>
+                    <path d="M 0,-12 Q 15,-35 0,-55 Q -15,-35 0,-12 Z" transform="rotate(90)" fill="currentColor" fill-opacity="0.05"/>
+                    <path d="M 0,-12 Q 15,-35 0,-55 Q -15,-35 0,-12 Z" transform="rotate(135)" fill="currentColor" fill-opacity="0.05"/>
+                    <path d="M 0,-12 Q 15,-35 0,-55 Q -15,-35 0,-12 Z" transform="rotate(180)" fill="currentColor" fill-opacity="0.05"/>
+                    <path d="M 0,-12 Q 15,-35 0,-55 Q -15,-35 0,-12 Z" transform="rotate(225)" fill="currentColor" fill-opacity="0.05"/>
+                    <path d="M 0,-12 Q 15,-35 0,-55 Q -15,-35 0,-12 Z" transform="rotate(270)" fill="currentColor" fill-opacity="0.05"/>
+                    <path d="M 0,-12 Q 15,-35 0,-55 Q -15,-35 0,-12 Z" transform="rotate(315)" fill="currentColor" fill-opacity="0.05"/>
+                </g>
+                <g transform="translate(100 100)">
+                    <path d="M 0,-30 Q 30,-70 0,-98 Q -30,-70 0,-30 Z" stroke-width="0.5"/>
+                    <path d="M 0,-30 Q 30,-70 0,-98 Q -30,-70 0,-30 Z" transform="rotate(22.5)"/>
+                    <path d="M 0,-30 Q 30,-70 0,-98 Q -30,-70 0,-30 Z" transform="rotate(45)"/>
+                    <path d="M 0,-30 Q 30,-70 0,-98 Q -30,-70 0,-30 Z" transform="rotate(67.5)"/>
+                    <path d="M 0,-30 Q 30,-70 0,-98 Q -30,-70 0,-30 Z" transform="rotate(90)"/>
+                    <path d="M 0,-30 Q 30,-70 0,-98 Q -30,-70 0,-30 Z" transform="rotate(112.5)"/>
+                    <path d="M 0,-30 Q 30,-70 0,-98 Q -30,-70 0,-30 Z" transform="rotate(135)"/>
+                    <path d="M 0,-30 Q 30,-70 0,-98 Q -30,-70 0,-30 Z" transform="rotate(157.5)"/>
+                    <path d="M 0,-30 Q 30,-70 0,-98 Q -30,-70 0,-30 Z" transform="rotate(180)"/>
+                    <path d="M 0,-30 Q 30,-70 0,-98 Q -30,-70 0,-30 Z" transform="rotate(202.5)"/>
+                    <path d="M 0,-30 Q 30,-70 0,-98 Q -30,-70 0,-30 Z" transform="rotate(225)"/>
+                    <path d="M 0,-30 Q 30,-70 0,-98 Q -30,-70 0,-30 Z" transform="rotate(247.5)"/>
+                    <path d="M 0,-30 Q 30,-70 0,-98 Q -30,-70 0,-30 Z" transform="rotate(270)"/>
+                    <path d="M 0,-30 Q 30,-70 0,-98 Q -30,-70 0,-30 Z" transform="rotate(292.5)"/>
+                    <path d="M 0,-30 Q 30,-70 0,-98 Q -30,-70 0,-30 Z" transform="rotate(315)"/>
+                    <path d="M 0,-30 Q 30,-70 0,-98 Q -30,-70 0,-30 Z" transform="rotate(337.5)"/>
+                </g>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Global Grid Modal -->
+    <div id="grid-modal" class="fixed inset-0 z-50 hide">
+        <div class="absolute inset-0 bg-stone-900/60 backdrop-blur-md" onclick="toggleGrid()"></div>
+        <div class="absolute inset-x-0 bottom-0 top-16 md:bottom-auto md:h-[calc(100vh-4rem)] md:top-16 md:right-0 md:left-auto md:w-5/6 max-w-5xl bg-white/95 dark:bg-stone-900/95 backdrop-blur shadow-2xl flex flex-col slide-in rounded-t-3xl md:rounded-none md:rounded-tl-3xl overflow-hidden">
+            <div class="p-5 md:p-6 border-b border-emerald-100 dark:border-stone-700 flex justify-between items-center bg-transparent sticky top-0 z-10">
+                <div>
+                    <h2 class="text-xl md:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-teal-500 via-green-500 to-lime-500">Question Grid</h2>
+                    <p class="text-xs text-stone-500 font-medium mt-1">Quick navigation & status overview</p>
+                </div>
+                <button onclick="toggleGrid()" class="p-3 bg-stone-50 hover:bg-emerald-50 text-stone-600 hover:text-emerald-600 rounded-xl transition-colors dark:bg-stone-800 dark:hover:bg-stone-700 dark:text-stone-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <div class="flex-1 overflow-y-auto p-5 md:p-8 no-scrollbar bg-stone-50/50 dark:bg-stone-900/50">
+                <div class="grid grid-cols-5 sm:grid-cols-10 gap-3 md:gap-4" id="grid-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notes Modal -->
+    <div id="analysis-modal" class="fixed inset-0 z-50 hide">
+        <div class="absolute inset-0 bg-stone-900/60 backdrop-blur-sm" onclick="toggleAnalysis()"></div>
+        <div class="absolute right-0 top-16 h-[calc(100vh-4rem)] w-11/12 md:w-5/6 max-w-5xl bg-white/95 dark:bg-stone-900/95 backdrop-blur shadow-2xl flex flex-col slide-in overflow-hidden md:rounded-tl-3xl">
+            <div class="p-5 md:p-6 border-b border-emerald-100 dark:border-stone-700 flex justify-between items-center bg-transparent sticky top-0 z-10">
+                <h2 class="text-xl md:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-teal-500 via-green-500 to-lime-500">Detailed Study Notes</h2>
+                <button onclick="toggleAnalysis()" class="p-3 bg-stone-50 hover:bg-emerald-50 text-stone-600 hover:text-emerald-600 rounded-xl transition-colors dark:bg-stone-800 dark:hover:bg-stone-700 dark:text-stone-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <div id="analysis-list" class="flex-1 overflow-y-auto p-5 md:p-8 space-y-5 no-scrollbar bg-stone-50/50 dark:bg-stone-900/50"></div>
+        </div>
+    </div>
+
+    <!-- Custom Confirm Modal -->
+    <div id="confirm-modal" class="fixed inset-0 z-[70] hide flex items-center justify-center bg-stone-900/60 backdrop-blur-md transition-opacity">
+        <div class="bg-white dark:bg-stone-800 p-7 rounded-3xl shadow-2xl max-w-sm w-full mx-4 animate-in border border-stone-200 dark:border-stone-700">
+            <h3 id="confirm-title" class="text-xl font-bold text-stone-900 dark:text-white mb-2.5">Exit Session?</h3>
+            <p id="confirm-message" class="text-base text-stone-600 dark:text-stone-300 mb-7">Your progress will be lost.</p>
+            <div class="flex gap-4">
+                <button onclick="closeConfirmModal()" class="flex-1 py-3 bg-stone-100 hover:bg-stone-200 dark:bg-stone-700 dark:hover:bg-stone-600 text-stone-800 dark:text-white rounded-2xl font-bold transition-colors">Cancel</button>
+                <button id="confirm-yes-btn" class="flex-1 py-3 bg-gradient-to-r from-emerald-600 via-teal-500 to-lime-500 hover:from-emerald-700 hover:to-lime-600 text-white rounded-2xl font-bold transition-colors shadow-md shadow-emerald-500/20">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <nav class="fixed top-0 inset-x-0 z-[60] bg-white/60 dark:bg-stone-900/60 backdrop-blur-lg border-b border-white/50 dark:border-stone-800 px-4 h-16 flex items-center justify-between shadow-sm transition-colors duration-500">
+        <div class="flex items-center gap-3">
+            <button id="nav-back-btn" onclick="handleGlobalBack()" class="hide flex items-center justify-center gap-1.5 px-4 h-10 bg-white/50 hover:bg-white/80 dark:bg-stone-800/50 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-200 rounded-full transition-colors shadow-sm border border-stone-200/50 dark:border-stone-700/50">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                <span class="text-sm font-bold pr-1 hidden sm:block">Back</span>
+            </button>
+            
+            <!-- Perfectly Symmetric Logo Button -->
+            <div class="flex items-center gap-3 cursor-pointer group" onclick="handleLogoClick()">
+                <div class="w-10 h-10 bg-stone-900 dark:bg-white rounded-xl flex items-center justify-center text-white dark:text-stone-900 shadow-md transition-transform border border-white/20 dark:border-stone-700 hover:scale-105">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                    </svg>
+                </div>
+                <div class="hidden sm:block group-hover:opacity-80 transition-opacity">
+                    <div class="flex items-baseline gap-1.5">
+                        <h1 id="nav-title" class="font-bold text-stone-900 text-sm leading-tight dark:text-stone-100 transition-colors">Title</h1>
+                        <span id="nav-author" class="font-['Caveat'] text-lg text-emerald-600 dark:text-emerald-400 font-bold tracking-wide">Author</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 md:gap-3">
+            
+            <!-- Perfectly Symmetric Circular Dark Mode Toggle -->
+            <button onclick="toggleDarkMode()" class="relative w-10 h-10 shrink-0 flex items-center justify-center bg-white/50 hover:bg-white/80 dark:bg-stone-800/50 dark:hover:bg-stone-700 text-stone-600 dark:text-stone-300 rounded-full border border-white/50 dark:border-stone-700 transition-colors overflow-hidden shadow-sm hover:border-emerald-300 dark:hover:border-emerald-600">
+                <!-- Sun Icon (Visible in Dark Mode) -->
+                <svg class="w-5 h-5 absolute inset-0 m-auto text-yellow-400 transition-all duration-500 transform rotate-90 scale-0 opacity-0 dark:rotate-0 dark:scale-100 dark:opacity-100" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+                </svg>
+                <!-- Moon Icon (Visible in Light Mode) -->
+                <svg class="w-5 h-5 absolute inset-0 m-auto text-stone-600 transition-all duration-500 transform rotate-0 scale-100 opacity-100 dark:-rotate-90 dark:scale-0 dark:opacity-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                </svg>
+            </button>
+            
+            <!-- Perfectly Symmetric Circular 2x2 Grid Button -->
+            <button onclick="toggleGrid()" title="View Grid" class="relative w-10 h-10 shrink-0 flex items-center justify-center bg-emerald-50/80 hover:bg-emerald-100 dark:bg-emerald-900/30 dark:hover:bg-emerald-900/50 border border-emerald-200/50 dark:border-emerald-700/50 rounded-full text-emerald-800 dark:text-emerald-300 shadow-sm transition-transform hover:scale-105">
+                <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="7" height="9" x="3" y="3" rx="1"/>
+                    <rect width="7" height="5" x="14" y="3" rx="1"/>
+                    <rect width="7" height="9" x="14" y="12" rx="1"/>
+                    <rect width="7" height="5" x="3" y="16" rx="1"/>
+                </svg>
+            </button>
+            
+            <!-- Sleek Notes Button -->
+            <button onclick="toggleAnalysis()" class="flex items-center gap-1.5 px-4 py-2 bg-stone-900 dark:bg-white hover:bg-stone-800 dark:hover:bg-stone-100 text-white dark:text-stone-900 rounded-full text-sm font-bold transition-transform hover:-translate-y-0.5 shadow-md border border-stone-800 dark:border-white">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" x2="8" y1="13" y2="13"/>
+                    <line x1="16" x2="8" y1="17" y2="17"/>
+                    <line x1="10" x2="8" y1="9" y2="9"/>
+                </svg>
+                <span class="hidden sm:inline">Notes</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Wrapper -->
+    <div class="max-w-4xl mx-auto pt-24 pb-12 px-5 relative z-10">
+        
+        <!-- Home Screen -->
+        <main id="home-screen" class="min-h-[75vh] flex flex-col items-center justify-center text-center py-8">
+            <div class="mb-8 slide-in glass-card p-8 md:p-12 rounded-[2.5rem]">
+                <div id="home-badge" class="inline-flex items-center gap-2 px-4 py-2 bg-white/60 dark:bg-stone-800/60 backdrop-blur border border-emerald-200 dark:border-stone-600 text-emerald-800 dark:text-emerald-400 rounded-full text-xs font-bold uppercase tracking-wider mb-6 shadow-sm transition-colors">
+                    <span class="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.8)]"></span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold text-stone-900 dark:text-white leading-[1.15] mb-6 drop-shadow-sm">
+                    <span id="home-title">Main Title</span> <br> 
+                    <span id="home-subtitle" class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-teal-500 via-green-500 to-lime-500">Subtitle</span>
+                </h2>
+                <div id="home-quote" class="text-stone-700 text-base md:text-lg max-w-2xl mx-auto leading-relaxed font-medium italic border-l-4 border-emerald-500 pl-5 text-left dark:text-stone-300 bg-white/40 dark:bg-stone-900/40 p-4 rounded-r-xl backdrop-blur-sm shadow-inner">
+                </div>
+                
+                <div class="w-full max-w-md mx-auto space-y-5 mt-10" style="animation-delay: 0.1s">
+                    <button onclick="startQuiz()" class="w-full py-4 bg-gradient-to-r from-emerald-600 via-teal-500 via-green-500 to-lime-500 hover:opacity-90 text-white text-lg font-bold rounded-2xl shadow-lg shadow-emerald-500/30 transition-all transform hover:-translate-y-1 active:scale-95 border border-white/20">
+                        Start Mastery Session
+                    </button>
+                    <div class="flex items-center justify-center gap-8 pt-3 text-stone-600 dark:text-stone-400 drop-shadow-sm">
+                        <div class="flex flex-col items-center">
+                            <span class="text-stone-900 font-bold text-xl dark:text-white" id="home-q-count">0</span>
+                            <span class="text-[10px] uppercase font-bold tracking-widest">Questions</span>
+                        </div>
+                        <div class="w-px h-8 bg-stone-300/50 dark:bg-stone-700/50"></div>
+                        <div class="flex flex-col items-center">
+                            <span class="text-stone-900 font-bold text-xl dark:text-white">Pro</span>
+                            <span class="text-[10px] uppercase font-bold tracking-widest">Edition</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="hide slide-in">
+            <div class="mb-5 glass-card p-3 md:p-4 rounded-3xl !backdrop-blur-md">
+                <div class="flex justify-between items-center mb-3 px-1">
+                    <div class="flex items-center gap-3">
+                        <div class="flex items-center gap-1.5 bg-stone-100 dark:bg-stone-800 px-3 py-1.5 rounded-full border border-stone-200 dark:border-stone-700 shadow-inner">
+                            <svg id="bomb-icon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-stone-500 dark:text-stone-400 transition-colors duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="13" r="7"></circle>
+                                <path d="M11 6V4"></path>
+                                <path d="M9 4h4"></path>
+                                <path d="M13 4c1.5 0 3 .5 3 2.5"></path>
+                                <path id="bomb-spark" d="M17.5 5.5l.5-.5M18 7l1-.5M16 8l1.5.5" class="transition-colors duration-300 text-transparent"></path>
+                            </svg>
+                            <span id="timer-text" class="text-sm font-bold text-stone-700 dark:text-stone-300 tabular-nums">15s</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-3">
+                        <button onclick="toggleAutoNext()" id="auto-next-btn" class="flex items-center gap-2 px-3 py-1.5 bg-white/60 hover:bg-white/80 dark:bg-stone-800/60 dark:hover:bg-stone-800/80 backdrop-blur rounded-full border border-white/50 dark:border-stone-700/50 shadow-sm transition-all group">
+                            <span class="text-xs font-bold text-stone-600 dark:text-stone-300 uppercase tracking-widest pl-1">Auto</span>
+                            <div class="relative w-8 h-4 bg-stone-300 dark:bg-stone-600 rounded-full transition-colors duration-300 shadow-inner" id="auto-next-track">
+                                <div class="absolute left-0.5 top-0.5 w-3 h-3 bg-white rounded-full shadow-sm transform transition-transform duration-300" id="auto-next-thumb"></div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+                <div class="h-2 w-full bg-white/40 dark:bg-stone-800/50 backdrop-blur rounded-full overflow-hidden shadow-inner border border-white/30 dark:border-stone-700/30">
+                    <div id="progress-bar" class="h-full progress-bar-flow w-0 transition-all duration-500"></div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 md:p-8 mb-6 relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 z-10">
+                    <button onclick="toggleBookmark()" id="bookmark-btn" class="p-3 bg-white/30 hover:bg-white/60 dark:bg-stone-800/30 dark:hover:bg-stone-800/60 backdrop-blur text-stone-500 dark:text-stone-400 hover:text-emerald-500 rounded-xl transition-all border border-white/40 dark:border-stone-700/30 focus:outline-none shadow-sm">
+                        <svg id="bookmark-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" /></svg>
+                    </button>
+                </div>
+                
+                <div class="mb-6 pr-12 slide-in">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="text-xs font-bold bg-emerald-100/80 dark:bg-emerald-900/50 backdrop-blur text-emerald-800 dark:text-emerald-400 px-3 py-1.5 rounded-lg uppercase tracking-widest border border-emerald-200/50 dark:border-emerald-700/30 shadow-sm">Question <span id="q-id-display" class="text-emerald-900 dark:text-emerald-300 font-black"></span> <span class="opacity-60 ml-1 font-bold">(<span id="q-count-display">1</span>/<span id="q-total-display">10</span>)</span></span>
+                    </div>
+                    <h3 id="question-text" class="text-xl md:text-2xl font-bold text-stone-900 dark:text-white leading-snug drop-shadow-sm"></h3>
+                </div>
+
+                <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-2 relative z-10 slide-in" style="animation-delay: 0.1s"></div>
+
+                <div id="feedback-box" class="hide mt-5 p-5 bg-white/60 dark:bg-stone-900/70 backdrop-blur-md rounded-2xl border border-white/50 dark:border-stone-700 animate-in shadow-sm">
+                    <div class="flex items-start gap-4 flex-col sm:flex-row">
+                        <div id="feedback-icon" class="w-12 h-12 rounded-xl flex items-center justify-center text-white shrink-0 shadow-md"></div>
+                        <div class="w-full">
+                            <span id="feedback-word" class="font-bold text-stone-900 dark:text-white text-xl block mb-3 drop-shadow-sm"></span>
+                            <div class="bg-emerald-50/80 dark:bg-stone-800/80 p-4 rounded-xl border border-emerald-100 dark:border-stone-700 w-full">
+                                <span class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-500 tracking-wider mb-2 block">Explanation & Analysis</span>
+                                <div id="feedback-desc" class="text-base text-stone-800 dark:text-stone-300 font-medium leading-relaxed"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="standard-nav" class="flex gap-4">
+                <button onclick="prevQuestion()" id="prev-btn" class="flex-1 py-4 bg-white/60 hover:bg-white/90 dark:bg-stone-800/60 dark:hover:bg-stone-800/80 backdrop-blur border border-white/50 dark:border-stone-700/50 text-stone-800 dark:text-stone-200 rounded-2xl font-bold shadow-sm transition-colors">Previous</button>
+                <button onclick="nextQuestion()" id="next-btn" class="flex-[2] py-4 bg-gradient-to-r from-emerald-600 via-teal-500 via-green-500 to-lime-500 hover:opacity-90 text-white rounded-2xl font-bold shadow-md transition-all active:scale-95 border border-white/20">Next Question</button>
+            </div>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="results-screen" class="hide text-center py-10 slide-in">
+            <div class="mb-10 bounce-in glass-card p-10 rounded-[3rem]">
+                <div class="w-28 h-28 bg-gradient-to-br from-emerald-400 to-teal-500 rounded-[2rem] flex items-center justify-center text-white text-5xl mx-auto shadow-xl shadow-emerald-500/30 mb-6 border border-white/30 transform rotate-3">🏆</div>
+                <h2 class="text-4xl md:text-5xl font-bold text-stone-900 dark:text-white mb-3 drop-shadow-sm">Performance Summary</h2>
+                <p class="text-stone-600 dark:text-stone-300 font-medium text-lg">Session complete. Review your mastery below.</p>
+                
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10 max-w-4xl mx-auto">
+                    <div class="bg-white/50 dark:bg-stone-800/50 backdrop-blur p-5 rounded-3xl border border-white/40 dark:border-stone-700 shadow-sm animate-in" style="animation-delay: 0.1s">
+                        <div id="stat-total" class="text-3xl font-bold text-stone-800 dark:text-white drop-shadow-sm">0</div>
+                        <div class="text-[11px] font-bold text-stone-500 dark:text-stone-400 uppercase tracking-widest mt-2">Questions</div>
+                    </div>
+                    <div class="bg-emerald-50/60 dark:bg-emerald-900/30 backdrop-blur p-5 rounded-3xl border border-emerald-200/50 dark:border-emerald-800/50 shadow-sm animate-in" style="animation-delay: 0.2s">
+                        <div id="stat-correct" class="text-3xl font-bold text-emerald-600 dark:text-emerald-400 drop-shadow-sm">0</div>
+                        <div class="text-[11px] font-bold text-emerald-600 dark:text-emerald-500 uppercase tracking-widest mt-2">Correct</div>
+                    </div>
+                    <div class="bg-rose-50/60 dark:bg-rose-900/30 backdrop-blur p-5 rounded-3xl border border-rose-200/50 dark:border-rose-800/50 shadow-sm animate-in" style="animation-delay: 0.3s">
+                        <div id="stat-wrong" class="text-3xl font-bold text-rose-600 dark:text-rose-400 drop-shadow-sm">0</div>
+                        <div class="text-[11px] font-bold text-rose-600 dark:text-rose-500 uppercase tracking-widest mt-2">Wrong</div>
+                    </div>
+                    <div class="bg-teal-50/60 dark:bg-teal-900/30 backdrop-blur p-5 rounded-3xl border border-teal-200/50 dark:border-teal-800/50 shadow-sm animate-in" style="animation-delay: 0.4s">
+                        <div id="stat-time" class="text-3xl font-bold text-teal-600 dark:text-teal-400 drop-shadow-sm">0s</div>
+                        <div class="text-[11px] font-bold text-teal-600 dark:text-teal-500 uppercase tracking-widest mt-2">Time Taken</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto animate-in" style="animation-delay: 0.5s">
+                <button onclick="toggleGrid()" class="py-4 px-6 bg-emerald-100/80 hover:bg-emerald-200/80 dark:bg-emerald-900/40 dark:hover:bg-emerald-900/60 backdrop-blur text-emerald-900 dark:text-emerald-300 font-bold rounded-2xl border border-emerald-200/50 dark:border-emerald-700/50 shadow-sm transition-transform hover:-translate-y-0.5 text-base">View Question Grid</button>
+                <button onclick="showReview()" class="py-4 px-6 bg-stone-900/90 dark:bg-stone-800/90 backdrop-blur hover:bg-stone-800 dark:hover:bg-stone-700 text-emerald-300 dark:text-emerald-400 font-bold rounded-2xl shadow-md border border-stone-700 transition-transform hover:-translate-y-0.5 text-base">Detailed Review</button>
+                <button onclick="reattemptWrong()" id="reattempt-wrong-btn" class="py-4 px-6 bg-red-100/80 hover:bg-red-200/80 dark:bg-red-900/40 dark:hover:bg-red-900/60 backdrop-blur text-red-900 dark:text-red-300 font-bold rounded-2xl border border-red-200/50 dark:border-red-700/50 shadow-sm transition-transform hover:-translate-y-0.5 disabled:opacity-50 disabled:transform-none text-base">Re-attempt Incorrect</button>
+                <button onclick="reattemptSkipped()" id="reattempt-skip-btn" class="py-4 px-6 bg-white/60 hover:bg-white/80 dark:bg-stone-800/60 dark:hover:bg-stone-800/80 backdrop-blur text-stone-800 dark:text-stone-200 font-bold rounded-2xl border border-white/40 dark:border-stone-700/50 shadow-sm transition-transform hover:-translate-y-0.5 disabled:opacity-50 disabled:transform-none text-base">Re-attempt Skipped</button>
+                <button onclick="resetAndGoHome()" class="py-4 px-6 bg-gradient-to-r from-emerald-600 via-teal-500 via-green-500 to-lime-500 text-white font-bold rounded-2xl col-span-1 sm:col-span-2 shadow-md border border-white/20 transition-transform hover:-translate-y-0.5 text-lg">Start Fresh Session</button>
+            </div>
+        </section>
+
+        <!-- Detailed Review Screen -->
+        <section id="review-screen" class="hide slide-in z-10">
+            <div class="flex items-center justify-between mb-6 glass-card p-5 rounded-2xl sticky top-20 z-20">
+                <h2 class="text-xl font-bold text-stone-900 dark:text-white drop-shadow-sm">Session Review</h2>
+            </div>
+            <div id="review-list" class="space-y-5 pb-10"></div>
+        </section>
+
+    </div>
+
+    <script>
+        const QUIZ_CONFIG = {
+            title: "Idioms & Phrases",
+            subtitle: "English With Rani Ma'am",
+            badgeText: "28 Idioms • Volumes 39 & 40",
+            author: "Craft: Vishal Dobriyal",
+            quote: "\"Excellence is not a singular act, but a habit. You are what you repeatedly do.\"",
+            timePerQuestion: 15,
+            autoNextDelay: 600
+        };
+
+        const RAW_QUIZ_DATA = [
+            { "id": 2032, "question": "<span class='q-highlight'>It's a small world</span>", "answer": "You frequently see the same people in different places", "options": ["You frequently see the same people in different places", "A competition where the outcome is difficult to judge or predict", "Make all possible efforts", "An aggressive and bold confrontation"], "explanation": "Idiom: It's a small world -> You frequently see the same people in different places (दुनिया बहुत छोटी है / अक्सर अलग-अलग जगहों पर एक ही लोगों से मिलना)." },
+            { "id": 2033, "question": "Which of the following statements correctly uses the idiom <span class='q-highlight'>'red rag to a bull'</span> by substituting the underlined words?<br><br>A. The poor subordinates are made scapegoats for the misdeeds of their superiors.<br>B. For me, a person playing a double game is someone who specially provokes me.<br>C. Since your boss is well disposed towards you, you must act promptly and ask for a promotion.<br>D. The huge loss to our factory due to the floods was a totally unexpected disaster.", "answer": "Statement B", "options": ["Statement A", "Statement D", "Statement B", "Statement C"], "explanation": "Idiom: red rag to a bull -> someone who specially provokes me. Therefore, Statement B is the correct usage (सांड को लाल कपड़ा दिखाना / किसी को जानबूझकर उकसाना)." },
+            { "id": 2034, "question": "<span class='q-highlight'>Knowledge is power</span>", "answer": "The more you know, the more powerful you can be in different areas of your life", "options": ["The more you know, the more powerful you can be in different areas of your life", "Said when a son is similar to his father; also, \"Like mother, like daughter\"", "When you're in a difficult situation, laughing can make it easier to get through that situation", "No one is truly capable of living alone. We need human connection to be healthy"], "explanation": "Idiom: Knowledge is power -> The more you know, the more powerful you can be in different areas of your life (ज्ञान ही शक्ति है)." },
+            { "id": 2035, "question": "Select the correct conclusion based on the meaning of the underlined idiom: <br><br>The whole agitation against the new regulations was a <span class='q-highlight'>storm in a tea cup</span>.<br><br>i. The agitation was so profound that it spread to all parts of the country.<br>ii. The disagreement over the crucial policy garnered universal support.<br>iii. The protest died down quickly as it was an unnecessary fuss over a trivial matter.<br>iv. The agitation was joined by thousands of people despite the adverse weather conditions.", "answer": "Only iii is correct", "options": ["Only ii is correct", "Both ii and iv are correct", "Only iii is correct", "Both i and iv are correct"], "explanation": "Idiom: storm in a tea cup -> an unnecessary fuss over a trivial matter. Therefore, only iii is correct (बात का बतंगड़ / छोटी सी बात पर बड़ा हंगामा)." },
+            { "id": 2036, "question": "Which of the following statements correctly uses the idiom <span class='q-highlight'>'kicked up a row'</span> by substituting the underlined words?<br><br>A. Even if we are not able to help our friends, we should not treat them coldly and formally.<br>B. The machine operator created a big fuss when he was admonished for not following the instructions correctly.<br>C. Success is important but not by resorting to unfair means.<br>D. The brothers have been running around ever since they had a dispute over their land.", "answer": "Statement B", "options": ["Statement A", "Statement C", "Statement D", "Statement B"], "explanation": "Idiom: kicked up a row -> created a big fuss. Therefore, Statement B is correct (हंगामा खड़ा करना / विवाद पैदा करना)." },
+            { "id": 2037, "question": "Select the correct conclusion based on the meaning of the underlined idiom: <br><br>It should be one's avowed policy to keep the flatterers <span class='q-highlight'>at arm's length</span>.<br><br>Conclusion:<br>1. The farther a person stays from flatterers, the better it is.<br>2. Having flatterers around boosts one's self-confidence.<br>3. Flatterers are not true well-wishers and should be kept at bay.", "answer": "Both 1 and 3 are correct", "options": ["Both 2 and 3 are correct", "Only 2 is correct", "Only 3 is correct", "Both 1 and 3 are correct"], "explanation": "Idiom: at arm's length -> avoiding intimacy or close contact, maintaining a safe distance. Therefore, both 1 and 3 reflect this meaning accurately (सुरक्षित दूरी बनाए रखना / खुद से दूर रखना)." },
+            { "id": 2038, "question": "<span class='q-highlight'>Make no bones about</span>", "answer": "To state a fact so there are no doubts or objections", "options": ["Eventually, after a long period of time", "Someone who is unpredictable and can cause damage if not kept in check", "Not willing to accept the ideas of others", "To state a fact so there are no doubts or objections"], "explanation": "Idiom: Make no bones about -> To state a fact so there are no doubts or objections (बिना किसी हिचकिचाहट के स्पष्ट रूप से कहना)." },
+            { "id": 2039, "question": "Which of the following statements correctly uses the idiom <span class='q-highlight'>'at the eleventh hour'</span> by substituting the underlined words?<br><br>A. While organizing the event, we realized that we were running short of time.<br>B. The runner in the third place overtook the ones ahead of him at the last moment and won the race.<br>C. She believes in planning meticulously well in advance so that there is no exigency later.<br>D. He disturbed me late at night to inform me of his appointment as the Commissioner.", "answer": "Only B is correct", "options": ["Both B and C are correct", "Both A and C are correct", "Only B is correct", "Only D is correct"], "explanation": "Idiom: at the eleventh hour -> at the last moment. Therefore, only Statement B is correct (आखिरी मौके पर / अंतिम समय में)." },
+            { "id": 2040, "question": "Select the correct conclusion based on the meaning of the underlined idiom: <br><br>The boy exulted in the success of his petty thefts but the <span class='q-highlight'>Argus-eyed</span> mother knew it all.<br><br>i. The boy was clever enough to take a little money at a time so that his mother never noticed it.<br>ii. The mother looked at her boy with such love and compassion that he regretted his actions.<br>iii. The mother was extremely vigilant and caught the boy red handed one day.<br>iv. The doting mother failed to see the faults of her boy and he became bolder in his acts.", "answer": "only iii is correct", "options": ["only iv is correct", "both ii and iv are correct", "only iii is correct", "both i and ii are correct"], "explanation": "Idiom: Argus-eyed -> extremely vigilant. Therefore, only statement iii correctly interprets the idiom (बहुत चौकन्ना / पैनी नज़र वाला)." },
+            { "id": 2041, "question": "<span class='q-highlight'>The grass is always greener on the other side</span>", "answer": "People always want what they don't have", "options": ["If you're trying to convince someone of something, words and ideas are stronger than using physical force (common in politics)", "People always want what they don't have", "Nothing is free. Even the things that are free have a hidden cost", "Your home is the most comfortable place in the world"], "explanation": "Idiom: The grass is always greener on the other side -> People always want what they don't have (दूर के ढोल सुहावने लगते हैं / दूसरों की स्थिति हमेशा बेहतर लगती है)." },
+            { "id": 2042, "question": "Which of the following statements uses the given idiom correctly?<br><br>Idiom: <span class='q-highlight'>kangaroo court</span><br><br>(i) It is exciting to see the kangaroo court freely moving about in the zoo.<br>(ii) Many villages in India still organise a kangaroo court, which is unfortunate.<br>(iii) Those who conduct kangaroo courts will soon find themselves hounded by the law of the land.", "answer": "Only statements (ii) and (iii)", "options": ["Only statements (i) and (iii)", "All the statements", "Only statements (i) and (ii)", "Only statements (ii) and (iii)"], "explanation": "Idiom: kangaroo court -> an unofficial court or a court that disregards recognized standards of law. Statements (ii) and (iii) use it correctly (अवैध या अनधिकृत अदालत जहाँ न्याय के नियमों का पालन नहीं होता)." },
+            { "id": 2043, "question": "Select the conclusion(s) that follow(s) based on the correct meaning of the underlined segment in the given sentence.<br><br>Sentence: There might be some issues to be sorted out, but it does not mean that we should <span class='q-highlight'>throw the baby out with the bathwater</span>.<br><br>Conclusion:<br>(i) For the sake of opposition, we should not reject a proposal outright because of our concerns over a few specifics.<br>(ii) The bathwater should be clean, otherwise the baby will be sick.<br>(iii) When a theory or an approach goes out of favour, we shift our loyalty completely towards the more fashionable one ignoring even the good aspects of the former.", "answer": "Only conclusion (i) and (iii)", "options": ["Only conclusion (ii)", "Only conclusion (i)", "Only conclusion (i) and (iii)", "Only Conclusion (iii)"], "explanation": "Idiom: throw the baby out with the bathwater -> to discard something valuable along with something undesirable. Both (i) and (iii) reflect this meaning correctly (बुरे के साथ अच्छी चीज़ को भी फेंक देना / छोटी सी खराबी के कारण पूरी योजना रद्द करना)." },
+            { "id": 2044, "question": "Select the correct conclusion based on the meaning of the underlined word.<br><br>Statement: She <span class='q-highlight'>threw up the sponge</span> after watching a female double her size as her opponent.<br><br>Conclusion:<br>I. She forgot all her weaknesses and gave a good fight.<br>II. She accepted her defeat.<br>III. She abandoned the competition.", "answer": "Only conclusion II and III are correct", "options": ["Only conclusion I is correct", "Only conclusion III is correct", "Only conclusion II and III are correct", "Only conclusion I and II are correct"], "explanation": "Idiom: threw up the sponge -> surrendered, accepted defeat, or abandoned the competition. Therefore, conclusions II and III correctly interpret the meaning (हार मान लेना / समर्पण कर देना)." },
+            { "id": 2045, "question": "Select the correct conclusion based on the meaning of the underlined word.<br><br>Statement: His overnight success has taught me that you should never <span class='q-highlight'>judge a book by its cover</span>.<br><br>Conclusion:<br>I. One should be beware of false appearances.<br>II. We must not underestimate anyone based on their looks.", "answer": "Both conclusion I and II are correct", "options": ["Both conclusion I and II are correct", "Only conclusion I is correct", "Only conclusion II is correct", "Neither conclusion I nor II is correct"], "explanation": "Idiom: judge a book by its cover -> to judge someone or something merely by outward appearances. Both I and II represent the advice given by the statement correctly (बाहरी रूप-रंग से किसी के गुणों का आकलन न करना)." },
+            { "id": 2046, "question": "Which of the following statements uses the given idiom correctly?<br><br>Idiom: <span class='q-highlight'>vent one's spleen</span><br><br>(i) When we vent our spleen we generally feel good.<br>(ii) Consult a doctor for controlling the damage to your system when you vent your spleen.<br>(iii) His latest article in the newspaper vents his spleen on bureaucracy and the prevalence of red-tapism.", "answer": "Only statements (i) and (iii)", "options": ["Only statements (ii) and (iii)", "Only statements (i) and (ii)", "All the statements", "Only statements (i) and (iii)"], "explanation": "Idiom: vent one's spleen -> to express anger or frustration. Statement (i) and (iii) capture the correct figurative meaning, whereas (ii) takes it literally as a medical condition (अपना गुस्सा या भड़ास निकालना)." },
+            { "id": 2047, "question": "Select the conclusion(s) that follow(s) based on the correct meaning of the underlined segment in the given sentence.<br><br>Sentence: Always remember that <span class='q-highlight'>mighty oaks from little acorns grow</span>.<br><br>Conclusion:<br>(i) You cannot hope to grow a big plant by sowing tiny seeds.<br>(ii) Some of the big business empires actually started off as small ventures.<br>(iii) Even great men can be brought down by small scandals.", "answer": "Only conclusion (ii)", "options": ["Only conclusion (ii)", "Only conclusion (i)", "Only conclusion (i) and (iii)", "Only Conclusion (iii)"], "explanation": "Idiom: mighty oaks from little acorns grow -> great things often have small or humble beginnings. Conclusion (ii) aligns with this meaning perfectly (बड़ी सफलता की शुरुआत छोटे से कदम से होती है)." },
+            { "id": 2048, "question": "Select the correct conclusion based on the meaning of the underlined word.<br><br>Statement: He got selected for this dance performance despite having so many problems with the overall idea. No doubt, <span class='q-highlight'>the squeaky wheel gets the grease</span>.<br><br>Conclusion:<br>I. The most reliable person in your life harms you.<br>II. A person with selfish motives always tries to grab everyone's attention.", "answer": "Neither conclusion I nor II is correct", "options": ["Both conclusion I and II are correct", "Only conclusion II is correct", "Only conclusion I is correct", "Neither conclusion I nor II is correct"], "explanation": "Idiom: the squeaky wheel gets the grease -> the person who complains or protests the loudest is the one who gets attention or help. Neither conclusion I nor II accurately reflects this meaning (जो सबसे ज्यादा शोर मचाता है, उसी की समस्या पहले सुलझाई जाती है)." },
+            { "id": 2049, "question": "Select the conclusion(s) that follow(s) based on the correct meaning of the underlined segment in the following sentence.<br><br>Sentence: It is not prudent to try to <span class='q-highlight'>keep up with the Joneses</span>.<br><br>Conclusion:<br>(i) Most employees are in the good books of their employers by saying 'Yes' to whatever their employers say.<br>(ii) As a result, many middle class families are unable to live a debt-free life.<br>(iii) People in the community respect the Joneses for their wisdom.", "answer": "Only conclusion (ii)", "options": ["Only conclusion (i) and (iii)", "Only Conclusion (iii)", "Only conclusion (i)", "Only conclusion (ii)"], "explanation": "Idiom: keep up with the Joneses -> striving to match your neighbors in spending or social standing. Therefore, conclusion (ii) is the correct and logical consequence of attempting to do so (पड़ोसियों या दूसरों की तरह दिखावे के लिए जीवन जीना / होड़ करना)." },
+            { "id": 2050, "question": "Select the correct conclusion based on the meaning of the underlined word.<br><br>Statement: You always feel exhausted because you put too many <span class='q-highlight'>irons in the fire</span>.<br><br>Conclusion:<br>I. You try to do too many things at the same time.<br>II. You want to be the topic of every discussion.", "answer": "Only conclusion I is correct", "options": ["Only conclusion I is correct", "Both conclusion I and II are correct", "Neither conclusion I nor II is correct", "Only conclusion II is correct"], "explanation": "Idiom: irons in the fire -> having too many projects or activities going on simultaneously. Thus, conclusion I is correct (एक ही समय में कई कार्यों या योजनाओं में शामिल होना)." },
+            { "id": 2051, "question": "Which of the following statements uses the idiom correctly?<br><br>Idiom: <span class='q-highlight'>a dead letter</span><br><br>(i) For a very long time some of the provisions of the criminal code have remained a dead letter.<br>(ii) Many new schemes to benefit the poor and the marginalized are announced during election campaigns, but many of them remain a dead letter in implementation.<br>(iii) The opening of the newest facility in airports was a dead letter day for the flyers.", "answer": "Only statements (i) and (ii)", "options": ["Only statements (i) and (iii)", "Only statements (ii) and (iii)", "All the statements", "Only statements (i) and (ii)"], "explanation": "Idiom: a dead letter -> a law or agreement that is no longer effective or enforced. Statements (i) and (ii) use it correctly in context (ऐसा कानून या नियम जो अब लागू नहीं है)." },
+            { "id": 2052, "question": "Select the conclusion(s) that follow(s) based on the correct meaning of the underlined segment in the following sentence.<br><br>Sentence: Many justify their actions saying that <span class='q-highlight'>the end justifies the means</span>.<br><br>Conclusion:<br>(i) The means and ends are like two parallel lines; they never meet.<br>(ii) Those who have the means end up successful in life.<br>(iii) In a war, the more powerful side does not hesitate to use unconventional weapons to achieve victory.", "answer": "Only Conclusion (iii)", "options": ["Only conclusion (i) and (iii)", "Only conclusion (ii)", "Only conclusion (i)", "Only Conclusion (iii)"], "explanation": "Idiom: the end justifies the means -> a good outcome excuses any wrongs committed to attain it. Therefore, conclusion (iii) is correct (लक्ष्य प्राप्ति के लिए अपनाया गया कोई भी (सही या गलत) तरीका जायज है)." },
+            { "id": 2053, "question": "Select the correct conclusion based on the meaning of the underlined word.<br><br>Statement: Pari believes I have the perfect life here; she should know that <span class='q-highlight'>the grass is always greener on the other side</span>.<br><br>Conclusion:<br>I. People are never satisfied with their own situation.<br>II. The things a person does not have always seem more appealing than the things he or she does have.", "answer": "Both conclusion I and II are correct", "options": ["Only conclusion I is correct", "Only conclusion II is correct", "Neither conclusion I nor II is correct", "Both conclusion I and II are correct"], "explanation": "Idiom: The grass is always greener on the other side -> People are never satisfied and think others have it better (दूर के ढोल सुहावने लगते हैं / दूसरों की स्थिति हमेशा बेहतर लगती है)." },
+            { "id": 2054, "question": "Which of the following statements uses the given idiom correctly?<br><br>Idiom: <span class='q-highlight'>a whale of a time</span><br><br>(i) Even when flood waters surround large parts of a town, some people have a whale of a time swimming in the waters and screaming.<br>(ii) A whale of a time was found washed ashore on the beach and people gathered to see it.<br>(iii) Our family had a whale of a time last year when we went on vacation to Himachal Pradesh.", "answer": "Only statements (i) and (iii)", "options": ["Only statements (i) and (iii)", "All the statements", "Only statements (i) and (ii)", "Only statements (ii) and (iii)"], "explanation": "Idiom: A whale of a time -> To enjoy oneself very much (बहुत मजे करना)." },
+            { "id": 2055, "question": "Select the correct conclusion based on the meaning of the underlined word.<br><br>Statement: Book the tickets now, as <span class='q-highlight'>the early bird gets the worm</span>.<br><br>Conclusion:<br>I. Those who reply without thinking gets into trouble.<br>II. Those who are eager and early are the ones who most succeed.", "answer": "Only conclusion II is correct", "options": ["Only conclusion I is correct", "Both conclusion I and II are correct", "Only conclusion II is correct", "Neither conclusion I nor II is correct"], "explanation": "Idiom: The early bird gets the worm -> Those who are eager and early are the ones who most succeed (जो पहले आता है, वह पहले पाता है)." },
+            { "id": 2056, "question": "Select the most appropriate idiom that means the same as the given sentence.<br><br><span class='q-highlight'>Shyama looks innocent, but in reality, she is cunning.</span>", "answer": "Don't judge a book by its cover.", "options": ["Fortune favours the brave.", "Beauty lies in the eyes of the beholder.", "Don't judge a book by its cover.", "Don't put all your eggs in one basket."], "explanation": "Idiom: Don't judge a book by its cover -> Outward appearances can be deceptive (बाहरी दिखावे पर मत जाओ)." },
+            { "id": 2057, "question": "Select the sentence that gives the most appropriate meaning of the idiom <span class='q-highlight'>'Keep your chin up'</span>.", "answer": "Despite facing setbacks, she remained positive and determined to achieve her goals.", "options": ["The students diligently completed their homework assignments before the deadline.", "Despite facing setbacks, she remained positive and determined to achieve her goals.", "The hiker enjoyed the breathtaking view from the mountaintop, taking in the natural beauty.", "The scientist conducted experiments and gathered data to support his research hypothesis."], "explanation": "Idiom: Keep your chin up -> To remain positive and determined in a difficult situation (कठिन परिस्थिति में भी सकारात्मक रहना और हिम्मत न हारना)." },
+            { "id": 2058, "question": "Select the most appropriate idiom that best explains the given sentence.<br><br><span class='q-highlight'>I was unable to solve the geometry question myself. So, I have asked my teacher to help me out.</span>", "answer": "Two heads are better than one.", "options": ["You can't always get what you want.", "Two heads are better than one.", "When the going gets tough, the tough gets going.", "Two wrongs don't make a right."], "explanation": "Idiom: Two heads are better than one -> It's helpful to have the advice or opinion of a second person (एक से भले दो)." },
+            { "id": 2059, "question": "Select the sentence that gives the most appropriate meaning of the idiom <span class='q-highlight'>'In hot water'</span>.", "answer": "After accidentally breaking the valuable vase, Sarah found herself in trouble with her parents.", "options": ["The chef added spices to the dish to enhance its flavour and make it more delicious.", "The children enjoyed playing in the pool on a hot summer day.", "After accidentally breaking the valuable vase, Sarah found herself in trouble with her parents.", "The company faced challenges due to the economic downturn but managed to overcome them."], "explanation": "Idiom: In hot water -> In a difficult situation or in trouble (मुसीबत में पड़ना)." }
+        ];
+
+        let questions = [];
+        let quizSequence = []; 
+        let seqIdx = 0; 
+        let currentIdx = 0; 
+        let userAnswers = []; 
+        let bookmarkedQuestions = new Set();
+        let autoNext = false;
+        let currentScreen = 'home';
+        let isSessionActive = false;
+        
+        let timeLeft = QUIZ_CONFIG.timePerQuestion;
+        let bombInterval = null;
+        let quizStartTime = 0;
+        let actionTimeout = null; 
+
+        function clearActionTimeout() {
+            if(actionTimeout) {
+                clearTimeout(actionTimeout);
+                actionTimeout = null;
+            }
+        }
+
+        function applyConfig() {
+            document.getElementById('nav-title').innerText = QUIZ_CONFIG.title;
+            document.getElementById('nav-author').innerText = QUIZ_CONFIG.author;
+            document.getElementById('home-badge').innerHTML = `<span class="flex h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.8)]"></span> ${QUIZ_CONFIG.badgeText}`;
+            document.getElementById('home-title').innerText = QUIZ_CONFIG.title;
+            document.getElementById('home-subtitle').innerText = QUIZ_CONFIG.subtitle;
+            document.getElementById('home-quote').innerText = QUIZ_CONFIG.quote;
+            document.getElementById('timer-text').innerText = QUIZ_CONFIG.timePerQuestion + 's';
+        }
+
+        function updateBackButton() {
+            const backBtn = document.getElementById('nav-back-btn');
+            const hasModals = !document.getElementById('analysis-modal').classList.contains('hide') || 
+                              !document.getElementById('grid-modal').classList.contains('hide') ||
+                              !document.getElementById('confirm-modal').classList.contains('hide');
+            
+            if (currentScreen === 'home' && !hasModals) {
+                backBtn.classList.add('hide');
+            } else {
+                backBtn.classList.remove('hide');
+            }
+        }
+
+        let confirmCallback = null;
+        function showConfirmModal(title, msg, callback) {
+            document.getElementById('confirm-title').innerText = title;
+            document.getElementById('confirm-message').innerText = msg;
+            confirmCallback = callback;
+            document.getElementById('confirm-modal').classList.remove('hide');
+            updateBackButton();
+        }
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.add('hide');
+            confirmCallback = null;
+            updateBackButton();
+        }
+        document.getElementById('confirm-yes-btn').addEventListener('click', () => {
+            if(confirmCallback) confirmCallback();
+            closeConfirmModal();
+        });
+
+        function handleLogoClick() {
+            if (isSessionActive) {
+                showConfirmModal("Restart Quiz?", "Your progress will be lost and you will return to the home screen.", () => {
+                    resetAndGoHome();
+                });
+            } else {
+                resetAndGoHome();
+            }
+        }
+
+        function handleGlobalBack() {
+            if (!document.getElementById('confirm-modal').classList.contains('hide')) {
+                closeConfirmModal();
+                return;
+            }
+            if (!document.getElementById('analysis-modal').classList.contains('hide')) {
+                toggleAnalysis();
+                return;
+            }
+            if (!document.getElementById('grid-modal').classList.contains('hide')) {
+                toggleGrid();
+                return;
+            }
+            
+            if (currentScreen === 'quiz') {
+                if (isSessionActive) {
+                    showConfirmModal("End Quiz Early?", "You will be taken to the summary page.", () => { 
+                        finishQuiz(); 
+                    });
+                } else {
+                    document.getElementById('quiz-screen').classList.add('hide');
+                    document.getElementById('results-screen').classList.remove('hide');
+                    currentScreen = 'results';
+                    updateBackButton();
+                }
+            } else if (currentScreen === 'results') {
+                resetAndGoHome();
+            } else if (currentScreen === 'review') {
+                backToResultsFromReview();
+            }
+        }
+
+        function resetAndGoHome() {
+            clearActionTimeout();
+            stopTimer();
+            isSessionActive = false;
+            userAnswers = new Array(questions.length).fill(null);
+            bookmarkedQuestions.clear();
+            quizSequence = questions.map((_, i) => i);
+            seqIdx = 0;
+            
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('review-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.add('hide');
+            document.getElementById('home-screen').classList.remove('hide');
+            currentScreen = 'home';
+            
+            updateBackButton();
+            renderGrid();
+        }
+
+        function init() {
+            applyConfig();
+            questions = RAW_QUIZ_DATA.map((item, idx) => {
+                let options = item.options.map(opt => opt.trim());
+                
+                // Ensure options display in sentence case internally for consistent rendering
+                options = options.map(opt => opt.charAt(0).toUpperCase() + opt.slice(1));
+                let answer = item.answer.trim();
+                answer = answer.charAt(0).toUpperCase() + answer.slice(1);
+
+                options.sort(() => Math.random() - 0.5); 
+                return { 
+                    id: item.id, 
+                    word: answer, 
+                    meaning: item.question.trim(), 
+                    options: options,
+                    explanation: item.explanation.trim()
+                };
+            });
+            userAnswers = new Array(questions.length).fill(null);
+            quizSequence = questions.map((_, i) => i);
+            document.getElementById('home-q-count').innerText = questions.length;
+            renderAnalysis();
+            renderGrid();
+        }
+
+        function toggleAnalysis() { document.getElementById('analysis-modal').classList.toggle('hide'); updateBackButton(); }
+        function toggleGrid() { document.getElementById('grid-modal').classList.toggle('hide'); renderGrid(); updateBackButton(); }
+
+        function renderAnalysis() {
+            const list = document.getElementById('analysis-list');
+            list.innerHTML = questions.map(q => {
+                let match = q.explanation.match(/^(.*?)\s*\(([^)]+)\)$/);
+                let eng = match ? match[1] : q.explanation;
+                let hin = match ? match[2] : '';
+                if (eng.includes('->')) {
+                    eng = eng.split('->')[1].trim();
+                } else {
+                    eng = eng.replace(/^Idiom:\s*/i, '');
+                }
+
+                return `
+                <div class="bg-white/60 dark:bg-stone-800/60 backdrop-blur-md p-6 rounded-3xl border border-white/40 dark:border-stone-700/50 shadow-sm animate-in">
+                    <span class="text-[10px] font-bold uppercase text-emerald-600 dark:text-emerald-400 tracking-widest bg-white/60 dark:bg-stone-900/50 px-3 py-1.5 rounded-lg border border-white/30 dark:border-stone-700/50 shadow-sm">ID#${q.id}</span>
+                    <p class="text-lg font-bold text-stone-900 dark:text-white mt-4 leading-snug drop-shadow-sm">${q.meaning}</p>
+                    <div class="mt-4 bg-white/40 dark:bg-stone-900/40 backdrop-blur p-4 rounded-2xl border border-white/30 dark:border-stone-700/50 shadow-inner">
+                        <p class="text-[10px] font-bold uppercase text-emerald-600 dark:text-emerald-500 tracking-wider mb-2 block">Complete Analysis</p>
+                        <span class="font-black text-emerald-700 dark:text-emerald-400 block text-xl mb-3 drop-shadow-sm">${q.word}</span>
+                        <div class="pt-3 border-t border-white/40 dark:border-stone-700/50">
+                            <p class="text-base text-stone-800 dark:text-stone-200 leading-relaxed font-medium"><span class="font-bold opacity-60">English:</span> ${eng}</p>
+                            ${hin ? `<p class="text-base text-stone-800 dark:text-stone-200 leading-relaxed font-medium mt-2"><span class="font-bold opacity-60 text-emerald-600 dark:text-emerald-400">Hindi:</span> <span class="font-bold">${hin}</span></p>` : ''}
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderGrid() {
+            const container = document.getElementById('grid-container');
+            container.innerHTML = questions.map((q, idx) => {
+                const uAns = userAnswers[idx];
+                let bg = "bg-white/60 dark:bg-stone-800/60 backdrop-blur text-stone-800 dark:text-stone-200 border border-white/50 dark:border-stone-700/50 hover:bg-white/90 dark:hover:bg-stone-700 shadow-sm";
+                if (uAns === q.word) bg = "bg-emerald-500/90 backdrop-blur border-emerald-400 text-white shadow-md shadow-emerald-500/20";
+                else if (uAns === "Timed Out" || (uAns !== null && uAns !== q.word)) bg = "bg-rose-500/90 backdrop-blur border-rose-400 text-white shadow-md shadow-rose-500/20";
+                const bookmarkHtml = bookmarkedQuestions.has(idx) ? `<div class="absolute -top-1 -right-1 w-3 h-3 bg-yellow-400 rounded-full border-2 border-white dark:border-stone-800 shadow-sm"></div>` : '';
+                return `<button onclick="viewFromGrid(${idx})" class="relative w-full aspect-square flex items-center justify-center rounded-xl font-bold text-sm transition-all active:scale-95 ${bg}">${q.id}${bookmarkHtml}</button>`;
+            }).join('');
+        }
+
+        function startQuiz() {
+            clearActionTimeout();
+            quizSequence = questions.map((_, i) => i);
+            userAnswers = new Array(questions.length).fill(null);
+            seqIdx = 0;
+            quizStartTime = Date.now();
+            isSessionActive = true;
+            document.getElementById('home-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.remove('hide');
+            currentScreen = 'quiz';
+            updateBackButton();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            currentIdx = quizSequence[seqIdx];
+            const q = questions[currentIdx];
+            const hasAnswered = userAnswers[currentIdx] !== null;
+            const isRevealed = hasAnswered || !isSessionActive;
+
+            document.getElementById('q-id-display').innerText = q.id;
+            document.getElementById('q-count-display').innerText = seqIdx + 1;
+            document.getElementById('q-total-display').innerText = quizSequence.length;
+            document.getElementById('progress-bar').style.width = `${((seqIdx + 1) / quizSequence.length) * 100}%`;
+
+            document.getElementById('bookmark-icon').classList.toggle('bookmark-active', bookmarkedQuestions.has(currentIdx));
+
+            const qText = document.getElementById('question-text');
+            qText.innerHTML = q.meaning; 
+            qText.classList.remove('slide-in');
+            void qText.offsetWidth; 
+            qText.classList.add('slide-in');
+            
+            const optContainer = document.getElementById('options-container');
+            optContainer.innerHTML = '';
+            
+            q.options.forEach((opt) => {
+                const isCorrect = opt === q.word;
+                const isSelected = userAnswers[currentIdx] === opt;
+                let btnClass = "option-btn py-3.5 px-5 rounded-2xl border-2 font-bold text-left text-base slide-in ";
+                if(isRevealed) {
+                    if(isCorrect) btnClass += "bg-emerald-500/90 backdrop-blur border-emerald-400 text-white shadow-md shadow-emerald-500/20";
+                    else if(isSelected) btnClass += "bg-rose-500/90 backdrop-blur border-rose-400 text-white shadow-md shadow-rose-500/20";
+                    else btnClass += "opacity-50 border-white/50 dark:border-stone-700/50 text-stone-600 dark:text-stone-400 bg-white/30 dark:bg-stone-800/30 backdrop-blur";
+                } else {
+                    btnClass += "bg-white/60 dark:bg-stone-800/60 backdrop-blur text-stone-800 dark:text-stone-100 hover:border-emerald-400 dark:hover:border-emerald-500 border-white/50 dark:border-stone-700/50 cursor-pointer shadow-sm hover:shadow-md hover:-translate-y-0.5";
+                }
+                const btn = document.createElement('button');
+                btn.className = btnClass;
+                btn.innerText = opt;
+                btn.disabled = isRevealed;
+                btn.onclick = () => selectOption(opt);
+                optContainer.appendChild(btn);
+            });
+
+            const feedback = document.getElementById('feedback-box');
+            if(isRevealed) {
+                stopTimer();
+                
+                const tText = document.getElementById('timer-text');
+                const bIcon = document.getElementById('bomb-icon');
+                const sIcon = document.getElementById('bomb-spark');
+                
+                tText.classList.remove('text-red-500', 'animate-pulse');
+                tText.classList.add('text-stone-700', 'dark:text-stone-300');
+                bIcon.classList.remove('bomb-danger');
+                sIcon.classList.remove('text-amber-500', 'text-transparent');
+                sIcon.classList.add('text-transparent');
+
+                if (!isSessionActive) {
+                    tText.innerText = `--`;
+                }
+
+                feedback.classList.remove('hide');
+                document.getElementById('feedback-word').innerText = q.word;
+                
+                let match = q.explanation.match(/^(.*?)\s*\(([^)]+)\)$/);
+                let eng = match ? match[1] : q.explanation;
+                let hin = match ? match[2] : '';
+                if (eng.includes('->')) {
+                    eng = eng.split('->')[1].trim();
+                } else {
+                    eng = eng.replace(/^Idiom:\s*/i, '');
+                }
+                
+                let formattedDesc = `<span class="font-bold opacity-70">English:</span> ${eng}`;
+                if(hin) formattedDesc += `<br><span class="font-bold opacity-70 mt-2 inline-block text-emerald-600 dark:text-emerald-400">Hindi:</span> <span class="font-bold">${hin}</span>`;
+                
+                document.getElementById('feedback-desc').innerHTML = formattedDesc;
+                
+                const icon = document.getElementById('feedback-icon');
+                if(userAnswers[currentIdx] === q.word) {
+                    icon.className = "w-12 h-12 rounded-xl flex items-center justify-center text-white bg-emerald-500 shadow-sm shadow-emerald-500/30 border border-emerald-400";
+                    icon.innerHTML = '<svg class="w-7 h-7" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg>';
+                } else if (userAnswers[currentIdx] === "Timed Out" || userAnswers[currentIdx] === null) {
+                    icon.className = "w-12 h-12 rounded-xl flex items-center justify-center text-white bg-stone-500 shadow-sm shadow-stone-500/30 border border-stone-400";
+                    icon.innerHTML = '<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>';
+                } else {
+                    icon.className = "w-12 h-12 rounded-xl flex items-center justify-center text-white bg-rose-500 shadow-sm shadow-rose-500/30 border border-rose-400";
+                    icon.innerHTML = '<svg class="w-7 h-7" fill="currentColor" viewBox="0 0 20 20"><path d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"></path></svg>';
+                }
+            } else {
+                feedback.classList.add('hide');
+                if (isSessionActive) {
+                    startTimer();
+                } else {
+                    document.getElementById('timer-text').innerText = `--`;
+                }
+            }
+            document.getElementById('prev-btn').disabled = seqIdx === 0;
+            document.getElementById('prev-btn').style.opacity = seqIdx === 0 ? '0.5' : '1';
+            
+            if (isSessionActive) {
+                document.getElementById('next-btn').innerText = seqIdx === quizSequence.length - 1 ? "Finish Session" : "Next Question";
+            } else {
+                document.getElementById('next-btn').innerText = seqIdx === quizSequence.length - 1 ? "Back to Results" : "Next Question";
+            }
+            renderGrid();
+        }
+
+        function startTimer() {
+            stopTimer();
+            timeLeft = QUIZ_CONFIG.timePerQuestion;
+            const timerText = document.getElementById('timer-text');
+            const bombIcon = document.getElementById('bomb-icon');
+            const spark = document.getElementById('bomb-spark');
+            
+            timerText.innerText = timeLeft + 's';
+            timerText.classList.remove('text-red-500', 'animate-pulse');
+            timerText.classList.add('text-stone-700', 'dark:text-stone-300');
+            
+            bombIcon.classList.remove('bomb-danger');
+            spark.classList.remove('text-yellow-500');
+            spark.classList.add('text-transparent');
+            
+            bombInterval = setInterval(() => {
+                timeLeft--;
+                timerText.innerText = timeLeft + 's';
+                
+                if (timeLeft <= 3) {
+                    timerText.classList.add('text-red-500', 'animate-pulse');
+                    timerText.classList.remove('text-stone-700', 'dark:text-stone-300');
+                    bombIcon.classList.add('bomb-danger');
+                    spark.classList.remove('text-transparent');
+                    spark.classList.add('text-yellow-500');
+                }
+                if (timeLeft <= 0) { stopTimer(); handleTimeout(); }
+            }, 1000);
+        }
+
+        function stopTimer() { 
+            if (bombInterval) clearInterval(bombInterval); 
+            bombInterval = null; 
+        }
+
+        function selectOption(opt) {
+            if(userAnswers[currentIdx] || !isSessionActive) return;
+            userAnswers[currentIdx] = opt;
+            stopTimer();
+            loadQuestion();
+            if(autoNext && seqIdx < quizSequence.length - 1) actionTimeout = setTimeout(nextQuestion, QUIZ_CONFIG.autoNextDelay);
+            else if (autoNext && seqIdx === quizSequence.length - 1) actionTimeout = setTimeout(finishQuiz, QUIZ_CONFIG.autoNextDelay);
+        }
+
+        function handleTimeout() {
+            if (userAnswers[currentIdx] === null) {
+                userAnswers[currentIdx] = "Timed Out";
+                loadQuestion();
+                if(autoNext && seqIdx < quizSequence.length - 1) actionTimeout = setTimeout(nextQuestion, 1500); 
+                else if (autoNext && seqIdx === quizSequence.length - 1) actionTimeout = setTimeout(finishQuiz, 1500);
+            }
+        }
+
+        function nextQuestion() {
+            clearActionTimeout(); 
+            if(seqIdx < quizSequence.length - 1) { 
+                seqIdx++; 
+                loadQuestion(); 
+            } else if (isSessionActive) {
+                finishQuiz();
+            } else {
+                handleGlobalBack(); 
+            }
+        }
+
+        function prevQuestion() { 
+            clearActionTimeout();
+            if(seqIdx > 0) { seqIdx--; loadQuestion(); } 
+        }
+
+        function finishQuiz() {
+            clearActionTimeout();
+            stopTimer();
+            isSessionActive = false;
+            const durationSecs = Math.floor((Date.now() - quizStartTime) / 1000);
+            const m = Math.floor(durationSecs / 60);
+            const s = durationSecs % 60;
+            const stats = getStats();
+            document.getElementById('quiz-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            currentScreen = 'results';
+            updateBackButton();
+            document.getElementById('stat-total').innerText = quizSequence.length;
+            document.getElementById('stat-correct').innerText = stats.correct;
+            document.getElementById('stat-wrong').innerText = stats.wrong;
+            document.getElementById('stat-time').innerText = m > 0 ? `${m}m ${s}s` : `${s}s`;
+            document.getElementById('reattempt-wrong-btn').disabled = stats.wrong === 0;
+            document.getElementById('reattempt-skip-btn').disabled = stats.skipped === 0;
+        }
+
+        function getStats() {
+            let correct = 0, wrong = 0, skipped = 0;
+            quizSequence.forEach((qIdx) => {
+                if (userAnswers[qIdx] === questions[qIdx].word) correct++;
+                else if (userAnswers[qIdx] === null || userAnswers[qIdx] === "Timed Out") skipped++;
+                else wrong++;
+            });
+            return { correct, wrong, skipped };
+        }
+
+        function reattemptWrong() {
+            let seq = []; questions.forEach((q,i) => { if(userAnswers[i] !== q.word && userAnswers[i] !== "Timed Out" && userAnswers[i] !== null) { seq.push(i); userAnswers[i] = null; } });
+            if(seq.length > 0) startReattemptSequence(seq);
+        }
+
+        function reattemptSkipped() {
+            let seq = []; questions.forEach((q,i) => { if(userAnswers[i] === null || userAnswers[i] === "Timed Out") { seq.push(i); userAnswers[i] = null; } });
+            if(seq.length > 0) startReattemptSequence(seq);
+        }
+
+        function startReattemptSequence(seq) {
+            quizSequence = seq; seqIdx = 0; quizStartTime = Date.now();
+            isSessionActive = true;
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.remove('hide');
+            currentScreen = 'quiz';
+            updateBackButton();
+            loadQuestion();
+        }
+
+        function showReview() {
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('review-screen').classList.remove('hide');
+            currentScreen = 'review';
+            updateBackButton();
+            const list = document.getElementById('review-list');
+            list.innerHTML = quizSequence.map((qIdx, i) => {
+                const q = questions[qIdx];
+                const correct = userAnswers[qIdx] === q.word;
+                const timedOut = userAnswers[qIdx] === "Timed Out";
+                const skipped = userAnswers[qIdx] === null;
+                
+                let statusClass = correct ? 'bg-emerald-500 shadow-emerald-500/20 border-emerald-400' : 
+                                  (timedOut || skipped) ? 'bg-stone-500 shadow-stone-500/20 border-stone-400' : 
+                                  'bg-rose-500 shadow-rose-500/20 border-rose-400';
+                
+                let match = q.explanation.match(/^(.*?)\s*\(([^)]+)\)$/);
+                let eng = match ? match[1] : q.explanation;
+                let hin = match ? match[2] : '';
+                if (eng.includes('->')) {
+                    eng = eng.split('->')[1].trim();
+                } else {
+                    eng = eng.replace(/^Idiom:\s*/i, '');
+                }
+                
+                return `
+                <div class="bg-white/60 dark:bg-stone-800/60 backdrop-blur-md p-6 rounded-3xl border border-white/40 dark:border-stone-700 shadow-sm animate-in">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-[10px] font-bold text-stone-600 dark:text-stone-300 uppercase tracking-widest bg-white/60 dark:bg-stone-900/50 px-3 py-1.5 rounded-lg border border-white/30 dark:border-stone-700/50 shadow-sm">Question ${q.id}</span>
+                        <span class="text-[10px] font-bold uppercase px-3 py-1.5 rounded-lg ${statusClass} text-white shadow-sm border">${correct ? 'Correct' : timedOut ? 'Timed Out' : skipped ? 'Skipped' : 'Incorrect'}</span>
+                    </div>
+                    <p class="font-bold text-xl text-stone-900 dark:text-white mb-5 leading-snug drop-shadow-sm">${q.meaning}</p>
+                    <div class="flex flex-wrap gap-3 mb-5">
+                        <div class="px-4 py-2 bg-emerald-50/80 dark:bg-emerald-900/30 border border-emerald-200/50 dark:border-emerald-800/50 rounded-xl flex items-center gap-2">
+                            <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            <span class="text-sm font-bold text-emerald-700 dark:text-emerald-400">${q.word}</span>
+                        </div>
+                        ${(!correct && !timedOut && !skipped) ? `
+                        <div class="px-4 py-2 bg-rose-50/80 dark:bg-rose-900/30 border border-rose-200/50 dark:border-rose-800/50 rounded-xl flex items-center gap-2">
+                            <svg class="w-4 h-4 text-rose-600 dark:text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            <span class="text-sm font-bold text-rose-700 dark:text-rose-400 line-through">${userAnswers[qIdx]}</span>
+                        </div>` : ''}
+                    </div>
+                    <div class="bg-emerald-50/80 dark:bg-stone-900/60 backdrop-blur p-5 rounded-2xl border border-emerald-100/50 dark:border-stone-700/50 shadow-inner">
+                        <p class="text-[10px] font-bold uppercase text-emerald-600 dark:text-emerald-500 tracking-wider mb-3 block">Complete Analysis</p>
+                        <div class="mb-2">
+                            <span class="font-black text-emerald-700 dark:text-emerald-300 text-lg">${q.word}</span>
+                            <p class="text-base text-stone-800 dark:text-stone-200 leading-snug font-medium mt-1"><span class="font-bold opacity-60">English:</span> ${eng}</p>
+                            ${hin ? `<p class="text-base text-stone-800 dark:text-stone-200 leading-snug font-medium mt-1.5"><span class="font-bold opacity-60 text-emerald-600 dark:text-emerald-400">Hindi:</span> <span class="font-bold">${hin}</span></p>` : ''}
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function viewFromGrid(idx) {
+            clearActionTimeout();
+            if (currentScreen === 'home') { 
+                quizSequence = questions.map((_, i) => i); 
+                userAnswers = new Array(questions.length).fill(null);
+                quizStartTime = Date.now(); 
+                isSessionActive = true;
+            }
+            document.getElementById('home-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('review-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.remove('hide');
+            toggleGrid(); 
+            currentScreen = 'quiz';
+            seqIdx = quizSequence.indexOf(idx);
+            if(seqIdx === -1) { quizSequence = questions.map((_, i) => i); seqIdx = idx; }
+            updateBackButton();
+            loadQuestion();
+        }
+
+        function backToResultsFromReview() {
+            document.getElementById('review-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            currentScreen = 'results';
+            updateBackButton();
+        }
+
+        function toggleBookmark() {
+            if(bookmarkedQuestions.has(currentIdx)) bookmarkedQuestions.delete(currentIdx);
+            else bookmarkedQuestions.add(currentIdx);
+            document.getElementById('bookmark-icon').classList.toggle('bookmark-active', bookmarkedQuestions.has(currentIdx));
+            renderGrid();
+        }
+
+        function toggleAutoNext() {
+            autoNext = !autoNext;
+            const track = document.getElementById('auto-next-track');
+            const thumb = document.getElementById('auto-next-thumb');
+            if(autoNext) {
+                track.classList.remove('bg-stone-300', 'dark:bg-stone-600');
+                track.classList.add('bg-blue-500');
+                thumb.classList.add('translate-x-4');
+            } else {
+                track.classList.add('bg-stone-300', 'dark:bg-stone-600');
+                track.classList.remove('bg-blue-500');
+                thumb.classList.remove('translate-x-4');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

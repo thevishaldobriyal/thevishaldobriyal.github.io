@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Idioms Mastery | Vishal Dobriyal</title>
+    
+    <!-- Theme Management -->
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        }
+    </script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { 
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                        },
+                        stone: {
+                            850: '#24201e',
+                            900: '#1c1917',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --stone-900: #1c1917;
+            --stone-800: #292524;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fafaf9;
+            background-image: radial-gradient(at 0% 0%, hsla(280, 100%, 96%, 1) 0px, transparent 50%),
+                              radial-gradient(at 100% 0%, hsla(320, 100%, 96%, 1) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, hsla(160, 100%, 96%, 1) 0px, transparent 50%),
+                              radial-gradient(at 0% 100%, hsla(240, 100%, 96%, 1) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--stone-800);
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.5s ease, color 0.5s ease;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        html.dark body {
+            background-color: #0c0a09;
+            background-image: radial-gradient(at 0% 0%, hsla(280, 100%, 8%, 1) 0px, transparent 50%),
+                              radial-gradient(at 100% 0%, hsla(320, 100%, 8%, 1) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, hsla(160, 100%, 8%, 1) 0px, transparent 50%),
+                              radial-gradient(at 0% 100%, hsla(240, 100%, 8%, 1) 0px, transparent 50%);
+            color: #f8fafc;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 10px 30px -10px rgba(124, 58, 237, 0.1), inset 0 1px 0 rgba(255,255,255,0.6);
+            transition: all 0.5s ease;
+        }
+        html.dark .glass-card {
+            background: rgba(28, 25, 23, 0.6);
+            border-color: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 40px -15px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255,255,255,0.02);
+        }
+        
+        .progress-bar-flow {
+            background: linear-gradient(90deg, #d946ef, #8b5cf6, #6366f1, #10b981, #d946ef);
+            background-size: 300% 100%;
+            animation: flow 4s linear infinite;
+        }
+        @keyframes flow {
+            0% { background-position: 100% 0; }
+            100% { background-position: 0% 0; }
+        }
+        
+        .option-btn { transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(139, 92, 246, 0.2);
+        }
+
+        .hide { display: none !important; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .slide-in { animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); filter: blur(6px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+        
+        .animate-in { animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.9) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .bookmark-active {
+            color: #d946ef !important;
+            fill: #d946ef !important;
+            filter: drop-shadow(0 0 6px rgba(217, 70, 239, 0.4));
+        }
+
+        .q-highlight {
+            color: #7c3aed;
+            text-decoration-line: underline;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 4px;
+            font-weight: 800;
+        }
+        html.dark .q-highlight {
+            color: #a78bfa;
+        }
+        
+        @keyframes timeShake {
+            0%, 100% { transform: rotate(-8deg) scale(1.1); filter: drop-shadow(0 0 5px rgba(244,63,94,0.7)); }
+            50% { transform: rotate(8deg) scale(1.1); filter: drop-shadow(0 0 12px rgba(244,63,94,0.9)); }
+        }
+        .time-danger {
+            animation: timeShake 0.4s infinite;
+            color: #f43f5e !important;
+        }
+    </style>
+</head>
+<body class="selection:bg-violet-200 selection:text-violet-900">
+
+    <!-- Transparent Background Decorations -->
+    <div id="decorations" class="fixed inset-0 pointer-events-none overflow-hidden z-0 flex items-center justify-center opacity-40 dark:opacity-20 transition-opacity duration-700">
+        <svg class="absolute top-[15%] left-[5%] w-40 h-40 text-fuchsia-500/20 animate-[spin_25s_linear_infinite]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v16m8-8H4" /></svg>
+        <svg class="absolute bottom-[25%] right-[5%] w-56 h-56 text-emerald-500/20 animate-[spin_35s_linear_infinite_reverse]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4h16v16H4z" transform="rotate(45 12 12)" /></svg>
+    </div>
+
+    <!-- Modals -->
+    <div id="grid-modal" class="fixed inset-0 z-50 hide">
+        <div class="absolute inset-0 bg-stone-900/70 backdrop-blur-md" onclick="toggleGrid()"></div>
+        <div class="absolute inset-x-0 bottom-0 top-16 md:bottom-auto md:h-[calc(100vh-4rem)] md:top-16 md:right-0 md:left-auto md:w-5/6 max-w-5xl bg-white/95 dark:bg-stone-900/95 backdrop-blur shadow-2xl flex flex-col slide-in rounded-t-3xl md:rounded-none md:rounded-tl-3xl overflow-hidden border-l border-white/10">
+            <div class="p-5 md:p-6 border-b border-violet-100 dark:border-stone-800 flex justify-between items-center bg-transparent">
+                <h2 class="text-xl md:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-500 via-violet-500 to-emerald-500">Question Grid</h2>
+                <button onclick="toggleGrid()" class="p-3 bg-stone-50 hover:bg-violet-50 rounded-xl transition-colors dark:bg-stone-800 dark:text-stone-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <div class="flex-1 overflow-y-auto p-5 md:p-8 no-scrollbar bg-stone-50/50 dark:bg-stone-900/50">
+                <div class="grid grid-cols-5 sm:grid-cols-10 gap-3 md:gap-4" id="grid-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="analysis-modal" class="fixed inset-0 z-50 hide">
+        <div class="absolute inset-0 bg-stone-900/70 backdrop-blur-sm" onclick="toggleAnalysis()"></div>
+        <div class="absolute right-0 top-16 h-[calc(100vh-4rem)] w-11/12 md:w-5/6 max-w-5xl bg-white/95 dark:bg-stone-900/95 backdrop-blur shadow-2xl flex flex-col slide-in overflow-hidden md:rounded-tl-3xl">
+            <div class="p-5 md:p-6 border-b border-violet-100 dark:border-stone-800 flex justify-between items-center bg-transparent">
+                <h2 class="text-xl md:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-600 via-violet-600 to-emerald-600">Detailed Study Guide</h2>
+                <button onclick="toggleAnalysis()" class="p-3 bg-stone-50 hover:bg-violet-50 rounded-xl transition-colors dark:bg-stone-800 dark:text-stone-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <div id="analysis-list" class="flex-1 overflow-y-auto p-5 md:p-8 space-y-5 no-scrollbar bg-stone-50/50 dark:bg-stone-900/50"></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 inset-x-0 z-[60] bg-white/70 dark:bg-stone-900/70 backdrop-blur-xl border-b border-white/40 dark:border-stone-800 px-4 h-16 flex items-center justify-between shadow-sm">
+        <div class="flex items-center gap-3">
+            <button id="nav-back-btn" onclick="handleGlobalBack()" class="hide flex items-center justify-center gap-1.5 px-4 h-10 bg-white/50 hover:bg-violet-50 dark:bg-stone-800/50 text-stone-700 dark:text-stone-300 rounded-full transition-all shadow-sm">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                <span class="text-sm font-bold pr-1 hidden sm:block">Back</span>
+            </button>
+            <div class="flex items-center gap-3 cursor-pointer group" onclick="location.reload()">
+                <div class="w-10 h-10 bg-violet-600 dark:bg-white rounded-xl flex items-center justify-center text-white dark:text-violet-900 shadow-lg shadow-violet-500/20">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                </div>
+                <div class="hidden sm:block">
+                    <div class="flex items-baseline gap-1.5">
+                        <h1 id="nav-title" class="font-extrabold text-stone-900 text-sm leading-tight dark:text-stone-100 tracking-tight">Idioms Mastery</h1>
+                        <span id="nav-author" class="font-['Caveat'] text-lg text-fuchsia-600 dark:text-fuchsia-400 font-bold">Vishal Dobriyal</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <button onclick="toggleDarkMode()" class="w-10 h-10 flex items-center justify-center bg-white/50 dark:bg-stone-800/50 rounded-full border border-white/50 dark:border-stone-700 transition-transform active:scale-90">
+                <svg class="w-5 h-5 dark:hidden text-stone-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+                <svg class="w-5 h-5 hidden dark:block text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+            </button>
+            <button onclick="toggleGrid()" class="w-10 h-10 flex items-center justify-center bg-violet-50 dark:bg-violet-900/30 rounded-full border border-violet-200/50 text-violet-700 dark:text-violet-400">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
+            </button>
+            <button onclick="toggleAnalysis()" class="flex items-center gap-1.5 px-4 py-2 bg-stone-900 dark:bg-white text-white dark:text-stone-900 rounded-full text-sm font-bold shadow-lg">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                <span class="hidden sm:inline">Guide</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-4xl mx-auto pt-24 pb-12 px-5 relative z-10">
+        
+        <main id="home-screen" class="min-h-[75vh] flex flex-col items-center justify-center text-center py-8">
+            <div class="mb-8 slide-in glass-card p-8 md:p-12 rounded-[3rem]">
+                <div id="home-badge" class="inline-flex items-center gap-2 px-4 py-2 bg-white/80 dark:bg-stone-800/80 border border-fuchsia-200 dark:border-stone-700 text-fuchsia-700 dark:text-fuchsia-400 rounded-full text-[10px] font-black uppercase tracking-widest mb-8">
+                    <svg class="w-3.5 h-3.5 text-fuchsia-500 animate-[spin_6s_linear_infinite]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <span id="badge-text-content">49 Idioms • Volume 32</span>
+                </div>
+                <h2 class="text-5xl md:text-6xl font-black text-stone-900 dark:text-white leading-[1.1] mb-8 tracking-tighter">
+                    <span id="home-title">Idioms & Phrases</span> <br> 
+                    <span id="home-subtitle" class="text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-500 via-violet-600 to-emerald-500">English With Rani Ma'am</span>
+                </h2>
+                <div id="home-quote" class="text-stone-700 dark:text-stone-300 text-base md:text-lg max-w-2xl mx-auto leading-relaxed font-semibold italic border-l-4 border-fuchsia-500 pl-6 text-left mb-12">
+                    "Excellence is not an act, but a habit. We are what we repeatedly do."
+                </div>
+                
+                <button onclick="startQuiz()" class="w-full max-w-md py-5 bg-gradient-to-r from-fuchsia-600 via-violet-600 to-emerald-600 text-white text-xl font-black rounded-3xl shadow-2xl shadow-violet-600/30 transition-all hover:scale-[1.02] hover:brightness-110 active:scale-95">
+                    Start Mastery Session
+                </button>
+                <div class="flex items-center justify-center gap-12 mt-12 text-stone-500">
+                    <div class="flex flex-col items-center">
+                        <span class="text-stone-900 dark:text-white font-black text-2xl" id="home-q-count">49</span>
+                        <span class="text-[10px] uppercase font-bold tracking-[0.2em]">Questions</span>
+                    </div>
+                    <div class="w-px h-10 bg-stone-300/50 dark:bg-stone-700/50"></div>
+                    <div class="flex flex-col items-center">
+                        <span class="text-stone-900 dark:text-white font-black text-2xl">V32</span>
+                        <span class="text-[10px] uppercase font-bold tracking-[0.2em]">Edition</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <section id="quiz-screen" class="hide slide-in">
+            <div class="mb-5 glass-card p-3 md:p-5 rounded-[2rem]">
+                <div class="flex justify-between items-center mb-4 px-1">
+                    <div class="flex items-center gap-1.5 bg-stone-100 dark:bg-stone-800/80 px-4 py-2 rounded-full border border-stone-200 dark:border-stone-700">
+                        <svg id="timer-icon" class="w-4 h-4 text-violet-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        <span id="timer-text" class="text-sm font-black text-stone-800 dark:text-stone-200 tabular-nums">15s</span>
+                    </div>
+                    <button onclick="toggleAutoNext()" id="auto-next-btn" class="flex items-center gap-3 px-4 py-2 bg-white/80 dark:bg-stone-800/80 rounded-full border border-stone-200 dark:border-stone-700 transition-all group">
+                        <span class="text-[10px] font-black text-stone-600 dark:text-stone-400 uppercase tracking-widest">Auto Next</span>
+                        <div class="relative w-9 h-5 bg-stone-300 dark:bg-stone-700 rounded-full transition-colors" id="auto-next-track">
+                            <div class="absolute left-1 top-1 w-3 h-3 bg-white rounded-full transition-all duration-300" id="auto-next-thumb"></div>
+                        </div>
+                    </button>
+                </div>
+                <div class="h-2.5 w-full bg-stone-200/50 dark:bg-stone-800/50 rounded-full overflow-hidden shadow-inner">
+                    <div id="progress-bar" class="h-full progress-bar-flow w-0 transition-all duration-500"></div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-[2.5rem] p-7 md:p-10 mb-6 relative">
+                <button onclick="toggleBookmark()" id="bookmark-btn" class="absolute top-6 right-6 p-4 bg-white/40 dark:bg-stone-800/40 backdrop-blur-xl text-stone-400 rounded-2xl transition-all border border-white/50 dark:border-stone-700 hover:text-fuchsia-500">
+                    <svg id="bookmark-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.898 0l1.518 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.518-4.674z" /></svg>
+                </button>
+                
+                <div class="mb-8 pr-14">
+                    <span class="text-[10px] font-black bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300 px-4 py-2 rounded-xl uppercase tracking-[0.2em] border border-violet-200/50">Question <span id="q-id-display" class="font-black"></span> <span class="opacity-60 ml-1">(<span id="q-count-display">1</span>/<span id="q-total-display">49</span>)</span></span>
+                    <h3 id="question-text" class="text-2xl md:text-3xl font-bold text-stone-900 dark:text-white mt-6 leading-tight tracking-tight"></h3>
+                </div>
+
+                <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"></div>
+
+                <div id="feedback-box" class="hide mt-8 p-6 bg-white/70 dark:bg-stone-900/70 rounded-3xl border border-white/60 dark:border-stone-800 animate-in">
+                    <div class="flex items-start gap-5 flex-col sm:flex-row">
+                        <div id="feedback-icon" class="w-14 h-14 rounded-2xl flex items-center justify-center text-white shrink-0 shadow-lg"></div>
+                        <div class="w-full">
+                            <span id="feedback-word" class="font-black text-stone-900 dark:text-white text-2xl block mb-4 tracking-tight"></span>
+                            <div class="bg-violet-50/80 dark:bg-stone-800/80 p-5 rounded-2xl border border-violet-100 dark:border-stone-700 w-full shadow-inner">
+                                <span class="text-[10px] font-black uppercase text-violet-600 dark:text-violet-400 tracking-[0.2em] mb-3 block">Deep Analysis</span>
+                                <div id="feedback-desc" class="text-base text-stone-800 dark:text-stone-300 font-semibold leading-relaxed"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="standard-nav" class="flex gap-4">
+                <button onclick="prevQuestion()" id="prev-btn" class="flex-1 py-5 bg-white/60 dark:bg-stone-800/60 border border-white/50 dark:border-stone-700 text-stone-800 dark:text-stone-200 rounded-[1.5rem] font-bold shadow-sm transition-all hover:bg-white active:scale-95">Previous</button>
+                <button onclick="nextQuestion()" id="next-btn" class="flex-[2] py-5 bg-gradient-to-r from-fuchsia-600 to-violet-600 text-white rounded-[1.5rem] font-black text-lg shadow-xl shadow-violet-600/20 active:scale-95">Next Question</button>
+            </div>
+        </section>
+
+        <section id="results-screen" class="hide text-center py-10 slide-in">
+            <div class="mb-10 glass-card p-10 rounded-[3.5rem]">
+                <div class="w-32 h-32 bg-gradient-to-br from-fuchsia-500 to-emerald-500 rounded-[2.5rem] flex items-center justify-center text-white text-6xl mx-auto shadow-2xl mb-8 border border-white/40 transform rotate-6">🏆</div>
+                <h2 class="text-5xl font-black text-stone-900 dark:text-white mb-4 tracking-tighter">Performance Score</h2>
+                <p class="text-stone-600 dark:text-stone-400 font-bold text-lg">Knowledge is power. Review your progress.</p>
+                
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-5 mt-12 max-w-4xl mx-auto">
+                    <div class="bg-white/50 dark:bg-stone-800/50 p-6 rounded-[2rem] border border-white/50 dark:border-stone-700 shadow-sm">
+                        <div id="stat-total" class="text-3xl font-black text-stone-900 dark:text-white">0</div>
+                        <div class="text-[10px] font-black text-stone-400 uppercase tracking-widest mt-2">Questions</div>
+                    </div>
+                    <div class="bg-emerald-50/70 dark:bg-emerald-900/30 p-6 rounded-[2rem] border border-emerald-200/50 shadow-sm">
+                        <div id="stat-correct" class="text-3xl font-black text-emerald-600 dark:text-emerald-400">0</div>
+                        <div class="text-[10px] font-black text-emerald-500 uppercase tracking-widest mt-2">Mastered</div>
+                    </div>
+                    <div class="bg-rose-50/70 dark:bg-rose-900/30 p-6 rounded-[2rem] border border-rose-200/50 shadow-sm">
+                        <div id="stat-wrong" class="text-3xl font-black text-rose-600 dark:text-rose-400">0</div>
+                        <div class="text-[10px] font-black text-rose-500 uppercase tracking-widest mt-2">To Review</div>
+                    </div>
+                    <div class="bg-violet-50/70 dark:bg-violet-900/30 p-6 rounded-[2rem] border border-violet-200/50 shadow-sm">
+                        <div id="stat-time" class="text-3xl font-black text-violet-600 dark:text-violet-400">0s</div>
+                        <div class="text-[10px] font-black text-violet-500 uppercase tracking-widest mt-2">Time spent</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl mx-auto">
+                <button onclick="toggleGrid()" class="py-5 px-8 bg-violet-100 dark:bg-violet-900/40 text-violet-900 dark:text-violet-300 font-black rounded-3xl border border-violet-200/50 shadow-md">Question Grid</button>
+                <button onclick="showReview()" class="py-5 px-8 bg-stone-900 dark:bg-stone-800 text-fuchsia-400 font-black rounded-3xl shadow-xl">Detailed Review</button>
+                <button onclick="resetAndGoHome()" class="py-5 px-8 bg-gradient-to-r from-fuchsia-600 via-violet-600 to-emerald-600 text-white font-black rounded-3xl col-span-1 sm:col-span-2 shadow-2xl shadow-violet-600/20 active:scale-95">Start Fresh Session</button>
+            </div>
+        </section>
+
+        <section id="review-screen" class="hide slide-in">
+            <div class="flex items-center justify-between mb-8 glass-card p-6 rounded-[1.5rem] sticky top-20 z-20 border border-white/50">
+                <h2 class="text-2xl font-black text-stone-900 dark:text-white tracking-tight">Session Review</h2>
+            </div>
+            <div id="review-list" class="space-y-6 pb-16"></div>
+        </section>
+
+        <!-- Stylized Signature Footer -->
+        <footer class="mt-12 text-center pb-8 animate-in" style="animation-delay: 0.6s">
+            <p class="text-[10px] font-black uppercase tracking-[0.45em] text-stone-400 dark:text-stone-600 select-none">
+                C  R  A  F  T  E  D  B  Y  V  I  S  H  A  L  D  O  B  R  I  Y  A  L  . . . .
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        const QUIZ_CONFIG = {
+            title: "Idioms & Phrases",
+            subtitle: "English With Rani Ma'am",
+            badgeText: "49 Idioms • Volume 32",
+            author: "Vishal Dobriyal",
+            quote: "\"Excellence is not an act, but a habit. We are what we repeatedly do.\"",
+            timePerQuestion: 15,
+            autoNextDelay: 850
+        };
+
+        const RAW_QUIZ_DATA = [
+            { id: 1722, question: "<span class='q-highlight'>Be glad to see the back of</span>", answer: "Be happy when a person leaves", options: ["Be relieved at another's failure", "Be happy at another's success", "Be happy when a person leaves", "Be happy to see someone again"], explanation: "Idiom: Be glad to see the back of -> Be happy when a person leaves (किसी के जाने पर खुश होना)" },
+            { id: 1723, question: "<span class='q-highlight'>By the skin of one's teeth</span>", answer: "By a very narrow margin", options: ["With the help of someone", "By a very big margin", "Without anyone's help", "By a very narrow margin"], explanation: "Idiom: By the skin of one's teeth -> By a very narrow margin / barely (बाल-बाल बचना / बहुत कम अंतर से)" },
+            { id: 1724, question: "<span class='q-highlight'>Read between the lines</span>", answer: "understand what is implied but not stated directly", options: ["read loudly each and every word given", "read very slowly enjoying each line", "read carefully each and every word written", "understand what is implied but not stated directly"], explanation: "Idiom: Read between the lines -> understand hidden meanings (छिपे हुए अर्थ को समझना)" },
+            { id: 1725, question: "<span class='q-highlight'>A good turn</span>", answer: "A helpful act", options: ["A lucky chance", "A great opportunity", "A helpful act", "A pleasant experience"], explanation: "Idiom: A good turn -> A helpful act / kind deed (भलाई का काम)" },
+            { id: 1726, question: "<span class='q-highlight'>In hot water</span>", answer: "In trouble", options: ["In trouble", "In suspense", "In advantage", "In shower"], explanation: "Idiom: In hot water -> In trouble or difficulty (मुसीबत में होना)" },
+            { id: 1727, question: "<span class='q-highlight'>Make big time</span>", answer: "Attain fame and success", options: ["Spend more than one earns", "Attain fame and success", "Earn more than needed", "Reach earlier than expected"], explanation: "Idiom: Make big time -> To become very successful or famous (बड़ी सफलता या प्रसिद्धि पाना)" },
+            { id: 1728, question: "<span class='q-highlight'>To leave no stone unturned</span>", answer: "To try everything possible to solve a problem", options: ["To became accustomed to routine", "To try everything possible to solve a problem", "To turn everything upside down", "To become furious with somebody"], explanation: "Idiom: To leave no stone unturned -> To make every possible effort (कोई कसर न छोड़ना)" },
+            { id: 1729, question: "<span class='q-highlight'>To run around like a headless chicken</span>", answer: "To do many things in a disorganised manner", options: ["To do many things in a disorganised manner", "To be lazy and unwilling to work", "To do things methodically one by one", "To be unable to catch escaping chicken"], explanation: "Idiom: Run around like a headless chicken -> To be busy in a disorganized/ineffective way (बिना सोचे-समझे इधर-उधर भागना)" },
+            { id: 1730, question: "<span class='q-highlight'>Wash your dirty linen in public</span>", answer: "Discuss private matters in front of others", options: ["Fight with everyone unnecessarily", "Complain about everything", "Hangclothes outside", "Discuss private matters in front of others"], explanation: "Idiom: Wash dirty linen in public -> Discuss private/embarrassing matters openly (घर की बात बाहर करना)" },
+            { id: 1731, question: "<span class='q-highlight'>To be all ears</span>", answer: "To be ready and eager to listen", options: ["To be ready and eager to listen", "To have extra-large ears", "To be inquisitive and curious", "To be impatient about something"], explanation: "Idiom: To be all ears -> To listen very carefully/eagerly (ध्यान से सुनना)" },
+            { id: 1732, question: "<span class='q-highlight'>To put one's foot in one's mouth</span>", answer: "To accidentally embarrass or upset someone", options: ["To deliberately provoke someone", "To be disorderly and stupid", "To accidentally embarrass or upset someone", "To gather all of one's resources"], explanation: "Idiom: Put one's foot in one's mouth -> Say something embarrassing/tactless (बिना सोचे-समझे बोलकर शर्मिंदा होना)" },
+            { id: 1733, question: "<span class='q-highlight'>Living in a fool's paradise</span>", answer: "To believe wrongly that your situation is good", options: ["To be fooled by someone", "To live in a world of imagination", "To believe wrongly that your situation is good", "To live in luxuriously after fooling someone"], explanation: "Idiom: Living in a fool's paradise -> Being happy based on false hopes (झूठी उम्मीदों में खुश रहना)" },
+            { id: 1734, question: "<span class='q-highlight'>Off one's rocker</span>", answer: "Crazy, demented or out of one's mind", options: ["No manners", "When someone does not want to make a decision", "Keep something away", "Crazy, demented or out of one's mind"], explanation: "Idiom: Off one's rocker -> Crazy or insane (पागल या विक्षिप्त)" },
+            { id: 1735, question: "<span class='q-highlight'>Greener pastures</span>", answer: "A better or promising situation", options: ["Unfavourable prospect", "Covered with healthy plants", "Rural areas", "A better or promising situation"], explanation: "Idiom: Greener pastures -> A new/better place or situation (बेहतर अवसर या स्थिति)" },
+            { id: 1736, question: "<span class='q-highlight'>A skeleton in the cupboard</span>", answer: "An embarrassing fact to be kept secret", options: ["A popular fact which is not hidden", "A popular fact to be kept secret", "An embarrassing fact not to be kept secret", "An embarrassing fact to be kept secret"], explanation: "Idiom: A skeleton in the cupboard -> A shocking secret (छिपा हुआ शर्मनाक राज)" },
+            { id: 1737, question: "<span class='q-highlight'>Fly into a passion</span>", answer: "To become angry suddenly", options: ["To be aggressive at times", "To become aggressive often", "To become angry suddenly", "To be always angry"], explanation: "Idiom: Fly into a passion -> To lose one's temper suddenly (अचानक गुस्से में आ जाना)" },
+            { id: 1738, question: "<span class='q-highlight'>Cut a poor figure</span>", answer: "To put a bad impression", options: ["In a poor", "To put a", "To put a bad impression", "Bad physical form"], explanation: "Idiom: Cut a poor figure -> To make a bad impression (बुरा प्रभाव डालना)" },
+            { id: 1739, question: "<span class='q-highlight'>Bob's your uncle</span>", answer: "It becomes easily and quickly achievable", options: ["It becomes easily and quickly achievable", "It changes the appearance", "It ruins everything", "It changes nothing"], explanation: "Idiom: Bob's your uncle -> Everything is sorted/it's that simple (सब ठीक हो जाएगा / बहुत आसान है)" },
+            { id: 1740, question: "The announcement of the new tourism policy of the government has made some people <span class='q-highlight'>excited or interested</span>.", answer: "Quicken the pulse", options: ["Pull out all the stops", "Run around in circles", "Quicken the pulse", "Reach for the moon"], explanation: "Idiom: Quicken the pulse -> To make someone excited (उत्साहित करना)" },
+            { id: 1741, question: "When the war breaks out, all the war mongering social media activists become <span class='q-highlight'>yellow bellies</span>.", answer: "Cowards", options: ["Zealots", "Cowards", "Sceptics", "Upset stomachs"], explanation: "Idiom: Yellow belly -> A coward (डरपोक व्यक्ति)" },
+            { id: 1742, question: "<span class='q-highlight'>A rolling stone gathers no moss</span>", answer: "A person who does not settle in one place for a long time, does not gain wealth, name or fame", options: ["A person who settles for short time", "A person searching for gold", "A person who leads a boring life", "A person who does not settle in one place for a long time, does not gain wealth, name or fame"], explanation: "Idiom: A rolling stone gathers no moss -> One who keeps changing jobs/places never succeeds (एक जगह न टिकने वाला व्यक्ति सफल नहीं होता)" },
+            { id: 1743, question: "The game is now <span class='q-highlight'>in full swing</span>.", answer: "very active", options: ["very passive", "very uninteresting", "playing on the swings", "very active"], explanation: "Idiom: In full swing -> At the height of activity (पुरे जोर-शोर से)" },
+            { id: 1744, question: "<span class='q-highlight'>Cudgel one's brain</span>", answer: "To think hard", options: ["Thinking about a debate", "To think hard", "Not to think", "To overthink"], explanation: "Idiom: Cudgel one's brain -> To think very hard (दिमाग पर जोर देना)" },
+            { id: 1745, question: "I bought some extra copies from the stationery shop. These may <span class='q-highlight'>come in handy</span> during exams.", answer: "Be useful", options: ["Be useful", "Cause trouble", "Be sold", "Bring luck"], explanation: "Idiom: Come in handy -> To be useful (काम आना / उपयोगी होना)" },
+            { id: 1746, question: "<span class='q-highlight'>Play it by ear</span>", answer: "To do something without special preparation", options: ["To do something without special preparation", "To plan", "To listen carefully", "To improve"], explanation: "Idiom: Play it by ear -> Act according to the situation without a plan (परिस्थिति के अनुसार काम करना)" },
+            { id: 1747, question: "<span class='q-highlight'>Someone's heart is in the right place</span>", answer: "Someone is good even if they sometimes behave in a wrong manner", options: ["Feeling excited/frightened", "Change your opinion", "Share secret worries", "Someone is good even if they sometimes behave in a wrong manner"], explanation: "Idiom: Heart in the right place -> To be kind or well-intentioned (नेक दिल होना)" },
+            { id: 1748, question: "<span class='q-highlight'>Down the tubes</span>", answer: "Failing completely", options: ["Minting money", "Failing completely", "Being informal", "Going to swim"], explanation: "Idiom: Down the tubes -> Going to waste / failing completely (पूरी तरह बर्बाद होना)" },
+            { id: 1749, question: "<span class='q-highlight'>Lose your marbles</span>", answer: "To go insane", options: ["To go insane", "To handle stress", "To lower down anger", "To be patient"], explanation: "Idiom: Lose your marbles -> To go crazy (पागल हो जाना)" },
+            { id: 1750, question: "I must tell you that it all <span class='q-highlight'>went pear-shaped</span> after you left the meeting in the middle.", answer: "Went terribly wrong", options: ["Went terribly wrong", "Became very entertaining", "Became tragic", "Turned out fine"], explanation: "Idiom: Go pear-shaped -> To go wrong / fail (बिगड़ जाना / असफल होना)" },
+            { id: 1751, question: "<span class='q-highlight'>Every trick in the book</span>", answer: "Every possible way", options: ["Be optimistic", "Nothing Happening", "Every possible way", "Be pessimistic"], explanation: "Idiom: Every trick in the book -> Trying every possible method (हर संभव प्रयास करना)" },
+            { id: 1752, question: "<span class='q-highlight'>On a roll</span>", answer: "In the midst of successes", options: ["Running fast", "To have trust", "In the midst of successes", "To meet a tragedy"], explanation: "Idiom: On a roll -> Experiencing a string of successes (लगातार सफलता मिलना)" },
+            { id: 1753, question: "<span class='q-highlight'>In the nick of time</span>", answer: "Just in Time", options: ["Doing nothing", "Just in Time", "Reach before time", "To reach after job done"], explanation: "Idiom: In the nick of time -> At the very last moment (ठीक समय पर / अंतिम क्षण में)" },
+            { id: 1754, question: "<span class='q-highlight'>Hard on the eyes</span>", answer: "Unattractive; ugly", options: ["To be infected", "To be a burden", "Unattractive; ugly", "To be troublesome"], explanation: "Idiom: Hard on the eyes -> Unattractive or ugly to look at (देखने में बुरा लगना)" },
+            { id: 1755, question: "<span class='q-highlight'>The meat and potatoes</span>", answer: "Most fundamental aspects of something", options: ["Most fundamental aspects", "Things that are unimportant", "Things that are contradictory", "Two things that coexist"], explanation: "Idiom: The meat and potatoes -> The basic and most important parts (बुनियादी और मुख्य बातें)" },
+            { id: 1756, question: "<span class='q-highlight'>Lost the plot</span>", answer: "Act in a disorganized manner", options: ["To refuse to obey", "To be hilarious", "Act in a disorganized manner", "To lose all money"], explanation: "Idiom: Lost the plot -> To lose focus or behave strangely (राह भटक जाना / भ्रमित होना)" },
+            { id: 1757, question: "<span class='q-highlight'>The eternal checkout</span>", answer: "Death", options: ["Death", "Enmity", "Discipline", "Permission"], explanation: "Idiom: The eternal checkout -> A euphemism for death (मृत्यु)" },
+            { id: 1758, question: "<span class='q-highlight'>Rein in</span>", answer: "Limit or control something", options: ["Flush with huge numbers", "Limit or control something", "Provide for", "Have an expertise in"], explanation: "Idiom: Rein in -> To control or restrict (नियंत्रित करना / लगाम लगाना)" },
+            { id: 1759, question: "<span class='q-highlight'>Glass ceiling</span>", answer: "A point after which you cannot go any further, usually in improving your position at work", options: ["Point always aspired to reach", "A point after which you cannot go further in work", "Transparent place for all", "Hard place where everything is brittle"], explanation: "Idiom: Glass ceiling -> Invisible barrier preventing promotion (अदृश्य बाधा जो तरक्की रोकती है)" },
+            { id: 1760, question: "<span class='q-highlight'>Better late than never</span>", answer: "Better to arrive late than not to come at all", options: ["Equip yourself to be quick", "Always be on time", "Better to arrive late than not to come at all", "Timely and efficient"], explanation: "Idiom: Better late than never -> Better to do something late than not at all (देर आए दुरुस्त आए)" },
+            { id: 1761, question: "<span class='q-highlight'>Hang in there</span>", answer: "Don't give up", options: ["Give up just in time", "Don't give up", "Don't be resilient", "Always go for gold"], explanation: "Idiom: Hang in there -> Remain persistent / don't give up (हिम्मत मत हारना / डटे रहना)" },
+            { id: 1762, question: "<span class='q-highlight'>When it rains, it pours</span>", answer: "Problems seem to happen together", options: ["Extremely poor weather", "Problems seem to happen together", "Problems are part of life", "Good and bad news together"], explanation: "Idiom: When it rains, it pours -> Troubles often come all at once (मुसीबत अकेले नहीं आती)" },
+            { id: 1763, question: "<span class='q-highlight'>Between Scylla and Charybdis</span>", answer: "Choice between two unpleasant alternatives", options: ["Two unavoidable alternatives", "Two pleasant alternatives", "Choice between two unpleasant alternatives", "Two avoidable alternatives"], explanation: "Idiom: Between Scylla and Charybdis -> Choosing between two equally bad options (दो बुराइयों के बीच)" },
+            { id: 1764, question: "<span class='q-highlight'>A cog in the machine</span>", answer: "Functionally necessary but of small significance", options: ["To shirk from work", "Holding important job title", "Functionally necessary but of small significance", "To be a liability"], explanation: "Idiom: A cog in the machine -> A small/insignificant part of a large organization (बड़ी मशीन का छोटा पुर्जा)" },
+            { id: 1765, question: "<span class='q-highlight'>Milk and water</span>", answer: "Weak ideas", options: ["Weak ideas", "Remaining goods", "Small items", "Essential goods"], explanation: "Idiom: Milk and water -> Lacking character or strength; weak (कमजोर विचार या नीरस)" },
+            { id: 1766, question: "<span class='q-highlight'>A dim view of</span>", answer: "disapprove of", options: ["view", "disapprove of", "approve of", "see off"], explanation: "Idiom: A dim view of -> To disapprove of or have a low opinion of (नापसंद करना / बुरा मानना)" },
+            { id: 1767, question: "<span class='q-highlight'>God's ape</span>", answer: "Born fool", options: ["Born fool", "Brave man", "God's messenger", "Timid person"], explanation: "Idiom: God's ape -> A natural/born fool (जन्मजात मूर्ख)" },
+            { id: 1768, question: "<span class='q-highlight'>Mealy mouthed</span>", answer: "afraid to speak frankly", options: ["a flatterer", "afraid to speak frankly", "a literary person", "soft spoken"], explanation: "Idiom: Mealy mouthed -> Unwilling to state facts plainly/honestly (साफ बात न कहने वाला)" },
+            { id: 1769, question: "<span class='q-highlight'>Full of red herrings</span>", answer: "full of things to distract attention", options: ["full of foolish ideals", "full of murders", "full of things to distract attention", "handled in high fashion"], explanation: "Idiom: Red herring -> Something that misleads or distracts (भटकाने वाली चीज़)" },
+            { id: 1770, question: "<span class='q-highlight'>Bottom line</span>", answer: "The most important fact", options: ["A hidden agenda", "An awkward situation", "The most important fact", "An impossible task"], explanation: "Idiom: Bottom line -> The most essential or fundamental point (मुख्य बात / निष्कर्ष)" }
+        ];
+
+        let questions = [];
+        let quizSequence = []; 
+        let seqIdx = 0; 
+        let currentIdx = 0; 
+        let userAnswers = []; 
+        let bookmarkedQuestions = new Set();
+        let autoNext = false;
+        let currentScreen = 'home';
+        let isSessionActive = false;
+        let timeLeft = 15;
+        let timer = null;
+        let quizStartTime = 0;
+
+        function applyConfig() {
+            document.getElementById('nav-title').innerText = QUIZ_CONFIG.title;
+            document.getElementById('nav-author').innerText = QUIZ_CONFIG.author;
+            document.getElementById('badge-text-content').innerText = QUIZ_CONFIG.badgeText;
+            document.getElementById('home-title').innerText = QUIZ_CONFIG.title;
+            document.getElementById('home-subtitle').innerText = QUIZ_CONFIG.subtitle;
+            document.getElementById('home-quote').innerText = QUIZ_CONFIG.quote;
+        }
+
+        function init() {
+            applyConfig();
+            questions = RAW_QUIZ_DATA.map(q => ({
+                ...q,
+                options: [...q.options].sort(() => Math.random() - 0.5)
+            }));
+            userAnswers = new Array(questions.length).fill(null);
+            quizSequence = questions.map((_, i) => i);
+            document.getElementById('home-q-count').innerText = questions.length;
+            renderAnalysis();
+            renderGrid();
+        }
+
+        function toggleAnalysis() { 
+            document.getElementById('analysis-modal').classList.toggle('hide'); 
+            updateBackButton();
+        }
+        function toggleGrid() { 
+            document.getElementById('grid-modal').classList.toggle('hide'); 
+            renderGrid();
+            updateBackButton();
+        }
+
+        function renderAnalysis() {
+            const list = document.getElementById('analysis-list');
+            list.innerHTML = questions.map(q => {
+                const exp = q.explanation.split('->');
+                const title = exp[0].replace('Idiom: ', '').trim();
+                const detail = exp[1].trim();
+                return `
+                <div class="bg-white dark:bg-stone-850 p-6 rounded-3xl border border-stone-100 dark:border-stone-800 shadow-sm animate-in">
+                    <span class="text-[10px] font-black uppercase text-fuchsia-600 dark:text-fuchsia-400 tracking-widest bg-fuchsia-50 dark:bg-fuchsia-900/20 px-3 py-1 rounded-lg">ID#${q.id}</span>
+                    <p class="text-lg font-black text-stone-900 dark:text-white mt-4">${q.meaning}</p>
+                    <div class="mt-4 bg-violet-50/50 dark:bg-stone-900/60 p-5 rounded-2xl border border-violet-100/50 dark:border-stone-800">
+                        <span class="font-black text-violet-700 dark:text-violet-400 block text-lg tracking-tight">${title}</span>
+                        <p class="text-sm text-stone-700 dark:text-stone-300 mt-2 leading-relaxed font-medium">${detail}</p>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderGrid() {
+            const container = document.getElementById('grid-container');
+            container.innerHTML = questions.map((q, idx) => {
+                const uAns = userAnswers[idx];
+                let bg = "bg-white dark:bg-stone-800 border-stone-200 dark:border-stone-700 text-stone-600 dark:text-stone-400";
+                if (uAns === q.answer) bg = "bg-emerald-500 border-emerald-400 text-white shadow-lg shadow-emerald-500/20";
+                else if (uAns && uAns !== q.answer) bg = "bg-rose-500 border-rose-400 text-white shadow-lg shadow-rose-500/20";
+                
+                const bookmarkHtml = bookmarkedQuestions.has(idx) ? `<div class="absolute -top-1 -right-1 w-3 h-3 bg-fuchsia-500 rounded-full border-2 border-white dark:border-stone-900 shadow-sm"></div>` : '';
+                return `<button onclick="viewFromGrid(${idx})" class="relative w-full aspect-square flex items-center justify-center rounded-xl font-black text-xs transition-all active:scale-90 ${bg}">${q.id}${bookmarkHtml}</button>`;
+            }).join('');
+        }
+
+        function startQuiz() {
+            isSessionActive = true;
+            seqIdx = 0;
+            quizStartTime = Date.now();
+            document.getElementById('home-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.remove('hide');
+            currentScreen = 'quiz';
+            updateBackButton();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            currentIdx = quizSequence[seqIdx];
+            const q = questions[currentIdx];
+            const hasAnswered = userAnswers[currentIdx] !== null;
+
+            document.getElementById('q-id-display').innerText = q.id;
+            document.getElementById('q-count-display').innerText = seqIdx + 1;
+            document.getElementById('q-total-display').innerText = quizSequence.length;
+            document.getElementById('progress-bar').style.width = `${((seqIdx + 1) / quizSequence.length) * 100}%`;
+            document.getElementById('bookmark-icon').classList.toggle('bookmark-active', bookmarkedQuestions.has(currentIdx));
+            document.getElementById('question-text').innerHTML = q.question;
+            
+            const optContainer = document.getElementById('options-container');
+            optContainer.innerHTML = '';
+            
+            q.options.forEach(opt => {
+                const isCorrect = opt === q.answer;
+                const isSelected = userAnswers[currentIdx] === opt;
+                let btnClass = "option-btn py-4 px-6 rounded-2xl border-2 font-bold text-left text-sm ";
+                
+                if (hasAnswered) {
+                    if (isCorrect) btnClass += "bg-emerald-500 border-emerald-400 text-white shadow-lg";
+                    else if (isSelected) btnClass += "bg-rose-500 border-rose-400 text-white shadow-lg";
+                    else btnClass += "opacity-40 border-stone-100 dark:border-stone-800 text-stone-400 bg-stone-50/50 dark:bg-stone-900/50";
+                } else {
+                    btnClass += "bg-white dark:bg-stone-850 text-stone-800 dark:text-stone-100 border-stone-100 dark:border-stone-800 hover:border-violet-400 dark:hover:border-violet-500 hover:bg-violet-50/30";
+                }
+
+                const btn = document.createElement('button');
+                btn.className = btnClass;
+                btn.innerText = opt;
+                btn.disabled = hasAnswered;
+                btn.onclick = () => selectOption(opt);
+                optContainer.appendChild(btn);
+            });
+
+            const feedback = document.getElementById('feedback-box');
+            if (hasAnswered) {
+                stopTimer();
+                feedback.classList.remove('hide');
+                document.getElementById('feedback-word').innerText = q.answer;
+                document.getElementById('feedback-desc').innerText = q.explanation.split('->')[1].trim();
+                
+                const icon = document.getElementById('feedback-icon');
+                if (userAnswers[currentIdx] === q.answer) {
+                    icon.className = "w-14 h-14 rounded-2xl flex items-center justify-center bg-emerald-500 shadow-xl shadow-emerald-500/30 border border-emerald-400";
+                    icon.innerHTML = '<svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg>';
+                } else {
+                    icon.className = "w-14 h-14 rounded-2xl flex items-center justify-center bg-rose-500 shadow-xl shadow-rose-500/30 border border-rose-400";
+                    icon.innerHTML = '<svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"></path></svg>';
+                }
+            } else {
+                feedback.classList.add('hide');
+                startTimer();
+            }
+
+            document.getElementById('prev-btn').disabled = seqIdx === 0;
+            document.getElementById('next-btn').innerText = seqIdx === quizSequence.length - 1 ? "Finish Session" : "Next Question";
+        }
+
+        function startTimer() {
+            stopTimer();
+            timeLeft = 15;
+            const text = document.getElementById('timer-text');
+            const icon = document.getElementById('timer-icon');
+            text.innerText = timeLeft + 's';
+            text.classList.remove('text-rose-500', 'animate-pulse');
+            icon.classList.remove('time-danger');
+            
+            timer = setInterval(() => {
+                timeLeft--;
+                text.innerText = timeLeft + 's';
+                if (timeLeft <= 3) {
+                    text.classList.add('text-rose-500', 'animate-pulse');
+                    icon.classList.add('time-danger');
+                }
+                if (timeLeft <= 0) {
+                    stopTimer();
+                    selectOption("Timed Out");
+                }
+            }, 1000);
+        }
+
+        function stopTimer() { if (timer) clearInterval(timer); }
+
+        function selectOption(opt) {
+            if (userAnswers[currentIdx]) return;
+            userAnswers[currentIdx] = opt;
+            loadQuestion();
+            if (autoNext) {
+                setTimeout(() => {
+                    if (seqIdx < quizSequence.length - 1) nextQuestion();
+                    else finishQuiz();
+                }, QUIZ_CONFIG.autoNextDelay);
+            }
+        }
+
+        function nextQuestion() {
+            if (seqIdx < quizSequence.length - 1) { seqIdx++; loadQuestion(); }
+            else if (isSessionActive) finishQuiz();
+            else handleGlobalBack();
+        }
+
+        function prevQuestion() {
+            if (seqIdx > 0) { seqIdx--; loadQuestion(); }
+        }
+
+        function finishQuiz() {
+            stopTimer();
+            isSessionActive = false;
+            const timeTaken = Math.floor((Date.now() - quizStartTime) / 1000);
+            let correct = 0, wrong = 0;
+            userAnswers.forEach((ans, i) => {
+                if (ans === questions[i].answer) correct++;
+                else if (ans) wrong++;
+            });
+
+            document.getElementById('quiz-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            currentScreen = 'results';
+            updateBackButton();
+
+            document.getElementById('stat-total').innerText = questions.length;
+            document.getElementById('stat-correct').innerText = correct;
+            document.getElementById('stat-wrong').innerText = wrong;
+            document.getElementById('stat-time').innerText = timeTaken + 's';
+        }
+
+        function showReview() {
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('review-screen').classList.remove('hide');
+            currentScreen = 'review';
+            updateBackButton();
+            
+            const list = document.getElementById('review-list');
+            list.innerHTML = questions.map((q, i) => {
+                const correct = userAnswers[i] === q.answer;
+                return `
+                <div class="bg-white/80 dark:bg-stone-850 p-7 rounded-[2rem] border border-stone-100 dark:border-stone-800 shadow-sm animate-in">
+                    <div class="flex justify-between items-center mb-5">
+                        <span class="text-[10px] font-black uppercase px-4 py-1.5 bg-stone-100 dark:bg-stone-900 rounded-xl tracking-widest">ID#${q.id}</span>
+                        <span class="text-[10px] font-black uppercase px-4 py-1.5 rounded-xl ${correct ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'} tracking-widest">${correct ? 'Mastered' : 'Incorrect'}</span>
+                    </div>
+                    <p class="font-black text-xl mb-6 tracking-tight text-stone-900 dark:text-white">${q.question}</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 bg-emerald-50 dark:bg-emerald-900/20 rounded-2xl border border-emerald-100 dark:border-emerald-800/30">
+                            <span class="text-[10px] font-black uppercase text-emerald-600 dark:text-emerald-400 block mb-1">Correct Meaning</span>
+                            <span class="font-bold text-stone-900 dark:text-emerald-100">${q.answer}</span>
+                        </div>
+                        ${!correct ? `
+                        <div class="p-4 bg-rose-50 dark:bg-rose-900/20 rounded-2xl border border-rose-100 dark:border-rose-800/30">
+                            <span class="text-[10px] font-black uppercase text-rose-600 dark:text-rose-400 block mb-1">Your Pick</span>
+                            <span class="font-bold text-stone-900 dark:text-rose-100">${userAnswers[i] || 'None'}</span>
+                        </div>` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function viewFromGrid(idx) {
+            if (!document.getElementById('grid-modal').classList.contains('hide')) toggleGrid();
+            seqIdx = idx;
+            if (currentScreen !== 'quiz') {
+                document.getElementById('home-screen').classList.add('hide');
+                document.getElementById('results-screen').classList.add('hide');
+                document.getElementById('review-screen').classList.add('hide');
+                document.getElementById('quiz-screen').classList.remove('hide');
+                currentScreen = 'quiz';
+            }
+            loadQuestion();
+            updateBackButton();
+        }
+
+        function handleGlobalBack() {
+            if (currentScreen === 'review') {
+                document.getElementById('review-screen').classList.add('hide');
+                document.getElementById('results-screen').classList.remove('hide');
+                currentScreen = 'results';
+            } else if (currentScreen === 'results' || currentScreen === 'quiz') {
+                resetAndGoHome();
+            }
+            updateBackButton();
+        }
+
+        function resetAndGoHome() {
+            stopTimer();
+            isSessionActive = false;
+            currentScreen = 'home';
+            document.getElementById('quiz-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('review-screen').classList.add('hide');
+            document.getElementById('home-screen').classList.remove('hide');
+            userAnswers = new Array(questions.length).fill(null);
+            updateBackButton();
+        }
+
+        function updateBackButton() {
+            const btn = document.getElementById('nav-back-btn');
+            if (currentScreen === 'home') btn.classList.add('hide');
+            else btn.classList.remove('hide');
+        }
+
+        function toggleBookmark() {
+            if (bookmarkedQuestions.has(currentIdx)) bookmarkedQuestions.delete(currentIdx);
+            else bookmarkedQuestions.add(currentIdx);
+            document.getElementById('bookmark-icon').classList.toggle('bookmark-active', bookmarkedQuestions.has(currentIdx));
+            renderGrid();
+        }
+
+        function toggleAutoNext() {
+            autoNext = !autoNext;
+            const track = document.getElementById('auto-next-track');
+            const thumb = document.getElementById('auto-next-thumb');
+            track.classList.toggle('bg-violet-600', autoNext);
+            track.classList.toggle('bg-stone-300', !autoNext);
+            thumb.classList.toggle('translate-x-4', autoNext);
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
