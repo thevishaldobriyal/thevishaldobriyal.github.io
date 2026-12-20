@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classroom Era | Interactive Quiz & Practice Portal</title>
+  <meta name="description" content="Classroom Era interactive quiz portal — Subject-wise chapters, topics, MCQ tests, and detailed explanations." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Merriweather, Inter, and JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Merriweather:wght@700;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind Custom Brand Theme -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#1E3A5F',
+            tealbrand: '#2A9D8F',
+            amberbrand: '#E9A825',
+            goldbrand: '#F59E0B',
+            paper: '#F8FAFC',
+          },
+          fontFamily: {
+            heading: ['Merriweather', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Smooth scrolling and subtle custom scrollbars */
+    html {
+      scroll-behavior: smooth;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeInUp 0.28s ease-out forwards;
+    }
+  </style>
+
+  <!-- Define handleLogoError in <head> so it is available before <img> tags load/error -->
+  <script>
+    function handleLogoError(imgEl) {
+      const parent = imgEl.parentElement;
+      const tpl = document.getElementById("owl-svg-fallback");
+      if (parent && tpl) {
+        parent.innerHTML = tpl.innerHTML;
+      } else {
+        // Defer once if the template hasn't been parsed yet
+        document.addEventListener("DOMContentLoaded", () => {
+          const deferredTpl = document.getElementById("owl-svg-fallback");
+          if (imgEl.parentElement && deferredTpl) {
+            imgEl.parentElement.innerHTML = deferredTpl.innerHTML;
+          }
+        }, { once: true });
+      }
+    }
+  </script>
+</head>
+<body class="bg-paper text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Hidden Reusable SVG Fallback for the Owl Mascot (shown automatically if 573.png is missing) -->
+  <template id="owl-svg-fallback">
+    <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Classroom Era Owl Mascot">
+      <rect width="120" height="120" rx="20" fill="#FFFFFF"/>
+      <!-- Desk -->
+      <rect x="18" y="84" width="84" height="12" rx="4" fill="#D99B52" stroke="#1E3A5F" stroke-width="3"/>
+      <rect x="26" y="96" width="8" height="14" rx="2" fill="#64748B"/>
+      <rect x="86" y="96" width="8" height="14" rx="2" fill="#64748B"/>
+      <!-- Owl Body / Yellow Sweater -->
+      <path d="M35 84 C35 60, 85 60, 85 84 Z" fill="#F59E0B" stroke="#1E3A5F" stroke-width="3"/>
+      <!-- Sweater Emblem C -->
+      <text x="68" y="79" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#1E3A5F">C</text>
+      <!-- Owl Head -->
+      <ellipse cx="60" cy="48" rx="25" ry="21" fill="#A16236" stroke="#1E3A5F" stroke-width="3"/>
+      <!-- Ear Tufts -->
+      <path d="M38 35 L33 24 L46 30" fill="#A16236" stroke="#1E3A5F" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M82 35 L87 24 L74 30" fill="#A16236" stroke="#1E3A5F" stroke-width="3" stroke-linejoin="round"/>
+      <!-- Glasses -->
+      <circle cx="49" cy="47" r="10" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="3"/>
+      <circle cx="71" cy="47" r="10" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="3"/>
+      <line x1="59" y1="47" x2="61" y2="47" stroke="#1E3A5F" stroke-width="3"/>
+      <!-- Eyes -->
+      <circle cx="50" cy="47" r="4.5" fill="#1E3A5F"/>
+      <circle cx="70" cy="47" r="4.5" fill="#1E3A5F"/>
+      <circle cx="51.5" cy="45.5" r="1.5" fill="#FFFFFF"/>
+      <circle cx="71.5" cy="45.5" r="1.5" fill="#FFFFFF"/>
+      <!-- Beak -->
+      <polygon points="56,54 64,54 60,62" fill="#F59E0B" stroke="#1E3A5F" stroke-width="2" stroke-linejoin="round"/>
+      <!-- Lightbulb idea -->
+      <circle cx="96" cy="24" r="7" fill="#FDE047" stroke="#1E3A5F" stroke-width="2"/>
+      <rect x="93" y="31" width="6" height="4" rx="1" fill="#64748B"/>
+      <line x1="96" y1="12" x2="96" y2="15" stroke="#E9A825" stroke-width="2" stroke-linecap="round"/>
+      <line x1="106" y1="24" x2="109" y2="24" stroke="#E9A825" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </template>
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo & Name -->
+      <a href="#top" onclick="closeQuizView()" class="flex items-center gap-3 shrink-0 group">
+        <div class="w-10 h-10 rounded-xl overflow-hidden border border-amberbrand/40 bg-white shadow-sm flex items-center justify-center p-0.5">
+          <img
+            src="573.png"
+            alt="Classroom Era Owl Logo"
+            class="w-full h-full object-contain"
+            onerror="handleLogoError(this)"
+          />
+        </div>
+        <div class="leading-tight">
+          <div class="font-heading font-black text-navy text-lg tracking-tight group-hover:text-tealbrand transition-colors">
+            Classroom <span class="text-goldbrand">Era</span>
+          </div>
+          <div class="text-[11px] font-medium text-slate-500 hidden sm:block">Practice &amp; Quiz Portal</div>
+        </div>
+      </a>
+
+      <!-- Instant Search Bar -->
+      <div class="flex-1 max-w-md">
+        <label for="search-input" class="sr-only">Search chapters or topics</label>
+        <div class="relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path stroke-linecap="round" d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search chapters, topics, or subjects..."
+            class="w-full pl-10 pr-4 py-2 text-sm bg-paper border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-tealbrand focus:border-tealbrand transition"
+          />
+        </div>
+      </div>
+
+      <!-- YouTube Button (Desktop) -->
+      <a
+        href="https://www.youtube.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-navy text-white text-sm font-semibold hover:bg-navy/90 transition shadow-sm shrink-0"
+      >
+        <svg class="w-4 h-4 text-goldbrand" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+        </svg>
+        YouTube Channel
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN PORTAL VIEW ==================== -->
+  <main id="portal-view" class="flex-1 w-full">
+
+    <!-- HERO SECTION -->
+    <section id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6 sm:pt-12 sm:pb-10">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative overflow-hidden">
+        <!-- Subtle decorative gradient corner -->
+        <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-amberbrand/10 pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-tealbrand/10 pointer-events-none"></div>
+
+        <!-- Left Text Content -->
+        <div class="lg:col-span-7 relative z-10 space-y-5">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tealbrand/10 text-tealbrand text-xs font-semibold tracking-wide uppercase">
+            <span class="w-2 h-2 rounded-full bg-tealbrand"></span>
+            Free Student Practice Hub
+          </span>
+          <h1 class="font-heading text-3xl sm:text-4xl lg:text-[2.65rem] font-black text-navy leading-tight">
+            Learn Clearly. Practice Daily.<br class="hidden sm:block" />
+            <span class="text-tealbrand">Master Every Topic.</span>
+          </h1>
+          <p class="text-slate-600 text-base sm:text-lg max-w-xl leading-relaxed">
+            Welcome to the official <strong>Classroom Era</strong> quiz portal. Pick your subject tab, choose a chapter, and attempt topic-wise MCQ tests with clear step-by-step explanations.
+          </p>
+
+          <!-- Summary Counters (populated dynamically by JS) -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-2 max-w-lg">
+            <div class="bg-paper rounded-2xl border border-slate-200/80 p-3 sm:p-4 text-center">
+              <div id="stat-subjects" class="font-mono text-2xl sm:text-3xl font-bold text-navy">0</div>
+              <div class="text-xs font-medium text-slate-500 mt-0.5">Subjects</div>
+            </div>
+            <div class="bg-paper rounded-2xl border border-slate-200/80 p-3 sm:p-4 text-center">
+              <div id="stat-chapters" class="font-mono text-2xl sm:text-3xl font-bold text-tealbrand">0</div>
+              <div class="text-xs font-medium text-slate-500 mt-0.5">Chapters</div>
+            </div>
+            <div class="bg-paper rounded-2xl border border-slate-200/80 p-3 sm:p-4 text-center">
+              <div id="stat-topics" class="font-mono text-2xl sm:text-3xl font-bold text-goldbrand">0</div>
+              <div class="text-xs font-medium text-slate-500 mt-0.5">Practice Quizzes</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#index-section" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-navy text-white text-sm font-semibold hover:bg-navy/90 transition shadow-sm">
+              Browse Subjects &amp; Quizzes
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </a>
+            <button onclick="startRandomQuiz()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amberbrand/15 text-navy border border-amberbrand/40 text-sm font-semibold hover:bg-amberbrand/25 transition">
+              Quick Random Quiz
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Mascot Card -->
+        <div class="lg:col-span-5 relative z-10 flex justify-center">
+          <div class="w-full max-w-xs sm:max-w-sm bg-paper rounded-3xl border border-amberbrand/30 p-5 shadow-md flex flex-col items-center">
+            <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-2xl bg-white p-3 shadow-inner border border-slate-100 flex items-center justify-center overflow-hidden">
+              <img
+                src="573.png"
+                alt="Classroom Era Owl Mascot Studying"
+                class="w-full h-full object-contain"
+                onerror="handleLogoError(this)"
+              />
+            </div>
+            <p class="mt-3 text-xs font-medium text-slate-500 text-center">
+              Your smart study companion for board exams &amp; concept clarity.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBJECT TABS & INDEXING SECTION -->
+    <section id="index-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+        <div>
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-navy">Subject Index</h2>
+          <p class="text-sm text-slate-500 mt-1">Select a subject tab, expand a chapter, and click any topic to begin.</p>
+        </div>
+        <div id="result-count" class="font-mono text-xs font-semibold text-slate-500 bg-white px-3 py-1.5 rounded-full border border-slate-200 self-start sm:self-auto">
+          Showing all topics
+        </div>
+      </div>
+
+      <!-- Interactive Horizontal Subject Tabs -->
+      <div id="subject-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-6 border-b border-slate-200" role="tablist" aria-label="Subjects">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Chapters & Topics Grid -->
+      <div id="chapters-container" class="space-y-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="empty-state" class="hidden bg-white rounded-3xl border border-dashed border-slate-300 p-10 text-center">
+        <p class="font-heading text-lg font-bold text-navy">No matching chapters or topics found</p>
+        <p class="text-sm text-slate-500 mt-1">Try a different keyword or switch back to "All Subjects".</p>
+        <button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-xl bg-tealbrand text-white text-sm font-semibold hover:bg-tealbrand/90 transition">
+          Reset Filters
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== BUILT-IN INTERACTIVE QUIZ VIEW ==================== -->
+  <section id="quiz-view" class="hidden flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 animate-fade-in">
+    <!-- Top Quiz Breadcrumb & Exit -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <button onclick="closeQuizView()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-navy hover:bg-slate-50 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+        </svg>
+        Back to Topics
+      </button>
+      <div id="quiz-meta-badge" class="font-mono text-xs font-semibold px-3 py-1.5 rounded-full bg-tealbrand/10 text-tealbrand">
+        Subject • Chapter
+      </div>
+    </div>
+
+    <!-- Active Question Card -->
+    <div id="quiz-question-card" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 id="quiz-title" class="font-heading text-xl sm:text-2xl font-bold text-navy">Topic Title</h2>
+        <span id="quiz-progress-text" class="font-mono text-xs sm:text-sm font-bold text-navy bg-paper px-3 py-1 rounded-full border border-slate-200">
+          Question 1 of 3
+        </span>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-6">
+        <div id="quiz-progress-bar" class="h-full bg-tealbrand transition-all duration-300" style="width: 33%;"></div>
+      </div>
+
+      <!-- Question Text -->
+      <div id="quiz-question-text" class="text-lg sm:text-xl font-semibold text-slate-800 leading-relaxed mb-6">
+        Question appears here...
+      </div>
+
+      <!-- Options List (A, B, C, D) -->
+      <div id="quiz-options" class="space-y-3 mb-8">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Navigation Controls -->
+      <div class="flex items-center justify-between gap-3 pt-4 border-t border-slate-100">
+        <button id="btn-prev" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition">
+          Previous
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button id="btn-next" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-navy text-white text-sm font-semibold hover:bg-navy/90 transition shadow-sm">
+            Next Question
+          </button>
+          <button id="btn-submit" onclick="submitQuiz()" class="hidden px-5 py-2.5 rounded-xl bg-tealbrand text-white text-sm font-semibold hover:bg-tealbrand/90 transition shadow-sm">
+            Submit Quiz
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results & Explanations Card -->
+    <div id="quiz-results-card" class="hidden space-y-6 animate-fade-in">
+      <!-- Score Summary Banner -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6">
+  <!-- ==================== EMBEDDED HTML QUIZ VIEWER (IFRAME) ==================== -->
+  <section id="iframe-view" class="hidden flex-1 w-full flex flex-col bg-white animate-fade-in">
+    <!-- Sticky Viewer Top Bar -->
+    <div class="sticky top-16 z-30 bg-navy text-white px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3 shadow-md">
+      <button
+        onclick="closeIframeView()"
+        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition shrink-0"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+        </svg>
+        Back to Classroom Era
+      </button>
+
+      <div id="iframe-quiz-title" class="font-heading font-bold text-sm sm:text-base truncate text-center flex-1">
+        Loading Quiz...
+      </div>
+
+      <a
+        id="iframe-fullscreen-link"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amberbrand text-navy hover:bg-amberbrand/90 text-xs sm:text-sm font-bold transition shrink-0"
+      >
+        <span class="hidden sm:inline">Open Fullscreen</span> ↗
+      </a>
+    </div>
+
+    <!-- Full-height Embedded Quiz Frame -->
+    <div class="flex-1 w-full bg-paper relative min-h-[calc(100vh-8rem)]">
+      <iframe
+        id="quiz-iframe"
+        src="about:blank"
+        title="Classroom Era Quiz Viewer"
+        class="w-full h-full min-h-[calc(100vh-8rem)] border-0 bg-white"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-200 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl overflow-hidden border border-slate-200 p-0.5 flex items-center justify-center bg-white">
+          <img src="573.png" alt="Classroom Era" class="w-full h-full object-contain" onerror="handleLogoError(this)" />
+        </div>
+        <div>
+          <div class="font-heading font-bold text-navy text-sm">Classroom Era</div>
+          <div class="text-xs text-slate-500">On mobile? Tap your browser menu &rarr; <strong>"Add to Home Screen"</strong> to use it like an app!</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-4 text-xs font-medium text-slate-500">
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="text-navy hover:text-tealbrand transition">YouTube Channel</a>
+        <span>•</span>
+        <span>&copy; 2026 Classroom Era</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== EASY-TO-EDIT DATA & APP LOGIC ==================== -->
+  <script>
+    /**
+     * =========================================================================
+     * CLASSROOM ERA — EASY-TO-EDIT QUIZ & INDEXING CONFIGURATION
+     * =========================================================================
+     * How to link your own EXISTING .html quiz file:
+     *   Add `externalUrl: "your-file.html"` (or `"quizzes/narration.html"`)
+     *   to any topic object below.
+     *
+     *   - If `externalUrl` is set (non-empty), clicking the topic opens your
+     *     existing .html file directly (`data-href="..."`).
+     *   - If `externalUrl` is empty or omitted, clicking the topic launches
+     *     the built-in interactive MCQ quiz using its `questions` array.
+     * =========================================================================
+     */
+    const QUIZ_DATA = [
+      {
+        subject: "Vocabulary",
+        badgeColor: "bg-purple-50 text-purple-800 border-purple-200",
+        chapters: [
+          {
+            number: "Section 1",
+            title: "One Word Substitution (OWS)",
+            topics: [
+              {
+                id: "ows-2025-01",
+                title: "OWS 2025 – Set 1",
+                difficulty: "Medium",
+                externalUrl: "ows202501.html",
+                questionCountLabel: "HTML Quiz",
+                questions: []
+              },
+              {
+                id: "ows-2025-02",
+                title: "OWS 2025 – Set 2",
+                difficulty: "Medium",
+                externalUrl: "ows202502.html",
+                questionCountLabel: "HTML Quiz",
+                questions: []
+              },
+              {
+                id: "ows-2025-03",
+                title: "OWS 2025 – Set 3",
+                difficulty: "Medium",
+                externalUrl: "ows202503.html",
+                questionCountLabel: "HTML Quiz",
+                questions: []
+              },
+              {
+                id: "ows-2025-04",
+                title: "OWS 2025 – Set 4",
+                difficulty: "Medium",
+                externalUrl: "ows202504.html",
+                questionCountLabel: "HTML Quiz",
+                questions: []
+              }
+            ]
+          },
+          {
+            number: "Section 2",
+            title: "Idioms & Phrases",
+            topics: [
+              {
+                id: "vocab-idiom-t1",
+                title: "Idioms Set 1: Exam PYQs",
+                difficulty: "Medium",
+                externalUrl: "",
+                questions: [
+                  {
+                    q: "What does the idiom 'Once in a blue moon' mean?",
+                    options: ["Every month", "Very rarely", "Very frequently", "At midnight"],
+                    answer: 1,
+                    explanation: "'Once in a blue moon' describes something that happens very rarely."
+                  },
+                  {
+                    q: "What does 'A piece of cake' mean?",
+                    options: ["A sweet reward", "A very easy task", "A small portion", "A risky deal"],
+                    answer: 1,
+                    explanation: "Calling a task 'a piece of cake' means it is extremely easy to accomplish."
+                  },
+                  {
+                    q: "What does 'Break the ice' mean?",
+                    options: [
+                      "Start a fight",
+                      "Make people feel comfortable and start a conversation",
+                      "End a friendship",
+                      "Face a severe loss"
+                    ],
+                    answer: 1,
+                    explanation: "'Break the ice' means relieving tension or awkwardness at the beginning of a meeting or conversation."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            number: "Section 3",
+            title: "Synonyms & Antonyms",
+            topics: [
+              {
+                id: "vocab-syn-t1",
+                title: "Synonyms & Antonyms Set 1",
+                difficulty: "Easy",
+                externalUrl: "",
+                questions: [
+                  {
+                    q: "Choose the synonym of 'ABUNDANT':",
+                    options: ["Scarce", "Plentiful", "Empty", "Tiny"],
+                    answer: 1,
+                    explanation: "'Abundant' means existing in large quantities; 'plentiful' is its closest synonym."
+                  },
+                  {
+                    q: "Choose the antonym of 'ANCIENT':",
+                    options: ["Old", "Modern", "Historic", "Antique"],
+                    answer: 1,
+                    explanation: "'Ancient' means belonging to the very distant past; its opposite is 'modern'."
+                  },
+                  {
+                    q: "Choose the synonym of 'DILIGENT':",
+                    options: ["Lazy", "Hardworking", "Careless", "Slow"],
+                    answer: 1,
+                    explanation: "'Diligent' describes someone who shows persistent, careful effort — i.e., hardworking."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        subject: "Mathematics",
+        badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
+        chapters: [
+          {
+            number: "Chapter 1",
+            title: "Linear Equations / Elimination Method (Vilopan Vidhi)",
+            topics: [
+              {
+                id: "math-ch3-t1",
+                title: "Elimination Method (विलोपन विधि) Practice",
+                difficulty: "Medium",
+                externalUrl: "",
+                questions: [
+                  {
+                    q: "Solve using elimination method: x + y = 5 and x - y = 1. What is the value of x?",
+                    options: ["2", "3", "4", "1"],
+                    answer: 1,
+                    explanation: "Adding both equations eliminates y: (x + y) + (x - y) = 5 + 1 ⇒ 2x = 6 ⇒ x = 3."
+                  },
+                  {
+                    q: "For the pair of equations x + y = 10 and x - y = 4, what is the value of y?",
+                    options: ["3", "7", "5", "6"],
+                    answer: 0,
+                    explanation: "Subtracting the second equation from the first: (x + y) - (x - y) = 10 - 4 ⇒ 2y = 6 ⇒ y = 3."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            number: "Chapter 2",
+            title: "Trigonometry Basics",
+            topics: [
+              {
+                id: "math-trig-t1",
+                title: "Trigonometric Ratios & Values",
+                difficulty: "Easy",
+                externalUrl: "",
+                questions: [
+                  {
+                    q: "What is the value of sin 30°?",
+                    options: ["1/2", "√3/2", "1", "0"],
+                    answer: 0,
+                    explanation: "Standard trigonometric table value: sin 30° = 1/2."
+                  },
+                  {
+                    q: "For any angle θ, sin²θ + cos²θ is equal to:",
+                    options: ["0", "1", "2", "tan θ"],
+                    answer: 1,
+                    explanation: "By the fundamental Pythagorean trigonometric identity, sin²θ + cos²θ = 1."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        subject: "English Grammar",
+        badgeColor: "bg-teal-50 text-teal-800 border-teal-200",
+        chapters: [
+          {
+            number: "Topic 1",
+            title: "Direct & Indirect Speech",
+            topics: [
+              {
+                id: "eng-nar-t1",
+                title: "Assertive & Interrogative Sentences",
+                difficulty: "Medium",
+                externalUrl: "",
+                questions: [
+                  {
+                    q: "Change to indirect speech: He said, \"I am busy now.\"",
+                    options: [
+                      "He said that he is busy now.",
+                      "He said that he was busy then.",
+                      "He told that he was busy now.",
+                      "He says that he was busy then."
+                    ],
+                    answer: 1,
+                    explanation: "When the reporting verb ('said') is in the past tense, present tense 'am' changes to past tense 'was', pronoun 'I' becomes 'he', and time word 'now' changes to 'then'."
+                  },
+                  {
+                    q: "Change to indirect speech: She said to me, \"Where do you live?\"",
+                    options: [
+                      "She asked me where I lived.",
+                      "She asked me where did I live.",
+                      "She told me where I live.",
+                      "She asked me that where I lived."
+                    ],
+                    answer: 0,
+                    explanation: "For wh-questions in indirect speech, do not use 'that', keep the wh-word, change the sentence to assertive order (subject + verb), and shift the tense to past ('live' → 'lived')."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            number: "Topic 2",
+            title: "Active & Passive Voice",
+            topics: [
+              {
+                id: "eng-voice-t1",
+                title: "Tense-wise Voice Conversion",
+                difficulty: "Easy",
+                externalUrl: "",
+                questions: [
+                  {
+                    q: "Choose the passive voice: \"The teacher praised the student.\"",
+                    options: [
+                      "The student is praised by the teacher.",
+                      "The student was praised by the teacher.",
+                      "The student has been praised by the teacher.",
+                      "The student praised by the teacher."
+                    ],
+                    answer: 1,
+                    explanation: "Simple past active ('praised') converts to passive using 'was/were + V3'. Since 'the student' is singular, it becomes 'was praised by the teacher'."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        subject: "Social Science / History",
+        badgeColor: "bg-amber-50 text-amber-800 border-amber-200",
+        chapters: [
+          {
+            number: "Chapter 3",
+            title: "The Making of a Global World / भूमंडलीकृत विश्व का बनना",
+            topics: [
+              {
+                id: "sst-ch3-t1",
+                title: "Silk Routes & Global Trade Links",
+                difficulty: "Easy",
+                externalUrl: "",
+                questions: [
+                  {
+                    q: "The Silk Routes were important mainly because they linked:",
+                    options: [
+                      "Only Europe and Africa",
+                      "Asia with Europe and northern Africa",
+                      "Only India and Australia",
+                      "North and South America"
+                    ],
+                    answer: 1,
+                    explanation: "Silk Routes were a vibrant network of pre-modern trade and cultural links connecting Asia with Europe and northern Africa."
+                  },
+                  {
+                    q: "What were the 'Corn Laws' in 19th-century Britain?",
+                    options: [
+                      "Laws promoting corn exports",
+                      "Laws restricting the import of corn",
+                      "Laws banning farming in Britain",
+                      "Laws giving free land to farmers"
+                    ],
+                    answer: 1,
+                    explanation: "Under pressure from landed groups, the British government restricted the import of corn through the 'Corn Laws' to keep domestic food prices high."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // ==================== STATE ====================
+    let activeSubject = "Vocabulary"; // Default active tab
+    let searchQuery = "";
+    let currentQuiz = null;      // { subject, chapterTitle, topic }
+    let currentQuestionIdx = 0;
+    let userAnswers = [];        // array of selected option indices (or null)
+
+    // ==================== LOGO FALLBACK HANDLER ====================
+    function handleLogoError(imgEl) {
+      const parent = imgEl.parentElement;
+      const tpl = document.getElementById("owl-svg-fallback");
+      if (parent && tpl) {
+        parent.innerHTML = tpl.innerHTML;
+      }
+    }
+
+    // ==================== COMPUTE STATS ====================
+    function updateStats() {
+      let totalChapters = 0;
+      let totalTopics = 0;
+      QUIZ_DATA.forEach(s => {
+        totalChapters += s.chapters.length;
+        s.chapters.forEach(c => { totalTopics += c.topics.length; });
+      });
+      document.getElementById("stat-subjects").textContent = QUIZ_DATA.length;
+      document.getElementById("stat-chapters").textContent = totalChapters;
+      document.getElementById("stat-topics").textContent = totalTopics;
+    }
+
+    // ==================== RENDER SUBJECT TABS ====================
+    function renderTabs() {
+      const tabContainer = document.getElementById("subject-tabs");
+      const subjects = ["All Subjects", ...QUIZ_DATA.map(item => item.subject)];
+
+      tabContainer.innerHTML = subjects.map(subj => {
+        const isActive = subj === activeSubject;
+        const activeClasses = isActive
+          ? "bg-navy text-white border-navy shadow-sm"
+          : "bg-white text-slate-600 border-slate-200 hover:border-tealbrand hover:text-navy";
+        return `
+          <button
+            role="tab"
+            aria-selected="${isActive}"
+            onclick="selectSubject('${subj.replace(/'/g, "\\'")}')"
+            class="px-4 py-2 rounded-xl border text-sm font-semibold whitespace-nowrap transition shrink-0 ${activeClasses}"
+          >
+            ${subj}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectSubject(subject) {
+      activeSubject = subject;
+      renderTabs();
+      renderChapters();
+    }
+
+    function resetFilters() {
+      activeSubject = "All Subjects";
+      searchQuery = "";
+      document.getElementById("search-input").value = "";
+      renderTabs();
+      renderChapters();
+    }
+
+    // ==================== RENDER CHAPTERS & TOPICS ====================
+    function renderChapters() {
+      const container = document.getElementById("chapters-container");
+      const emptyState = document.getElementById("empty-state");
+      const resultCountEl = document.getElementById("result-count");
+      const q = searchQuery.trim().toLowerCase();
+
+      let html = "";
+      let visibleTopicsCount = 0;
+
+      QUIZ_DATA.forEach(subjectObj => {
+        if (activeSubject !== "All Subjects" && subjectObj.subject !== activeSubject) return;
+
+        subjectObj.chapters.forEach(chapter => {
+          const matchingTopics = chapter.topics.filter(topic => {
+            if (!q) return true;
+            return (
+              subjectObj.subject.toLowerCase().includes(q) ||
+              chapter.title.toLowerCase().includes(q) ||
+              chapter.number.toLowerCase().includes(q) ||
+              topic.title.toLowerCase().includes(q)
+            );
+          });
+
+          if (matchingTopics.length === 0) return;
+          visibleTopicsCount += matchingTopics.length;
+
+          const topicRowsHtml = matchingTopics.map(topic => {
+            const isExternal = Boolean(topic.externalUrl && topic.externalUrl.trim() !== "");
+            const qCount = isExternal
+              ? (topic.questionCountLabel || "External Quiz")
+              : `${topic.questions.length} Qs`;
+
+            const diffColor =
+              topic.difficulty === "Easy"
+                ? "bg-emerald-50 text-emerald-700"
+                : topic.difficulty === "Hard"
+                ? "bg-rose-50 text-rose-700"
+                : "bg-amber-50 text-amber-800";
+
+            if (isExternal) {
+              return `
+                <button
+                  onclick="openExternalQuiz('${topic.externalUrl}', '${topic.title.replace(/'/g, "\\'")}')"
+                  class="w-full text-left flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl border border-slate-200 bg-paper/60 hover:bg-white hover:border-tealbrand hover:shadow-sm transition group"
+                >
+                  <div class="min-w-0">
+                    <div class="font-semibold text-navy group-hover:text-tealbrand transition truncate">${topic.title}</div>
+                    <div class="flex flex-wrap items-center gap-2 mt-1.5 text-xs">
+                      <span class="font-mono font-medium px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600">${qCount}</span>
+                      <span class="font-medium px-2 py-0.5 rounded-md ${diffColor}">${topic.difficulty}</span>
+                      <span class="font-mono text-[11px] text-tealbrand">Opens in App</span>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold group-hover:bg-tealbrand transition shrink-0 shadow-sm">
+                    Open Quiz
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                    </svg>
+                  </span>
+                </button>
+              `;
+            }
+
+            return `
+              <button
+                onclick="openQuiz('${topic.id}')"
+                class="w-full text-left flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl border border-slate-200 bg-paper/60 hover:bg-white hover:border-tealbrand hover:shadow-sm transition group"
+              >
+                <div class="min-w-0">
+                  <div class="font-semibold text-navy group-hover:text-tealbrand transition">${topic.title}</div>
+                  <div class="flex flex-wrap items-center gap-2 mt-1.5 text-xs">
+                    <span class="font-mono font-medium px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600">${qCount}</span>
+                    <span class="font-medium px-2 py-0.5 rounded-md ${diffColor}">${topic.difficulty}</span>
+                    <span class="text-tealbrand font-medium">Built-in Explanation</span>
+                  </div>
+                </div>
+                <span class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-tealbrand text-white text-xs font-bold group-hover:bg-navy transition shrink-0 shadow-sm">
+                  Start Quiz
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </span>
+              </button>
+            `;
+          }).join("");
+
+          html += `
+            <article class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+              <div class="px-5 sm:px-6 py-4 bg-white border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${subjectObj.badgeColor}">
+                      ${subjectObj.subject}
+                    </span>
+                    <span class="font-mono text-xs font-semibold text-slate-500">${chapter.number}</span>
+                  </div>
+                  <h3 class="font-heading text-lg sm:text-xl font-bold text-navy">${chapter.title}</h3>
+                </div>
+                <span class="font-mono text-xs font-semibold text-slate-500 bg-paper px-2.5 py-1 rounded-full border border-slate-200">
+                  ${matchingTopics.length} Topic${matchingTopics.length > 1 ? "s" : ""}
+                </span>
+              </div>
+              <div class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${topicRowsHtml}
+              </div>
+            </article>
+          `;
+        });
+      });
+
+      if (visibleTopicsCount === 0) {
+        container.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        resultCountEl.textContent = "0 topics found";
+      } else {
+        container.innerHTML = html;
+        emptyState.classList.add("hidden");
+        resultCountEl.textContent = `Showing ${visibleTopicsCount} topic${visibleTopicsCount > 1 ? "s" : ""}`;
+      }
+    }
+
+    // ==================== QUIZ ENGINE ====================
+    function findTopicById(topicId) {
+      for (const s of QUIZ_DATA) {
+        for (const c of s.chapters) {
+          for (const t of c.topics) {
+            if (t.id === topicId) {
+              return { subject: s.subject, chapterTitle: `${c.number}: ${c.title}`, topic: t };
+            }
+          }
+        }
+      }
+      return null;
+    }
+
+    function openQuiz(topicId) {
+      const found = findTopicById(topicId);
+      if (!found || !found.topic.questions || found.topic.questions.length === 0) return;
+
+      currentQuiz = found;
+      currentQuestionIdx = 0;
+      userAnswers = new Array(found.topic.questions.length).fill(null);
+
+      document.getElementById("portal-view").classList.add("hidden");
+      document.getElementById("quiz-view").classList.remove("hidden");
+      document.getElementById("quiz-question-card").classList.remove("hidden");
+      document.getElementById("quiz-results-card").classList.add("hidden");
+
+      document.getElementById("quiz-meta-badge").textContent = `${found.subject} • ${found.chapterTitle}`;
+      document.getElementById("quiz-title").textContent = found.topic.title;
+
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startRandomQuiz() {
+      const builtInTopics = [];
+      QUIZ_DATA.forEach(s =>
+        s.chapters.forEach(c =>
+          c.topics.forEach(t => {
+            if (!t.externalUrl && t.questions && t.questions.length > 0) {
+              builtInTopics.push(t.id);
+            }
+          })
+        )
+      );
+      if (builtInTopics.length > 0) {
+        const pick = builtInTopics[Math.floor(Math.random() * builtInTopics.length)];
+        openQuiz(pick);
+      }
+    }
+
+    function closeQuizView() {
+      document.getElementById("quiz-view").classList.add("hidden");
+      document.getElementById("iframe-view").classList.add("hidden");
+      document.getElementById("quiz-iframe").src = "about:blank";
+      document.getElementById("portal-view").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ==================== EMBEDDED HTML QUIZ VIEWER (IFRAME) ====================
+    function openExternalQuiz(url, title) {
+      document.getElementById("portal-view").classList.add("hidden");
+      document.getElementById("quiz-view").classList.add("hidden");
+      document.getElementById("iframe-view").classList.remove("hidden");
+
+      document.getElementById("iframe-quiz-title").textContent = title;
+      document.getElementById("iframe-fullscreen-link").href = url;
+      document.getElementById("quiz-iframe").src = url;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closeIframeView() {
+      document.getElementById("iframe-view").classList.add("hidden");
+      document.getElementById("quiz-iframe").src = "about:blank";
+      document.getElementById("portal-view").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuestion() {
+      const questions = currentQuiz.topic.questions;
+      const total = questions.length;
+      const qObj = questions[currentQuestionIdx];
+
+      document.getElementById("quiz-progress-text").textContent = `Question ${currentQuestionIdx + 1} of ${total}`;
+      document.getElementById("quiz-progress-bar").style.width = `${((currentQuestionIdx + 1) / total) * 100}%`;
+      document.getElementById("quiz-question-text").textContent = qObj.q;
+
+      const letters = ["A", "B", "C", "D"];
+      const optionsHtml = qObj.options.map((opt, idx) => {
+        const selected = userAnswers[currentQuestionIdx] === idx;
+        const cardStyle = selected
+          ? "border-tealbrand bg-tealbrand/10 text-navy ring-1 ring-tealbrand"
+          : "border-slate-200 bg-paper/50 hover:bg-white hover:border-slate-300 text-slate-700";
+        const badgeStyle = selected
+          ? "bg-tealbrand text-white"
+          : "bg-white text-slate-600 border border-slate-200";
+        return `
+          <button
+            onclick="selectOption(${idx})"
+            class="w-full text-left flex items-center gap-3.5 p-4 rounded-2xl border transition ${cardStyle}"
+          >
+            <span class="font-mono text-xs font-bold w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${badgeStyle}">
+              ${letters[idx]}
+            </span>
+            <span class="text-sm sm:text-base font-medium">${opt}</span>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("quiz-options").innerHTML = optionsHtml;
+
+      document.getElementById("btn-prev").disabled = currentQuestionIdx === 0;
+      const isLast = currentQuestionIdx === total - 1;
+      document.getElementById("btn-next").classList.toggle("hidden", isLast);
+      document.getElementById("btn-submit").classList.toggle("hidden", !isLast);
+    }
+
+    function selectOption(optionIdx) {
+      userAnswers[currentQuestionIdx] = optionIdx;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIdx > 0) {
+        currentQuestionIdx--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIdx < currentQuiz.topic.questions.length - 1) {
+        currentQuestionIdx++;
+        renderQuestion();
+      }
+    }
+
+    function submitQuiz() {
+      const questions = currentQuiz.topic.questions;
+      let score = 0;
+      const letters = ["A", "B", "C", "D"];
+
+      const reviewHtml = questions.map((qObj, idx) => {
+        const userAns = userAnswers[idx];
+        const isCorrect = userAns === qObj.answer;
+        if (isCorrect) score++;
+
+        const borderClass = isCorrect ? "border-emerald-200" : "border-rose-200";
+        const statusBadge = isCorrect
+          ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Correct</span>`
+          : `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800">${userAns === null ? "Skipped" : "Incorrect"}</span>`;
+
+        const userAnswerText = userAns === null
+          ? "No answer selected"
+          : `${letters[userAns]}. ${qObj.options[userAns]}`;
+
+        return `
+          <div class="bg-white rounded-2xl border ${borderClass} p-5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-xs font-bold text-slate-500">Question ${idx + 1}</span>
+              ${statusBadge}
+            </div>
+            <p class="font-semibold text-navy text-base mb-3">${qObj.q}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm mb-3">
+              <div class="p-3 rounded-xl bg-paper border border-slate-200">
+                <div class="text-[11px] font-bold uppercase text-slate-400 mb-0.5">Your Answer</div>
+                <div class="${isCorrect ? "text-emerald-700 font-semibold" : "text-rose-700 font-semibold"}">${userAnswerText}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-teal-50/70 border border-teal-200">
+                <div class="text-[11px] font-bold uppercase text-tealbrand mb-0.5">Correct Answer</div>
+                <div class="text-teal-900 font-semibold">${letters[qObj.answer]}. ${qObj.options[qObj.answer]}</div>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200/80 text-sm text-slate-700 leading-relaxed">
+              <span class="font-bold text-navy">Explanation: </span>${qObj.explanation}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const accuracy = Math.round((score / questions.length) * 100);
+      document.getElementById("result-score").textContent = `${score}/${questions.length}`;
+      document.getElementById("result-accuracy").textContent = `${accuracy}%`;
+
+      const headingEl = document.getElementById("result-heading");
+      const msgEl = document.getElementById("result-message");
+      if (accuracy >= 80) {
+        headingEl.textContent = "Outstanding Work!";
+        msgEl.textContent = "The Classroom Era owl is proud! You have a strong grasp of this topic.";
+      } else if (accuracy >= 50) {
+        headingEl.textContent = "Good Attempt!";
+        msgEl.textContent = "You are on the right track. Check the explanations below to clear up the tricky ones.";
+      } else {
+        headingEl.textContent = "Keep Practicing!";
+        msgEl.textContent = "Every mistake is a lesson. Read each explanation carefully and try a quick retake.";
+      }
+
+      document.getElementById("result-review-list").innerHTML = reviewHtml;
+      document.getElementById("quiz-question-card").classList.add("hidden");
+      document.getElementById("quiz-results-card").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function retakeQuiz() {
+      currentQuestionIdx = 0;
+      userAnswers = new Array(currentQuiz.topic.questions.length).fill(null);
+      document.getElementById("quiz-results-card").classList.add("hidden");
+      document.getElementById("quiz-question-card").classList.remove("hidden");
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ==================== INITIALIZATION ====================
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderChapters();
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      updateStats();
+      renderTabs();
+      renderChapters();
+    });
+  </script>
+</body>
+</html>
