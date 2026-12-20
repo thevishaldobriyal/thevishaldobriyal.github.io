@@ -442,6 +442,48 @@
      */
     const QUIZ_DATA = [
       {
+        subject: "Samundramanthan OWS",
+        badgeColor: "bg-indigo-50 text-indigo-800 border-indigo-200",
+        chapters: [
+          {
+            number: "Complete Book",
+            title: "Samundramanthan One Word Substitution (33 Sets)",
+            topics: Array.from({ length: 33 }, (_, i) => {
+              const num = String(i + 1).padStart(2, "0");
+              return {
+                id: `sm-ows-${num}`,
+                title: `Samundramanthan OWS – Set ${i + 1}`,
+                difficulty: "Medium",
+                externalUrl: `samundramanthan-ows-${num}.html`,
+                questionCountLabel: "HTML Quiz",
+                questions: []
+              };
+            })
+          }
+        ]
+      },
+      {
+        subject: "Samundramanthan Idioms",
+        badgeColor: "bg-rose-50 text-rose-800 border-rose-200",
+        chapters: [
+          {
+            number: "Complete Book",
+            title: "Samundramanthan Idioms & Phrases (39 Sets)",
+            topics: Array.from({ length: 39 }, (_, i) => {
+              const num = String(i + 1).padStart(2, "0");
+              return {
+                id: `sm-idiom-${num}`,
+                title: `Samundramanthan Idioms – Set ${i + 1}`,
+                difficulty: "Medium",
+                externalUrl: `samundramanthan-idioms-${num}.html`,
+                questionCountLabel: "HTML Quiz",
+                questions: []
+              };
+            })
+          }
+        ]
+      },
+      {
         subject: "Vocabulary",
         badgeColor: "bg-purple-50 text-purple-800 border-purple-200",
         chapters: [
