@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cholas & Tripartite Struggle Master MCQ</title>
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { 
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        chola: {
+                            50: '#fdf2f2',
+                            100: '#fde8e8',
+                            200: '#fbd5d5',
+                            300: '#f8b4b4',
+                            400: '#f28b8b',
+                            500: '#e02424',
+                            600: '#c81e1e',
+                            700: '#b91c1c',
+                            800: '#991b1b',
+                            900: '#7f1d1d',
+                            950: '#450a0a',
+                        },
+                        bronze: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                            800: '#92400e',
+                            900: '#78350f',
+                            950: '#451a03',
+                        },
+                        iron: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    },
+                    animation: {
+                        'gradient-x': 'gradient-x 15s ease infinite',
+                        'float-slow': 'float 20s ease-in-out infinite',
+                        'spin-slow': 'spin 120s linear infinite',
+                    },
+                    keyframes: {
+                        'gradient-x': {
+                            '0%, 100%': {
+                                'background-size': '400% 400%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '400% 400%',
+                                'background-position': 'right center'
+                            },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0) scale(1)' },
+                            '50%': { transform: 'translateY(-30px) scale(1.05)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #1e293b;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.5s ease, color 0.5s ease;
+            overflow-x: hidden;
+        }
+
+        /* Slow Animated Background Design */
+        .animated-bg {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -2;
+            background: linear-gradient(-45deg, #fff7ed, #fdf2f2, #fefce8, #fff1f2);
+            background-size: 400% 400%;
+            animation: gradient-x 20s ease infinite;
+        }
+        
+        html.dark .animated-bg {
+            background: linear-gradient(-45deg, #020617, #1a0808, #220f06, #0f172a);
+            background-size: 400% 400%;
+            animation: gradient-x 25s ease infinite;
+            color: #f8fafc;
+        }
+
+        /* Floating Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            z-index: -1;
+            animation: float-slow 20s infinite alternate ease-in-out;
+        }
+        .orb-1 { background: rgba(153, 27, 27, 0.4); width: 300px; height: 300px; top: 10%; left: -5%; }
+        .orb-2 { background: rgba(180, 83, 9, 0.3); width: 400px; height: 400px; bottom: -10%; right: -10%; animation-delay: -5s; }
+        .orb-3 { background: rgba(224, 36, 36, 0.3); width: 250px; height: 250px; top: 40%; left: 50%; animation-delay: -10s; }
+        
+        html.dark .orb-1 { background: rgba(153, 27, 27, 0.15); }
+        html.dark .orb-2 { background: rgba(180, 83, 9, 0.15); }
+        html.dark .orb-3 { background: rgba(224, 36, 36, 0.12); }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 25px 50px -12px rgba(153, 27, 27, 0.15);
+            transition: all 0.5s ease;
+        }
+        html.dark .glass-card {
+            background: rgba(15, 23, 42, 0.75);
+            border-color: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+        }
+
+        .progress-bar-flow {
+            background: linear-gradient(90deg, #991b1b, #d97706, #991b1b);
+            background-size: 200% 100%;
+            animation: flow 2s linear infinite;
+        }
+        @keyframes flow {
+            0% { background-position: 100% 0; }
+            100% { background-position: 0% 0; }
+        }
+        
+        .option-btn { transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px -5px rgba(153, 27, 27, 0.2);
+        }
+        .option-btn:active:not(:disabled) { transform: scale(0.98) translateY(0); }
+        .hide { display: none !important; }
+        .slide-in { animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .toggle-dot { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="min-h-screen selection:bg-chola-200 selection:text-chola-900 text-iron-900 dark:text-iron-100">
+
+    <!-- Slow Animated Background Elements -->
+    <div class="animated-bg"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Background Golden Mandala Decoration -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-[-1] flex items-center justify-center opacity-10 dark:opacity-[0.03]">
+        <svg class="w-[40rem] h-[40rem] md:w-[60rem] md:h-[60rem] animate-spin-slow text-chola-600" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="0.5">
+            <circle cx="50" cy="50" r="45"/>
+            <circle cx="50" cy="50" r="35" stroke-dasharray="2 4"/>
+            <path d="M50 5 L50 95 M5 50 L95 50 M18.18 18.18 L81.82 81.82 M18.18 81.82 L81.82 18.18 M32.68 8.44 L67.32 91.56 M8.44 32.68 L91.56 67.32 M8.44 67.32 L91.56 32.68 M32.68 91.56 L67.32 8.44" />
+            <circle cx="50" cy="50" r="15"/>
+        </svg>
+    </div>
+
+    <!-- Sidebar/Analysis Modal -->
+    <div id="analysis-modal" class="fixed inset-0 z-50 hide">
+        <div class="absolute inset-0 bg-iron-900/80 backdrop-blur-md transition-opacity" onclick="toggleAnalysis()"></div>
+        <div class="absolute right-0 top-0 h-full w-11/12 md:w-4/5 max-w-4xl bg-white shadow-2xl flex flex-col slide-in dark:bg-iron-950 border-l border-iron-200 dark:border-iron-800">
+            <div class="p-4 border-b border-chola-200 flex justify-between items-center bg-gradient-to-r from-chola-50 to-white sticky top-0 z-10 dark:from-iron-900 dark:to-iron-950 dark:border-iron-800">
+                <div>
+                    <h2 class="text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-chola-600 to-bronze-600 dark:from-chola-400 dark:to-bronze-400">Master Study Guide</h2>
+                    <p class="text-[10px] font-bold text-iron-500 uppercase tracking-widest mt-1">Medieval Conquest Analysis</p>
+                </div>
+                <button onclick="toggleAnalysis()" class="p-2.5 bg-white hover:bg-chola-50 text-iron-600 hover:text-chola-600 rounded-xl shadow-sm transition-all dark:bg-iron-800 dark:hover:bg-iron-700 dark:text-iron-300 border border-iron-200 dark:border-iron-700">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <div id="analysis-list" class="flex-1 overflow-y-auto p-4 md:p-6 space-y-4 no-scrollbar bg-iron-50/50 dark:bg-iron-950/50">
+                <!-- Data injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Persistent Header -->
+    <nav class="fixed top-0 inset-x-0 z-40 bg-white/70 backdrop-blur-xl border-b border-white/40 px-4 h-14 flex items-center justify-between shadow-sm transition-colors duration-500 dark:bg-iron-900/70 dark:border-iron-800/50">
+        <div class="flex items-center gap-2 md:gap-4">
+            <button id="nav-back-btn" onclick="handleGlobalBack()" class="hidden items-center justify-center w-8 h-8 bg-white shadow-sm border border-iron-200 hover:bg-chola-50 dark:bg-iron-800 dark:border-iron-700 dark:hover:bg-iron-700 text-iron-600 dark:text-iron-300 rounded-full transition-colors">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+            </button>
+            <div class="flex items-center gap-3 cursor-pointer group" onclick="location.reload()">
+                <div class="w-8 h-8 bg-gradient-to-br from-chola-500 to-bronze-600 rounded-lg flex items-center justify-center text-white shadow-md shadow-chola-500/30 group-hover:scale-105 transition-transform dark:shadow-none">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14v7" />
+                    </svg>
+                </div>
+                <div class="hidden sm:block">
+                    <div class="flex items-baseline gap-1.5">
+                        <h1 class="font-bold text-iron-900 text-xs leading-tight dark:text-iron-100 uppercase tracking-tight">The Imperial Cholas</h1>
+                        <span class="font-['Caveat'] text-base text-bronze-600 dark:text-bronze-400 font-bold tracking-wide">Era: Medieval India</span>
+                    </div>
+                    <p class="text-[8px] text-chola-600 font-black uppercase tracking-[0.2em] dark:text-chola-400">Master MCQ Set</p>
+                </div>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 md:gap-3">
+            <button onclick="toggleDarkMode()" class="relative w-8 h-8 flex items-center justify-center bg-white shadow-sm border border-iron-200 hover:bg-iron-50 dark:bg-iron-800 dark:border-iron-700 dark:hover:bg-iron-700 text-iron-600 dark:text-iron-300 rounded-full transition-colors overflow-hidden">
+                <svg class="w-4 h-4 absolute text-chola-500 transition-all duration-500 transform rotate-90 scale-0 opacity-0 dark:rotate-0 dark:scale-100 dark:opacity-100" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                <svg class="w-4 h-4 absolute text-iron-600 transition-all duration-500 transform rotate-0 scale-100 opacity-100 dark:-rotate-90 dark:scale-0 dark:opacity-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+            </button>
+            <button onclick="toggleAnalysis()" class="flex items-center gap-1.5 px-4 py-2 bg-iron-900 hover:bg-iron-800 text-chola-300 rounded-full text-xs font-bold transition-all transform active:scale-95 shadow-md border border-iron-700 dark:bg-iron-800 dark:hover:bg-iron-700 uppercase tracking-widest">
+                <svg class="h-3 w-3 hidden sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477-4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                Guide
+            </button>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto pt-20 pb-4 px-4 relative z-10">
+        
+        <!-- Home Screen -->
+        <main id="home-screen" class="min-h-[65vh] flex flex-col items-center justify-center text-center py-4">
+            <div class="mb-6 slide-in">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-white/70 backdrop-blur-md border border-chola-200 text-chola-800 rounded-full text-[10px] font-black uppercase tracking-widest mb-4 shadow-sm dark:bg-iron-800/60 dark:border-chola-800/50 dark:text-chola-400">
+                    <svg class="w-4 h-4 text-bronze-500 animate-pulse" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 2a1 1 0 011 1v1h1a1 1 0 010 2H6v1a1 1 0 01-2 0V6H3a1 1 0 010-2h1V3a1 1 0 011-1zm0 10a1 1 0 011 1v1h1a1 1 0 110 2H6v1a1 1 0 11-2 0v-1H3a1 1 0 110-2h1v-1a1 1 0 011-1zM12 2a1 1 0 01.967.744L14.146 7.2 17.5 9.134a1 1 0 010 1.732l-3.354 1.935-1.18 4.455a1 1 0 01-1.933 0L9.854 12.8 6.5 10.866a1 1 0 010-1.732l3.354-1.935 1.18-4.455A1 1 0 0112 2z" clip-rule="evenodd"></path></svg>
+                    Era of Imperial Conquests
+                </div>
+                <h2 class="text-3xl md:text-5xl font-black text-iron-900 leading-[1.1] mb-4 dark:text-white drop-shadow-sm">
+                    Cholas & Tripartite <br> 
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-chola-600 to-bronze-600 dark:from-chola-400 dark:to-bronze-400 italic">Master Series</span>
+                </h2>
+                
+                <div class="text-iron-700 text-sm max-w-2xl mx-auto leading-relaxed font-semibold border-l-4 border-bronze-500 pl-4 text-left dark:text-iron-300 bg-white/60 dark:bg-iron-900/60 p-3 rounded-r-2xl backdrop-blur-sm shadow-sm">
+                    "Step into the era of Rajaraja, Rajendra, and the grand medieval conquests. This comprehensive test covers the political, cultural, and architectural triumphs of South India and the struggle for Kannauj."
+                </div>
+                
+                <div class="flex items-center justify-center gap-4 mt-5 opacity-60">
+                    <div class="h-px w-16 md:w-24 bg-gradient-to-r from-transparent to-chola-600 dark:to-chola-400"></div>
+                    <svg class="w-5 h-5 text-chola-600 dark:text-chola-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                    <div class="h-px w-16 md:w-24 bg-gradient-to-l from-transparent to-chola-600 dark:to-chola-400"></div>
+                </div>
+            </div>
+            
+            <div class="w-full max-w-sm space-y-4 slide-in" style="animation-delay: 0.1s">
+                <button onclick="startQuiz()" class="w-full py-3 bg-gradient-to-r from-chola-600 to-bronze-600 hover:from-chola-700 hover:to-bronze-700 text-white text-lg font-black rounded-xl shadow-xl shadow-chola-900/20 dark:shadow-none transition-all transform hover:-translate-y-1 active:scale-95 border-b-4 border-bronze-800 uppercase tracking-widest">
+                    Start Mock Test
+                </button>
+                <div class="flex items-center justify-center gap-6 pt-1 text-iron-600 dark:text-iron-400">
+                    <div class="flex flex-col items-center bg-white/50 dark:bg-iron-800/50 px-3 py-1.5 rounded-lg backdrop-blur-sm">
+                        <span id="total-home-count" class="text-iron-900 font-black text-lg dark:text-white">62</span>
+                        <span class="text-[9px] uppercase font-bold tracking-widest opacity-80">Questions</span>
+                    </div>
+                    <div class="flex flex-col items-center bg-white/50 dark:bg-iron-800/50 px-3 py-1.5 rounded-lg backdrop-blur-sm">
+                        <span class="text-iron-900 font-black text-lg dark:text-white">Bilingual</span>
+                        <span class="text-[9px] uppercase font-bold tracking-widest opacity-80">Eng / Hindi</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="hide slide-in">
+            <!-- Header/Progress -->
+            <div class="mb-4">
+                <div class="flex justify-between items-end mb-2">
+                    <div>
+                        <span id="question-count-text" class="text-2xl font-black text-iron-900 dark:text-white tracking-tighter">1</span>
+                        <span id="total-q-count" class="text-iron-500 font-bold text-xs ml-1 uppercase tracking-widest"></span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white/90 dark:bg-iron-800/90 backdrop-blur px-3 py-1 rounded-full border border-iron-200 dark:border-iron-700 shadow-sm transition-colors cursor-pointer" onclick="toggleAutoNext()">
+                        <span class="text-[10px] font-black text-iron-600 dark:text-iron-300 uppercase tracking-wider select-none">Auto Next</span>
+                        <div id="auto-next-btn" class="w-8 h-4 bg-iron-200 dark:bg-iron-600 rounded-full relative transition-colors">
+                            <div id="auto-next-dot" class="absolute top-0.5 left-0.5 w-3 h-3 bg-white rounded-full shadow-sm toggle-dot"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="h-2 w-full bg-iron-200/60 dark:bg-iron-800 rounded-full overflow-hidden border border-iron-200 dark:border-iron-700">
+                    <div id="progress-bar" class="h-full progress-bar-flow w-0 transition-all duration-500 rounded-full"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="glass-card rounded-2xl p-4 md:p-6 mb-4">
+                <div class="mb-4">
+                    <div class="inline-flex items-center gap-2 text-[9px] font-black text-chola-600 dark:text-chola-400 uppercase tracking-[0.3em] mb-2 bg-chola-50 dark:bg-chola-900/30 px-2 py-1 rounded-md">
+                        <span class="w-1.5 h-1.5 rounded-full bg-chola-500"></span> Details
+                    </div>
+                    <h3 id="question-text" class="text-base md:text-lg font-extrabold text-iron-800 dark:text-iron-50 leading-snug"></h3>
+                </div>
+
+                <div id="options-container" class="grid grid-cols-1 gap-2 mb-2">
+                    <!-- Options injected here -->
+                </div>
+
+                <!-- Feedback Box -->
+                <div id="feedback-box" class="hide mt-4 p-4 rounded-xl border-2 animate-in fade-in slide-in-from-bottom-2">
+                    <div class="flex items-start gap-3">
+                        <div id="feedback-icon" class="w-8 h-8 rounded-xl flex items-center justify-center text-white shrink-0 mt-0.5 shadow-md"></div>
+                        <div class="flex-1">
+                            <span id="feedback-title" class="font-black uppercase text-[10px] tracking-widest mb-1 block"></span>
+                            <div id="feedback-explanation" class="text-xs font-semibold leading-relaxed"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Controls -->
+            <div id="standard-nav" class="flex gap-3">
+                <button onclick="prevQuestion()" id="prev-btn" class="flex-[1] py-3 bg-white dark:bg-iron-800 border border-iron-200 dark:border-iron-700 text-iron-600 dark:text-iron-300 text-sm font-black uppercase tracking-widest rounded-xl hover:bg-iron-50 dark:hover:bg-iron-700 active:scale-95 transition-all shadow-sm">
+                    Back
+                </button>
+                <button onclick="nextQuestion()" id="next-btn" class="flex-[2] py-3 bg-iron-900 dark:bg-iron-700 text-chola-300 dark:text-chola-400 text-sm font-black uppercase tracking-widest rounded-xl hover:bg-iron-800 dark:hover:bg-iron-600 active:scale-95 transition-all shadow-md shadow-iron-900/20 dark:shadow-none">
+                    Next Question
+                </button>
+            </div>
+            
+            <div id="grid-nav" class="hide">
+                <button onclick="backToGrid()" class="w-full py-3 bg-gradient-to-r from-chola-600 to-bronze-600 text-white font-black uppercase tracking-widest rounded-xl active:scale-95 transition-all shadow-md">
+                    Return to Grid View
+                </button>
+            </div>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="results-screen" class="hide text-center py-6 slide-in">
+            <div class="mb-6">
+                <div class="w-16 h-16 bg-gradient-to-br from-chola-500 to-bronze-600 rounded-2xl flex items-center justify-center text-white text-3xl mx-auto shadow-xl mb-4 shadow-bronze-900/20">🏛️</div>
+                <h2 class="text-3xl font-black text-iron-900 dark:text-white mb-1 tracking-tight">Chakravartin Assessment</h2>
+                <p class="text-iron-600 dark:text-iron-400 font-medium text-sm">Your performance in the Medieval era.</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6 max-w-3xl mx-auto">
+                <div class="glass-card p-4 rounded-2xl border border-iron-200 dark:border-iron-700">
+                    <div id="stat-total" class="text-3xl font-black text-iron-800 dark:text-iron-200">0</div>
+                    <div class="text-[9px] font-black text-iron-500 uppercase tracking-widest mt-1">Attempted</div>
+                </div>
+                <div class="glass-card p-4 rounded-2xl border border-emerald-200 dark:border-emerald-900/50 bg-emerald-50/30 dark:bg-emerald-900/10">
+                    <div id="stat-correct" class="text-3xl font-black text-emerald-600 dark:text-emerald-400">0</div>
+                    <div class="text-[9px] font-black text-emerald-600 dark:text-emerald-500 uppercase tracking-widest mt-1">Correct</div>
+                </div>
+                <div class="glass-card p-4 rounded-2xl border border-rose-200 dark:border-rose-900/50 bg-rose-50/30 dark:bg-rose-900/10">
+                    <div id="stat-wrong" class="text-3xl font-black text-rose-600 dark:text-rose-400">0</div>
+                    <div class="text-[9px] font-black text-rose-600 dark:text-rose-500 uppercase tracking-widest mt-1">Incorrect</div>
+                </div>
+                <div class="glass-card p-4 rounded-2xl border border-iron-200 dark:border-iron-700">
+                    <div id="stat-skipped" class="text-3xl font-black text-iron-400 dark:text-iron-500">0</div>
+                    <div class="text-[9px] font-black text-iron-500 uppercase tracking-widest mt-1">Skipped</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto">
+                <button onclick="showGrid()" class="w-full py-3 bg-chola-50 hover:bg-chola-100 text-chola-900 text-sm font-black uppercase tracking-widest rounded-xl transition-all active:scale-95 border border-chola-200 dark:bg-chola-900/20 dark:border-chola-800/50 dark:text-chola-400 dark:hover:bg-chola-800/40">
+                    Nav Grid
+                </button>
+                <button onclick="reattemptWrong()" id="reattempt-btn" class="w-full py-3 bg-rose-50 hover:bg-rose-100 text-rose-800 text-sm font-black uppercase tracking-widest rounded-xl transition-all active:scale-95 border border-rose-200 dark:bg-rose-900/20 dark:border-rose-800/50 dark:text-rose-400 dark:hover:bg-rose-800/40">
+                    Retry Mistakes
+                </button>
+                <button onclick="showReview()" class="w-full py-3 bg-iron-900 hover:bg-iron-800 text-chola-300 text-sm font-black uppercase tracking-widest rounded-xl shadow-md transition-all active:scale-95 dark:bg-iron-700 dark:text-chola-400 border border-iron-800 dark:border-iron-600">
+                    Full Analysis
+                </button>
+                <button onclick="location.reload()" class="w-full py-3 bg-white border border-iron-200 hover:bg-iron-50 text-iron-700 text-sm font-black uppercase tracking-widest rounded-xl shadow-sm transition-all active:scale-95 dark:bg-iron-800 dark:border-iron-700 dark:text-iron-300 dark:hover:bg-iron-700">
+                    Restart Test
+                </button>
+            </div>
+        </section>
+
+        <!-- Grid View Screen -->
+        <section id="grid-screen" class="hide slide-in">
+            <div class="flex items-center justify-between mb-4 glass-card p-4 rounded-xl sticky top-20 z-20">
+                <h2 class="text-lg font-black text-iron-900 dark:text-white">Question Navigator</h2>
+                <button onclick="backToResultsFromGrid()" class="px-4 py-1.5 bg-iron-100 hover:bg-iron-200 text-iron-700 text-[10px] font-black uppercase tracking-widest rounded-lg transition-colors dark:bg-iron-800 dark:text-iron-300 dark:hover:bg-iron-700">
+                    Back
+                </button>
+            </div>
+            
+            <div class="flex items-center justify-center gap-4 mb-6 text-[9px] font-black uppercase tracking-widest">
+                <div class="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-sm"></span> Correct</div>
+                <div class="flex items-center gap-1.5 text-rose-600 dark:text-rose-400"><span class="w-2.5 h-2.5 rounded-full bg-rose-400 shadow-sm"></span> Wrong</div>
+                <div class="flex items-center gap-1.5 text-iron-500 dark:text-iron-400"><span class="w-2.5 h-2.5 rounded-full bg-iron-300 dark:bg-iron-600 shadow-sm"></span> Skipped</div>
+            </div>
+
+            <div class="grid grid-cols-6 sm:grid-cols-12 gap-2" id="grid-container">
+                <!-- Grid items -->
+            </div>
+        </section>
+
+        <!-- Detailed Review Screen -->
+        <section id="review-screen" class="hide slide-in">
+            <div class="flex items-center justify-between mb-4 glass-card p-4 rounded-xl sticky top-20 z-20">
+                <h2 class="text-lg font-black text-iron-900 dark:text-white">Comprehensive Review</h2>
+                <button onclick="backToResultsFromReview()" class="px-4 py-1.5 bg-iron-100 hover:bg-iron-200 text-iron-700 text-[10px] font-black uppercase tracking-widest rounded-lg transition-colors dark:bg-iron-800 dark:text-iron-300 dark:hover:bg-iron-700">
+                    Back
+                </button>
+            </div>
+            <div id="review-list" class="space-y-4">
+                <!-- Review Items -->
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        const rawData = [
+            ["Which category of land was meant for the maintenance of a school?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>किस श्रेणी की भूमि विद्यालयों के रख-रखाव के लिए थी?</span>", "Shalabhoga / शालाभोग", "Tirunamattukkani / तिरुनामटुक्कनी", "Vellanvagai / वेल्लनवगाई", "Pallichhandam / पल्लीच्छंदम", "Shalabhoga was land donated for schools. Tirunamattukkani was for temples.<br>शालाभोग विद्यालयों के लिए दी गई भूमि थी।"],
+            ["The 'King of Dance' is a description of which artifact?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>'द किंग ऑफ डांस' किसका चित्रण है?</span>", "Bronze statue of Chola / चोलों की कांस्य प्रतिमा", "Trimurti at Elephanta / एलीफेंटा की त्रिमूर्ति", "Kaliyamardan / कालियमर्दन", "Ellora Caves / एलोरा की गुफाएं", "The Chola Nataraja is world-famous as the supreme example of bronze art.<br>चोल नटराज कांस्य कला का सर्वोच्च उदाहरण है।"],
+            ["Siddheshwar Mahadev Temple in Bengal depicts architecture of which dynasty?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>बंगाल में सिद्धेश्वर महादेव मंदिर किस राजवंश की वास्तुकला को दर्शाता है?</span>", "Pala Dynasty / पाल वंश", "Sena Dynasty / सेन वंश", "Hussain Shahi / हुसैन शाही", "Gupta Dynasty / गुप्त वंश", "The Pala dynasty influenced the brick and terracotta architecture of Bengal.<br>पाल वंश ने बंगाल की ईंट और टेराकोटा वास्तुकला को प्रभावित किया।"],
+            ["Rajashekhara was the court poet of which Pratihara king?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>राजशेखर किस प्रतिहार राजा के दरबारी कवि थे?</span>", "Mahendrapala I / महेंद्रपाल प्रथम", "Nagabhata II / नागभट्ट द्वितीय", "Mihira Bhoja / मिहिर भोज", "Vatsaraja / वत्सराज", "Rajashekhara served Mahendrapala I and his son Mahipala.<br>राजशेखर ने महेंद्रपाल प्रथम और उनके पुत्र महिपाल की सेवा की थी।"],
+            ["The 'Tripartite Struggle' involved which three dynasties?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>'त्रिपक्षीय संघर्ष' में कौन से तीन राजवंश शामिल थे?</span>", "Gurjara-Pratiharas, Palas, Rashtrakutas / गुर्जर-प्रतिहार, पाल, राष्ट्रकूट", "Palas, Cholas, Pandyas / पाल, चोल, पांड्य", "Chalukyas, Pallavas, Kadambas / चालुक्य, पल्लव, कदम्ब", "Mughals, Marathas, Rajputs / मुगल, मराठा, राजपूत", "These three powers fought for control over Kannauj.<br>इन तीनों शक्तियों ने कन्नौज पर नियंत्रण के लिए संघर्ष किया।"],
+            ["Who was the founder of the Pala Dynasty?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>पाल वंश का संस्थापक कौन था?</span>", "Gopala / गोपाल", "Dharmapala / धर्मपाल", "Devapala / देवपाल", "Mahipala / महिपाल", "Gopala was elected by the people to end anarchy in Bengal.<br>गोपाल को बंगाल में अराजकता समाप्त करने के लिए जनता ने चुना था।"],
+            ["What was 'Ur' in Chola administration?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>चोल प्रशासन में 'ऊर' क्या था?</span>", "Common village assembly / सामान्य ग्राम सभा", "Assembly of Brahmins / ब्राह्मणों की सभा", "Assembly of Merchants / व्यापारियों की सभा", "Military unit / सैन्य इकाई", "Ur was the assembly of common villagers. Sabha was for Brahmins.<br>ऊर सामान्य ग्रामीणों की सभा थी, जबकि सभा ब्राह्मणों के लिए थी।"],
+            ["Which Chola ruler adopted the title 'Gangaikondachola'?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>किस चोल शासक ने 'गंगईकोंडचोल' की उपाधि धारण की थी?</span>", "Rajendra I / राजेंद्र प्रथम", "Rajaraja I / राजराज प्रथम", "Kulottunga I / कुलोत्तुंग प्रथम", "Aditya Chola / आदित्य चोल", "He adopted this after his victory in the Ganges region.<br>गंगा क्षेत्र में अपनी विजय के बाद उन्होंने यह उपाधि ली थी।"],
+            ["Vikramshila University was founded by?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>विक्रमशिला विश्वविद्यालय की स्थापना किसके द्वारा की गई थी?</span>", "Dharmapala / धर्मपाल", "Gopala / गोपाल", "Devapala / देवपाल", "Ramapala / रामपाल", "Dharmapala was a great patron of Buddhism.<br>धर्मपाल बौद्ध धर्म के महान संरक्षक थे।"],
+            ["What does 'Vellanvagai' refer to in Chola records?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>चोल अभिलेखों में 'वेल्लनवगाई' का क्या अर्थ है?</span>", "Land for Non-Brahmin peasants / गैर-ब्राह्मण किसानों की भूमि", "Land for Jainas / जैनों की भूमि", "Land for temples / मंदिरों की भूमि", "Land for schools / स्कूलों की भूमि", "It refers to land held by non-Brahmin individual peasants.<br>यह गैर-ब्राह्मण व्यक्तिगत किसानों की भूमि थी।"],
+            ["The Brihadishvara Temple at Thanjavur was built by?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>तंजावुर का बृहदीश्वर मंदिर किसने बनवाया था?</span>", "Rajaraja I / राजराज प्रथम", "Rajendra I / राजेंद्र प्रथम", "Parantaka I / परंतक प्रथम", "Vijayalaya / विजयालय", "Built by Rajaraja Chola I, it is a masterpiece of Dravidian art.<br>राजराज चोल प्रथम द्वारा निर्मित, यह द्रविड़ कला का उत्कृष्ट नमूना है।"],
+            ["Who wrote 'Kavirajamarga'?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>'कविराजमार्ग' किसने लिखा था?</span>", "Amoghavarsha I / अमोघवर्ष प्रथम", "Govinda III / गोविंद तृतीय", "Krishna I / कृष्ण प्रथम", "Dantidurga / दंतिदुर्ग", "It is the earliest work on poetics in Kannada.<br>यह कन्नड़ में काव्यशास्त्र पर सबसे प्राचीन ग्रंथ है।"],
+            ["Tripartite struggle was for control over?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>त्रिपक्षीय संघर्ष किसके नियंत्रण के लिए था?</span>", "Kannauj / कन्नौज", "Pataliputra / पाटलिपुत्र", "Kanchipuram / कांचीपुरम", "Vatapi / वातापी", "Kannauj was the symbol of prestige in North India.<br>कन्नौज उत्तर भारत में प्रतिष्ठा का प्रतीक था।"],
+            ["Which Chola king sent a naval expedition to Srivijaya?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>किस चोल राजा ने श्रीविजय के लिए नौसेना अभियान भेजा था?</span>", "Rajendra I / राजेंद्र प्रथम", "Rajaraja I / राजराज प्रथम", "Kulottunga I / कुलोत्तुंग प्रथम", "Aditya I / आदित्य प्रथम", "Rajendra I asserted dominance over South-East Asia.<br>राजेंद्र प्रथम ने दक्षिण-पूर्वी एशिया पर प्रभुत्व स्थापित किया।"],
+            ["Which inscription details Chola local government?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>कौन सा शिलालेख चोल स्थानीय सरकार का विवरण देता है?</span>", "Uttaramerur / उत्तरमेरुर", "Aihole / ऐहोल", "Hathigumpha / हाथीगुम्फा", "Nasik / नासिक", "It details how the village assemblies functioned.<br>यह विवरण देता है कि ग्राम सभाएँ कैसे कार्य करती थीं।"],
+            ["The Arab merchant Sulaiman visited which king's court?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>अरब व्यापारी सुलेमान ने किस राजा के दरबार का दौरा किया?</span>", "Amoghavarsha & Mihira Bhoja / अमोघवर्ष और मिहिर भोज", "Dharmapala & Devapala / धर्मपाल और देवपाल", "Govinda III & Krishna I / गोविंद तृतीय और कृष्ण प्रथम", "Vatsaraja & Nagabhata / वत्सराज और नागभट्ट", "He visited the courts of both great Pratihara and Rashtrakuta kings.<br>उन्होंने प्रतिहार और राष्ट्रकूट दोनों महान राजाओं के दरबार का दौरा किया।"],
+            ["Who was the founder of the Rashtrakuta Dynasty?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>राष्ट्रकूट वंश का संस्थापक कौन था?</span>", "Dantidurga / दंतिदुर्ग", "Krishna I / कृष्ण प्रथम", "Govinda II / गोविंद द्वितीय", "Indra III / इंद्र तृतीय", "Dantidurga overthrew the Chalukyas of Badami.<br>दंतिदुर्ग ने बादामी के चालुक्यों को उखाड़ फेंका था।"],
+            ["Who revived Nalanda University?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>नालंदा विश्वविद्यालय को किसने पुनर्जीवित किया?</span>", "Dharmapala / धर्मपाल", "Gopala / गोपाल", "Devapala / देवपाल", "Narayanapala / नारायणपाल", "Dharmapala donated 200 villages for its maintenance.<br>धर्मपाल ने इसके रखरखाव के लिए 200 गाँव दान दिए थे।"],
+            ["What was 'Taniyar' in Chola local administration?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>चोल प्रशासन में 'तनियार' क्या था?</span>", "A large independent town / एक बड़ा स्वतंत्र शहर", "General Village / सामान्य गाँव", "District / जिला", "Province / प्रांत", "Large towns were treated as separate units.<br>बड़े शहरों को अलग इकाइयों के रूप में माना जाता था।"],
+            ["Konark Sun Temple was built by which dynasty?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>कोणार्क का सूर्य मंदिर किस राजवंश द्वारा बनाया गया था?</span>", "Ganga Dynasty / गंगा राजवंश", "Chola Dynasty / चोल राजवंश", "Pala Dynasty / पाल राजवंश", "Pratihara / प्रतिहार", "Built by Narasimhadeva I of the Eastern Ganga Dynasty.<br>इसे पूर्वी गंगा राजवंश के नरसिंहदेव प्रथम ने बनवाया था।"],
+            ["Who was the greatest king of the Pratiharas?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>प्रतिहारों का सबसे महान राजा कौन था?</span>", "Mihira Bhoja / मिहिर भोज", "Nagabhata I / नागभट्ट प्रथम", "Vatsaraja / वत्सराज", "Mahendrapala / महेंद्रपाल", "He expanded the empire and was a devotee of Vishnu.<br>उन्होंने साम्राज्य का विस्तार किया और वे विष्णु के भक्त थे।"],
+            ["Ellora Kailasa temple was built by?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>एलोरा कैलाश मंदिर किसके द्वारा बनाया गया था?</span>", "Krishna I / कृष्ण प्रथम", "Dantidurga / दंतिदुर्ग", "Dhruva / ध्रुव", "Amoghavarsha / अमोघवर्ष", "It is a monolithic temple carved from a single rock.<br>यह एक ही चट्टान से तराशा गया अखंड मंदिर है।"],
+            ["Who wrote 'Prithviraj Raso'?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>'पृथ्वीराज रासो' किसने लिखी थी?</span>", "Chand Bardai / चंद बरदाई", "Jayanaka / जयानक", "Al-Biruni / अल-बिरूनी", "Kalhana / कल्हण", "Chand Bardai was the court poet of Prithviraj Chauhan.<br>चंद बरदाई पृथ्वीराज चौहान के दरबारी कवि थे।"],
+            ["Odantapuri Monastery was founded by?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>ओदंतपुरी मठ की स्थापना किसके द्वारा की गई थी?</span>", "Gopala / गोपाल", "Dharmapala / धर्मपाल", "Devapala / देवपाल", "Mahipala / महिपाल", "Gopala, the founder of Pala dynasty, established Odantapuri.<br>पाल वंश के संस्थापक गोपाल ने ओदंतपुरी की स्थापना की थी।"],
+            ["Who built Somapura Mahavihara?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>सोमपुरा महाविहार किसने बनवाया था?</span>", "Dharmapala / धर्मपाल", "Devapala / देवपाल", "Gopala / गोपाल", "Ramapala / रामपाल", "It is a UNESCO World Heritage site in Bangladesh.<br>यह बांग्लादेश में एक यूनेस्को विश्व धरोहर स्थल है।"],
+            ["Arab traveler Al-Masudi visited court of?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>अरब यात्री अल-मसूदी ने किसके दरबार का दौरा किया?</span>", "Mahipala I / महिपाल प्रथम", "Mihira Bhoja / मिहिर भोज", "Nagabhata I / नागभट्ट प्रथम", "Vatsaraja / वत्सराज", "He visited the Pratihara Empire in the 10th century.<br>उन्होंने 10वीं शताब्दी में प्रतिहार साम्राज्य का दौरा किया।"],
+            ["Who was called 'Uttarapathasvamin'?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>'उत्तरपथस्वामी' किसे कहा गया था?</span>", "Dharmapala / धर्मपाल", "Gopala / गोपाल", "Devapala / देवपाल", "Harsha / हर्ष", "Soddhala, a Gujarati poet, gave him this title.<br>गुजराती कवि सोढल ने उन्हें यह उपाधि दी थी।"],
+            ["Who held the title 'Adivaraha'?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>'आदिवराह' की उपाधि किसने धारण की थी?</span>", "Mihira Bhoja / मिहिर भोज", "Vatsaraja / वत्सराज", "Nagabhata II / नागभट्ट द्वितीय", "Dantidurga / दंतिदुर्ग", "Mihira Bhoja was a great devotee of Vishnu.<br>मिहिर भोज विष्णु के महान भक्त थे।"],
+            ["Who founded the Gurjara-Pratihara dynasty?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>गुर्जर-प्रतिहार वंश की स्थापना किसने की?</span>", "Nagabhata I / नागभट्ट प्रथम", "Vatsaraja / वत्सराज", "Mihira Bhoja / मिहिर भोज", "Harichandra / हरिश्चंद्र", "Nagabhata I was the first significant ruler in 730 AD.<br>नागभट्ट प्रथम 730 ईस्वी में पहले महत्वपूर्ण शासक थे।"],
+            ["Khajuraho temples were built by?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>खजुराहो के मंदिर किसके द्वारा बनवाए गए थे?</span>", "Chandellas / चंदेल", "Pratiharas / प्रतिहार", "Palas / पाल", "Paramaras / परमार", "They are famous for their Nagara style architecture.<br>वे अपनी नागर शैली की वास्तुकला के लिए प्रसिद्ध हैं।"],
+            ["Lingaraja Temple at Bhubaneswar was built by?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>भुवनेश्वर का लिंगराज मंदिर किसने बनवाया था?</span>", "Somavamsi Dynasty / सोमवंशी राजवंश", "Ganga Dynasty / गंगा राजवंश", "Chola Dynasty / चोल राजवंश", "Pala Dynasty / पाल राजवंश", "It represents the peak of Kalinga architecture.<br>यह कलिंग वास्तुकला के शिखर का प्रतिनिधित्व करता है।"],
+            ["Jagannath Temple at Puri was built by?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>पुरी का जगन्नाथ मंदिर किसने बनवाया था?</span>", "Anantavarman Chodaganga / अनंतवर्मन चोडगंग", "Narasimhadeva I / नरसिंहदेव प्रथम", "Rajaraja I / राजराज प्रथम", "Dharmapala / धर्मपाल", "He was a ruler of the Eastern Ganga Dynasty.<br>वह पूर्वी गंगा राजवंश के शासक थे।"],
+            ["What was the early capital of Cholas?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>चोलों की प्रारंभिक राजधानी क्या थी?</span>", "Uraiyur / उरैयूर", "Thanjavur / तंजावुर", "Puhar / पुहार", "Kanchi / कांची", "Thanjavur became the capital later during the medieval period.<br>मध्यकाल में बाद में तंजावुर राजधानी बनी।"],
+            ["Who built Gangaikondacholapuram?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>गंगईकोंडचोलपुरम किसने बनवाया था?</span>", "Rajendra I / राजेंद्र प्रथम", "Rajaraja I / राजराज प्रथम", "Parantaka I / परंतक प्रथम", "Vijayalaya / विजयालय", "He built it to celebrate his victory in the North.<br>उन्होंने उत्तर में अपनी विजय का जश्न मनाने के लिए इसे बनवाया था।"],
+            ["What was the Chola royal emblem?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>चोलों का राजसी प्रतीक क्या था?</span>", "Tiger / बाघ", "Fish / मछली", "Bow and Arrow / धनुष और बाण", "Boar / वराह", "Tiger was for Cholas, Fish for Pandyas, Bow for Cheras.<br>बाघ चोलों के लिए, मछली पांड्यों के लिए, धनुष चेरों के लिए था।"],
+            ["Assembly of Merchants in Chola period was called?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>चोल काल में व्यापारियों की सभा क्या कहलाती थी?</span>", "Nagaram / नगरम", "Ur / ऊर", "Sabha / सभा", "Variyam / वरियाम", "Nagaram looked after commercial interests.<br>नगरम व्यावसायिक हितों की देखभाल करता था।"],
+            ["Who composed 'Gita Govinda'?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>'गीत गोविन्द' की रचना किसने की?</span>", "Jayadeva / जयदेव", "Chand Bardai / चंद बरदाई", "Kalhana / कल्हण", "Rajashekhara / राजशेखर", "He was the court poet of Lakshmana Sena.<br>वह लक्ष्मण सेन के दरबारी कवि थे।"],
+            ["Founder of Sena dynasty was?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>सेन वंश का संस्थापक कौन था?</span>", "Samantasena / सामंतसेन", "Lakshmanasena / लक्ष्मणसेन", "Ballalasena / बल्लालसेन", "Vijayasena / विजयसेन", "The Senas ruled after the Palas in Bengal.<br>बंगाल में पालों के बाद सेनों ने शासन किया।"],
+            ["Who was the last great Sena king?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>अंतिम महान सेन राजा कौन था?</span>", "Lakshmanasena / लक्ष्मणसेन", "Vijayasena / विजयसेन", "Ballalasena / बल्लालसेन", "Hemantasena / हेमंतसेन", "Bakhtiyar Khalji invaded during his reign.<br>उनके शासनकाल के दौरान बख्तियार खिलजी ने आक्रमण किया था।"],
+            ["Battle of Takkolam involved Cholas and?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>तक्कोलम के युद्ध में चोल और कौन शामिल थे?</span>", "Rashtrakutas / राष्ट्रकूट", "Pallavas / पल्लव", "Cheras / चेर", "Pandyas / पांड्य", "Krishna III of Rashtrakutas defeated the Cholas.<br>राष्ट्रकूटों के कृष्ण तृतीय ने चोलों को हराया था।"],
+            ["What was 'Devadana'?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>'देवदान' क्या था?</span>", "Land for temples / मंदिरों की भूमि", "Land for Jainas / जैनों की भूमि", "Land for schools / स्कूलों की भूमि", "Tax on salt / नमक पर कर", "Land gifted to temples was called Devadana.<br>मंदिरों को उपहार में दी गई भूमि को देवदान कहा जाता था।"],
+            ["What was 'Pallichhandam'?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>'पल्लीच्छंदम' क्या था?</span>", "Land for Jain institutions / जैन संस्थानों के लिए भूमि", "Land for schools / स्कूलों की भूमि", "Land for cattle / मवेशियों की भूमि", "Tax on water / पानी पर कर", "It refers to land donated to Jain monasteries.<br>यह जैन मठों को दान की गई भूमि को संदर्भित करता है।"],
+            ["What was 'Brahmadeya'?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>'ब्रह्मदेय' क्या था?</span>", "Land for Brahmins / ब्राह्मणों की भूमि", "Land for peasants / किसानों की भूमि", "Land for kings / राजाओं की भूमि", "Land for fort / किले के लिए भूमि", "Tax-free land grants given to Brahmins.<br>ब्राह्मणों को दिए गए कर-मुक्त भूमि अनुदान।"],
+            ["Who was a 'Muvendavelan'?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>'मुवेन्दवेलन' कौन था?</span>", "Officer serving three kings / तीन राजाओं की सेवा करने वाला अधिकारी", "A low caste worker / एक निचली जाति का कार्यकर्ता", "A tax collector / एक कर संग्रहकर्ता", "A Buddhist monk / एक बौद्ध भिक्षु", "A title given to high officials in Chola administration.<br>चोल प्रशासन में उच्च अधिकारियों को दी गई एक उपाधि।"],
+            ["High officials in Chola administration were called?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>चोल प्रशासन में उच्च अधिकारियों को क्या कहा जाता था?</span>", "Peruntaram / पेरुंतरम", "Sirutaram / सिरुंतरम", "Nyayattar / न्यायत्तर", "Mandalam / मंडलम", "Peruntaram were higher officials, Sirutaram were lower.<br>पेरुंतरम उच्च अधिकारी थे, सिरुंतरम निचले।"],
+            ["What was 'Vetti' in Chola times?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>चोल काल में 'वेट्टि' क्या था?</span>", "Forced labor tax / जबरन श्रम कर", "Tax in cash / नकद कर", "Marriage tax / विवाह कर", "Crop tax / फसल कर", "Tax taken not in cash but in form of labor.<br>कर नकद में नहीं बल्कि श्रम के रूप में लिया जाता था।"],
+            ["What was 'Kadamai'?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>'कडमै' क्या था?</span>", "Land revenue / भू-राजस्व", "Military tax / सैन्य कर", "Trade tax / व्यापार कर", "Temple tax / मंदिर कर", "It was a primary source of state income.<br>यह राज्य की आय का एक प्राथमिक स्रोत था।"],
+            ["Who built the Shore Temple at Mahabalipuram?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>महाबलीपुरम का शोर मंदिर किसने बनवाया था?</span>", "Narasimhavarman II / नरसिंहवर्मन द्वितीय", "Mahendravarman I / महेंद्रवर्मन प्रथम", "Nandivarman / नंदीवर्मन", "Rajaraja I / राजराज प्रथम", "Built during the Pallava dynasty.<br>पल्लव राजवंश के दौरान निर्मित।"],
+            ["The 'Seven Pagodas' refers to temples of?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>'सेवन पैगोडा' किसके मंदिरों को संदर्भित करता है?</span>", "Pallavas / पल्लव", "Cholas / चोल", "Hoysalas / होयसल", "Kakatiyas / काकतीय", "The Ratha temples at Mahabalipuram.<br>महाबलीपुरम के रथ मंदिर।"],
+            ["Who built the Martand Sun Temple in Kashmir?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>कश्मीर में मार्तंड सूर्य मंदिर किसने बनवाया था?</span>", "Lalitaditya Muktapida / ललितादित्य मुक्तापीड़", "Avantivarman / अवन्तिवर्मन", "Jayapida / जयापीड़", "Durgarana / दुर्गाराणा", "He was a powerful king of the Karkota dynasty.<br>वह कर्कोट वंश का एक शक्तिशाली राजा था।"],
+            ["Dilwara Temples are located at?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>दिलवाड़ा के मंदिर कहाँ स्थित हैं?</span>", "Mount Abu / माउंट आबू", "Gwalior / ग्वालियर", "Puri / पुरी", "Hampi / हम्पी", "They are world-famous Jain temples.<br>वे विश्व प्रसिद्ध जैन मंदिर हैं।"],
+            ["Who built the 'Vijay Stambha' at Chittor?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>चित्तौड़ में 'विजय स्तंभ' किसने बनवाया था?</span>", "Rana Kumbha / राणा कुम्भा", "Rana Sanga / राणा सांगा", "Rana Pratap / राणा प्रताप", "Bapa Rawal / बप्पा रावल", "Built to commemorate his victory over the combined armies of Malwa and Gujarat.<br>मालवा और गुजरात की संयुक्त सेनाओं पर विजय की स्मृति में निर्मित।"],
+            ["Kandariya Mahadeva temple was built by?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>कंदरिया महादेव मंदिर किसने बनवाया था?</span>", "Chandellas / चंदेल", "Cholas / चोल", "Palas / पाल", "Rashtrakutas / राष्ट्रकूट", "It was built by Vidyadhara, the greatest Chandella king.<br>इसे महान चंदेल राजा विद्याधर ने बनवाया था।"],
+            ["Who wrote 'Karpuramanjari'?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>'कर्पूरमंजरी' किसने लिखी थी?</span>", "Rajashekhara / राजशेखर", "Jayadeva / जयदेव", "Bilhana / बिल्हण", "Kalhana / कल्हण", "Rajashekhara wrote in Sanskrit and Prakrit.<br>राजशेखर ने संस्कृत और प्राकृत में लिखा था।"],
+            ["Who defeated the last Pratihara king Rajyapala?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>अंतिम प्रतिहार राजा राज्यपाल को किसने हराया था?</span>", "Mahmud of Ghazni / महमूद गजनवी", "Bakhtiyar Khalji / बख्तियार खिलजी", "Ghori / गोरी", "Iltutmish / इल्तुतमिश", "The invasion weakened the Pratiharas significantly.<br>आक्रमण ने प्रतिहारों को काफी कमजोर कर दिया था।"],
+            ["The most powerful king of Pala dynasty was?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>पाल वंश का सबसे शक्तिशाली राजा कौन था?</span>", "Dharmapala / धर्मपाल", "Gopala / गोपाल", "Devapala / देवपाल", "Ramapala / रामपाल", "He dominated the Tripartite struggle.<br>उन्होंने त्रिपक्षीय संघर्ष में प्रभुत्व बनाए रखा।"],
+            ["A cluster of 'Nadus' was called?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>'नाडु' के समूह को क्या कहा जाता था?</span>", "Valanadu / वलनाडु", "Mandalam / मंडलम", "Ur / ऊर", "Sabha / सभा", "Valanadus were administrative divisions in Chola kingdom.<br>वलनाडु चोल राज्य में प्रशासनिक विभाजन थे।"],
+            ["What was the name of Chola gold coins?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>चोलों के सोने के सिक्कों का क्या नाम था?</span>", "Kasu / कासु", "Dinar / दीनार", "Pana / पण", "Tanka / टंका", "Standard gold coin used for commerce.<br>वाणिज्य के लिए उपयोग किया जाने वाला मानक सोने का सिक्का।"],
+            ["Battle of Kupam was fought by?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>कूपम का युद्ध किसके द्वारा लड़ा गया था?</span>", "Rajendra II / राजेंद्र द्वितीय", "Rajaraja I / राजराज प्रथम", "Vijayalaya / विजयालय", "Aditya I / आदित्य प्रथम", "Fought against the Western Chalukyas.<br>पश्चिमी चालुक्यों के विरुद्ध लड़ा गया।"],
+            ["Who wrote 'Ramacharita'?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>'रामचरित' किसने लिखी थी?</span>", "Sandhyakar Nandi / संध्याकर नंदी", "Tulsidas / तुलसीदास", "Valmiki / वाल्मीकि", "Kalidasa / कालिदास", "It describes the life of Pala king Ramapala.<br>यह पाल राजा रामपाल के जीवन का वर्णन करता है।"],
+            ["Who was known as 'Sungam Tavirtta Chola'?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>'शुंगम तविर्त्त चोल' के नाम से किसे जाना जाता था?</span>", "Kulottunga I / कुलोत्तुंग प्रथम", "Rajendra I / राजेंद्र प्रथम", "Rajaraja I / राजराज प्रथम", "Vikrama Chola / विक्रम चोल", "It means 'Abolisher of tolls'.<br>इसका अर्थ है 'चुंगी कर समाप्त करने वाला'।"]
+        ];
+
+        let questions = [];
+        let quizSequence = []; 
+        let seqIdx = 0; 
+        let currentIdx = 0; 
+        let userAnswers = []; 
+        let autoNext = false;
+        let autoNextTimer = null;
+        let viewingFromGrid = false;
+        let currentScreen = 'home';
+
+        function updateBackButton() {
+            const backBtn = document.getElementById('nav-back-btn');
+            if (currentScreen === 'home') {
+                backBtn.classList.add('hidden');
+                backBtn.classList.remove('flex');
+            } else {
+                backBtn.classList.remove('hidden');
+                backBtn.classList.add('flex');
+            }
+        }
+
+        function handleGlobalBack() {
+            if (currentScreen === 'quiz') {
+                if (viewingFromGrid) {
+                    backToGrid();
+                } else {
+                    if(confirm("Are you sure you want to exit the test? Your progress will be lost.")) {
+                        location.reload();
+                    }
+                }
+            } else if (currentScreen === 'results') {
+                location.reload();
+            } else if (currentScreen === 'grid') {
+                backToResultsFromGrid();
+            } else if (currentScreen === 'review') {
+                backToResultsFromReview();
+            }
+        }
+
+        function init() {
+            document.getElementById('total-home-count').innerText = rawData.length;
+            
+            questions = rawData.map((item, idx) => {
+                const meaning = item[0];
+                const correctWord = item[1];
+                let options = [item[1], item[2], item[3], item[4]];
+                const explanation = item[5] || "Explanation not available.";
+                options.sort(() => Math.random() - 0.5); 
+                return { id: idx + 1, word: correctWord, meaning: meaning, options: options, explanation: explanation };
+            });
+            userAnswers = new Array(questions.length).fill(null);
+            quizSequence = questions.map((_, i) => i);
+            renderAnalysis();
+        }
+
+        function toggleAnalysis() {
+            document.getElementById('analysis-modal').classList.toggle('hide');
+        }
+
+        function renderAnalysis() {
+            const list = document.getElementById('analysis-list');
+            list.innerHTML = questions.map(q => `
+                <div class="bg-white rounded-2xl p-4 md:p-5 border border-iron-200 shadow-sm hover:shadow-md transition-all dark:bg-iron-900/60 dark:border-iron-800">
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="text-sm md:text-base font-extrabold text-chola-800 uppercase bg-chola-50 px-3 py-1.5 rounded-lg border border-chola-100 dark:text-chola-400 dark:bg-iron-800/50 dark:border-chola-800/50 shadow-sm">Q. ${q.id}</span>
+                    </div>
+                    <p class="text-base md:text-lg text-iron-900 mt-2 leading-snug mb-3 font-black dark:text-iron-50">${q.meaning}</p>
+                    
+                    <div class="space-y-3 bg-iron-50/70 p-4 rounded-2xl border border-iron-100 dark:bg-iron-950/40 dark:border-iron-800/40">
+                        ${q.options.map(opt => {
+                            const isCorrect = opt === q.word;
+                            return `
+                            <div class="flex items-start gap-3 text-sm md:text-base leading-snug p-2 rounded-xl ${isCorrect ? 'bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800/30' : ''}">
+                                <span class="font-bold ${isCorrect ? 'text-emerald-700 dark:text-emerald-400' : 'text-iron-600 dark:text-iron-400'} flex items-start gap-1.5">
+                                    ${isCorrect ? '<svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>' : '<span class="w-5 h-5 shrink-0 inline-block"></span>'}
+                                    ${opt}
+                                </span>
+                            </div>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <div class="mt-3 p-3 bg-gradient-to-r from-chola-50 to-amber-50 dark:from-iron-800/50 dark:to-iron-900/50 rounded-xl border border-chola-200 dark:border-iron-700">
+                        <span class="text-[10px] font-black uppercase text-chola-800 dark:text-chola-400 tracking-widest mb-1.5 block border-b border-chola-200 dark:border-iron-700 pb-1">Historical Fact</span>
+                        <p class="text-sm text-iron-800 dark:text-iron-200 font-semibold leading-relaxed mt-2">${q.explanation}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleAutoNext() {
+            autoNext = !autoNext;
+            const btn = document.getElementById('auto-next-btn');
+            const dot = document.getElementById('auto-next-dot');
+            if(autoNext) {
+                btn.classList.replace('bg-iron-200', 'bg-chola-500');
+                btn.classList.replace('dark:bg-iron-600', 'dark:bg-chola-500');
+                dot.style.transform = 'translateX(16px)';
+            } else {
+                btn.classList.replace('bg-chola-500', 'bg-iron-200');
+                btn.classList.replace('dark:bg-chola-500', 'dark:bg-iron-600');
+                dot.style.transform = 'translateX(0px)';
+                if(autoNextTimer) clearTimeout(autoNextTimer);
+            }
+        }
+
+        function startQuiz() {
+            quizSequence = questions.map((_, i) => i);
+            seqIdx = 0;
+            viewingFromGrid = false;
+            document.getElementById('home-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.remove('hide');
+            currentScreen = 'quiz';
+            updateBackButton();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (viewingFromGrid) {
+                document.getElementById('standard-nav').classList.add('hide');
+                document.getElementById('grid-nav').classList.remove('hide');
+            } else {
+                currentIdx = quizSequence[seqIdx];
+                document.getElementById('standard-nav').classList.remove('hide');
+                document.getElementById('grid-nav').classList.add('hide');
+                
+                document.getElementById('prev-btn').disabled = seqIdx === 0;
+                document.getElementById('next-btn').innerText = seqIdx === quizSequence.length - 1 ? "Finish Test" : "Next Question";
+            }
+            
+            const q = questions[currentIdx];
+            
+            if (viewingFromGrid) {
+                document.getElementById('question-count-text').innerText = currentIdx + 1;
+                document.getElementById('total-q-count').innerText = `/ ${questions.length} (Grid Mode)`;
+                document.getElementById('progress-bar').style.width = `100%`;
+            } else {
+                document.getElementById('question-count-text').innerText = seqIdx + 1;
+                document.getElementById('total-q-count').innerText = `/ ${quizSequence.length}`;
+                document.getElementById('progress-bar').style.width = `${((seqIdx + 1) / quizSequence.length) * 100}%`;
+            }
+
+            document.getElementById('question-text').innerHTML = q.meaning;
+            
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            
+            q.options.forEach(opt => {
+                const hasAnswered = userAnswers[currentIdx] !== null;
+                const isCorrect = opt === q.word;
+                const isSelected = userAnswers[currentIdx] === opt;
+                
+                let style = "option-btn py-3 px-4 rounded-xl border-2 font-bold text-left text-base ";
+                if(hasAnswered) {
+                    if(isCorrect) style += "bg-emerald-50 border-emerald-400 text-emerald-800 dark:bg-emerald-900/30 dark:border-emerald-600 dark:text-emerald-400 shadow-sm";
+                    else if(isSelected) style += "bg-rose-50 border-rose-400 text-rose-800 dark:bg-rose-900/30 dark:border-rose-600 dark:text-rose-400 shadow-sm";
+                    else style += "bg-white border-iron-100 opacity-40 dark:bg-iron-800 dark:border-iron-800 dark:text-iron-500";
+                } else {
+                    style += "bg-white border-iron-200 hover:border-chola-400 text-iron-800 cursor-pointer dark:bg-iron-800/80 dark:border-iron-700 dark:hover:border-chola-500 dark:text-iron-200 shadow-sm";
+                }
+
+                const btn = document.createElement('button');
+                btn.className = style;
+                btn.innerText = opt;
+                btn.disabled = hasAnswered;
+                btn.onclick = () => selectOption(opt);
+                container.appendChild(btn);
+            });
+
+            const feedback = document.getElementById('feedback-box');
+            const expDiv = document.getElementById('feedback-explanation');
+            const icon = document.getElementById('feedback-icon');
+            const title = document.getElementById('feedback-title');
+            
+            if(userAnswers[currentIdx]) {
+                feedback.classList.remove('hide');
+                const isCorrect = userAnswers[currentIdx] === q.word;
+                
+                if(isCorrect) {
+                    feedback.className = "mt-4 p-4 bg-emerald-50/90 backdrop-blur rounded-2xl border border-emerald-200 animate-in fade-in slide-in-from-bottom-2 dark:bg-emerald-900/20 dark:border-emerald-800/50";
+                    icon.className = "w-8 h-8 rounded-xl flex items-center justify-center text-white shrink-0 bg-emerald-500 shadow-md dark:bg-emerald-600";
+                    icon.innerHTML = '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>';
+                    title.className = "font-black uppercase text-[11px] tracking-widest mb-1 block text-emerald-800 dark:text-emerald-400";
+                    title.innerText = "Excellent! Correct";
+                } else {
+                    feedback.className = "mt-4 p-4 bg-rose-50/90 backdrop-blur rounded-2xl border border-rose-200 animate-in fade-in slide-in-from-bottom-2 dark:bg-rose-900/20 dark:border-rose-800/50";
+                    icon.className = "w-8 h-8 rounded-xl flex items-center justify-center text-white shrink-0 bg-rose-500 shadow-md dark:bg-rose-600";
+                    icon.innerHTML = '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>';
+                    title.className = "font-black uppercase text-[11px] tracking-widest mb-1 block text-rose-800 dark:text-rose-400";
+                    title.innerText = "Incorrect";
+                }
+                
+                expDiv.className = "mt-2 p-3 bg-white/60 dark:bg-iron-900/50 rounded-xl border border-iron-200 dark:border-iron-700/50 text-xs font-semibold text-iron-800 dark:text-iron-200";
+                expDiv.innerHTML = `<span class="font-black uppercase text-[9px] tracking-widest mb-1 block text-chola-600 dark:text-chola-400">Context / संदर्भ</span>${q.explanation}`;
+                
+            } else {
+                feedback.classList.add('hide');
+            }
+        }
+
+        function selectOption(opt) {
+            if(userAnswers[currentIdx]) return;
+            userAnswers[currentIdx] = opt;
+            loadQuestion();
+            
+            if(!viewingFromGrid && autoNext && seqIdx < quizSequence.length - 1) {
+                autoNextTimer = setTimeout(nextQuestion, 500);
+            }
+        }
+
+        function nextQuestion() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            if(seqIdx < quizSequence.length - 1) {
+                seqIdx++;
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function prevQuestion() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            if(seqIdx > 0) {
+                seqIdx--;
+                loadQuestion();
+            }
+        }
+
+        function getStats() {
+            let correct = 0, wrong = 0, skipped = 0;
+            questions.forEach((q, idx) => {
+                const ans = userAnswers[idx];
+                if (ans === null) skipped++;
+                else if (ans === q.word) correct++;
+                else wrong++;
+            });
+            return { correct, wrong, skipped };
+        }
+
+        function finishQuiz() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            document.getElementById('quiz-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            currentScreen = 'results';
+            updateBackButton();
+            
+            const stats = getStats();
+            document.getElementById('stat-total').innerText = stats.correct + stats.wrong; 
+            document.getElementById('stat-correct').innerText = stats.correct;
+            document.getElementById('stat-wrong').innerText = stats.wrong;
+            document.getElementById('stat-skipped').innerText = stats.skipped;
+
+            const reattemptBtn = document.getElementById('reattempt-btn');
+            if (stats.wrong === 0) {
+                reattemptBtn.classList.add('opacity-50', 'pointer-events-none');
+            } else {
+                reattemptBtn.classList.remove('opacity-50', 'pointer-events-none');
+            }
+        }
+
+        function reattemptWrong() {
+            let newSequence = [];
+            questions.forEach((q, i) => {
+                if (userAnswers[i] !== null && userAnswers[i] !== q.word) {
+                    newSequence.push(i);
+                    userAnswers[i] = null; 
+                }
+            });
+            
+            if (newSequence.length === 0) return; 
+            
+            quizSequence = newSequence;
+            seqIdx = 0;
+            viewingFromGrid = false;
+            
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.remove('hide');
+            currentScreen = 'quiz';
+            updateBackButton();
+            loadQuestion();
+        }
+
+        function showGrid() {
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('grid-screen').classList.remove('hide');
+            currentScreen = 'grid';
+            updateBackButton();
+            
+            const container = document.getElementById('grid-container');
+            container.innerHTML = questions.map((q, idx) => {
+                const uAns = userAnswers[idx];
+                let bgClass = "bg-iron-100/50 text-iron-500 border-iron-200 hover:bg-iron-200 dark:bg-iron-800 dark:border-iron-700 dark:text-iron-400 dark:hover:bg-iron-700"; 
+                if (uAns === q.word) {
+                    bgClass = "bg-emerald-100 text-emerald-800 border-emerald-300 hover:bg-emerald-200 shadow-sm dark:bg-emerald-900/40 dark:border-emerald-700 dark:text-emerald-400 dark:hover:bg-emerald-800/60";
+                } else if (uAns !== null) {
+                    bgClass = "bg-rose-100 text-rose-800 border-rose-300 hover:bg-rose-200 shadow-sm dark:bg-rose-900/40 dark:border-rose-700 dark:text-rose-400 dark:hover:bg-rose-800/60";
+                }
+                
+                return `
+                <button onclick="viewQuestionFromGrid(${idx})" class="w-full aspect-square flex items-center justify-center rounded-xl border-2 font-black text-sm transition-all active:scale-95 ${bgClass}">
+                    ${idx + 1}
+                </button>
+                `;
+            }).join('');
+        }
+
+        function viewQuestionFromGrid(idx) {
+            viewingFromGrid = true;
+            currentIdx = idx;
+            document.getElementById('grid-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.remove('hide');
+            currentScreen = 'quiz';
+            updateBackButton();
+            loadQuestion();
+        }
+
+        function backToGrid() {
+            document.getElementById('quiz-screen').classList.add('hide');
+            showGrid(); 
+        }
+
+        function backToResultsFromGrid() {
+            document.getElementById('grid-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            currentScreen = 'results';
+            updateBackButton();
+        }
+
+        function showReview() {
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('review-screen').classList.remove('hide');
+            currentScreen = 'review';
+            updateBackButton();
+            
+            const list = document.getElementById('review-list');
+            list.innerHTML = questions.map((q, idx) => {
+                const uAns = userAnswers[idx];
+                const isCorrect = uAns === q.word;
+                const isUnanswered = uAns === null;
+
+                let statusBadge = '';
+                let borderClass = '';
+                
+                if (isCorrect) {
+                    statusBadge = `<span class="text-[9px] font-black text-emerald-700 uppercase tracking-widest bg-emerald-100 px-2.5 py-1 rounded-md dark:bg-emerald-900/50 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">Correct</span>`;
+                    borderClass = 'border-l-[4px] border-l-emerald-500 bg-white/80 dark:bg-iron-900/50';
+                } else if (isUnanswered) {
+                    statusBadge = `<span class="text-[9px] font-black text-iron-600 uppercase tracking-widest bg-iron-200 px-2.5 py-1 rounded-md dark:bg-iron-800 dark:text-iron-300 border border-iron-300 dark:border-iron-700">Skipped</span>`;
+                    borderClass = 'border-l-[4px] border-l-iron-400 bg-white/80 dark:bg-iron-900/50';
+                } else {
+                    statusBadge = `<span class="text-[9px] font-black text-rose-700 uppercase tracking-widest bg-rose-100 px-2.5 py-1 rounded-md dark:bg-rose-900/50 dark:text-rose-400 border border-rose-200 dark:border-rose-800">Incorrect</span>`;
+                    borderClass = 'border-l-[4px] border-l-rose-500 bg-rose-50/20 dark:bg-rose-900/10';
+                }
+
+                return `
+                <div class="p-4 rounded-2xl shadow-sm border border-iron-200 ${borderClass} relative overflow-hidden dark:border-iron-800/80 transition-colors backdrop-blur-sm">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-xs font-black text-iron-400 dark:text-iron-500">Q${idx + 1}</span>
+                        ${statusBadge}
+                    </div>
+                    <p class="text-sm font-bold text-iron-800 mb-3 dark:text-iron-100">${q.meaning}</p>
+                    
+                    <div class="flex flex-col gap-2">
+                        <div class="px-3 py-2.5 bg-emerald-50/80 border border-emerald-200 rounded-lg flex items-start gap-2.5 dark:bg-emerald-900/20 dark:border-emerald-800/40">
+                            <svg class="w-4 h-4 mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            <span class="text-xs font-bold text-emerald-800 dark:text-emerald-300">${q.word}</span>
+                        </div>
+                        ${(!isCorrect && !isUnanswered) ? `
+                        <div class="px-3 py-2.5 bg-white/60 border border-rose-200 rounded-lg flex items-start gap-2.5 opacity-90 dark:bg-rose-900/10 dark:border-rose-800/40">
+                            <svg class=\"w-4 h-4 mt-0.5 shrink-0 text-rose-500 dark:text-rose-400\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3\" d=\"M6 18L18 6M6 6l12 12\"></path></svg>
+                            <span class="text-xs font-bold text-rose-600 line-through dark:text-rose-400">${uAns}</span>
+                        </div>` : ''}
+                    </div>
+
+                    <div class="mt-3 p-3 bg-gradient-to-r from-chola-50/80 to-amber-50/80 dark:from-iron-800/50 dark:to-iron-900/50 rounded-lg border border-chola-100 dark:border-iron-700">
+                        <span class="text-[9px] font-black uppercase text-chola-800 dark:text-chola-400 tracking-widest mb-1 block">Historical Context</span>
+                        <p class="text-xs text-iron-800 dark:text-iron-200 font-semibold leading-relaxed">${q.explanation}</p>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function backToResultsFromReview() {
+            document.getElementById('review-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            currentScreen = 'results';
+            updateBackButton();
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

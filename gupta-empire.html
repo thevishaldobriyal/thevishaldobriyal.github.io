@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gupta Empire Master MCQ - Vishal Dobriyal</title>
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { 
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gupta: {
+                            50: '#fffbf0',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                            800: '#92400e',
+                            900: '#78350f',
+                            950: '#451a03',
+                        },
+                        imperial: {
+                            400: '#f87171',
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                            800: '#991b1b',
+                            900: '#7f1d1d',
+                        },
+                        iron: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    },
+                    animation: {
+                        'gradient-x': 'gradient-x 15s ease infinite',
+                        'float-slow': 'float 20s ease-in-out infinite',
+                        'spin-slow': 'spin 120s linear infinite',
+                    },
+                    keyframes: {
+                        'gradient-x': {
+                            '0%, 100%': {
+                                'background-size': '400% 400%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '400% 400%',
+                                'background-position': 'right center'
+                            },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0) scale(1)' },
+                            '50%': { transform: 'translateY(-30px) scale(1.05)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #1e293b;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.5s ease, color 0.5s ease;
+            overflow-x: hidden;
+        }
+
+        /* Slow Animated Background Design */
+        .animated-bg {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -2;
+            background: linear-gradient(-45deg, #fff7ed, #fef3c7, #fefce8, #fff1f2);
+            background-size: 400% 400%;
+            animation: gradient-x 20s ease infinite;
+        }
+        
+        html.dark .animated-bg {
+            /* Deep slate, dark brown, and very dark crimson */
+            background: linear-gradient(-45deg, #020617, #220f06, #170808, #0f172a);
+            background-size: 400% 400%;
+            animation: gradient-x 25s ease infinite;
+            color: #f8fafc;
+        }
+
+        /* Floating Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            z-index: -1;
+            animation: float-slow 20s infinite alternate ease-in-out;
+        }
+        .orb-1 { background: rgba(245, 158, 11, 0.4); width: 300px; height: 300px; top: 10%; left: -5%; }
+        .orb-2 { background: rgba(220, 38, 38, 0.3); width: 400px; height: 400px; bottom: -10%; right: -10%; animation-delay: -5s; }
+        .orb-3 { background: rgba(251, 191, 36, 0.3); width: 250px; height: 250px; top: 40%; left: 50%; animation-delay: -10s; }
+        
+        html.dark .orb-1 { background: rgba(245, 158, 11, 0.15); }
+        html.dark .orb-2 { background: rgba(220, 38, 38, 0.15); }
+        html.dark .orb-3 { background: rgba(251, 191, 36, 0.12); }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 25px 50px -12px rgba(245, 158, 11, 0.15);
+            transition: all 0.5s ease;
+        }
+        html.dark .glass-card {
+            background: rgba(15, 23, 42, 0.75);
+            border-color: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+        }
+
+        .progress-bar-flow {
+            background: linear-gradient(90deg, #d97706, #fcd34d, #d97706);
+            background-size: 200% 100%;
+            animation: flow 2s linear infinite;
+        }
+        @keyframes flow {
+            0% { background-position: 100% 0; }
+            100% { background-position: 0% 0; }
+        }
+        
+        .option-btn { transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px -5px rgba(245, 158, 11, 0.2);
+        }
+        .option-btn:active:not(:disabled) { transform: scale(0.98) translateY(0); }
+        .hide { display: none !important; }
+        .slide-in { animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .toggle-dot { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="min-h-screen selection:bg-gupta-200 selection:text-gupta-900 text-iron-900 dark:text-iron-100">
+
+    <!-- Slow Animated Background Elements -->
+    <div class="animated-bg"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Background Golden Mandala Decoration -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-[-1] flex items-center justify-center opacity-10 dark:opacity-[0.03]">
+        <svg class="w-[40rem] h-[40rem] md:w-[60rem] md:h-[60rem] animate-spin-slow text-gupta-600" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="0.5">
+            <circle cx="50" cy="50" r="45"/>
+            <circle cx="50" cy="50" r="35" stroke-dasharray="2 4"/>
+            <path d="M50 5 L50 95 M5 50 L95 50 M18.18 18.18 L81.82 81.82 M18.18 81.82 L81.82 18.18 M32.68 8.44 L67.32 91.56 M8.44 32.68 L91.56 67.32 M8.44 67.32 L91.56 32.68 M32.68 91.56 L67.32 8.44" />
+            <circle cx="50" cy="50" r="15"/>
+        </svg>
+    </div>
+
+    <!-- Sidebar/Analysis Modal -->
+    <div id="analysis-modal" class="fixed inset-0 z-50 hide">
+        <div class="absolute inset-0 bg-iron-900/80 backdrop-blur-md transition-opacity" onclick="toggleAnalysis()"></div>
+        <div class="absolute right-0 top-0 h-full w-11/12 md:w-4/5 max-w-4xl bg-white shadow-2xl flex flex-col slide-in dark:bg-iron-950 border-l border-iron-200 dark:border-iron-800">
+            <div class="p-4 border-b border-gupta-200 flex justify-between items-center bg-gradient-to-r from-gupta-50 to-white sticky top-0 z-10 dark:from-iron-900 dark:to-iron-950 dark:border-iron-800">
+                <div>
+                    <h2 class="text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-gupta-600 to-imperial-600 dark:from-gupta-400 dark:to-imperial-400">Master Study Guide</h2>
+                    <p class="text-[10px] font-bold text-iron-500 uppercase tracking-widest mt-1">Golden Age Analysis</p>
+                </div>
+                <button onclick="toggleAnalysis()" class="p-2.5 bg-white hover:bg-gupta-50 text-iron-600 hover:text-gupta-600 rounded-xl shadow-sm transition-all dark:bg-iron-800 dark:hover:bg-iron-700 dark:text-iron-300 border border-iron-200 dark:border-iron-700">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <div id="analysis-list" class="flex-1 overflow-y-auto p-4 md:p-6 space-y-4 no-scrollbar bg-iron-50/50 dark:bg-iron-950/50">
+                <!-- Data injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Persistent Header -->
+    <nav class="fixed top-0 inset-x-0 z-40 bg-white/70 backdrop-blur-xl border-b border-white/40 px-4 h-14 flex items-center justify-between shadow-sm transition-colors duration-500 dark:bg-iron-900/70 dark:border-iron-800/50">
+        <div class="flex items-center gap-2 md:gap-4">
+            <button id="nav-back-btn" onclick="handleGlobalBack()" class="hidden items-center justify-center w-8 h-8 bg-white shadow-sm border border-iron-200 hover:bg-gupta-50 dark:bg-iron-800 dark:border-iron-700 dark:hover:bg-iron-700 text-iron-600 dark:text-iron-300 rounded-full transition-colors">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+            </button>
+            <div class="flex items-center gap-3 cursor-pointer group" onclick="location.reload()">
+                <div class="w-8 h-8 bg-gradient-to-br from-gupta-500 to-imperial-600 rounded-lg flex items-center justify-center text-white shadow-md shadow-gupta-500/30 group-hover:scale-105 transition-transform dark:shadow-none">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14v7" />
+                    </svg>
+                </div>
+                <div class="hidden sm:block">
+                    <div class="flex items-baseline gap-1.5">
+                        <h1 class="font-bold text-iron-900 text-xs leading-tight dark:text-iron-100 uppercase tracking-tight">Gupta Empire</h1>
+                        <span class="font-['Caveat'] text-base text-imperial-600 dark:text-imperial-400 font-bold tracking-wide">Craft: Vishal Dobriyal</span>
+                    </div>
+                    <p class="text-[8px] text-gupta-600 font-black uppercase tracking-[0.2em] dark:text-gupta-400">Master MCQ Set</p>
+                </div>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 md:gap-3">
+            <button onclick="toggleDarkMode()" class="relative w-8 h-8 flex items-center justify-center bg-white shadow-sm border border-iron-200 hover:bg-iron-50 dark:bg-iron-800 dark:border-iron-700 dark:hover:bg-iron-700 text-iron-600 dark:text-iron-300 rounded-full transition-colors overflow-hidden">
+                <svg class="w-4 h-4 absolute text-gupta-500 transition-all duration-500 transform rotate-90 scale-0 opacity-0 dark:rotate-0 dark:scale-100 dark:opacity-100" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                <svg class="w-4 h-4 absolute text-iron-600 transition-all duration-500 transform rotate-0 scale-100 opacity-100 dark:-rotate-90 dark:scale-0 dark:opacity-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+            </button>
+            <button onclick="toggleAnalysis()" class="flex items-center gap-1.5 px-4 py-2 bg-iron-900 hover:bg-iron-800 text-gupta-300 rounded-full text-xs font-bold transition-all transform active:scale-95 shadow-md border border-iron-700 dark:bg-iron-800 dark:hover:bg-iron-700 uppercase tracking-widest">
+                <svg class="h-3 w-3 hidden sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                Guide
+            </button>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto pt-20 pb-4 px-4 relative z-10">
+        
+        <!-- Home Screen -->
+        <main id="home-screen" class="min-h-[65vh] flex flex-col items-center justify-center text-center py-4">
+            <div class="mb-6 slide-in">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-white/70 backdrop-blur-md border border-gupta-200 text-gupta-800 rounded-full text-[10px] font-black uppercase tracking-widest mb-4 shadow-sm dark:bg-iron-800/60 dark:border-gupta-800/50 dark:text-gupta-400">
+                    <svg class="w-4 h-4 text-imperial-500 animate-pulse" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 2a1 1 0 011 1v1h1a1 1 0 010 2H6v1a1 1 0 01-2 0V6H3a1 1 0 010-2h1V3a1 1 0 011-1zm0 10a1 1 0 011 1v1h1a1 1 0 110 2H6v1a1 1 0 11-2 0v-1H3a1 1 0 110-2h1v-1a1 1 0 011-1zM12 2a1 1 0 01.967.744L14.146 7.2 17.5 9.134a1 1 0 010 1.732l-3.354 1.935-1.18 4.455a1 1 0 01-1.933 0L9.854 12.8 6.5 10.866a1 1 0 010-1.732l3.354-1.935 1.18-4.455A1 1 0 0112 2z" clip-rule="evenodd"></path></svg>
+                    The Golden Age of India
+                </div>
+                <h2 class="text-3xl md:text-5xl font-black text-iron-900 leading-[1.1] mb-4 dark:text-white drop-shadow-sm">
+                    Gupta Empire <br> 
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-gupta-600 to-imperial-600 dark:from-gupta-400 dark:to-imperial-400 italic">Master Series</span>
+                </h2>
+                
+                <div class="text-iron-700 text-sm max-w-2xl mx-auto leading-relaxed font-semibold border-l-4 border-imperial-500 pl-4 text-left dark:text-iron-300 bg-white/60 dark:bg-iron-900/60 p-3 rounded-r-2xl backdrop-blur-sm shadow-sm">
+                    "Step into the era of Kalidasa, Aryabhata, and Samudragupta. This comprehensive test covers the political, cultural, and scientific triumphs of India's illustrious Gupta dynasty."
+                </div>
+                
+                <div class="flex items-center justify-center gap-4 mt-5 opacity-60">
+                    <div class="h-px w-16 md:w-24 bg-gradient-to-r from-transparent to-gupta-600 dark:to-gupta-400"></div>
+                    <svg class="w-5 h-5 text-gupta-600 dark:text-gupta-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                    <div class="h-px w-16 md:w-24 bg-gradient-to-l from-transparent to-gupta-600 dark:to-gupta-400"></div>
+                </div>
+            </div>
+            
+            <div class="w-full max-w-sm space-y-4 slide-in" style="animation-delay: 0.1s">
+                <button onclick="startQuiz()" class="w-full py-3 bg-gradient-to-r from-gupta-600 to-imperial-600 hover:from-gupta-700 hover:to-imperial-700 text-white text-lg font-black rounded-xl shadow-xl shadow-gupta-900/20 dark:shadow-none transition-all transform hover:-translate-y-1 active:scale-95 border-b-4 border-imperial-800 uppercase tracking-widest">
+                    Start Mock Test
+                </button>
+                <div class="flex items-center justify-center gap-6 pt-1 text-iron-600 dark:text-iron-400">
+                    <div class="flex flex-col items-center bg-white/50 dark:bg-iron-800/50 px-3 py-1.5 rounded-lg backdrop-blur-sm">
+                        <span id="total-home-count" class="text-iron-900 font-black text-lg dark:text-white">64</span>
+                        <span class="text-[9px] uppercase font-bold tracking-widest opacity-80">Questions</span>
+                    </div>
+                    <div class="flex flex-col items-center bg-white/50 dark:bg-iron-800/50 px-3 py-1.5 rounded-lg backdrop-blur-sm">
+                        <span class="text-iron-900 font-black text-lg dark:text-white">Bilingual</span>
+                        <span class="text-[9px] uppercase font-bold tracking-widest opacity-80">Eng / Hindi</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="hide slide-in">
+            <!-- Header/Progress -->
+            <div class="mb-4">
+                <div class="flex justify-between items-end mb-2">
+                    <div>
+                        <span id="question-count-text" class="text-2xl font-black text-iron-900 dark:text-white tracking-tighter">1</span>
+                        <span id="total-q-count" class="text-iron-500 font-bold text-xs ml-1 uppercase tracking-widest"></span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white/90 dark:bg-iron-800/90 backdrop-blur px-3 py-1 rounded-full border border-iron-200 dark:border-iron-700 shadow-sm transition-colors cursor-pointer" onclick="toggleAutoNext()">
+                        <span class="text-[10px] font-black text-iron-600 dark:text-iron-300 uppercase tracking-wider select-none">Auto Next</span>
+                        <div id="auto-next-btn" class="w-8 h-4 bg-iron-200 dark:bg-iron-600 rounded-full relative transition-colors">
+                            <div id="auto-next-dot" class="absolute top-0.5 left-0.5 w-3 h-3 bg-white rounded-full shadow-sm toggle-dot"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="h-2 w-full bg-iron-200/60 dark:bg-iron-800 rounded-full overflow-hidden border border-iron-200 dark:border-iron-700">
+                    <div id="progress-bar" class="h-full progress-bar-flow w-0 transition-all duration-500 rounded-full"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="glass-card rounded-2xl p-4 md:p-6 mb-4">
+                <div class="mb-4">
+                    <div class="inline-flex items-center gap-2 text-[9px] font-black text-gupta-600 dark:text-gupta-400 uppercase tracking-[0.3em] mb-2 bg-gupta-50 dark:bg-gupta-900/30 px-2 py-1 rounded-md">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gupta-500"></span> Details
+                    </div>
+                    <h3 id="question-text" class="text-base md:text-lg font-extrabold text-iron-800 dark:text-iron-50 leading-snug"></h3>
+                </div>
+
+                <div id="options-container" class="grid grid-cols-1 gap-2 mb-2">
+                    <!-- Options injected here -->
+                </div>
+
+                <!-- Feedback Box -->
+                <div id="feedback-box" class="hide mt-4 p-4 rounded-xl border-2 animate-in fade-in slide-in-from-bottom-2">
+                    <div class="flex items-start gap-3">
+                        <div id="feedback-icon" class="w-8 h-8 rounded-xl flex items-center justify-center text-white shrink-0 mt-0.5 shadow-md"></div>
+                        <div class="flex-1">
+                            <span id="feedback-title" class="font-black uppercase text-[10px] tracking-widest mb-1 block"></span>
+                            <div id="feedback-explanation" class="text-xs font-semibold leading-relaxed"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Controls -->
+            <div id="standard-nav" class="flex gap-3">
+                <button onclick="prevQuestion()" id="prev-btn" class="flex-[1] py-3 bg-white dark:bg-iron-800 border border-iron-200 dark:border-iron-700 text-iron-600 dark:text-iron-300 text-sm font-black uppercase tracking-widest rounded-xl hover:bg-iron-50 dark:hover:bg-iron-700 active:scale-95 transition-all shadow-sm">
+                    Back
+                </button>
+                <button onclick="nextQuestion()" id="next-btn" class="flex-[2] py-3 bg-iron-900 dark:bg-iron-700 text-gupta-300 dark:text-gupta-400 text-sm font-black uppercase tracking-widest rounded-xl hover:bg-iron-800 dark:hover:bg-iron-600 active:scale-95 transition-all shadow-md shadow-iron-900/20 dark:shadow-none">
+                    Next Question
+                </button>
+            </div>
+            
+            <div id="grid-nav" class="hide">
+                <button onclick="backToGrid()" class="w-full py-3 bg-gradient-to-r from-gupta-600 to-imperial-600 text-white font-black uppercase tracking-widest rounded-xl active:scale-95 transition-all shadow-md">
+                    Return to Grid View
+                </button>
+            </div>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="results-screen" class="hide text-center py-6 slide-in">
+            <div class="mb-6">
+                <div class="w-16 h-16 bg-gradient-to-br from-gupta-500 to-imperial-600 rounded-2xl flex items-center justify-center text-white text-3xl mx-auto shadow-xl mb-4 shadow-imperial-900/20">👑</div>
+                <h2 class="text-3xl font-black text-iron-900 dark:text-white mb-1 tracking-tight">Imperial Assessment</h2>
+                <p class="text-iron-600 dark:text-iron-400 font-medium text-sm">Your performance in the Golden Age era.</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6 max-w-3xl mx-auto">
+                <div class="glass-card p-4 rounded-2xl border border-iron-200 dark:border-iron-700">
+                    <div id="stat-total" class="text-3xl font-black text-iron-800 dark:text-iron-200">0</div>
+                    <div class="text-[9px] font-black text-iron-500 uppercase tracking-widest mt-1">Attempted</div>
+                </div>
+                <div class="glass-card p-4 rounded-2xl border border-emerald-200 dark:border-emerald-900/50 bg-emerald-50/30 dark:bg-emerald-900/10">
+                    <div id="stat-correct" class="text-3xl font-black text-emerald-600 dark:text-emerald-400">0</div>
+                    <div class="text-[9px] font-black text-emerald-600 dark:text-emerald-500 uppercase tracking-widest mt-1">Correct</div>
+                </div>
+                <div class="glass-card p-4 rounded-2xl border border-imperial-200 dark:border-imperial-900/50 bg-imperial-50/30 dark:bg-imperial-900/10">
+                    <div id="stat-wrong" class="text-3xl font-black text-imperial-600 dark:text-imperial-400">0</div>
+                    <div class="text-[9px] font-black text-imperial-600 dark:text-imperial-500 uppercase tracking-widest mt-1">Incorrect</div>
+                </div>
+                <div class="glass-card p-4 rounded-2xl border border-iron-200 dark:border-iron-700">
+                    <div id="stat-skipped" class="text-3xl font-black text-iron-400 dark:text-iron-500">0</div>
+                    <div class="text-[9px] font-black text-iron-500 uppercase tracking-widest mt-1">Skipped</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto">
+                <button onclick="showGrid()" class="w-full py-3 bg-gupta-50 hover:bg-gupta-100 text-gupta-900 text-sm font-black uppercase tracking-widest rounded-xl transition-all active:scale-95 border border-gupta-200 dark:bg-gupta-900/20 dark:border-gupta-800/50 dark:text-gupta-400 dark:hover:bg-gupta-800/40">
+                    Nav Grid
+                </button>
+                <button onclick="reattemptWrong()" id="reattempt-btn" class="w-full py-3 bg-imperial-50 hover:bg-imperial-100 text-imperial-800 text-sm font-black uppercase tracking-widest rounded-xl transition-all active:scale-95 border border-imperial-200 dark:bg-imperial-900/20 dark:border-imperial-800/50 dark:text-imperial-400 dark:hover:bg-imperial-800/40">
+                    Retry Mistakes
+                </button>
+                <button onclick="showReview()" class="w-full py-3 bg-iron-900 hover:bg-iron-800 text-gupta-300 text-sm font-black uppercase tracking-widest rounded-xl shadow-md transition-all active:scale-95 dark:bg-iron-700 dark:text-gupta-400 border border-iron-800 dark:border-iron-600">
+                    Full Analysis
+                </button>
+                <button onclick="location.reload()" class="w-full py-3 bg-white border border-iron-200 hover:bg-iron-50 text-iron-700 text-sm font-black uppercase tracking-widest rounded-xl shadow-sm transition-all active:scale-95 dark:bg-iron-800 dark:border-iron-700 dark:text-iron-300 dark:hover:bg-iron-700">
+                    Restart Test
+                </button>
+            </div>
+        </section>
+
+        <!-- Grid View Screen -->
+        <section id="grid-screen" class="hide slide-in">
+            <div class="flex items-center justify-between mb-4 glass-card p-4 rounded-xl sticky top-20 z-20">
+                <h2 class="text-lg font-black text-iron-900 dark:text-white">Question Navigator</h2>
+                <button onclick="backToResultsFromGrid()" class="px-4 py-1.5 bg-iron-100 hover:bg-iron-200 text-iron-700 text-[10px] font-black uppercase tracking-widest rounded-lg transition-colors dark:bg-iron-800 dark:text-iron-300 dark:hover:bg-iron-700">
+                    Back
+                </button>
+            </div>
+            
+            <div class="flex items-center justify-center gap-4 mb-6 text-[9px] font-black uppercase tracking-widest">
+                <div class="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-sm"></span> Correct</div>
+                <div class="flex items-center gap-1.5 text-imperial-600 dark:text-imperial-400"><span class="w-2.5 h-2.5 rounded-full bg-imperial-400 shadow-sm"></span> Wrong</div>
+                <div class="flex items-center gap-1.5 text-iron-500 dark:text-iron-400"><span class="w-2.5 h-2.5 rounded-full bg-iron-300 dark:bg-iron-600 shadow-sm"></span> Skipped</div>
+            </div>
+
+            <div class="grid grid-cols-6 sm:grid-cols-12 gap-2" id="grid-container">
+                <!-- Grid items -->
+            </div>
+        </section>
+
+        <!-- Detailed Review Screen -->
+        <section id="review-screen" class="hide slide-in">
+            <div class="flex items-center justify-between mb-4 glass-card p-4 rounded-xl sticky top-20 z-20">
+                <h2 class="text-lg font-black text-iron-900 dark:text-white">Comprehensive Review</h2>
+                <button onclick="backToResultsFromReview()" class="px-4 py-1.5 bg-iron-100 hover:bg-iron-200 text-iron-700 text-[10px] font-black uppercase tracking-widest rounded-lg transition-colors dark:bg-iron-800 dark:text-iron-300 dark:hover:bg-iron-700">
+                    Back
+                </button>
+            </div>
+            <div id="review-list" class="space-y-4">
+                <!-- Review Items -->
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // 64 Verified Unique Questions from "GUPTA ERA MCQ.pdf". 
+        // Fixed Question #39 translation logic and removed exact duplicate (Q63/Q64 from original PDF).
+        const rawData = [
+            ["The ruler Vindhyashakti during the period preceding the Gupta Age is associated with which one of the following dynasties?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>गुप्तकाल की पूर्ववर्ती अवधि का शासक विंध्यशक्ति निम्नलिखित किस राजवंश से संबद्ध है?</span>", "Vakatakas (वाकाटक)", "Chalukyas (चालुक्य)", "Kalachuris (कलचुरी)", "Sungas (शुंग)", "Vindhyashakti was the founder of the Vakataka dynasty, reigning in Central and Deccan India.<br>विंध्यशक्ति वाकाटक राजवंश के संस्थापक थे, जिन्होंने मध्य और दक्कन भारत में शासन किया था।"],
+            ["Where is the famous Gupta period Deogarh Temple situated?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>गुप्तकाल का प्रसिद्ध देवगढ़ मंदिर कहाँ स्थित है?</span>", "Uttar Pradesh (उत्तर प्रदेश)", "Madhya Pradesh (मध्य प्रदेश)", "Chhattisgarh (छत्तीसगढ)", "Rajasthan (राजस्थान)", "The Dashavatara Temple of the Gupta period is located in Deogarh, Lalitpur district, Uttar Pradesh.<br>गुप्त काल का दशावतार मंदिर उत्तर प्रदेश के ललितपुर जिले के देवगढ़ में स्थित है।"],
+            ["Who among the following ancient Indian kings was praised in glowing terms in the Prayaga Prashasti?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>निम्नलिखित प्राचीन भारतीय राजाओं में से किसकी प्रशंसा प्रयाग प्रशस्ति में अलंकृत शब्दों में की गई?</span>", "Samudragupta (समुद्रगुप्त)", "Ashoka (अशोक)", "Harshavardhana (हर्षवर्धन)", "Bindusara (बिंदुसार)", "The Prayaga Prashasti (Allahabad Pillar Inscription) was composed by Harishena in praise of Samudragupta.<br>प्रयाग प्रशस्ति (इलाहाबाद स्तंभ लेख) की रचना हरिषेण ने समुद्रगुप्त की प्रशंसा में की थी।"],
+            ["Which among the following was not a member of the Adhishthana Adhikarana of Kotivarsha in the Gupta period?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>निम्नलिखित में से कौन, गुप्त काल में कोटिवर्ष के अधिष्ठान अधिकरण का सदस्य नहीं था?</span>", "Mahattara (महत्तर)", "Sarthavaha (सार्थवाह)", "Prathama-kayastha (प्रथम-कायस्थ)", "Prathama-kulika (प्रथम-कुलिक)", "The district board included Nagarasreshthi, Sarthavaha, Prathamakulika, and Prathamakayastha. Mahattara was a village headman, not a board member.<br>जिला बोर्ड में नगरश्रेष्ठि, सार्थवाह, प्रथमकुलिक और प्रथमकायस्थ शामिल थे। महत्तर गाँव का मुखिया होता था।"],
+            ["Who among the following kings is described in an inscription as the Supreme Being, the cause of the prosperity of the good and the destruction of the bad?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>निम्नलिखित राजाओं में से किसका वर्णन एक शिलालेख में परमात्मा पुरुष के रूप में किया गया है, जो साधु की समृद्धि और असाधु के विनाश का कारण है?</span>", "Samudragupta (समुद्रगुप्त)", "Gautamiputra Shatakarni (गौतमीपुत्र शातकर्णी)", "Kanishka (कनिष्क)", "Harshavardhana (हर्षवर्धन)", "In the Prayaga Prashasti, Samudragupta is described with such divine attributes.<br>प्रयाग प्रशस्ति में समुद्रगुप्त का वर्णन ऐसे दिव्य गुणों के साथ किया गया है।"],
+            ["The typical Nagara style Shikhara is visible in which one of the following temples?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>विशिष्ट नागर शैली का शिखर निम्नलिखित में से किस मंदिर में दिखाई देता है?</span>", "Dashavatara Temple, Deogarh (दशावतार मंदिर, देवगढ़)", "Brihadeshwara Temple, Thanjavur (बृहदेश्वर मंदिर, तंजावुर)", "Kailasanatha Temple, Ellora (कैलाशनाथ मंदिर, एलोरा)", "Meenakshi Temple, Madurai (मीनाक्षी मंदिर, मदुरै)", "The Dashavatara Temple at Deogarh is one of the earliest examples of a temple with a Shikhara in North India (Nagara style).<br>देवगढ़ का दशावतार मंदिर उत्तर भारत (नागर शैली) में शिखर वाले मंदिर के शुरुआती उदाहरणों में से एक है।"],
+            ["Which one of the following was composed by Harishena?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>निम्नलिखित में से किसकी रचना हरिषेण द्वारा की गई थी?</span>", "Prayaga Prashasti of Samudragupta (समुद्रगुप्त की प्रयाग प्रशस्ति)", "Nashik Inscription of Gautami Balashri (गौतमी बालश्री का नासिक अभिलेख)", "Deopara Prashasti of Vijayasena (विजयसेन की देवपाड़ा प्रशस्ति)", "Hathigumpha Inscription of Kharavela (खारवेल का हाथीगुम्फा अभिलेख)", "Harishena was the court poet of Samudragupta and composed the Prayaga Prashasti.<br>हरिषेण समुद्रगुप्त के दरबारी कवि थे और उन्होंने प्रयाग प्रशस्ति की रचना की थी।"],
+            ["Which Chinese traveller in ancient India wrote the diary called 'Records of the Travels to Middle India'?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>प्राचीन भारत में किस चीनी यात्री ने 'मध्य भारत की यात्रा के अभिलेख' (Da Tang Xiyu Ji) नामक डायरी लिखी थी?</span>", "Xuanzang (ह्वेनसांग)", "Wang Xuance (वांग हुएन-सी)", "Yijing (इत्सिंग)", "Li Yibiao (ली यिबियाओ)", "Xuanzang (Hiuen Tsang) wrote 'Da Tang Xiyu Ji' (Great Tang Records on the Western Regions/Middle India).<br>ह्वेनसांग ने पश्चिमी क्षेत्रों (मध्य भारत) पर महान तांग अभिलेख लिखे थे।"],
+            ["Arrange the following in chronological order, beginning from the earliest: 1. Shudraka 2. Varahamihira 3. Panini 4. Patanjali<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>सबसे प्राचीन से आरंभ करते हुए, निम्नलिखित को कालानुक्रमिक रूप में व्यवस्थित कीजिए: 1. शूद्रक 2. वराहमिहिर 3. पाणिनि 4. पतंजलि</span>", "3-4-1-2", "4-1-2-3", "2-3-4-1", "3-1-2-4", "Panini (c. 5th C BCE) -> Patanjali (c. 2nd C BCE) -> Shudraka (c. 3rd-5th C CE) -> Varahamihira (c. 6th C CE).<br>पाणिनि (5वीं सदी ईसा पूर्व) -> पतंजलि (दूसरी सदी ईसा पूर्व) -> शूद्रक (तीसरी-5वीं सदी ईस्वी) -> वराहमिहिर (छठी सदी ईस्वी)।"],
+            ["Which title did the Maukharis adopt to imitate the earlier Guptas?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>माउखरी वंश ने पूर्व के गुप्तों की नकल करने के लिए कौन सी उपाधि अपनाई?</span>", "Maharajadhiraja (महाराजाधिराज)", "Rajadhiraja (राजाधिराज)", "Samanta (सामंत)", "Maharaja (महाराजा)", "The later Maukharis adopted imperial titles like 'Maharajadhiraja' claiming equal status to the Guptas.<br>बाद के मौखरियों ने 'महाराजाधिराज' जैसी शाही उपाधियाँ अपनाईं जो गुप्तों के समान स्थिति का दावा करती थीं।"],
+            ["The Prayag Prashasti, composed by Harishena, provides information about the reign of which Gupta ruler?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>हरिषेण द्वारा रचित प्रयाग प्रशस्ति, गुप्त शासकों में से किस शासक के शासनकाल के बारे में जानकारी प्रदान करती है?</span>", "Samudragupta (समुद्रगुप्त)", "Kumaragupta I (कुमारगुप्त प्रथम)", "Srigupta (श्रीगुप्ता)", "Chandragupta II (चंद्रगुप्त द्वितीय)", "It vividly details the military conquests and personality of Samudragupta.<br>यह समुद्रगुप्त की सैन्य विजयों और व्यक्तित्व का स्पष्ट विवरण देता है।"],
+            ["During the Gupta period, 'Bhagvatism', which emphasized bhakti and ahimsa, centered on the worship of which deity?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>गुप्त काल के दौरान, भक्ति और अहिंसा पर जोर देने वाले 'भागवतवाद' का केंद्र बिंदु किस देवता की पूजा थी?</span>", "Vishnu (विष्णु)", "Shiva (शिव)", "Brahma (ब्रह्मा)", "Indra (इन्द्र)", "Bhagavatism was the worship of Vasudeva-Krishna (avatar of Vishnu), heavily promoted by the Guptas.<br>भागवतवाद वासुदेव-कृष्ण (विष्णु के अवतार) की पूजा थी, जिसे गुप्तों द्वारा अत्यधिक बढ़ावा दिया गया था।"],
+            ["Which Gupta ruler is known as the 'Napoleon of India' for his extensive conquests?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>किस गुप्त शासक को उसकी व्यापक विजयों के लिए 'भारत का नेपोलियन' कहा जाता है?</span>", "Samudragupta (समुद्रगुप्त)", "Skandagupta (स्कन्दगुप्त)", "Chandragupta I (चन्द्रगुप्त प्रथम)", "Chandragupta II (चंद्रगुप्त द्वितीय)", "Historian V.A. Smith called Samudragupta the 'Napoleon of India' for his military prowess.<br>इतिहासकार वी.ए. स्मिथ ने समुद्रगुप्त को उसकी सैन्य शक्ति के लिए 'भारत का नेपोलियन' कहा था।"],
+            ["Which ruler started the Gupta Samvat in 319-320 CE?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>किस शासक ने 319-320 ईस्वी में गुप्त संवत की शुरुआत की थी?</span>", "Chandragupta I (चन्द्रगुप्त प्रथम)", "Samudragupta (समुद्रगुप्त)", "Ghatotkacha (घटोत्कच)", "Kumaragupta I (कुमारगुप्त)", "Chandragupta I founded the Gupta Era (319-320 CE) marking his ascension to the throne.<br>चंद्रगुप्त प्रथम ने अपने राज्यारोहण के उपलक्ष्य में गुप्त संवत (319-320 ईस्वी) की स्थापना की।"],
+            ["What is 'Udranga' under the Gupta administration?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>गुप्त प्रशासन के अंतर्गत 'उद्रंगा' क्या था?</span>", "A tax (कर)", "Name of a king (राजा का नाम)", "Title of a king (राजा की उपाधि)", "A type of army (सेना का प्रकार)", "Udranga was a type of land tax or water tax collected from cultivators.<br>उद्रंगा एक प्रकार का भूमि कर या जल कर था जो कृषकों से एकत्र किया जाता था।"],
+            ["Who wrote the book 'Pancha Siddhantika' during the Gupta period?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>गुप्त काल में 'पंच सिद्धांतिका' नामक पुस्तक किसने लिखी थी?</span>", "Varahamihira (वराहमिहिर)", "Amarasimha (अमरसिम्हा)", "Kshapanaka (क्षपणक)", "Vararuchi (वररुचि)", "Varahamihira wrote Pancha Siddhantika, an important treatise on mathematical astronomy.<br>वराहमिहिर ने पंच सिद्धांतिका लिखी, जो गणितीय खगोल विज्ञान पर एक महत्वपूर्ण ग्रंथ है।"],
+            ["Which Gupta ruler is credited with founding Nalanda University?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>किस गुप्त शासक को नालंदा विश्वविद्यालय की स्थापना का श्रेय दिया जाता है?</span>", "Kumaragupta I (कुमारगुप्त प्रथम)", "Skandagupta (स्कन्दगुप्त)", "Sri Gupta (श्री गुप्ता)", "Kumaragupta II (कुमारगुप्त द्वितीय)", "Kumaragupta I founded the Nalanda Mahavihara, which became a great center of learning.<br>कुमारगुप्त प्रथम ने नालंदा महाविहार की स्थापना की, जो शिक्षा का एक महान केंद्र बन गया।"],
+            ["Arrange the following Gupta kings in chronological sequence: 1. Kumaragupta 2. Skandagupta 3. Sri Gupta 4. Chandragupta II<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>निम्नलिखित गुप्त राजाओं को कालानुक्रमिक क्रम में व्यवस्थित करें: 1. कुमारगुप्त 2. स्कंदगुप्त 3. श्री गुप्त 4. चंद्रगुप्त द्वितीय</span>", "3, 4, 1, 2", "1, 2, 3, 4", "2, 4, 3, 1", "2, 1, 4, 3", "Sri Gupta (Founder) -> ... -> Chandragupta II -> Kumaragupta I -> Skandagupta.<br>श्री गुप्त (संस्थापक) -> ... -> चंद्रगुप्त द्वितीय -> कुमारगुप्त प्रथम -> स्कंदगुप्त।"],
+            ["Which military division had become rare in warfare during the Gupta period despite being part of the army in texts?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>गुप्त काल के दौरान कौन सी सैन्य टुकड़ी युद्ध में दुर्लभ हो गई थी, जबकि ग्रंथों में उसका उल्लेख सेना के हिस्से के रूप में मिलता है?</span>", "Chariot (रथ)", "Cavalry (घुड़सवार सेना)", "Elephant (हाथी)", "Infantry (पैदल सेना)", "Chariots became obsolete in actual warfare, replaced largely by cavalry and elephants.<br>वास्तविक युद्ध में रथ अप्रचलित हो गए, उनका स्थान बड़े पैमाने पर घुड़सवार सेना और हाथियों ने ले लिया।"],
+            ["Which of the following statements about succession in the Gupta dynasty is true?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>गुप्त वंश में उत्तराधिकार के संबंध में निम्नलिखित में से कौन सा कथन सत्य है?</span>", "Sons had to prove their eligibility before an assembly (पुत्रों को सभा के समक्ष अपनी योग्यता सिद्ध करनी पड़ती थी)", "Only the eldest son could become king (केवल सबसे बड़ा पुत्र ही राजा बन सकता था)", "The eldest son was always crowned Yuvraj at priority (सबसे बड़े पुत्र को ही सर्वप्रथम युवराज के रूप में ताज पहनाया जाता था)", "The ruler always declared himself divine to get the throne (शासक सिंहासन प्राप्त करने के लिए स्वयं को दैवीय घोषित करता था)", "Succession was not strictly by primogeniture; the most capable son was often selected (sometimes ratified by assembly/ministers).<br>उत्तराधिकार सख्ती से ज्येष्ठता के आधार पर नहीं था; सबसे योग्य पुत्र को अक्सर चुना जाता था (सभा/मंत्रियों द्वारा)।"],
+            ["During the Gupta period, who was the Commander-in-Chief of the Gupta Army?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>गुप्त काल में गुप्त सेना का सेनापति कौन था?</span>", "Mahasenapati (महासेनापति)", "Amatya (अमात्य)", "Mahamatya (महामात्य)", "Sandhivigrahika (संधिविग्रहिका)", "The Mahasenapati was the chief of the armed forces.<br>महासेनापति सशस्त्र बलों का प्रमुख होता था।"],
+            ["Which of the following officers managed stores and the supply of weapons like spears and swords during the Gupta period?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>गुप्त काल के दौरान निम्नलिखित में से किस अधिकारी ने भंडार और भाले/तलवार जैसे हथियारों की आपूर्ति का प्रबंधन किया?</span>", "Ranabhandagarika (रणभंडागरिका)", "Sandhivigrahika (संधिविग्रहिका)", "Kumaramatya (कुमारमात्य)", "Mahadandanayaka (महादंडनायक)", "The Ranabhandagarika was the officer in charge of military stores and armouries.<br>रणभंडागरिका सैन्य भंडारों और शस्त्रागारों का प्रभारी अधिकारी था।"],
+            ["Which classical Sanskrit play was written by Kalidasa?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>कालिदास द्वारा रचित कौन सा शास्त्रीय संस्कृत नाटक था?</span>", "Abhijnana-Shakuntalam (अभिज्ञान-शाकुन्तलम्)", "Svapnavasavadattam (स्वप्नवासवदत्तम्)", "Mudrarakshasa (मुद्राराक्षस)", "Mrichchhakatika (मृच्छकटिक)", "Abhijnana-Shakuntalam is widely considered Kalidasa's greatest masterpiece.<br>अभिज्ञान-शाकुन्तलम् को व्यापक रूप से कालिदास की सबसे महान उत्कृष्ट कृति माना जाता है।"],
+            ["Which Gupta emperor was known as the 'Napoleon of India' due to his military conquests and strategic warfare?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>गुप्त साम्राज्य के किस सम्राट को उनकी सैन्य विजयों और रणनीतिक युद्धकला के कारण 'भारत का नेपोलियन' कहा जाता था?</span>", "Samudragupta (समुद्रगुप्त)", "Skandagupta (स्कन्दगुप्त)", "Kumaragupta (कुमारगुप्त)", "Chandragupta I (चन्द्रगुप्त प्रथम)", "Samudragupta successfully expanded the empire across northern and southern India.<br>समुद्रगुप्त ने उत्तर और दक्षिण भारत में साम्राज्य का सफलतापूर्वक विस्तार किया।"],
+            ["What was the other name of Chandragupta II, the renowned ruler of the Gupta dynasty?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>गुप्त वंश के प्रसिद्ध शासक चंद्रगुप्त द्वितीय का दूसरा नाम क्या था?</span>", "Vikramaditya (विक्रमादित्य)", "Dhruvasena (ध्रुवसेना)", "Suryadeva (सूर्यदेव)", "Karmaputra (कर्मपुत्र)", "Chandragupta II adopted the title Vikramaditya (Sun of Valour).<br>चंद्रगुप्त द्वितीय ने विक्रमादित्य (वीरता का सूर्य) की उपाधि धारण की।"],
+            ["The royal title used by Chandragupta I was:<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>चंद्रगुप्त प्रथम द्वारा प्रयुक्त राजसभा उपाधि थी:</span>", "Maharajadhiraja (महाराजाधिराज)", "Chakravartin (चक्रवर्ती)", "Samrat (सम्राट)", "Maharaj (महाराज)", "He was the first Gupta ruler to assume the title Maharajadhiraja (King of Kings).<br>वह 'महाराजाधिराज' (राजाओं का राजा) की उपाधि धारण करने वाले पहले गुप्त शासक थे।"],
+            ["Who succeeded Chandragupta I as the ruler of the Gupta Empire?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>चंद्रगुप्त प्रथम के बाद गुप्त साम्राज्य के शासक के रूप में किसने शासन संभाला?</span>", "Samudragupta (समुद्रगुप्त)", "Ramagupta (रामगुप्त)", "Skandagupta (स्कन्दगुप्त)", "Kumaragupta (कुमारगुप्त)", "Samudragupta was the son and successor of Chandragupta I.<br>समुद्रगुप्त चंद्रगुप्त प्रथम का पुत्र और उत्तराधिकारी था।"],
+            ["The most important source for Samudragupta's reign is:<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>समुद्रगुप्त के शासनकाल का सबसे महत्वपूर्ण स्रोत यह है:</span>", "Prayagraj Prashasti (प्रयागराज प्रशस्ति)", "Milindapanho (मिलिंदपन्हो)", "Arthashastra (अर्थशास्त्र)", "Vishnu Purana (विष्णु पुराण)", "The Prayaga Prashasti inscribed on the Ashokan pillar at Allahabad is the key source.<br>इलाहाबाद में अशोक स्तंभ पर अंकित प्रयाग प्रशस्ति इसका प्रमुख स्रोत है।"],
+            ["Harishena was the court poet of:<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>हरिषेण दरबारी कवि थेः</span>", "Samudragupta (समुद्रगुप्त)", "Chandragupta I (चन्द्रगुप्त प्रथम)", "Skandagupta (स्कन्दगुप्त)", "Chandragupta II (चंद्रगुप्त द्वितीय)", "Harishena served Samudragupta and composed his eulogy.<br>हरिषेण ने समुद्रगुप्त की सेवा की और उनकी प्रशंसा (प्रशस्ति) की रचना की।"],
+            ["What was the officer responsible for looking after military stores during the reign of the Gupta Empire called?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>गुप्त साम्राज्य के शासनकाल में सैन्य भंडारों की देखरेख करने वाले अधिकारी को क्या कहा जाता था?</span>", "Ranabhandagarika (रणभंडागरिका)", "Mahapratihara (महाप्रतिहार)", "Vishayapati (विषयपति)", "Pilupati (पिलुपति)", "Ranabhandagarika literally translates to the officer-in-charge of the armoury/military store.<br>रणभंडागरिका का शाब्दिक अनुवाद शस्त्रागार/सैन्य भंडार का प्रभारी अधिकारी होता है।"],
+            ["Which of the following terms was used for tanks or ponds in Gupta records?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>गुप्तकालीन अभिलेखों में तालाबों या पोखरों के लिए निम्नलिखित में से किस शब्द का प्रयोग किया जाता था?</span>", "Tadaga (तड़गा)", "Nadi (नाड़ी)", "Prapa (प्रपा)", "Kshetra (क्षेत्र)", "Tadaga or Tataka was the term used for artificial lakes, tanks, or ponds.<br>तड़ाग या तड़ाक शब्द का प्रयोग कृत्रिम झीलों, तालाबों या पोखरों के लिए किया जाता था।"],
+            ["Who was the Saka Kshatrapa king defeated by Chandragupta II?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>चंद्रगुप्त द्वितीय द्वारा पराजित किया गया शक क्षत्रप राजा कौन था?</span>", "Rudrasimha III (रुद्रसिम्हा तृतीय)", "Nahapana (नहपाना)", "Rudrasena (रुद्रसेना)", "Rudradaman (रुद्रदामन)", "Chandragupta II destroyed the Saka Kshatrapa power by defeating Rudrasimha III.<br>चंद्रगुप्त द्वितीय ने रुद्रसिंह तृतीय को हराकर शक क्षत्रप शक्ति को नष्ट कर दिया।"],
+            ["Whom did Chandragupta II marry to strengthen his position?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>अपनी स्थिति मजबूत करने के लिए चंद्रगुप्त द्वितीय ने किससे विवाह किया?</span>", "Kubernaga (कुबेरनागा)", "Kumarrani (कुमाररानी)", "Parbatidevi (पारबतीदेवी)", "Ruprekha (रूपरेखा)", "He married Kubernaga of the Naga dynasty and married his daughter to the Vakatakas.<br>उन्होंने नाग वंश की कुबेरनागा से विवाह किया और अपनी बेटी का विवाह वाकाटकों में किया।"],
+            ["The 'Tirabhukti' mentioned in Gupta inscriptions corresponds to present-day:<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>गुप्त शिलालेखों में वर्णित 'तिराभुक्ति' वर्तमान _____ से मेल खाती है।</span>", "Bihar (बिहार)", "Madhya Pradesh (मध्य प्रदेश)", "Bengal (बंगाल)", "Odisha (ओडिशा)", "Tirabhukti corresponds to the modern Tirhut region in northern Bihar.<br>तिराभुक्ति उत्तरी बिहार के आधुनिक तिरहुत क्षेत्र से मेल खाती है।"],
+            ["Who handled judicial matters in the provinces during the reign of the Gupta Empire?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>गुप्त साम्राज्य के शासनकाल के दौरान प्रांतों में न्यायिक मामलों का संचालन कौन करता था?</span>", "Uparika (उपरीका)", "King (राजा)", "Ayuktaka (अयुक्तका)", "Vishayapati (विषयपति)", "The Uparika was the provincial governor who also exercised judicial and administrative powers.<br>उपरिक प्रांतीय गवर्नर होता था जो न्यायिक और प्रशासनिक शक्तियों का प्रयोग करता था।"],
+            ["Who was the son and successor of Chandragupta II?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>चंद्रगुप्त द्वितीय का पुत्र और उत्तराधिकारी कौन था?</span>", "Kumaragupta I (कुमारगुप्त प्रथम)", "Skandagupta (स्कन्दगुप्त)", "Ramgupta (रामगुप्त)", "Samudragupta (समुद्रगुप्त)", "Kumaragupta I succeeded his father Chandragupta II and enjoyed a long, peaceful reign.<br>कुमारगुप्त प्रथम अपने पिता चंद्रगुप्त द्वितीय का उत्तराधिकारी बना और उसका शासनकाल लंबा व शांतिपूर्ण रहा।"],
+            ["What was the name of Ramagupta's widow whom Chandragupta II married after defeating the Saka king?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>शक राजा को हराने के बाद चंद्रगुप्त द्वितीय ने रामगुप्त की जिस विधवा से विवाह किया था, उसका नाम क्या था?</span>", "Dhruvadevi (ध्रुवदेवी)", "Devatidevi (देवतीदेवी)", "Kubernaga (कुबेरनागा)", "Yasomati (यशोमति)", "According to the play Devichandraguptam, Chandragupta II married Dhruvadevi.<br>नाटक देवीचंद्रगुप्तम के अनुसार, चंद्रगुप्त द्वितीय ने ध्रुवदेवी से विवाह किया था।"],
+            ["During the Gupta Empire, the terms 'Chata' and 'Bhata' were used for:<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>गुप्त साम्राज्य के दौरान, 'चट' और 'भट' शब्दों का प्रयोग किसके लिए किया जाता था?</span>", "Regular and irregular troops (नियमित और अनियमित सैनिक)", "Elephant riders (हाथी सवार)", "Military spies (सैन्य जासूस)", "Priestly warriors (पुजारी योद्धा)", "They referred to the regular and irregular soldiers/police used for maintaining order.<br>ये नियमित और अनियमित सैनिकों/पुलिस को संदर्भित करते थे जिनका उपयोग व्यवस्था बनाए रखने के लिए किया जाता था।"],
+            ["Which city served as the capital of the Gupta Empire, just as it had during the rule of the Maurya emperor Ashoka?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>अशोक के शासनकाल की तरह ही गुप्त साम्राज्य की राजधानी कौन सा शहर था?</span>", "Pataliputra (पाटलिपुत्र)", "Ujjain (उज्जैन)", "Ayodhya (अयोध्या)", "Prayag (प्रयाग)", "Pataliputra (modern Patna) was the grand capital for both the Mauryan and the Gupta Empires.<br>पाटलिपुत्र मौर्य और गुप्त दोनों साम्राज्यों की भव्य राजधानी थी।"],
+            ["Which of the following Gupta rulers defeated Shaka King Rudrasimha III and captured his kingdom?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>निम्नलिखित में से किस गुप्त शासक ने शक राजा रुद्रसिंह तृतीय को पराजित कर उसके राज्य पर कब्जा कर लिया था?</span>", "Chandragupta II (चंद्रगुप्त द्वितीय)", "Kumaragupta (कुमारगुप्त)", "Skandagupta (स्कन्दगुप्त)", "Chandragupta I (चन्द्रगुप्त प्रथम)", "This victory gave Chandragupta II control over Gujarat and the western sea ports.<br>इस जीत ने चंद्रगुप्त द्वितीय को गुजरात और पश्चिमी समुद्री बंदरगाहों पर नियंत्रण दे दिया।"],
+            ["Which Emperor (Huna) established his capital at Sakala (Sialkot)?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>किस सम्राट ने साकल (सियालकोट) में अपनी राजधानी स्थापित की थी?</span>", "Mihirakula (मिहिरकुल)", "Samudragupta (समुद्रगुप्त)", "Ashoka (अशोक)", "Chandragupta (चंद्रगुप्त)", "The Huna King Mihirakula, who ruled during the later Gupta era, had his capital at Sakala.<br>हूण राजा मिहिरकुल, जिसने बाद के गुप्त काल के दौरान शासन किया, की राजधानी साकल थी।"],
+            ["Which metal coins of the Gupta period were known as 'Rupaka'?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>गुप्त काल के किन धातु के सिक्कों को 'रूपक' के नाम से जाना जाता था?</span>", "Silver coins (चांदी के सिक्के)", "Iron coins (लोहे के सिक्के)", "Copper coins (तांबे के सिक्के)", "Gold coins (सोने के सिक्के)", "Gold coins were called 'Dinara', while silver coins were known as 'Rupaka'.<br>सोने के सिक्कों को 'दीनार' कहा जाता था, जबकि चांदी के सिक्कों को 'रूपक' कहा जाता था।"],
+            ["The Gupta Period saw the development of which important systems in Mathematics?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>गुप्त काल में गणित की किन महत्वपूर्ण प्रणालियों का विकास हुआ?</span>", "Decimal notation system (दशमलव संकेतन प्रणाली)", "Combinatorics (संयोजन विज्ञान)", "Euclidean geometry (यूक्लिडियन ज्यामिति)", "Differential calculus (विभेदक कलन)", "Aryabhata and others significantly advanced the place-value system and zero (decimal notation).<br>आर्यभट्ट और अन्य विद्वानों ने स्थान-मान प्रणाली और शून्य (दशमलव संकेतन) को काफी आगे बढ़ाया।"],
+            ["Sandhi-Vigrahika was in charge of which of the following departments during the Gupta period?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>गुप्त काल में संधि-विग्रहिका निम्नलिखित में से किस विभाग की प्रभारी थीं?</span>", "Peace and war department (शांति एवं युद्ध विभाग)", "Police department (पुलिस विभाग)", "Royal palace department (शाही महल विभाग)", "Justice department (न्याय विभाग)", "The Sandhivigrahika was the Minister of Peace and War (foreign affairs).<br>संधिविग्रहिका शांति और युद्ध (विदेशी मामलों) के मंत्री होते थे।"],
+            ["Which of the following statements is/are correct?<br>I. Nalanda University was founded by Kumargupta I.<br>II. Narasimhagupta Baladitya was influenced by Mahayana Buddhism.<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>कौन सा/से कथन सही है/हैं? I. नालंदा विश्वविद्यालय की स्थापना कुमारगुप्त प्रथम ने की थी। II. नरसिंहगुप्त बालादित्य महायान बौद्ध धर्म से प्रभावित थे।</span>", "Both I and II (I और II दोनों)", "Only II (केवल II)", "Only I (केवल I)", "Neither I nor II (न तो I और न ही II)", "Both statements are correct facts about the later Gupta kings.<br>दोनों कथन बाद के गुप्त राजाओं के बारे में सही तथ्य हैं।"],
+            ["Which of the following rulers is known for his patronage of Kalidasa and other scholars in his court?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>निम्नलिखित में से कौन सा शासक अपने दरबार में कालिदास और अन्य विद्वानों को संरक्षण देने के लिए जाना जाता है?</span>", "Chandragupta II (चंद्रगुप्त द्वितीय)", "Chandragupta I (चन्द्रगुप्त प्रथम)", "Samudragupta (समुद्रगुप्त)", "Kumaragupta I (कुमारगुप्त प्रथम)", "Chandragupta II's court at Ujjain was adorned by the 'Navaratnas' (Nine Gems), including Kalidasa.<br>उज्जैन में चंद्रगुप्त द्वितीय का दरबार कालिदास सहित 'नवरत्नों' (नौ रत्नों) से सुशोभित था।"],
+            ["Rudrasena II of which of the following dynasties married Prabhavatigupta, the daughter of Chandragupta II?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>निम्नलिखित में से किस वंश के रुद्रसेना द्वितीय ने गुप्त वंश के चंद्रगुप्त द्वितीय की पुत्री प्रभावतीगुप्त से विवाह किया था?</span>", "Vakataka (वाकाटक)", "Pushyabhuti (पुष्यभूति)", "Chalukya (चालुक्य)", "Pallava (पल्लव)", "The Vakataka-Gupta alliance was crucial for Chandragupta II to defeat the Sakas.<br>वाकाटक-गुप्त गठबंधन चंद्रगुप्त द्वितीय के लिए शकों को हराने के लिए महत्वपूर्ण था।"],
+            ["The ___ were tributary chiefs of the Gupta dynasty. They established an independent kingdom in western India. Dhruvasena II was an important ruler.<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>___ गुप्त वंश के अधीन सहायक शासक थे। ध्रुवसेना द्वितीय इस राज्य के महत्वपूर्ण शासक थे।</span>", "Maitrakas (मैत्रक)", "Maukharis (मौखरी)", "Pushyabhutis (पुष्यभूति)", "Gurjara Pratiharas (गुर्जर प्रतिहार)", "The Maitrakas of Valabhi in Gujarat were initially tributaries of the Guptas.<br>गुजरात में वल्लभी के मैत्रक शुरू में गुप्तों के सामंत थे।"],
+            ["Who among the following was the author of 'Brihat Katha Kosh'?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>निम्नलिखित में से कौन 'बृहत् कथा कोष' के लेखक थे?</span>", "Harisena (हरिषेण)", "Dandin (दण्डी)", "Kshemendra (क्षेमेंद्र)", "Bhavabhuti (भवभूति)", "The Jain author Harishena composed the Brihatkathakosha in the 10th century.<br>जैन लेखक हरिषेण ने 10वीं शताब्दी में बृहत्कथाकोष की रचना की थी।"],
+            ["The Chinese Buddhist pilgrim Fa Hien visited India during the reign of which of the following Gupta emperors?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>निम्नलिखित में से किस गुप्त सम्राट के शासनकाल के दौरान चीनी बौद्ध तीर्थयात्री फा हियान ने भारत की यात्रा की थी?</span>", "Chandragupta II (चंद्रगुप्त द्वितीय)", "Vishnugupta (विष्णुगुप्त)", "Chandragupta I (चन्द्रगुप्त प्रथम)", "Ghatotkacha (घटोत्कच)", "Fa Hien (Faxian) traveled to India to gather Buddhist texts during Chandragupta II's reign.<br>फा हियान ने चंद्रगुप्त द्वितीय के शासनकाल के दौरान बौद्ध ग्रंथों को इकट्ठा करने के लिए भारत की यात्रा की थी।"],
+            ["The paintings in the Bagh caves belong to which of the following periods?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>बाघ गुफाओं में मौजूद चित्रकारी निम्नलिखित में से किस काल से संबंधित है?</span>", "Gupta (गुप्त)", "Maukhari (मौखरि वंश)", "Maurya (मौर्य)", "Chola (चोल)", "Bagh Cave paintings, located in MP, represent the zenith of Gupta era classical art.<br>मध्य प्रदेश में स्थित बाघ गुफा के चित्र, गुप्त युग की शास्त्रीय कला के चरम को दर्शाते हैं।"],
+            ["The Vakataka dynasty was directly related to which Gupta emperor?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>वाकाटक वंश किस गुप्त सम्राट से प्रत्यक्ष रूप से संबंधित था?</span>", "Chandra Gupta II (चन्द्रगुप्त द्वितीय)", "Chandra Gupta I (चन्द्र गुप्ता प्रथम)", "Shree Gupta (श्री गुप्ता)", "Samudra Gupta (समुद्र गुप्ता)", "Through the marriage of his daughter Prabhavatigupta, Chandra Gupta II forged an alliance with them.<br>अपनी बेटी प्रभावतीगुप्त के विवाह के माध्यम से, चंद्रगुप्त द्वितीय ने उनके साथ गठबंधन किया था।"],
+            ["The famous source of the Gupta empire, the Prayaga Prashasti is also known as the:<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>गुप्त साम्राज्य का प्रसिद्ध स्रोत, प्रयाग प्रशस्ति को ___ के नाम से भी जाना जाता है।</span>", "Allahabad pillar inscription (इलाहाबाद स्तंभ शिलालेख)", "Ahmedabad pillar inscription (अहमदाबाद स्तंभ शिलालेख)", "Bithur pillar inscription (बिठूर स्तंभ शिलालेख)", "Lucknow pillar inscription (लखनऊ स्तंभ शिलालेख)", "It is inscribed on an Ashokan pillar located in Prayagraj (Allahabad).<br>यह प्रयागराज (इलाहाबाद) में स्थित एक अशोक स्तंभ पर उकेरा गया है।"],
+            ["Who was the court poet of Harshavardhana?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>हर्षवर्धन के दरबारी कवि कौन थे?</span>", "Banabhatta (बाणभट्ट)", "Hema Saraswati (हेमा सरस्वती)", "Parmanand (परमानंद)", "Sri Ponna (श्री पोन्ना)", "Banabhatta was the Asthana Kavi in the court of Harsha and wrote the Harshacharita.<br>बाणभट्ट हर्ष के दरबार में अस्थान कवि थे और उन्होंने हर्षचरित लिखा था।"],
+            ["Who among the following Navratnas from Chandragupta II court wrote 'Mantrashastra'?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>चंद्रगुप्त द्वितीय के दरबार के निम्नलिखित नवरत्नों में से किसने 'मंत्रशास्त्र' की रचना की?</span>", "Vetala Bhatta (वेताला भट्ट)", "Kalidasa (कालिदास)", "Ghatakarapara (घटकरापाड़ा)", "Amarasimha (अमरसिम्हा)", "Vetala Bhatta, a magician in the court, is attributed with the text 'Mantrashastra'.<br>दरबार के जादूगर वेताल भट्ट को 'मंत्रशास्त्र' ग्रंथ का श्रेय दिया जाता है।"],
+            ["The reign of Kumaragupta I the son and successor of ____ was one of peace and relative inactivity.<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>____ के पुत्र और उत्तराधिकारी कुमारगुप्त प्रथम का शासनकाल शांति का था।</span>", "Chandragupta II (चंद्रगुप्त द्वितीय)", "Chandragupta I (चन्द्रगुप्त प्रथम)", "Skandagupta (स्कन्दगुप्त)", "Samudragupta (समुद्रगुप्त)", "Kumaragupta I succeeded his illustrious father Chandragupta II (Vikramaditya).<br>कुमारगुप्त प्रथम अपने शानदार पिता चंद्रगुप्त द्वितीय (विक्रमादित्य) का उत्तराधिकारी बना।"],
+            ["Which king was shown on his coins as a Veena player?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>किस राजा को उसके सिक्कों पर वीणा वादक के रूप में दर्शाया गया था?</span>", "Samudragupta (समुद्रगुप्त)", "Ashoka (अशोक)", "Chandragupta Maurya (चन्द्रगुप्त मौर्य)", "Chandragupta I (चन्द्रगुप्त प्रथम)", "Samudragupta was a great patron of arts and was depicted playing the Veena (lute) on his coins.<br>समुद्रगुप्त कला के एक महान संरक्षक थे और उन्हें उनके सिक्कों पर वीणा बजाते हुए चित्रित किया गया था।"],
+            ["After the victory over Sakas, who among the following adopted the title of 'Vikramaditya'?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>शकों पर विजय के बाद, निम्नलिखित में से किसने 'विक्रमादित्य' की उपाधि धारण की?</span>", "Chandragupta II (चंद्रगुप्त द्वितीय)", "Chandragupta I (चन्द्रगुप्त प्रथम)", "Skandagupta (स्कन्दगुप्त)", "Kumaragupta I (कुमारगुप्त प्रथम)", "Chandragupta II celebrated his victory over the Western Kshatrapas by taking this title.<br>चंद्रगुप्त द्वितीय ने पश्चिमी क्षत्रपों पर अपनी जीत का जश्न यह उपाधि लेकर मनाया।"],
+            ["Who among the following succeeded Ghatotkacha, the Gupta ruler?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>निम्नलिखित में से कौन गुप्त शासक घटोत्कच का उत्तराधिकारी बना?</span>", "Chandragupta I (चन्द्रगुप्त प्रथम)", "Kumaragupta I (कुमारगुप्त प्रथम)", "Chandragupta II (चंद्रगुप्त द्वितीय)", "Skandagupta (स्कन्दगुप्त)", "Chandragupta I, the son of Ghatotkacha, became the first great independent emperor of the dynasty.<br>घटोत्कच का पुत्र चंद्रगुप्त प्रथम राजवंश का पहला महान स्वतंत्र सम्राट बना।"],
+            ["Ruler of which dynasty built the famous Iron pillar in Delhi?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>किस राजवंश के शासक ने दिल्ली के प्रसिद्ध लौह स्तंभ का निर्माण करवाया था?</span>", "Gupta (गुप्ता)", "Pallava (पल्लव)", "Maurya (मौर्य)", "Pushyabhuti (पुष्यभूति)", "The iron pillar, inscribed with the name 'Chandra', is attributed to Chandragupta II of the Gupta Dynasty.<br>लोहे के स्तंभ पर 'चंद्र' नाम खुदा हुआ है, जिसे गुप्त वंश के चंद्रगुप्त द्वितीय द्वारा बनवाया गया था।"],
+            ["Which of the following offices was NOT held by the poet Harishena?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>निम्नलिखित में से कौन सा पद कवि हरिषेण द्वारा धारण नहीं किया गया था?</span>", "Nagara-shreshthi (नागर-श्रेष्ठि)", "Sandhi-vigrahika (संधि-विग्रहिका)", "Maha-danda-nayaka (महादंडनायक)", "Kumar-amatya (कुमार-अमात्य)", "Harishena was Kumaramatya, Sandhivigrahika, and Mahadandanayaka. Nagara-shreshthi was a city merchant guild head.<br>हरिषेण कुमार-अमात्य, संधि-विग्रहिका और महादंडनायक थे। नागर-श्रेष्ठि नगर व्यापारी संघ का प्रमुख होता था।"],
+            ["In the context of Gupta administration, the term 'vithi' referred to a/an:<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>गुप्त प्रशासन के संदर्भ में, 'विथी' शब्द का तात्पर्य निम्नलिखित से थाः</span>", "Administrative unit (प्रशासनिक इकाई)", "Elephantry unit (हाथी सेना इकाई)", "Personal guard of the king (राजा का निजी अंगरक्षक)", "Soldier (सैनिक)", "A province (Bhukti) was divided into Vishayas (districts), which were further subdivided into Vithis.<br>एक प्रांत (भुक्ति) को विषय (जिलों) में विभाजित किया गया था, जिन्हें आगे 'विथी' में उप-विभाजित किया गया था।"],
+            ["Who was the composer of the Allahabad pillar inscription of Samudragupta?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>समुद्रगुप्त के इलाहाबाद स्तंभ शिलालेख के रचयिता कौन थे?</span>", "Harisena (हेरिसेना)", "Simuka (सिमुका)", "Kalidasa (कालिदास)", "Simhavishnu (सिमविष्णु)", "Harishena composed this famous prashasti in pure Sanskrit.<br>हरिषेण ने शुद्ध संस्कृत में इस प्रसिद्ध प्रशस्ति की रचना की थी।"],
+            ["Which Vedic ritual was conducted by Samudragupta to commemorate and legitimize his military victories?<br><span class='text-sm text-iron-600 dark:text-iron-400 mt-1.5 block'>समुद्रगुप्त ने अपनी सैन्य सफलताओं को वैधता प्रदान करने और उनका उत्सव मनाने हेतु कौन-सा वैदिक यज्ञ किया था?</span>", "Ashvamedha (अश्वमेध)", "Shraddha (श्रद्धा)", "Agnihotra (अग्निहोत्र)", "Upanayana (उपनयन)", "Samudragupta performed the Ashvamedha Yajna (horse sacrifice) to proclaim his imperial sovereignty.<br>समुद्रगुप्त ने अपनी शाही संप्रभुता की घोषणा करने के लिए अश्वमेध यज्ञ किया था।"]
+        ];
+
+        let questions = [];
+        let quizSequence = []; 
+        let seqIdx = 0; 
+        let currentIdx = 0; 
+        let userAnswers = []; 
+        let autoNext = false;
+        let autoNextTimer = null;
+        let viewingFromGrid = false;
+        let currentScreen = 'home';
+
+        function updateBackButton() {
+            const backBtn = document.getElementById('nav-back-btn');
+            if (currentScreen === 'home') {
+                backBtn.classList.add('hidden');
+                backBtn.classList.remove('flex');
+            } else {
+                backBtn.classList.remove('hidden');
+                backBtn.classList.add('flex');
+            }
+        }
+
+        function handleGlobalBack() {
+            if (currentScreen === 'quiz') {
+                if (viewingFromGrid) {
+                    backToGrid();
+                } else {
+                    if(confirm("Are you sure you want to exit the test? Your progress will be lost.")) {
+                        location.reload();
+                    }
+                }
+            } else if (currentScreen === 'results') {
+                location.reload();
+            } else if (currentScreen === 'grid') {
+                backToResultsFromGrid();
+            } else if (currentScreen === 'review') {
+                backToResultsFromReview();
+            }
+        }
+
+        function init() {
+            document.getElementById('total-home-count').innerText = rawData.length;
+            
+            questions = rawData.map((item, idx) => {
+                const meaning = item[0];
+                const correctWord = item[1];
+                let options = [item[1], item[2], item[3], item[4]];
+                const explanation = item[5] || "Explanation not available.";
+                options.sort(() => Math.random() - 0.5); 
+                return { id: idx + 1, word: correctWord, meaning: meaning, options: options, explanation: explanation };
+            });
+            userAnswers = new Array(questions.length).fill(null);
+            quizSequence = questions.map((_, i) => i);
+            renderAnalysis();
+        }
+
+        function toggleAnalysis() {
+            document.getElementById('analysis-modal').classList.toggle('hide');
+        }
+
+        function renderAnalysis() {
+            const list = document.getElementById('analysis-list');
+            list.innerHTML = questions.map(q => `
+                <div class="bg-white rounded-2xl p-4 md:p-5 border border-iron-200 shadow-sm hover:shadow-md transition-all dark:bg-iron-900/60 dark:border-iron-800">
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="text-sm md:text-base font-extrabold text-gupta-800 uppercase bg-gupta-50 px-3 py-1.5 rounded-lg border border-gupta-100 dark:text-gupta-400 dark:bg-iron-800/50 dark:border-gupta-800/50 shadow-sm">Q. ${q.id}</span>
+                    </div>
+                    <p class="text-base md:text-lg text-iron-900 mt-2 leading-snug mb-3 font-black dark:text-iron-50">${q.meaning}</p>
+                    
+                    <div class="space-y-3 bg-iron-50/70 p-4 rounded-2xl border border-iron-100 dark:bg-iron-950/40 dark:border-iron-800/40">
+                        ${q.options.map(opt => {
+                            const isCorrect = opt === q.word;
+                            return `
+                            <div class="flex items-start gap-3 text-sm md:text-base leading-snug p-2 rounded-xl ${isCorrect ? 'bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800/30' : ''}">
+                                <span class="font-bold ${isCorrect ? 'text-emerald-700 dark:text-emerald-400' : 'text-iron-600 dark:text-iron-400'} flex items-start gap-1.5">
+                                    ${isCorrect ? '<svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>' : '<span class="w-5 h-5 shrink-0 inline-block"></span>'}
+                                    ${opt}
+                                </span>
+                            </div>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <div class="mt-3 p-3 bg-gradient-to-r from-gupta-50 to-amber-50 dark:from-iron-800/50 dark:to-iron-900/50 rounded-xl border border-gupta-200 dark:border-iron-700">
+                        <span class="text-[10px] font-black uppercase text-gupta-800 dark:text-gupta-400 tracking-widest mb-1.5 block border-b border-gupta-200 dark:border-iron-700 pb-1">Historical Fact</span>
+                        <p class="text-sm text-iron-800 dark:text-iron-200 font-semibold leading-relaxed mt-2">${q.explanation}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleAutoNext() {
+            autoNext = !autoNext;
+            const btn = document.getElementById('auto-next-btn');
+            const dot = document.getElementById('auto-next-dot');
+            if(autoNext) {
+                btn.classList.replace('bg-iron-200', 'bg-gupta-500');
+                btn.classList.replace('dark:bg-iron-600', 'dark:bg-gupta-500');
+                dot.style.transform = 'translateX(16px)';
+            } else {
+                btn.classList.replace('bg-gupta-500', 'bg-iron-200');
+                btn.classList.replace('dark:bg-gupta-500', 'dark:bg-iron-600');
+                dot.style.transform = 'translateX(0px)';
+                if(autoNextTimer) clearTimeout(autoNextTimer);
+            }
+        }
+
+        function startQuiz() {
+            quizSequence = questions.map((_, i) => i);
+            seqIdx = 0;
+            viewingFromGrid = false;
+            document.getElementById('home-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.remove('hide');
+            currentScreen = 'quiz';
+            updateBackButton();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (viewingFromGrid) {
+                document.getElementById('standard-nav').classList.add('hide');
+                document.getElementById('grid-nav').classList.remove('hide');
+            } else {
+                currentIdx = quizSequence[seqIdx];
+                document.getElementById('standard-nav').classList.remove('hide');
+                document.getElementById('grid-nav').classList.add('hide');
+                
+                document.getElementById('prev-btn').disabled = seqIdx === 0;
+                document.getElementById('next-btn').innerText = seqIdx === quizSequence.length - 1 ? "Finish Test" : "Next Question";
+            }
+            
+            const q = questions[currentIdx];
+            
+            if (viewingFromGrid) {
+                document.getElementById('question-count-text').innerText = currentIdx + 1;
+                document.getElementById('total-q-count').innerText = `/ ${questions.length} (Grid Mode)`;
+                document.getElementById('progress-bar').style.width = `100%`;
+            } else {
+                document.getElementById('question-count-text').innerText = seqIdx + 1;
+                document.getElementById('total-q-count').innerText = `/ ${quizSequence.length}`;
+                document.getElementById('progress-bar').style.width = `${((seqIdx + 1) / quizSequence.length) * 100}%`;
+            }
+
+            document.getElementById('question-text').innerHTML = q.meaning;
+            
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            
+            q.options.forEach(opt => {
+                const hasAnswered = userAnswers[currentIdx] !== null;
+                const isCorrect = opt === q.word;
+                const isSelected = userAnswers[currentIdx] === opt;
+                
+                let style = "option-btn py-3 px-4 rounded-xl border-2 font-bold text-left text-base ";
+                if(hasAnswered) {
+                    if(isCorrect) style += "bg-emerald-50 border-emerald-400 text-emerald-800 dark:bg-emerald-900/30 dark:border-emerald-600 dark:text-emerald-400 shadow-sm";
+                    else if(isSelected) style += "bg-imperial-50 border-imperial-400 text-imperial-800 dark:bg-imperial-900/30 dark:border-imperial-600 dark:text-imperial-400 shadow-sm";
+                    else style += "bg-white border-iron-100 opacity-40 dark:bg-iron-800 dark:border-iron-800 dark:text-iron-500";
+                } else {
+                    style += "bg-white border-iron-200 hover:border-gupta-400 text-iron-800 cursor-pointer dark:bg-iron-800/80 dark:border-iron-700 dark:hover:border-gupta-500 dark:text-iron-200 shadow-sm";
+                }
+
+                const btn = document.createElement('button');
+                btn.className = style;
+                btn.innerText = opt;
+                btn.disabled = hasAnswered;
+                btn.onclick = () => selectOption(opt);
+                container.appendChild(btn);
+            });
+
+            const feedback = document.getElementById('feedback-box');
+            const expDiv = document.getElementById('feedback-explanation');
+            const icon = document.getElementById('feedback-icon');
+            const title = document.getElementById('feedback-title');
+            
+            if(userAnswers[currentIdx]) {
+                feedback.classList.remove('hide');
+                const isCorrect = userAnswers[currentIdx] === q.word;
+                
+                if(isCorrect) {
+                    feedback.className = "mt-4 p-4 bg-emerald-50/90 backdrop-blur rounded-2xl border border-emerald-200 animate-in fade-in slide-in-from-bottom-2 dark:bg-emerald-900/20 dark:border-emerald-800/50";
+                    icon.className = "w-8 h-8 rounded-xl flex items-center justify-center text-white shrink-0 bg-emerald-500 shadow-md dark:bg-emerald-600";
+                    icon.innerHTML = '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>';
+                    title.className = "font-black uppercase text-[11px] tracking-widest mb-1 block text-emerald-800 dark:text-emerald-400";
+                    title.innerText = "Excellent! Correct";
+                } else {
+                    feedback.className = "mt-4 p-4 bg-imperial-50/90 backdrop-blur rounded-2xl border border-imperial-200 animate-in fade-in slide-in-from-bottom-2 dark:bg-imperial-900/20 dark:border-imperial-800/50";
+                    icon.className = "w-8 h-8 rounded-xl flex items-center justify-center text-white shrink-0 bg-imperial-500 shadow-md dark:bg-imperial-600";
+                    icon.innerHTML = '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>';
+                    title.className = "font-black uppercase text-[11px] tracking-widest mb-1 block text-imperial-800 dark:text-imperial-400";
+                    title.innerText = "Incorrect";
+                }
+                
+                expDiv.className = "mt-2 p-3 bg-white/60 dark:bg-iron-900/50 rounded-xl border border-iron-200 dark:border-iron-700/50 text-xs font-semibold text-iron-800 dark:text-iron-200";
+                expDiv.innerHTML = `<span class="font-black uppercase text-[9px] tracking-widest mb-1 block text-gupta-600 dark:text-gupta-400">Context / संदर्भ</span>${q.explanation}`;
+                
+            } else {
+                feedback.classList.add('hide');
+            }
+        }
+
+        function selectOption(opt) {
+            if(userAnswers[currentIdx]) return;
+            userAnswers[currentIdx] = opt;
+            loadQuestion();
+            
+            if(!viewingFromGrid && autoNext && seqIdx < quizSequence.length - 1) {
+                autoNextTimer = setTimeout(nextQuestion, 500);
+            }
+        }
+
+        function nextQuestion() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            if(seqIdx < quizSequence.length - 1) {
+                seqIdx++;
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function prevQuestion() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            if(seqIdx > 0) {
+                seqIdx--;
+                loadQuestion();
+            }
+        }
+
+        function getStats() {
+            let correct = 0, wrong = 0, skipped = 0;
+            questions.forEach((q, idx) => {
+                const ans = userAnswers[idx];
+                if (ans === null) skipped++;
+                else if (ans === q.word) correct++;
+                else wrong++;
+            });
+            return { correct, wrong, skipped };
+        }
+
+        function finishQuiz() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            document.getElementById('quiz-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            currentScreen = 'results';
+            updateBackButton();
+            
+            const stats = getStats();
+            document.getElementById('stat-total').innerText = stats.correct + stats.wrong; 
+            document.getElementById('stat-correct').innerText = stats.correct;
+            document.getElementById('stat-wrong').innerText = stats.wrong;
+            document.getElementById('stat-skipped').innerText = stats.skipped;
+
+            const reattemptBtn = document.getElementById('reattempt-btn');
+            if (stats.wrong === 0) {
+                reattemptBtn.classList.add('opacity-50', 'pointer-events-none');
+            } else {
+                reattemptBtn.classList.remove('opacity-50', 'pointer-events-none');
+            }
+        }
+
+        function reattemptWrong() {
+            let newSequence = [];
+            questions.forEach((q, i) => {
+                if (userAnswers[i] !== null && userAnswers[i] !== q.word) {
+                    newSequence.push(i);
+                    userAnswers[i] = null; 
+                }
+            });
+            
+            if (newSequence.length === 0) return; 
+            
+            quizSequence = newSequence;
+            seqIdx = 0;
+            viewingFromGrid = false;
+            
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.remove('hide');
+            currentScreen = 'quiz';
+            updateBackButton();
+            loadQuestion();
+        }
+
+        function showGrid() {
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('grid-screen').classList.remove('hide');
+            currentScreen = 'grid';
+            updateBackButton();
+            
+            const container = document.getElementById('grid-container');
+            container.innerHTML = questions.map((q, idx) => {
+                const uAns = userAnswers[idx];
+                let bgClass = "bg-iron-100/50 text-iron-500 border-iron-200 hover:bg-iron-200 dark:bg-iron-800 dark:border-iron-700 dark:text-iron-400 dark:hover:bg-iron-700"; 
+                if (uAns === q.word) {
+                    bgClass = "bg-emerald-100 text-emerald-800 border-emerald-300 hover:bg-emerald-200 shadow-sm dark:bg-emerald-900/40 dark:border-emerald-700 dark:text-emerald-400 dark:hover:bg-emerald-800/60";
+                } else if (uAns !== null) {
+                    bgClass = "bg-imperial-100 text-imperial-800 border-imperial-300 hover:bg-imperial-200 shadow-sm dark:bg-imperial-900/40 dark:border-imperial-700 dark:text-imperial-400 dark:hover:bg-imperial-800/60";
+                }
+                
+                return `
+                <button onclick="viewQuestionFromGrid(${idx})" class="w-full aspect-square flex items-center justify-center rounded-xl border-2 font-black text-sm transition-all active:scale-95 ${bgClass}">
+                    ${idx + 1}
+                </button>
+                `;
+            }).join('');
+        }
+
+        function viewQuestionFromGrid(idx) {
+            viewingFromGrid = true;
+            currentIdx = idx;
+            document.getElementById('grid-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.remove('hide');
+            currentScreen = 'quiz';
+            updateBackButton();
+            loadQuestion();
+        }
+
+        function backToGrid() {
+            document.getElementById('quiz-screen').classList.add('hide');
+            showGrid(); 
+        }
+
+        function backToResultsFromGrid() {
+            document.getElementById('grid-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            currentScreen = 'results';
+            updateBackButton();
+        }
+
+        function showReview() {
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('review-screen').classList.remove('hide');
+            currentScreen = 'review';
+            updateBackButton();
+            
+            const list = document.getElementById('review-list');
+            list.innerHTML = questions.map((q, idx) => {
+                const uAns = userAnswers[idx];
+                const isCorrect = uAns === q.word;
+                const isUnanswered = uAns === null;
+
+                let statusBadge = '';
+                let borderClass = '';
+                
+                if (isCorrect) {
+                    statusBadge = `<span class="text-[9px] font-black text-emerald-700 uppercase tracking-widest bg-emerald-100 px-2.5 py-1 rounded-md dark:bg-emerald-900/50 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">Correct</span>`;
+                    borderClass = 'border-l-[4px] border-l-emerald-500 bg-white/80 dark:bg-iron-900/50';
+                } else if (isUnanswered) {
+                    statusBadge = `<span class="text-[9px] font-black text-iron-600 uppercase tracking-widest bg-iron-200 px-2.5 py-1 rounded-md dark:bg-iron-800 dark:text-iron-300 border border-iron-300 dark:border-iron-700">Skipped</span>`;
+                    borderClass = 'border-l-[4px] border-l-iron-400 bg-white/80 dark:bg-iron-900/50';
+                } else {
+                    statusBadge = `<span class="text-[9px] font-black text-imperial-700 uppercase tracking-widest bg-imperial-100 px-2.5 py-1 rounded-md dark:bg-imperial-900/50 dark:text-imperial-400 border border-imperial-200 dark:border-imperial-800">Incorrect</span>`;
+                    borderClass = 'border-l-[4px] border-l-imperial-500 bg-imperial-50/20 dark:bg-imperial-900/10';
+                }
+
+                return `
+                <div class="p-4 rounded-2xl shadow-sm border border-iron-200 ${borderClass} relative overflow-hidden dark:border-iron-800/80 transition-colors backdrop-blur-sm">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-xs font-black text-iron-400 dark:text-iron-500">Q${idx + 1}</span>
+                        ${statusBadge}
+                    </div>
+                    <p class="text-sm font-bold text-iron-800 mb-3 dark:text-iron-100">${q.meaning}</p>
+                    
+                    <div class="flex flex-col gap-2">
+                        <div class="px-3 py-2.5 bg-emerald-50/80 border border-emerald-200 rounded-lg flex items-start gap-2.5 dark:bg-emerald-900/20 dark:border-emerald-800/40">
+                            <svg class="w-4 h-4 mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            <span class="text-xs font-bold text-emerald-800 dark:text-emerald-300">${q.word}</span>
+                        </div>
+                        ${(!isCorrect && !isUnanswered) ? `
+                        <div class="px-3 py-2.5 bg-white/60 border border-imperial-200 rounded-lg flex items-start gap-2.5 opacity-90 dark:bg-imperial-900/10 dark:border-imperial-800/40">
+                            <svg class="w-4 h-4 mt-0.5 shrink-0 text-imperial-500 dark:text-imperial-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            <span class="text-xs font-bold text-imperial-600 line-through dark:text-imperial-400">${uAns}</span>
+                        </div>` : ''}
+                    </div>
+
+                    <div class="mt-3 p-3 bg-gradient-to-r from-gupta-50/80 to-amber-50/80 dark:from-iron-800/50 dark:to-iron-900/50 rounded-lg border border-gupta-100 dark:border-iron-700">
+                        <span class="text-[9px] font-black uppercase text-gupta-800 dark:text-gupta-400 tracking-widest mb-1 block">Historical Context</span>
+                        <p class="text-xs text-iron-800 dark:text-iron-200 font-semibold leading-relaxed">${q.explanation}</p>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function backToResultsFromReview() {
+            document.getElementById('review-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            currentScreen = 'results';
+            updateBackButton();
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

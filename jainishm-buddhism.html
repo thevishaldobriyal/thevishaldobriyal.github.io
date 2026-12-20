@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Jainism & Buddhism Master MCQ</title>
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { 
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        bodhi: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                            950: '#052e16',
+                        },
+                        monk: {
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                            800: '#9a3412',
+                            900: '#7c2d12',
+                        },
+                        stupa: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fffbeb; 
+            background-image: radial-gradient(at 0% 0%, hsla(22, 100%, 90%, 1) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, hsla(142, 70%, 90%, 1) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: #1e293b;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+        
+        /* Dark Mode Dynamic Variables */
+        html.dark body {
+            background-color: #052e16; 
+            background-image: radial-gradient(at 0% 0%, hsla(22, 100%, 15%, 1) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, hsla(142, 70%, 10%, 1) 0px, transparent 50%);
+            color: #f8fafc;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 10px 30px -10px rgba(234, 88, 12, 0.15), 0 5px 10px -5px rgba(22, 163, 74, 0.05);
+            transition: background-color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+        }
+        html.dark .glass-card {
+            background: rgba(20, 83, 45, 0.65);
+            border-color: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+        }
+        
+        /* CSS overrides for JS-rendered static elements */
+        html.dark nav.bg-white\/80 { background-color: rgba(5, 46, 22, 0.90); border-bottom-color: rgba(255, 255, 255, 0.05); }
+        html.dark .bg-white { background-color: #14532d; }
+        html.dark .bg-stupa-50 { background-color: #052e16; }
+        html.dark .bg-stupa-100 { background-color: #14532d; }
+        html.dark .border-stupa-200 { border-color: #166534; }
+        html.dark .border-stupa-100 { border-color: #14532d; }
+        html.dark .hover\:bg-monk-50:hover { background-color: #052e16; }
+        html.dark .hover\:bg-stupa-200:hover { background-color: #166534; }
+        html.dark .hover\:border-monk-400:hover { border-color: #ea580c; }
+        html.dark .bg-emerald-50 { background-color: rgba(34, 197, 94, 0.15); border-color: rgba(34, 197, 94, 0.4); }
+        html.dark .text-emerald-700 { color: #4ade80; }
+        html.dark .bg-rose-50 { background-color: rgba(244, 63, 94, 0.15); border-color: rgba(244, 63, 94, 0.4); }
+        html.dark .text-rose-700 { color: #fb7185; }
+        html.dark .border-emerald-100 { border-color: rgba(34, 197, 94, 0.2); }
+        html.dark .border-rose-100 { border-color: rgba(244, 63, 94, 0.2); }
+
+        .progress-bar-flow {
+            background: linear-gradient(90deg, #ea580c, #22c55e, #ea580c);
+            background-size: 200% 100%;
+            animation: flow 2s linear infinite;
+        }
+        @keyframes flow {
+            0% { background-position: 100% 0; }
+            100% { background-position: 0% 0; }
+        }
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px -3px rgba(234, 88, 12, 0.15);
+        }
+        .option-btn:active:not(:disabled) {
+            transform: scale(0.98) translateY(0);
+        }
+        .hide { display: none !important; }
+        .slide-in {
+            animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .toggle-dot {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(60px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: float 14s ease-in-out infinite alternate;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) scale(1) rotate(0deg); }
+            100% { transform: translateY(-20px) scale(1.1) rotate(5deg); }
+        }
+    </style>
+</head>
+<body class="min-h-screen selection:bg-monk-200 selection:text-monk-900">
+
+    <!-- Sidebar/Analysis Modal -->
+    <div id="analysis-modal" class="fixed inset-0 z-50 hide">
+        <div class="absolute inset-0 bg-stupa-900/70 backdrop-blur-sm" onclick="toggleAnalysis()"></div>
+        <div class="absolute right-0 top-0 h-full w-11/12 md:w-5/6 max-w-5xl bg-white shadow-2xl flex flex-col slide-in dark:bg-stupa-950">
+            <div class="p-5 border-b border-monk-100 flex justify-between items-center bg-white sticky top-0 z-10 dark:bg-stupa-950 dark:border-stupa-800">
+                <div>
+                    <h2 class="text-xl md:text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-monk-600 to-bodhi-500">Study Guide</h2>
+                    <p class="text-xs md:text-sm text-stupa-500 font-medium mt-1">Detailed Answer Analysis</p>
+                </div>
+                <button onclick="toggleAnalysis()" class="p-3 bg-stupa-50 hover:bg-monk-50 text-stupa-600 hover:text-monk-600 rounded-xl transition-colors dark:bg-stupa-800 dark:hover:bg-stupa-700 dark:text-stupa-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <div id="analysis-list" class="flex-1 overflow-y-auto p-4 md:p-8 space-y-5 no-scrollbar bg-stupa-50/50 dark:bg-stupa-900/50">
+                <!-- Data injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Persistent Header -->
+    <nav class="fixed top-0 inset-x-0 z-40 bg-white/80 backdrop-blur-lg border-b border-white/50 px-4 h-16 flex items-center justify-between shadow-sm transition-colors duration-500">
+        <div class="flex items-center gap-2 md:gap-3">
+            <button id="nav-back-btn" onclick="handleGlobalBack()" class="hidden items-center justify-center w-10 h-10 bg-stupa-100 hover:bg-stupa-200 dark:bg-stupa-800 dark:hover:bg-stupa-700 text-stupa-600 dark:text-stupa-300 rounded-full transition-colors" title="Go Back">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+            </button>
+            <div class="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity" onclick="location.reload()" title="Go to Homepage">
+                <div class="w-10 h-10 bg-gradient-to-br from-monk-500 to-bodhi-500 rounded-xl flex items-center justify-center text-white shadow-md shadow-monk-200 dark:shadow-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <circle cx="12" cy="12" r="10" stroke-width="2" stroke-linecap="round"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07L19.07 4.93" />
+                    </svg>
+                </div>
+                <div class="hidden sm:block">
+                    <div class="flex items-baseline gap-1.5">
+                        <h1 class="font-bold text-stupa-900 text-sm leading-tight dark:text-stupa-100 transition-colors">Jainism & Buddhism</h1>
+                        <span class="font-['Caveat'] text-lg text-monk-600 dark:text-monk-400 font-bold tracking-wide">Craft: Vishal Dobriyal</span>
+                    </div>
+                    <p class="text-[10px] text-bodhi-600 font-bold uppercase tracking-widest dark:text-bodhi-400">Ancient History</p>
+                </div>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 md:gap-3">
+            <button onclick="toggleDarkMode()" class="relative w-10 h-10 flex items-center justify-center bg-stupa-100 hover:bg-stupa-200 dark:bg-stupa-800 dark:hover:bg-stupa-700 text-stupa-600 dark:text-stupa-300 rounded-full transition-colors overflow-hidden" title="Toggle Dark Mode">
+                <!-- Sun Icon -->
+                <svg class="w-5 h-5 absolute text-monk-500 transition-all duration-500 transform rotate-90 scale-0 opacity-0 dark:rotate-0 dark:scale-100 dark:opacity-100" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                <!-- Moon Icon -->
+                <svg class="w-5 h-5 absolute text-stupa-600 transition-all duration-500 transform rotate-0 scale-100 opacity-100 dark:-rotate-90 dark:scale-0 dark:opacity-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+            </button>
+            <button onclick="toggleAnalysis()" class="flex items-center gap-2 px-4 py-2.5 md:px-5 bg-stupa-900 hover:bg-stupa-800 text-monk-300 rounded-full text-sm font-bold transition-all transform active:scale-95 shadow-md border border-stupa-700 dark:bg-stupa-800 dark:hover:bg-stupa-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                <span class="hidden sm:inline">Study Guide</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- App Content Wrapper -->
+    <div class="max-w-4xl mx-auto pt-20 pb-12 px-4 relative">
+        
+        <!-- Theme Decorative Background Elements -->
+        <div class="blob bg-monk-200/80 w-56 h-56 rounded-full top-20 left-0 dark:bg-monk-900/30"></div>
+        <div class="blob bg-bodhi-200/80 w-64 h-64 rounded-full bottom-10 right-0 dark:bg-bodhi-900/30" style="animation-delay: 2s"></div>
+
+        <!-- Thematic Spiritual Cliparts (Background) -->
+        <div id="vedic-decorations" class="absolute inset-0 pointer-events-none overflow-hidden z-0 flex items-center justify-center">
+            
+            <!-- Dharmachakra (Center) -->
+            <div class="absolute w-[30rem] h-[30rem] md:w-[45rem] md:h-[45rem] text-monk-500/5 dark:text-monk-400/5 animate-[spin_120s_linear_infinite]">
+                <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="50" cy="50" r="45"/>
+                    <circle cx="50" cy="50" r="35"/>
+                    <circle cx="50" cy="50" r="10"/>
+                    <path d="M50 5 L50 95 M5 50 L95 50 M18 18 L82 82 M18 82 L82 18" />
+                    <path d="M50 15 L50 85 M15 50 L85 50 M25 25 L75 75 M25 75 L75 25" stroke-width="0.5"/>
+                    <circle cx="50" cy="50" r="3" fill="currentColor"/>
+                </svg>
+            </div>
+
+            <!-- Bodhi Leaf (Top Right) -->
+            <div class="absolute top-20 right-5 md:right-10 w-32 h-32 md:w-48 md:h-48 text-bodhi-600/10 dark:text-bodhi-500/10 rotate-[15deg]">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C12 2 4 6 4 13C4 17 7 20 12 22C17 20 20 17 20 13C20 6 12 2 12 2ZM12 19.5C8.5 17.5 6 15 6 13C6 8 11 5 12 4C13 5 18 8 18 13C18 15 15.5 17.5 12 19.5Z" />
+                    <path d="M12 22V24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <!-- Lotus Silhouette (Bottom Left) -->
+            <div class="absolute bottom-16 left-5 md:left-16 w-32 h-32 md:w-48 md:h-48 text-monk-600/10 dark:text-monk-500/10">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 22C12 22 7 18 5 12C3 6 12 2 12 2C12 2 21 6 19 12C17 18 12 22 12 22Z" opacity="0.8"/>
+                    <path d="M12 22C12 22 9 19 8 14C7 9 12 5 12 5C12 5 17 9 16 14C15 19 12 22 12 22Z" />
+                    <path d="M12 22C12 22 10.5 20 10 16C9.5 12 12 8 12 8C12 8 14.5 12 14 16C13.5 20 12 22 12 22Z" fill="white" opacity="0.3"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Home Screen -->
+        <main id="home-screen" class="min-h-[75vh] flex flex-col items-center justify-center text-center py-8 relative z-10">
+            <div class="mb-8 slide-in">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/80 backdrop-blur border border-bodhi-200 text-bodhi-800 rounded-full text-xs font-bold uppercase tracking-wider mb-5 shadow-sm dark:bg-stupa-900/60 dark:border-bodhi-800/50 dark:text-bodhi-400 transition-colors">
+                    <svg class="w-4 h-4 text-monk-600 dark:text-monk-500 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                    </svg>
+                    Ancient History
+                </div>
+                <h2 class="text-4xl md:text-5xl font-black text-stupa-900 leading-[1.1] mb-6 dark:text-stupa-50 transition-colors">
+                    Jainism & Buddhism <br> 
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-monk-600 to-bodhi-500 dark:from-monk-400 dark:to-bodhi-400">Master Test Series</span>
+                </h2>
+                <div class="text-stupa-700 text-base md:text-lg max-w-2xl mx-auto leading-relaxed font-semibold italic border-l-4 border-monk-500 pl-4 text-left dark:text-stupa-300 transition-colors bg-white/50 dark:bg-stupa-900/50 p-4 rounded-r-xl backdrop-blur-sm">
+                    "Discover the path to enlightenment through the ancient wisdom of Mahavira and Buddha. Conquer the spiritual history of India."
+                </div>
+            </div>
+
+            <!-- Inspirational Quote block -->
+            <div class="mb-10 w-full max-w-md slide-in" style="animation-delay: 0.1s">
+                <div class="p-6 bg-gradient-to-br from-bodhi-50 to-white dark:from-stupa-800 dark:to-stupa-900 border border-bodhi-200 dark:border-stupa-700 rounded-3xl shadow-sm relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-monk-500 to-bodhi-500"></div>
+                    <svg class="absolute right-4 bottom-4 w-12 h-12 text-bodhi-500/10 dark:text-bodhi-400/10 transform -rotate-12 group-hover:rotate-0 transition-transform duration-500" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+                    <p id="dynamic-quote" class="text-stupa-800 dark:text-stupa-200 text-sm md:text-base font-extrabold italic relative z-10 leading-relaxed text-left">
+                        <!-- Quote will be dynamically loaded here -->
+                    </p>
+                </div>
+            </div>
+            
+            <div class="w-full max-w-md space-y-4 slide-in" style="animation-delay: 0.2s">
+                <button onclick="startQuiz()" class="w-full py-4 bg-gradient-to-r from-monk-600 to-bodhi-600 hover:from-monk-700 hover:to-bodhi-700 text-white text-lg font-extrabold rounded-2xl shadow-xl shadow-bodhi-900/20 dark:shadow-none transition-all transform hover:-translate-y-1 active:scale-95 border-b-4 border-monk-800 dark:border-monk-900">
+                    Start Mock Test
+                </button>
+                <div class="flex items-center justify-center gap-6 pt-3 text-stupa-500 transition-colors">
+                    <div class="flex flex-col items-center">
+                        <span id="total-home-count" class="text-stupa-800 font-bold text-base dark:text-stupa-200">66</span>
+                        <span class="text-[10px] uppercase font-bold tracking-tighter">Questions</span>
+                    </div>
+                    <div class="w-px h-8 bg-stupa-300 dark:bg-stupa-700"></div>
+                    <div class="flex flex-col items-center">
+                        <span class="text-stupa-800 font-bold text-base dark:text-stupa-200">Bilingual</span>
+                        <span class="text-[10px] uppercase font-bold tracking-tighter">Eng / Hindi</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="hide slide-in relative z-10">
+            <!-- Progress Bar -->
+            <div class="mb-5">
+                <div class="flex justify-between items-end mb-2">
+                    <div>
+                        <span id="question-count-text" class="text-2xl font-black text-stupa-900 transition-colors">1</span>
+                        <span id="total-q-count" class="text-stupa-500 font-bold text-base"></span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white/80 dark:bg-stupa-800/80 backdrop-blur p-1.5 px-3 rounded-full border border-stupa-200 dark:border-stupa-700 shadow-sm transition-colors">
+                        <span class="text-xs font-bold text-stupa-600 dark:text-stupa-300 uppercase">Auto Next</span>
+                        <button onclick="toggleAutoNext()" id="auto-next-btn" class="w-10 h-5 bg-stupa-200 dark:bg-stupa-600 rounded-full relative transition-colors">
+                            <div id="auto-next-dot" class="absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow-sm toggle-dot"></div>
+                        </button>
+                    </div>
+                </div>
+                <div class="h-2 w-full bg-bodhi-100/50 dark:bg-stupa-800 rounded-full overflow-hidden transition-colors border border-stupa-200 dark:border-stupa-700">
+                    <div id="progress-bar" class="h-full progress-bar-flow w-0 transition-all duration-500 rounded-full"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="glass-card rounded-3xl p-5 md:p-8 mb-5">
+                <div class="mb-6">
+                    <div class="text-[11px] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-monk-600 to-bodhi-600 uppercase tracking-[0.2em] mb-2">Question</div>
+                    <h3 id="question-text" class="text-lg md:text-xl font-extrabold text-stupa-800 dark:text-stupa-100 leading-snug min-h-[3rem] transition-colors"></h3>
+                </div>
+
+                <div id="options-container" class="grid grid-cols-1 gap-3 mb-5">
+                    <!-- Options -->
+                </div>
+
+                <!-- Correct Answer Feedback & Explanation -->
+                <div id="feedback-box" class="hide mt-4 p-4 rounded-2xl border-2 animate-in fade-in slide-in-from-bottom-2">
+                    <div class="flex items-start gap-3">
+                        <div id="feedback-icon" class="w-8 h-8 rounded-xl flex items-center justify-center text-white shrink-0 mt-0.5"></div>
+                        <div class="flex-1">
+                            <span id="feedback-title" class="font-bold uppercase text-[11px] tracking-widest mb-1 block"></span>
+                            <div id="feedback-explanation" class="text-sm font-medium leading-relaxed"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div id="standard-nav" class="flex gap-3">
+                <button onclick="prevQuestion()" id="prev-btn" class="flex-1 py-4 bg-white dark:bg-stupa-800 border border-stupa-200 dark:border-stupa-700 text-stupa-600 dark:text-stupa-300 text-base font-bold rounded-2xl hover:bg-bodhi-50 dark:hover:bg-stupa-700 active:scale-95 transition-all shadow-sm">
+                    Previous
+                </button>
+                <button onclick="nextQuestion()" id="next-btn" class="flex-[2] py-4 bg-stupa-900 dark:bg-stupa-700 text-bodhi-300 dark:text-bodhi-400 text-base font-bold rounded-2xl hover:bg-stupa-800 dark:hover:bg-stupa-600 active:scale-95 transition-all shadow-md">
+                    Next Question
+                </button>
+            </div>
+            
+            <div id="grid-nav" class="hide">
+                <button onclick="backToGrid()" class="w-full py-4 bg-gradient-to-r from-monk-600 to-bodhi-600 hover:from-monk-700 text-white text-base font-bold rounded-2xl active:scale-95 transition-all shadow-md">
+                    Back to Grid View
+                </button>
+            </div>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="results-screen" class="hide text-center py-10 slide-in relative z-10">
+            <div class="mb-8">
+                <div class="w-24 h-24 bg-gradient-to-br from-monk-500 to-bodhi-500 rounded-3xl flex items-center justify-center text-white text-4xl mx-auto shadow-2xl mb-5 shadow-bodhi-900/20 dark:shadow-none">🏆</div>
+                <h2 class="text-4xl font-black text-stupa-900 dark:text-white mb-2 transition-colors">Test Complete!</h2>
+                <p class="text-stupa-600 dark:text-stupa-300 text-base font-medium transition-colors">Here's your master performance summary.</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8 max-w-2xl mx-auto">
+                <div class="bg-white/90 dark:bg-stupa-800/90 backdrop-blur p-5 rounded-3xl border border-stupa-200 dark:border-stupa-700 shadow-lg transition-colors">
+                    <div id="stat-total" class="text-4xl font-black text-stupa-700 dark:text-stupa-200">0</div>
+                    <div class="text-[10px] font-bold text-stupa-400 dark:text-stupa-400 uppercase tracking-widest mt-1.5">Attempted Qs</div>
+                </div>
+                <div class="bg-white/90 dark:bg-stupa-800/90 backdrop-blur p-5 rounded-3xl border border-emerald-100 dark:border-emerald-900/50 shadow-lg transition-colors">
+                    <div id="stat-correct" class="text-4xl font-black text-emerald-500 dark:text-emerald-400">0</div>
+                    <div class="text-[10px] font-bold text-emerald-500 dark:text-emerald-400 uppercase tracking-widest mt-1.5">Correct</div>
+                </div>
+                <div class="bg-white/90 dark:bg-stupa-800/90 backdrop-blur p-5 rounded-3xl border border-rose-100 dark:border-rose-900/50 shadow-lg transition-colors">
+                    <div id="stat-wrong" class="text-4xl font-black text-rose-500 dark:text-rose-400">0</div>
+                    <div class="text-[10px] font-bold text-rose-500 dark:text-rose-400 uppercase tracking-widest mt-1.5">Wrong</div>
+                </div>
+                <div class="bg-white/90 dark:bg-stupa-800/90 backdrop-blur p-5 rounded-3xl border border-stupa-200 dark:border-stupa-700 shadow-lg transition-colors">
+                    <div id="stat-skipped" class="text-4xl font-black text-stupa-400 dark:text-stupa-500">0</div>
+                    <div class="text-[10px] font-bold text-stupa-500 dark:text-stupa-500 uppercase tracking-widest mt-1.5">Skipped</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+                <button onclick="showGrid()" class="w-full py-4 bg-bodhi-50 hover:bg-bodhi-100 text-bodhi-900 text-base font-extrabold rounded-2xl shadow-sm transition-all active:scale-95 border border-bodhi-200 dark:bg-bodhi-900/30 dark:border-bodhi-800 dark:text-bodhi-400 dark:hover:bg-bodhi-800/50">
+                    View Question Grid
+                </button>
+                <button onclick="reattemptWrong()" id="reattempt-btn" class="w-full py-4 bg-rose-100 hover:bg-rose-200 text-rose-800 text-base font-extrabold rounded-2xl shadow-sm transition-all active:scale-95 border border-rose-200 dark:bg-rose-900/30 dark:border-rose-800 dark:text-rose-400 dark:hover:bg-rose-800/50">
+                    Re-attempt Wrong
+                </button>
+                <button onclick="showReview()" class="w-full py-4 bg-stupa-900 hover:bg-stupa-800 text-bodhi-300 text-base font-extrabold rounded-2xl shadow-xl transition-all active:scale-95 dark:bg-stupa-700 dark:text-bodhi-400">
+                    View Detailed Analysis
+                </button>
+                <button onclick="location.reload()" class="w-full py-4 bg-white border border-stupa-200 hover:bg-stupa-50 text-stupa-700 text-base font-extrabold rounded-2xl shadow-sm transition-all active:scale-95 dark:bg-stupa-800 dark:border-stupa-700 dark:text-stupa-300 dark:hover:bg-stupa-700">
+                    Start Fresh
+                </button>
+            </div>
+        </section>
+
+        <!-- Grid View Screen -->
+        <section id="grid-screen" class="hide slide-in relative z-10">
+            <div class="flex items-center justify-between mb-6 glass-card p-4 rounded-2xl sticky top-16 z-20">
+                <h2 class="text-xl font-black text-stupa-900 dark:text-white transition-colors">Question Grid</h2>
+                <button onclick="backToResultsFromGrid()" class="px-4 py-2 bg-stupa-100 text-stupa-600 hover:bg-stupa-200 text-sm font-bold rounded-xl transition-colors dark:bg-stupa-800 dark:text-stupa-300 dark:hover:bg-stupa-700">
+                    Back to Results
+                </button>
+            </div>
+            
+            <div class="flex items-center gap-4 mb-6 justify-center text-xs font-bold uppercase tracking-wide">
+                <div class="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400"><span class="w-3 h-3 rounded-full bg-emerald-400"></span> Correct</div>
+                <div class="flex items-center gap-1.5 text-rose-600 dark:text-rose-400"><span class="w-3 h-3 rounded-full bg-rose-400"></span> Wrong</div>
+                <div class="flex items-center gap-1.5 text-stupa-500 dark:text-stupa-400"><span class="w-3 h-3 rounded-full bg-stupa-300 dark:bg-stupa-600"></span> Skipped</div>
+            </div>
+
+            <div class="grid grid-cols-5 sm:grid-cols-10 gap-2 md:gap-3 mb-6" id="grid-container">
+                <!-- Grid items injected here -->
+            </div>
+        </section>
+
+        <!-- Detailed Review Screen -->
+        <section id="review-screen" class="hide slide-in relative z-10">
+            <div class="flex items-center justify-between mb-6 glass-card p-4 rounded-2xl sticky top-16 z-20">
+                <h2 class="text-xl font-black text-stupa-900 dark:text-white transition-colors">Performance Review</h2>
+                <button onclick="backToResultsFromReview()" class="px-4 py-2 bg-stupa-100 text-stupa-600 hover:bg-stupa-200 text-sm font-bold rounded-xl transition-colors dark:bg-stupa-800 dark:text-stupa-300 dark:hover:bg-stupa-700">
+                    Back
+                </button>
+            </div>
+            <div id="review-list" class="space-y-4">
+                <!-- Generated Review Items -->
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Full verified 66-question set with detailed, bilingual explanations
+        const rawData = [
+            ["Which one of the following statements about the Buddhist Goddess Hariti is correct?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>बौद्ध देवी हारीती के बारे में निम्नलिखित में से कौन-सा कथन सही है?</span>", "She was converted by the Buddha from a blood-thirsty yakshi to a benevolent maternal figure. (बुद्ध ने उसे रक्त-पिपासु यक्षी से एक परोपकारी मातृ-स्वरूपा में परिवर्तित कर दिया था।)", "She is the feminine personification of wisdom. (वह ज्ञान की मानवी रूप हैं।)", "She protects people from eight great fears. (वह लोगों को आठ महान भय से बचाती हैं।)", "She is a warrior goddess associated with the dawn. (वह उषा-काल से संबद्ध एक योद्धा देवी हैं।)", "Hariti was a yakshi who originally abducted and ate children, but was converted by the Buddha into a protector of children.<br>हारीती मूल रूप से एक यक्षी थी जो बच्चों का अपहरण करती थी, लेकिन बुद्ध ने उसे बच्चों के रक्षक के रूप में बदल दिया।"],
+            ["In which one of the following states are the Guntupalle Buddhist Caves located?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>निम्नलिखित में से किस राज्य में गुंटुपल्ली बौद्ध गुफाएँ स्थित हैं?</span>", "Andhra Pradesh (आंध्र प्रदेश)", "Karnataka (कर्नाटक)", "Tamil Nadu (तमिलनाडु)", "Kerala (केरल)", "Guntupalle or Guntupalli Buddhist Caves are located in West Godavari district of Andhra Pradesh.<br>गुंटुपल्ली बौद्ध गुफाएँ आंध्र प्रदेश के पश्चिम गोदावरी जिले में स्थित हैं।"],
+            ["Which one of the following sculptures found at Sanchi Stupa is NOT directly inspired by Buddhist ideas?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>सांची स्तूप में पाई गई निम्नलिखित मूर्तिकलाओं में से कौन-सी प्रत्यक्षतः बौद्ध विचारों से प्रेरित नहीं है?</span>", "Shalbhanjika (शालभंजिका)", "Empty seat (रिक्त सिंहासन)", "The footprints (चरण चिह्न)", "Wheel (चक्र)", "Shalabhanjika is a common Indian sculptural motif of a woman near a tree, rooted in popular pre-Buddhist fertility cults.<br>शालभंजिका वृक्ष के पास एक महिला का आम भारतीय मूर्तिकला रूप है, जो पूर्व-बौद्ध प्रजनन पंथों में निहित है।"],
+            ["Who among the following were referred to as the 'Theris' in ancient India?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>प्राचीन भारत में निम्नलिखित में से किन्हें 'थेरी' के रूप में जाना जाता था?</span>", "Elder nuns in Buddhism (बौद्धधर्म में वरिष्ठ साध्वी)", "Respected women (श्रद्धेय महिलाएँ)", "Women denied the Bhikkhuni status (भिक्षुणी पद से वंचित महिलाएँ)", "Women expelled from the Buddhist Sangha (बौद्ध संघ से निष्कासित महिलाएँ)", "In Buddhism, 'Theri' refers to a senior or elder nun (bhikkhuni) who has achieved a high level of spiritual realization.<br>बौद्ध धर्म में, 'थेरी' एक वरिष्ठ भिक्षुणी को संदर्भित करता है जिसने उच्च आध्यात्मिक प्राप्ति प्राप्त की है।"],
+            ["Which of the following statements about sculptures at Sanchi is/are correct? 1. Shalabhanjika is represented by a woman surrounded by lotuses and elephants. 2. The motif was NOT directly inspired by Buddhist ideas. 3. In some sculptures there is representation of Shalabhanjika.<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>साँची स्थित मूर्तिशिल्पों के बारे में कौन-सा/से कथन सही है/हैं? 1. शालभंजिका कमल-पुष्पों और हाथियों से घिरी है। 2. यह बौद्ध विचारों से प्रत्यक्षतः प्रेरित नहीं था। 3. कुछ मूर्तिशिल्पों में शालभंजिका का प्रतिरूपण है।</span>", "1, 2 and 3 (1, 2 और 3)", "2 and 3 only (केवल 2 और 3)", "2 only (केवल 2)", "1 and 3 only (केवल 1 और 3)", "All three statements are correct. Shalabhanjika is a woman by a tree, not originally Buddhist, but adopted into Sanchi's art.<br>तीनों कथन सही हैं। शालभंजिका एक पेड़ के पास एक महिला है, जो मूल रूप से बौद्ध नहीं है, लेकिन इसे सांची की कला में अपनाया गया।"],
+            ["Who among the following did not contribute to the preservation and documentation of the ancient site of Sanchi in Madhya Pradesh?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>निम्नलिखित में से किसने मध्य प्रदेश में साँची के प्राचीन स्थल के परिरक्षण और प्रलेखन के कार्य में योगदान नहीं दिया?</span>", "J.M. Kenoyer (जे.एम. केनोयर)", "Shahjahan Begum (शाहजहाँ बेगम)", "John Marshall (जॉन मार्शल)", "Sultan Jehan Begum (सुल्तान जहाँ बेगम)", "J.M. Kenoyer is associated with Indus Valley Civilization studies, while Shahjahan Begum, Sultan Jehan, and John Marshall preserved Sanchi.<br>जे.एम. केनोयर सिंधु घाटी सभ्यता से जुड़े हैं, जबकि अन्य ने सांची के संरक्षण में योगदान दिया।"],
+            ["With reference to ancient India, Gautama Buddha was generally known by which of the following epithets? 1. Nayaputta 2. Shakyamuni 3. Tathagata<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>प्राचीन भारत के संदर्भ में, गौतम बुद्ध को सामान्यतः किन उपनामों से जाना जाता था? 1. नायपुत्त 2. शाक्यमुनि 3. तथागत</span>", "2 and 3 only (केवल 2 और 3)", "1 only (केवल 1)", "1, 2 and 3 (1, 2 और 3)", "None of the above (उपर्युक्त में से कोई नहीं)", "Buddha was known as Shakyamuni (sage of Shakya clan) and Tathagata. Nataputta refers to Mahavira.<br>बुद्ध को शाक्यमुनि और तथागत कहा जाता था। नायपुत्त महावीर को संदर्भित करता है।"],
+            ["Which one of the following statements with regard to historical importance of Kushinagar, is correct?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>कुशीनगर के ऐतिहासिक महत्त्व के संबंध में निम्नलिखित में से कौन-सा कथन सही है?</span>", "Buddha passed away here, which is known as Mahaparinirvana. (बुद्ध ने यहाँ देह-त्याग किया था जिसे महापरिनिर्वाण कहते हैं।)", "Siddhartha Gautama's 'great departure' took place here. (सिद्धार्थ गौतम ने इसी स्थान से 'महाप्रस्थान' किया था।)", "Siddhartha Gautama obtained his enlightenment here. (सिद्धार्थ को इसी स्थान पर ज्ञान की प्राप्ति हुई थी।)", "Buddha gave his first sermon here. (बुद्ध ने यहाँ पहला उपदेश दिया था।)", "Gautama Buddha passed away in Kushinagar, an event known as Mahaparinirvana.<br>कुशीनगर में गौतम बुद्ध का निधन हुआ था, जिसे महापरिनिर्वाण कहा जाता है।"],
+            ["With reference to ancient India, consider the following statements: 1. The concept of Stupa is Buddhist in origin. 2. Stupa was generally a repository of relics. 3. Stupa was a votive and commemorative structure.<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>स्तूप के संदर्भ में: 1. स्तूप मूलतः बौद्ध संकल्पना है। 2. यह अवशेषों का निक्षेपागार होता था। 3. यह एक स्मारक संरचना होती थी।</span>", "Only two (केवल दो)", "Only one (केवल एक)", "All three (सभी तीन)", "None (कोई भी नहीं)", "Stupa concept existed before Buddhism (pre-Buddhist burial mounds), but was popularized by Buddhism as a reliquary and memorial.<br>स्तूप की अवधारणा बौद्ध धर्म से पहले मौजूद थी, लेकिन बौद्ध धर्म ने इसे अवशेष और स्मारक के रूप में लोकप्रिय बनाया।"],
+            ["Sanghabhuti, an Indian Buddhist monk, who travelled to China at the end of the fourth century AD, was the author of a commentary on:<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>संघभूति, जिन्होंने चौथी शताब्दी ईसवी के अंत में चीन की यात्रा की, निम्नलिखित में से किस पर भाष्य के लेखक थे?</span>", "Sarvastivada Vinaya (सर्वास्तिवाद विनय)", "Prajnaparamita Sutra (प्रज्ञापारमिता सूत्र)", "Visuddhimagga (विसुद्धिमग्गो)", "Lalitavistara (ललितविस्तर)", "Sanghabhuti was a Kashmiri monk who translated and wrote commentaries on the Sarvastivada Vinaya in China.<br>संघभूति एक कश्मीरी भिक्षु थे जिन्होंने चीन में सर्वास्तिवाद विनय का अनुवाद किया और उस पर भाष्य लिखे।"],
+            ["Early Buddhist sculptors did not show Buddha in human form. Through which of the following symbols was Buddha's presence shown by the early sculptors?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>प्रारंभिक मूर्तिकारों ने बुद्ध को मानव रूप में नहीं दर्शाया। किन प्रतीकों के माध्यम से बुद्ध की उपस्थिति को दर्शाया था?</span>", "Empty Seat, Wheel, Tree and Stupa (रिक्त आसन, चक्र, वृक्ष और स्तूप)", "Empty Seat and Stupa only (केवल रिक्त आसन और स्तूप)", "Wheel and Tree only (केवल चक्र और वृक्ष)", "Wheel, Tree and Stupa only (केवल चक्र, वृक्ष और स्तूप)", "Early Buddhist art was aniconic; Buddha was represented through symbols like the empty seat, bodhi tree, wheel (dharmachakra), and stupa.<br>प्रारंभिक बौद्ध कला प्रतीकात्मक थी; बुद्ध को रिक्त आसन, बोधि वृक्ष, धर्मचक्र और स्तूप जैसे प्रतीकों द्वारा दर्शाया गया था।"],
+            ["According to Jaina tradition, who was the first Jain Tirthankara?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>जैन परंपरा के अनुसार, प्रथम जैन तीर्थंकर कौन थे?</span>", "Rishabhadeva (ऋषभदेव)", "Neminatha (नेमिनाथ)", "Parshvanatha (पार्श्वनाथ)", "Vardhaman (वर्धमान)", "Rishabhadeva (or Adinatha) is traditionally considered the first of the 24 Tirthankaras in Jainism.<br>ऋषभदेव (या आदिनाथ) को पारंपरिक रूप से जैन धर्म के 24 तीर्थंकरों में से प्रथम माना जाता है।"],
+            ["Which of the following is one of the 'three gems' (triratna) of Jainism?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>निम्नलिखित में से कौन-सा, जैन धर्म के 'तीन रत्नों' (त्रिरत्न) में से एक है?</span>", "Samyag-darshana (सम्यग्-दर्शन)", "Brahmacharya (ब्रह्मचर्य)", "Sunrita (सूनृता)", "Asteya (अस्तेय)", "The Triratna of Jainism are Right Faith (Samyag-darshana), Right Knowledge (Samyag-jnana), and Right Conduct (Samyag-charitra).<br>जैन धर्म के त्रिरत्न हैं: सम्यक् दर्शन, सम्यक् ज्ञान, और सम्यक् आचरण।"],
+            ["Consider the statements with reference to Jainism: 1. Vardhamana Mahavira attained Kaivalyajnana outside Jrimbhikagrama on river Rijupalika. 2. The state when Karma particles begin to flow to Jiva is Asrava.<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>जैनधर्म के संदर्भ में: 1. महावीर ने जृम्भिकाग्राम में ऋजुपालिका नदी के तट पर ज्ञान प्राप्त किया। 2. कर्म तत्व का जीव की ओर प्रवाह आस्रव है।</span>", "Both 1 and 2 (1 और 2 दोनों)", "1 only (केवल 1)", "2 only (केवल 2)", "Neither 1 nor 2 (न तो 1, न ही 2)", "Mahavira attained omniscience (Kaivalya) at Jrimbhikagrama. Asrava refers to the influx of karma particles to the soul.<br>महावीर ने जृम्भिकाग्राम में कैवल्य प्राप्त किया। आस्रव आत्मा में कर्म कणों के प्रवाह को कहते हैं।"],
+            ["Which one of the following statements about the Shvetambara Sect of Jainism is not correct?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>जैन धर्म के श्वेतांबर संप्रदाय के बारे में निम्नलिखित में से कौन-सा कथन सही नहीं है?</span>", "It refers to monks, who migrated to the south of Vindhyas in 4th century BCE. (वे भिक्षु, जिन्होंने चौथी शताब्दी BCE में विंध्य के दक्षिण की ओर प्रवास किया।)", "It refers to monks, who wear white clothes. (वे भिक्षु, जो श्वेत वस्त्र पहनते हैं।)", "They recognized the canonical texts including the 12 Angas. (उन्होंने 12 अंगों सहित धर्म-सूत्रों को मान्यता दी।)", "They believed that women can also attain salvation. (वे विश्वास करते थे कि स्त्रियाँ भी मोक्ष प्राप्त कर सकती हैं।)", "The Digambaras, led by Bhadrabahu, migrated to the south. The Shvetambaras, who stayed in Magadha, wore white clothes.<br>भद्रबाहु के नेतृत्व में दिगंबर दक्षिण की ओर चले गए थे। श्वेतांबर मगध में रहे और श्वेत वस्त्र पहनते थे।"],
+            ["Who among the following was not a Jain Acharya?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>निम्नलिखित में से कौन जैन आचार्य नहीं हैं?</span>", "Khema (खेमा)", "Bhadrabahu (भद्रबाहु)", "Haribhadra (हरिभद्र)", "Siddhasena Divakara (सिद्धसेना दिवाकर)", "Khema was one of the two chief female disciples of the Buddha, not a Jain Acharya.<br>खेमा बुद्ध की दो प्रमुख महिला शिष्यों में से एक थीं, न कि जैन आचार्य।"],
+            ["In Jainism, which one of the following does not form part of tri-ratna?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>जैन धर्म में, निम्नलिखित में से कौन-सा त्रि-रत्न का भाग नहीं है?</span>", "Samyak panch-mahavrata (सम्यक् पंच-महाव्रत)", "Samyak jnana (सम्यक् ज्ञान)", "Samyak charitra (सम्यक् चरित्र)", "Samyak darshana (सम्यक् दर्शन)", "Jain Triratna includes Right Faith, Right Knowledge, and Right Conduct. The Panch-Mahavratas are separate vows.<br>जैन त्रिरत्न में सम्यक् दर्शन, सम्यक् ज्ञान और सम्यक् चरित्र शामिल हैं। पंच-महाव्रत अलग नियम हैं।"],
+            ["'Souls are not only the property of animal and plant life, but also of rocks, running water...' The statement reflects beliefs of:<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>'आत्मा केवल जंतु और पादप की संपदा नहीं है, बल्कि शिलाओं और जलधाराओं की भी है...' यह विश्वास है:</span>", "Jainism (जैन परंपरा)", "Buddhism (बौद्ध परंपरा)", "Shaivism (शैव परंपरा)", "Vaishnavism (वैष्णव परंपरा)", "Jainism believes in hylozoism, that every element in nature, including rocks and water, possesses a soul (jiva).<br>जैन धर्म का मानना है कि प्रकृति के हर तत्व, यहां तक कि चट्टानों और पानी में भी एक आत्मा (जीव) है।"],
+            ["With reference to Indian history, consider the texts: 1. Nettipakarana 2. Parishishtaparvan 3. Avadanashataka 4. Trishashtilakshana Mahapurana. Which are Jaina texts?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>कौन-से जैन ग्रन्थ हैं? 1. नेत्तिपकरण 2. परिशिष्टपर्वन 3. अवदानशतक 4. त्रिशष्टिलक्षण महापुराण</span>", "2 and 4 only (केवल 2 और 4)", "1, 2 and 3 (1, 2 और 3)", "1, 3 and 4 (1, 3 और 4)", "2, 3 and 4 (2, 3 और 4)", "Parishishtaparvan and Trishashtilakshana Mahapurana are important Jain texts.<br>परिशिष्टपर्वन और त्रिशष्टिलक्षण महापुराण महत्वपूर्ण जैन ग्रंथ हैं।"],
+            ["Which one of the following statements about the Ajivikas is not correct?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>आजीविकों के बारे में निम्नलिखित में से कौन-सा कथन सही नहीं है?</span>", "They formed an alliance with Jainas against Buddhists. (उन्होंने बौद्धों के विरुद्ध जैनियों के साथ संगठन बनाया।)", "They did not practise discrimination on caste. (उन्होंने जाति के आधार पर भेदभावपूर्ण व्यवहार नहीं किया।)", "They had a corporate organisation and canonical texts. (उनके पास निगमित संगठन और ग्रंथ थे।)", "They practised severe asceticism. (वे कठोर तपस्या करते थे।)", "Ajivikas were a distinct sect founded by Makkhali Gosala, often in theological conflict with both Jainism and Buddhism.<br>आजीवक मक्खली गोशाला द्वारा स्थापित एक अलग संप्रदाय थे, जिनका जैन और बौद्ध दोनों से वैचारिक मतभेद था।"],
+            ["With reference to Indian history, consider the pairs: 1. Aryadeva - Jaina scholar, 2. Dignaga - Buddhist scholar, 3. Nathamuni - Vaishnava scholar. How many pairs are correctly matched?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>निम्नलिखित युग्मों पर विचार कीजिए: 1. आर्यदेव - जैन विद्वान, 2. दिग्नाग - बौद्ध विद्वान, 3. नाथमुनि - वैष्णव विद्वान। कितने युग्म सही सुमेलित हैं?</span>", "Only one pair (केवल एक युग्म)", "Only two pairs (केवल दो युग्म)", "None of the pairs (कोई भी युग्म नहीं)", "All three pairs (सभी तीन युग्म)", "Aryadeva and Dignaga were Buddhist scholars. Only Nathamuni is correctly matched as a Vaishnava scholar.<br>आर्यदेव और दिग्नाग बौद्ध विद्वान थे। केवल नाथमुनि (वैष्णव विद्वान) का मिलान सही है।"],
+            ["The primary cause for the rise of Jainism and Buddhism was the religious unrest in India in the ____.<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>जैन धर्म और बौद्ध धर्म के उदय का मुख्य कारण भारत में ____ में हुई धार्मिक अशांति थी।</span>", "6th century BCE (छठी शताब्दी ईसा पूर्व)", "4th century BCE (चौथी शताब्दी ईसा पूर्व)", "7th century BCE (सातवीं शताब्दी ईसा पूर्व)", "5th century BCE (पाँचवीं शताब्दी ईसा पूर्व)", "The 6th century BCE was a period of great religious and social unrest leading to the rise of Jainism and Buddhism.<br>छठी शताब्दी ईसा पूर्व महान धार्मिक और सामाजिक अशांति का काल था जिसके कारण जैन और बौद्ध धर्म का उदय हुआ।"],
+            ["Gautama Buddha is believed to have been born around which of the following years (in BCE)?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>गौतम बुद्ध का जन्म लगभग किस वर्ष (ईसा पूर्व) में हुआ माना जाता है?</span>", "560 BCE (560 ईसा पूर्व)", "483 BCE (483 ईसा पूर्व)", "322 BCE (322 ईसा पूर्व)", "712 BCE (712 ईसा पूर्व)", "Gautama Buddha is widely accepted to have been born around 563 BCE (approx 560 BCE) in Lumbini.<br>गौतम बुद्ध का जन्म 563 ईसा पूर्व के आसपास लुंबिनी में माना जाता है।"],
+            ["At what age did Gautama Buddha attain Enlightenment (Nirvana) at Bodh Gaya in Bihar?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>बिहार के बोधगया में गौतम बुद्ध ने किस आयु में ज्ञान (निर्वाण) प्राप्त किया?</span>", "35 years (35 वर्ष)", "42 years (42 वर्ष)", "29 years (29 वर्ष)", "49 years (49 वर्ष)", "After leaving home at 29, Gautama Buddha meditated and attained enlightenment at the age of 35.<br>29 वर्ष की आयु में घर छोड़ने के बाद, बुद्ध ने 35 वर्ष की आयु में ज्ञान प्राप्त किया।"],
+            ["At which location did Siddhartha Gautama engage in prolonged meditation that ultimately led to his enlightenment?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>सिद्धार्थ गौतम ने किस स्थान पर दीर्घ ध्यान किया था, जिसके परिणामस्वरूप अंततः उन्हें ज्ञान प्राप्त हुआ?</span>", "Bodh Gaya (बोधगया)", "Sarnath (सारनाथ)", "Kushinagar (कुशीनगर)", "Rajgir (राजगीर)", "Buddha attained enlightenment under a pipal tree in Bodh Gaya, Bihar.<br>बुद्ध ने बिहार के बोधगया में एक पीपल के पेड़ के नीचे ज्ञान प्राप्त किया था।"],
+            ["Out of the three Pitakas, the Abhidhamma Pitaka deals with:<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>तीनों पिटकों में से अभिधम्म पिटक निम्नलिखित विषयों से संबंधित है:</span>", "Philosophical matters (दार्शनिक विषय)", "Stories on Sarnath Pillar (सारनाथ स्तंभ से जुड़ी कहानियां)", "Buddha's teachings (बुद्ध की शिक्षाएं)", "Rules for those who joined the Sangha (संघ में शामिल होने वालों के लिए नियम)", "Abhidhamma Pitaka deals with the philosophical and psychological analysis of the Buddha's teachings.<br>अभिधम्म पिटक बुद्ध की शिक्षाओं के दार्शनिक और मनोवैज्ञानिक विश्लेषण से संबंधित है।"],
+            ["Which of the following statements is correct? I. Gautama Buddha belonged to Sakya gana and was a Kshatriya. II. Gautama Buddha passed away at Kusinara.<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>कौन सा कथन सही है? I. बुद्ध शाक्य गण से संबंधित थे और क्षत्रिय थे। II. बुद्ध का निधन कुशीनार में हुआ।</span>", "Both I and II (I और II दोनों)", "Only I (केवल I)", "Neither I nor II (न तो I और न ही II)", "Only II (केवल II)", "Buddha was born a Kshatriya in the Shakya clan and attained Mahaparinirvana at Kushinagar (Kusinara).<br>बुद्ध शाक्य वंश में क्षत्रिय पैदा हुए थे और कुशीनगर में महापरिनिर्वाण प्राप्त किया।"],
+            ["Which of the following statements with reference to Mahayana Buddhism is/are correct? 1. Female deities embody Buddhist virtues. 2. Prajñāpāramitā is knowledge visualised in feminine form.<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>महायान के संदर्भ में: 1. स्त्री देवियाँ बौद्ध गुणों का प्रतीक हैं। 2. प्रज्ञापारमिता ज्ञान का स्त्री रूप है।</span>", "1 and 2 only (केवल 1 और 2)", "1, 2 and 3 (1, 2 और 3)", "2 only (केवल 2)", "3 only (केवल 3)", "In Mahayana and Vajrayana, female deities like Tara embody virtues, and Prajnaparamita represents transcendental wisdom.<br>महायान में, तारा जैसी स्त्री देवियां गुणों का प्रतीक हैं, और प्रज्ञापारमिता पारलौकिक ज्ञान का प्रतिनिधित्व करती है।"],
+            ["In which of the following Buddhist texts are the rules mentioned for Buddhist monks and nuns?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>किस बौद्ध ग्रंथ में बौद्ध भिक्षुओं और भिक्षुणियों के लिए नियमों का उल्लेख किया गया है?</span>", "Vinaya Pitaka (विनय पिटक)", "Dhammapada (धम्मपद)", "Abhidhamma Pitaka (अभिधम्म पिटक)", "Sutta Pitaka (सुत्त पिटक)", "The Vinaya Pitaka is the Buddhist text containing the code of monastic discipline for monks and nuns.<br>विनय पिटक वह बौद्ध ग्रंथ है जिसमें भिक्षुओं और भिक्षुणियों के लिए मठवासी अनुशासन का कोड शामिल है।"],
+            ["Which of the following Buddhist texts were written in Sanskrit language? A. Divyavadan B. Deepvansha C. Mahavansha D. Aryamanjushree Moolkalp<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>कौन से बौद्ध ग्रंथ संस्कृत भाषा में लिखे गए थे? A. दिव्यवदन B. दीपवंश C. महावंश D. आर्यमंजुश्री मूलकल्प</span>", "A, D (A, D)", "A, C (A, C)", "A, B (A, B)", "B, C (B, C)", "Divyavadana and Aryamanjushrimulakalpa are Sanskrit Buddhist texts. Dipavamsa and Mahavamsa are Pali texts from Sri Lanka.<br>दिव्यावदान और आर्यमंजुश्रीमूलकल्प संस्कृत बौद्ध ग्रंथ हैं। दीपवंश और महावंश पाली ग्रंथ हैं।"],
+            ["The Visuddhimagga, a key Buddhist text, was written by which of the following scholars?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>बौद्ध धर्म का एक प्रमुख ग्रंथ, विशुद्धिमग्ग, निम्नलिखित में से किस विद्वान द्वारा लिखा गया था?</span>", "Buddhaghosa (बुद्धघोष)", "Vasubandhu (वासुबन्धु)", "Nagarjuna (नागार्जुन)", "Aryadeva (आर्यदेव)", "Visuddhimagga (The Path of Purification) is a great Theravada Buddhist commentary written by Buddhaghosa in Sri Lanka.<br>विशुद्धिमग्ग श्रीलंकाई विद्वान बुद्धघोष द्वारा लिखा गया एक महान थेरवाद बौद्ध भाष्य है।"],
+            ["What is a notable characteristic of the carvings found at the entrances of the Sanchi Stupa?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>सांची स्तूप के प्रवेश द्वारों पर पाई जाने वाली नक्काशी की एक उल्लेखनीय विशेषता क्या है?</span>", "Jataka story narratives (जातक कथाएँ)", "Mythical creatures like yakshas (यक्ष जैसे पौराणिक जीव)", "Buddha's post-enlightenment life (बुद्ध का ज्ञान प्राप्ति के बाद का जीवन)", "Mauryan royal figures (मौर्य वंश के शाही व्यक्तित्व)", "The toranas (gateways) of Sanchi Stupa are heavily carved with narratives from the Jataka tales.<br>सांची स्तूप के तोरण (प्रवेश द्वार) जातक कथाओं के आख्यानों से नक्काशीदार हैं।"],
+            ["Which of the following Buddhist texts is often called the 'Gita of Buddhism' for its importance and teachings?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>किस बौद्ध ग्रंथ को इसके महत्व के कारण अक्सर 'बौद्ध धर्म की गीता' कहा जाता है?</span>", "Dhammapada (धम्मपद)", "Saddharmapundarīka Sūtra (सद्धर्मपुण्डरीक सूत्र)", "Mahayana Sutra (महायान सूत्र)", "Vamsathapakasini (वामसठपकासिनी)", "The Dhammapada is a collection of sayings of the Buddha and is so widely read it's often compared to the Gita.<br>धम्मपद बुद्ध के वचनों का एक संग्रह है और इसे अक्सर 'बौद्ध धर्म की गीता' कहा जाता है।"],
+            ["The Second Buddhist Council took place during the rule of which of the following kings?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>द्वितीय बौद्ध परिषद का आयोजन निम्नलिखित में से किस राजा के शासनकाल में हुआ था?</span>", "Kalashoka (कालाशोक)", "Bimbisara (बिम्बिसार)", "Ajatashatru (अजातशत्रु)", "Ashoka (अशोक)", "The Second Buddhist Council was held at Vaishali under the patronage of King Kalashoka.<br>द्वितीय बौद्ध संगीति का आयोजन वैशाली में राजा कालाशोक के संरक्षण में हुआ था।"],
+            ["The artistic and architectural style evident in the Bagh Caves of Madhya Pradesh is predominantly associated with which faith?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>बाघ गुफाओं की कलात्मक और स्थापत्य शैली मुख्य रूप से किस धर्म से संबंधित है?</span>", "Buddhism (बौद्ध धर्म)", "Jainism (जैन धर्म)", "Hinduism (हिंदू धर्म)", "Islam (इस्लाम)", "The Bagh Caves in Madhya Pradesh feature magnificent rock-cut architecture and mural paintings dedicated to Buddhism.<br>मध्य प्रदेश की बाघ गुफाओं में बौद्ध धर्म को समर्पित शानदार रॉक-कट वास्तुकला और भित्ति चित्र हैं।"],
+            ["Which of the following is a Buddhist text containing stories related to the previous births of the Buddha?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>कौन सा बौद्ध ग्रंथ है जिसमें बुद्ध के पूर्व जन्मों से संबंधित कहानियां हैं?</span>", "Jatakas (जातक)", "Arthashastra (अर्थशास्त्र)", "Manusmriti (मनुस्मृति)", "Panchatantra (पंचतंत्र)", "The Jataka tales are a voluminous body of literature detailing the previous lives of Gautama Buddha.<br>जातक कथाएं गौतम बुद्ध के पूर्व जन्मों का विस्तृत विवरण देने वाला साहित्य है।"],
+            ["The maximum number of Buddhist stupas had been built by which of the following rulers?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>किस शासक ने सबसे अधिक बौद्ध स्तूपों का निर्माण करवाया था?</span>", "Ashoka (अशोक)", "Chandragupta Maurya (चन्द्रगुप्त मौर्य)", "Bimbisara (बिम्बिसार)", "Pushyamitra Sunga (पुष्यमित्र शुंग)", "Emperor Ashoka is credited by Buddhist tradition with redistributing Buddha's relics and building 84,000 stupas.<br>सम्राट अशोक ने बुद्ध के अवशेषों को पुनर्वितरित कर 84,000 स्तूपों का निर्माण करवाया था।"],
+            ["The relics of Buddha are found inside which of the following Buddhist architectures?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>किस बौद्ध वास्तुकला के भीतर बुद्ध के अवशेष पाए जाते हैं?</span>", "Stupas (स्तूप)", "Chaitya Halls (चैत्य हॉल)", "Rock Edicts (शिलालेख)", "Ashokan Pillars (अशोक के स्तंभ)", "Stupas are mound-like structures that primarily serve as reliquaries containing the remains of Buddha or prominent monks.<br>स्तूप मुख्य रूप से बुद्ध या प्रमुख भिक्षुओं के अवशेषों वाले स्मारक हैं।"],
+            ["The rock-cut caves of Ajanta and Ellora, famous for their murals and sculptures, are located in which present-day state?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>अजंता और एलोरा की गुफाएं भारत के किस वर्तमान राज्य में स्थित हैं?</span>", "Maharashtra (महाराष्ट्र)", "Madhya Pradesh (मध्य प्रदेश)", "Rajasthan (राजस्थान)", "Karnataka (कर्नाटक)", "Ajanta and Ellora caves are UNESCO World Heritage sites located in the Aurangabad district of Maharashtra.<br>अजंता और एलोरा गुफाएं महाराष्ट्र के औरंगाबाद जिले में स्थित यूनेस्को विश्व धरोहर स्थल हैं।"],
+            ["What is the total number of cave structures at the Ajanta Caves location in Maharashtra, including the incomplete one?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>अजंता गुफाओं में कुल कितनी गुफा संरचनाएं हैं, जिनमें वह संरचना भी शामिल है जो कभी पूरी नहीं हुई?</span>", "Thirty (तीस)", "Thirty-two (बत्तीस)", "Twenty-nine (उनतीस)", "Thirty-one (इकतीस)", "There are exactly 30 rock-cut Buddhist cave monuments at Ajanta, including an unfinished one.<br>अजंता में एक अधूरी गुफा सहित कुल 30 चट्टानों को काटकर बनाए गए बौद्ध गुफा स्मारक हैं।"],
+            ["Which of the following stupas marks the spot where Buddha gave his first sermon?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>कौन सा स्तूप उस स्थान को चिह्नित करता है जहां बुद्ध ने अपना पहला उपदेश दिया था?</span>", "Dhamek stupa (धमेक स्तूप)", "Sanchi stupa (सांची स्तूप)", "Mahabodhi stupa (महाबोधि स्तूप)", "Amravati stupa (अमरावती स्तूप)", "The Dhamek Stupa in Sarnath marks the exact spot where the Buddha gave his first sermon (Dharmachakrapravartana).<br>सारनाथ का धमेक स्तूप वह स्थान है जहाँ बुद्ध ने अपना पहला उपदेश दिया था।"],
+            ["The book 'Sutta Pitaka' contains the words of which religious preacher?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>'सुत्त पिटक' नामक पुस्तक में किस धार्मिक उपदेशक के वचन समाहित है?</span>", "Buddha (बुद्ध)", "Guru Nanak Dev (गुरु नानक देव)", "Surdas (सूरदास)", "Mahavira (महावीर)", "The Sutta Pitaka contains the discourses and sermons of Gautama Buddha himself.<br>सुत्त पिटक में स्वयं गौतम बुद्ध के प्रवचन और उपदेश शामिल हैं।"],
+            ["How many books does Abhidhamma Pitaka consist of?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>अभिधम्म पिटक में कितनी पुस्तकें हैं?</span>", "Seven (सात)", "Nine (नौ)", "Five (पांच)", "Eleven (ग्यारह)", "The Abhidhamma Pitaka comprises exactly seven texts detailing Buddhist philosophy and psychology.<br>अभिधम्म पिटक में बौद्ध दर्शन और मनोविज्ञान का विवरण देने वाले ठीक सात ग्रंथ शामिल हैं।"],
+            ["The 'Mahavamsa', a Buddhist literary work, was originally written in which of the following languages?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>बौद्ध साहित्य 'महावंस' मूल रूप से किस भाषा में लिखी गई थी?</span>", "Pali (पाली)", "Tibetan (तिब्बती)", "Prakrit (प्राकृत)", "Chinese (चीनी)", "The Mahavamsa ('Great Chronicle') is an ancient historical poem of Sri Lanka written in the Pali language.<br>महावंश श्रीलंका की एक प्राचीन ऐतिहासिक कविता है जो पाली भाषा में लिखी गई है।"],
+            ["Gautam Buddha taught in which common language of the ordinary people, so that everybody could understand his messages?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>गौतम बुद्ध ने आम लोगों की किस सरल भाषा में उपदेश दिया?</span>", "Prakrit (प्राकृत)", "Sanskrit (संस्कृत)", "Sindhi (सिंधी)", "Awadhi (अवधी)", "Buddha taught in Prakrit/Pali, the vernacular language of the masses, rather than the elite Sanskrit.<br>बुद्ध ने आम जनता की स्थानीय भाषा प्राकृत/पाली में शिक्षा दी, न कि संभ्रांत संस्कृत में।"],
+            ["In Buddhist architectural tradition, Chaityas primarily served which of the following purposes?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>बौद्ध स्थापत्य परंपरा में, चैत्य मुख्य रूप से किस उद्देश्य की पूर्ति करते थे?</span>", "Assembly halls used for religious discourse (धार्मिक प्रवचन के लिए प्रयुक्त सभा कक्ष)", "Residential cells for monks (भिक्षुओं के लिए आवासीय कक्ष)", "Storage places (भंडारण स्थल)", "Ornamental entrance (सजावटी प्रवेश द्वार)", "Chaityas were the assembly halls or shrines containing a stupa, used for congregational worship and discourse.<br>चैत्य सभा कक्ष या मंदिर थे जिनमें एक स्तूप होता था, जिनका उपयोग सामूहिक पूजा और प्रवचन के लिए किया जाता था।"],
+            ["According to the teachings of Gautama Buddha, which of the following are considered the primary sources of human suffering?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>गौतम बुद्ध की शिक्षाओं के अनुसार, किसे मानव पीड़ा का प्राथमिक स्रोत माना जाता है?</span>", "Ignorance and attachment (अज्ञान और आसक्ति)", "Desire and fear (इच्छा और भय)", "Pride and anger (अभिमान और क्रोध)", "Birth and death (जन्म और मृत्यु)", "According to the Second Noble Truth, the root cause of suffering (Dukkha) is craving (attachment) and ignorance.<br>दूसरे आर्य सत्य के अनुसार, पीड़ा (दुख) का मूल कारण तृष्णा (आसक्ति) और अज्ञान है।"],
+            ["Which of the following describes the Medhi part in Buddhist structure?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>कौन सा विकल्प बौद्ध संरचना में मेधी भाग का वर्णन करता है?</span>", "The circular terrace between the railing and dome (रेलिंग और गुंबद के बीच गोलाकार चबूतरा)", "Ceremonial gateways (औपचारिक द्वार)", "A low wall (नीची दीवार)", "The umbrella-shaped structure (छातानुमा संरचना)", "In a stupa, the 'Medhi' is the elevated circular terrace or base upon which the dome (Anda) rests.<br>स्तूप में, 'मेधी' वह ऊंचा गोलाकार चबूतरा या आधार है जिस पर गुंबद (अंडा) टिका होता है।"],
+            ["Which of the following statements is/are correct in context of Buddhist architecture? i. The Uddeshika stupa was a memorial. ii. Paribhogika stupa contained bodily remains.<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>बौद्ध वास्तुकला के संदर्भ में: i. उद्देशिका स्तूप स्मारक था। ii. परिभोगिका स्तूप में पार्थिव शरीर था।</span>", "Only i and ii (केवल i और ii)", "i, ii and iii (i, ii और iii)", "Only i and iii (केवल i और iii)", "Only ii (केवल ii)", "Uddeshika stupas mark sacred places (memorials), and Paribhogika contain objects used by the Buddha. Both statements are correct.<br>उद्देशिका स्तूप पवित्र स्थानों के स्मारक हैं, और परिभोगिका में बुद्ध द्वारा उपयोग की जाने वाली वस्तुएं हैं।"],
+            ["During which of the following rules did Buddhism get split into Hinayana and Mahayana in the fourth Buddhist council?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>किस शासनकाल में, चौथी बौद्ध परिषद में बौद्ध धर्म हीनयान और महायान में विभाजित हो गया?</span>", "Kushana (कुषाण)", "Parthian (पार्थियन)", "Gupta (गुप्ता)", "Shaka (शाका)", "Under Kushana King Kanishka, the Fourth Buddhist Council codified the split into Hinayana and Mahayana.<br>कुषाण राजा कनिष्क के अधीन, चौथी बौद्ध संगीति में हीनयान और महायान में विभाजन हुआ।"],
+            ["The tall sculptures on the Bharhut Stupa are the depictions of:<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>भरहुत स्तूप पर स्थित विशाल मूर्तियां किनका चित्रण हैं?</span>", "Yakshas and Yakshinis (यक्ष और यक्षिणियां)", "Mahavira (महावीर)", "Buddha (बुद्ध)", "Bodhisattvas (बोधिसत्व)", "The Bharhut Stupa is renowned for its tall, elaborately carved figures of nature deities like Yakshas and Yakshinis.<br>भरहुत स्तूप यक्ष और यक्षिणियों जैसी प्रकृति के देवताओं की अपनी विशाल, विस्तृत नक्काशीदार आकृतियों के लिए प्रसिद्ध है।"],
+            ["Select the INCORRECT statement from among the following:<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>निम्नलिखित में से गलत कथन का चयन करें:</span>", "Piprahwa Stupa is situated in Sikkim (पिपरावा स्तूप सिक्किम में स्थित है।)", "Sanchi Stupa is situated in Madhya Pradesh. (सांची स्तूप मध्य प्रदेश में स्थित है।)", "Bavikonda Stupa is situated in Andhra Pradesh. (बाविकोंडा स्तूप आंध्र प्रदेश में स्थित है।)", "Dhamek Stupa is situated in Uttar Pradesh. (धामेक स्तूप उत्तर प्रदेश में स्थित है।)", "Piprahwa is an ancient Buddhist site situated in the Siddharthnagar district of Uttar Pradesh, not Sikkim.<br>पिपरावा उत्तर प्रदेश के सिद्धार्थनगर जिले में स्थित एक प्राचीन बौद्ध स्थल है, सिक्किम में नहीं।"],
+            ["Who among the following has written the biography of Buddha, Buddhacharita?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>किसने बुद्ध की जीवनी, बुद्धचरित लिखी है?</span>", "Ashvaghosha (अश्वघोष)", "Nagarjuna (नागार्जुन)", "Vasumitra (वसुमित्र)", "Charaka (चरक)", "Ashvaghosha, a poet in Kanishka's court, wrote the Buddhacharita, the epic biography of Buddha in Sanskrit.<br>कनिष्क के दरबार के एक कवि अश्वघोष ने संस्कृत में बुद्ध की महाकाव्य जीवनी, बुद्धचरित लिखी थी।"],
+            ["Who was the first woman to be ordained as a bhikkhuni in Buddhism?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>बौद्ध धर्म में भिक्षुणी के रूप में दीक्षा प्राप्त करने वाली पहली महिला थीं:</span>", "Mahapajapati Gotami (महापजापति गौतमी)", "Dhammananda Bhikkhuni (धम्मानंद भिक्खुनी)", "Sujata (सुजाता)", "Sanghamitra (संघमित्रा)", "Buddha's aunt and foster mother, Mahapajapati Gotami, was the first woman to request and receive ordination.<br>बुद्ध की मौसी और पालक माता, महापजापति गौतमी, दीक्षा का अनुरोध करने वाली और प्राप्त करने वाली पहली महिला थीं।"],
+            ["The Lion Capital was built to commemorate the historical event of ____ of Buddha.<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>सिंह स्तंभ का निर्माण बुद्ध के ऐतिहासिक घटना ____ की स्मृति में किया गया था।</span>", "First Sermon (पहला उपदेश)", "Home abandonment (घर का परित्याग)", "acquisition of knowledge (ज्ञान की प्राप्ति)", "death (मृत्यु)", "The Lion Capital at Sarnath was erected by Ashoka to commemorate the Buddha's first sermon (turning the wheel of law).<br>सारनाथ में सिंह स्तंभ अशोक द्वारा बुद्ध के पहले उपदेश (धर्मचक्रप्रवर्तन) की स्मृति में बनवाया गया था।"],
+            ["Match the following cave sites: A. Udayagiri 1. Circular caitya B. Guntapalle 2. Pillared veranda C. Khandagiri 3. Animal-shaped<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>गुफा स्थलों का मिलान करें: A. उदयगिरि 1. वृत्ताकार चैत्य B. गुंटापल्ले 2. स्तंभों से सुसज्जित बरामदा C. खंडगिरि 3. पशु के आकार की</span>", "A-2, B-1, C-3", "A-3, B-1, C-2", "A-1, B-2, C-3", "A-1, B-3, C-2", "Udayagiri has pillared verandas, Guntapalle features a circular rock-cut chaitya, and Khandagiri is known for animal-shaped carvings.<br>उदयगिरि में स्तंभ वाले बरामदे हैं, गुंटापल्ले में गोलाकार चैत्य है, और खंडगिरि पशु आकार की नक्काशी के लिए जाना जाता है।"],
+            ["Assertion (A): The Buddha sculptures of the Gandhara School show Hellenistic features. Reason (R): The Buddha head from this school has curly hair and shows typical Hellenistic elements.<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>अभिकथन: गांधार शैली की बुद्ध मूर्तियों में हेलेनिस्टिक विशेषताएं हैं। कारण: इस शैली की बुद्ध प्रतिमा के सिर में घुंघराले बाल हैं और विशिष्ट हेलेनिस्टिक तत्व हैं।</span>", "Both A and R are true, and R is the correct explanation of A. (A और R दोनों सत्य हैं, और R, A की सही व्याख्या है।)", "Both A and R are true, but R is not the correct explanation. (A और R सत्य हैं, लेकिन R सही व्याख्या नहीं है।)", "A is true, but R is false. (A सत्य है, लेकिन R असत्य है।)", "A is false, but R is true. (A असत्य है, लेकिन R सत्य है।)", "Gandhara art was heavily influenced by Greek (Hellenistic) techniques, clearly visible in the wavy curly hair and realistic drapery of Buddha statues.<br>गांधार कला ग्रीक (हेलेनिस्टिक) तकनीकों से काफी प्रभावित थी, जो बुद्ध की मूर्तियों के घुंघराले बालों और वस्त्रों में स्पष्ट है।"],
+            ["Assertion (A): Ajanta is the only surviving site that contains paintings from both the 1st century BCE and the 5th century CE. Reason (R): Ajanta has chaitya caves from the early phase and only vihara-chaitya caves from the later phase.<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>अभिकथन: अजंता एकमात्र ऐसा स्थल है जिसमें पहली शताब्दी ईसा पूर्व और पाँचवीं शताब्दी ईस्वी दोनों के चित्र हैं। कारण: प्रारंभिक चरण की चैत्य गुफाएँ हैं और बाद के चरण की केवल विहार-चैत्य।</span>", "Both A and R are true, and R is the correct explanation of A. (A और R दोनों सत्य हैं, और R, A की सही व्याख्या है।)", "A is true, but R is false. (A सत्य है, लेकिन R असत्य है।)", "Both A and R are true, but R is not the correct explanation. (A और R सत्य हैं, लेकिन R सही व्याख्या नहीं है।)", "A is false, but R is true. (A असत्य है, लेकिन R सत्य है।)", "Ajanta has paintings from both the Satavahana (1st c. BCE) and Vakataka/Gupta (5th c. CE) phases, reflecting its evolution.<br>अजंता में सातवाहन (पहली शताब्दी ईसा पूर्व) और वाकाटक/गुप्त (5वीं शताब्दी ईस्वी) दोनों चरणों के चित्र हैं।"],
+            ["Consider the following statements about Udayagiri and Khandagiri caves: 1. These caves are near Bhubaneswar and were meant for Jain monks. 2. All caves are shaped like flowers.<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>उदयगिरि और खंडगिरि गुफाओं के बारे में: 1. ये भुवनेश्वर के पास स्थित हैं और जैन भिक्षुओं के लिए थीं। 2. सभी गुफाएं फूल के आकार की हैं।</span>", "Only 1 (केवल 1)", "All 1, 2, and 3 are correct (सभी सही हैं)", "1 and 2 Only (केवल 1 और 2)", "2 and 3 Only (केवल 2 और 3)", "They are Jain rock-cut shelters near Bhubaneswar. They are not all shaped like flowers.<br>ये भुवनेश्वर के पास जैन गुफाएं हैं। सभी गुफाएं फूल के आकार की नहीं हैं।"],
+            ["Consider the statements about Stupas: A. The word 'Stupa' means something which is raised up by accumulation. B. The custom of erecting 'Stupas' was pre-Buddhist.<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>स्तूपों के बारे में: A. 'स्तूप' का अर्थ है संचय द्वारा निर्मित कोई वस्तु। B. स्तूपों का निर्माण बौद्ध धर्म से पूर्व की प्रथा है।</span>", "A and B both are true. (A और B दोनों सत्य हैं।)", "A and B both are false. (A और B दोनों असत्य हैं।)", "Only A is true. (केवल A सत्य है।)", "Only B is true. (केवल B सत्य है।)", "Stupa means 'heap' or 'mound'. The practice of building burial mounds was pre-Buddhist, but Buddhism adapted it.<br>स्तूप का अर्थ है 'ढेर' या 'टीला'। टीले बनाने की प्रथा बौद्ध धर्म से पहले की थी, लेकिन बौद्ध धर्म ने इसे अपना लिया।"],
+            ["In Jainism, the word 'Jain' is derived from the Sanskrit word 'Jina', which means:<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>जैन धर्म में, 'जैन' शब्द संस्कृत शब्द 'जिना' से लिया गया है, जिसका अर्थ है:</span>", "conqueror (विजेता)", "immortal (अमर)", "vigour (शक्ति)", "candour (स्पष्टवादिता)", "'Jina' translates to 'conqueror', referring to one who has conquered inner passions like anger, attachment, and pride.<br>'जिना' का अर्थ 'विजेता' है, जो क्रोध, मोह और अभिमान जैसी आंतरिक वासनाओं पर विजय प्राप्त करने वाले को संदर्भित करता है।"],
+            ["The first systematisation of the Jain canonical literature took place at:<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>जैन धर्मग्रंथों का पहला व्यवस्थितीकरण ____ में हुआ था।</span>", "Pataliputra (पाटलिपुत्र)", "Mathura (मथुरा)", "Lumbini (लुंबिनी)", "Vallabhi (वल्लभी)", "The first Jain council, which systematized the Jain scriptures (Agamas), was held at Pataliputra under Sthulabhadra.<br>पहली जैन संगीति, जिसने जैन शास्त्रों (आगमों) को व्यवस्थित किया, स्थूलभद्र के अधीन पाटलिपुत्र में आयोजित की गई थी।"],
+            ["At what age did Vardhamana Mahavira renounce worldly life to pursue spiritual realization?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>वर्धमान महावीर ने किस उम्र में सांसारिक जीवन का त्याग किया?</span>", "30 years (30 वर्ष)", "18 years (18 वर्ष)", "24 years (24 वर्ष)", "42 years (42 वर्ष)", "Mahavira lived a householder's life until the age of 30, after which he renounced the world and became an ascetic.<br>महावीर ने 30 वर्ष की आयु तक गृहस्थ जीवन जिया, जिसके बाद उन्होंने दुनिया का त्याग कर दिया और संन्यासी बन गए।"],
+            ["Which Jain text is recognised in the West and known for its verses on monk conduct, sermons, and poetic teachings?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>जैन धर्म का कौन सा ग्रंथ पश्चिम में भिक्षु आचरण और काव्य शिक्षाओं के लिए जाना जाता है?</span>", "Uttaradhyayana Sutra (उत्तराध्ययन सूत्र)", "Acaranga Sutra (अचरंगा सूत्र)", "Kalpa Sutra (कल्प सूत्र)", "Bhagavati Sutra (भगवती सूत्र)", "The Uttaradhyayana Sutra is a prominent Shvetambara Jain text featuring rules of conduct, parables, and dialogues.<br>उत्तराध्ययन सूत्र एक प्रमुख श्वेतांबर जैन ग्रंथ है जिसमें आचरण के नियम, दृष्टांत और संवाद शामिल हैं।"],
+            ["Which of the following Jain councils was held at Vallabhi in 512 CE under Devardhi Kshamasramana?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>512 ईस्वी में वल्लभी (गुजरात) में कौन सी जैन परिषद आयोजित की गई थी?</span>", "Second (दूसरा)", "Third (तीसरा)", "Fourth (चौथा)", "First (पहला)", "The Second Jain Council was held at Vallabhi in the 5th/6th century CE, resulting in the final compilation of the Agamas.<br>द्वितीय जैन संगीति 5वीं/छठी शताब्दी ईस्वी में वल्लभी में आयोजित की गई थी, जिसके परिणामस्वरूप आगमों का अंतिम संकलन हुआ।"],
+            ["Which of the following is NOT a principle of Jainism?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>निम्नलिखित में से कौन सा जैन धर्म का सिद्धांत नहीं है?</span>", "Rejection of the doctrine of Karma (कर्म के सिद्धांत का खंडन)", "The whole world, including stone and water, has life. (पत्थर और जल समेत संपूर्ण जगत में जीवन है।)", "Practice of non-injury to living beings (जीव-जंतुओं को हानि न पहुँचाने का अभ्यास)", "Monastic life is the only way to salvation. (साम्राज्यिक जीवन ही मोक्ष का एकमात्र मार्ग है।)", "Jainism firmly believes in the doctrine of Karma, so rejecting it is NOT a Jain principle.<br>जैन धर्म कर्म के सिद्धांत में दृढ़ता से विश्वास करता है, इसलिए इसे अस्वीकार करना जैन सिद्धांत नहीं है।"],
+            ["Consider the statements related to Aajivaka Sect: a) Makkhali Gosala was the prominent teacher. b) Ajivikas believed in fatalism.<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>आजीविकों के संदर्भ में: a) मक्खली गोशाला प्रमुख शिक्षक थे। b) आजीविक भाग्यवाद में विश्वास करते थे।</span>", "Both a and b (दोनों a और b)", "Neither a nor b (न तो a और न ही b)", "Only b (केवल b)", "Only a (केवल a)", "Makkhali Gosala founded the Ajivika sect, which believed in absolute determinism or fatalism (Niyati).<br>मक्खली गोशाला ने आजीवक संप्रदाय की स्थापना की, जो पूर्ण नियतिवाद (भाग्य) में विश्वास करता था।"],
+            ["Name the holy city recognized as the birthplace of the first and fourth Jain Tirthankaras.<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>प्रथम और चतुर्थ जैन तीर्थंकरों की जन्मभूमि के रूप में मान्यता प्राप्त नगर है:</span>", "Ayodhya (अयोध्या)", "Varanasi (वाराणसी)", "Dwaraka (द्वारिका)", "Gaya (गया)", "Ayodhya holds immense importance in Jainism as the traditional birthplace of Rishabhanatha (1st) and Abhinandananatha (4th).<br>अयोध्या का जैन धर्म में ऋषभनाथ (प्रथम) और अभिनंदननाथ (चतुर्थ) के जन्मस्थान के रूप में बहुत महत्व है।"],
+            ["The Jain temple at Pattadakal was built by:<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>पट्टाडकल स्थित जैन मंदिर का निर्माण किसके द्वारा किया गया था?</span>", "Rashtrakutas (राष्ट्रकूट)", "Chalukyas (चालुक्य)", "Cholas (चोल)", "Hoysalas (होयसला)", "The Jain Narayana temple at Pattadakal was built in the 9th century by the Rashtrakutas.<br>पट्टाडकल में जैन नारायण मंदिर का निर्माण 9वीं शताब्दी में राष्ट्रकूटों द्वारा किया गया था।"],
+            ["Out of the five constraints in life that the Jains need to follow, which of the following means non-acquisition?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>जैन धर्म में जीवन के पांच नियमों में कौन सा नियम अनासक्ति (non-acquisition) का प्रतीक है?</span>", "Aparigraha (अपरिग्रह)", "Brahmacharya (ब्रह्मचर्य)", "Asteya (अस्तेय)", "Ahimsa (अहिंसा)", "Aparigraha is the Jain vow of non-possessiveness or non-acquisition of material wealth.<br>अपरिग्रह जैन धर्म में भौतिक संपत्ति के प्रति अनासक्ति या संचय न करने का व्रत है।"],
+            ["Where was Swami Mahavir born?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>स्वामी महावीर का जन्म कहाँ हुआ था?</span>", "Kundagram (कुंडग्राम)", "Pavapuri (पावापुरी)", "Pataliputra (पाटलिपुत्र)", "Lumbini (लुंबिनी)", "Mahavira was born in Kundagrama, a suburb of Vaishali, to King Siddhartha and Queen Trishala.<br>महावीर का जन्म वैशाली के उपनगर कुंडग्राम में राजा सिद्धार्थ और रानी त्रिशला के यहाँ हुआ था।"],
+            ["Vardhamana Mahavira, the 24th Tirthankara of Jainism, was born in a princely family in the vicinity of which ancient city?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>वर्धमान महावीर का जन्म किस प्राचीन नगर के निकट एक शाही परिवार में हुआ था?</span>", "Vaishali (वैशाली)", "Pataliputra (पाटलिपुत्र)", "Rajagriha (राजगृह)", "Ujjain (उज्जैन)", "Kundagrama, the birthplace of Mahavira, was situated in the vicinity of the ancient republic of Vaishali.<br>महावीर का जन्मस्थान कुंडग्राम, प्राचीन गणराज्य वैशाली के आसपास स्थित था।"],
+            ["In Jain religion, the Svetambara canon consists of how many Agamas?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>जैन धर्म में श्वेताम्बर ग्रंथ में कितने आगम शामिल हैं?</span>", "45", "12", "35", "6", "The standard Shvetambara Jain canon is traditionally accepted to consist of 45 Agamas (scriptures).<br>मानक श्वेतांबर जैन धर्मग्रंथों में पारंपरिक रूप से 45 आगम (शास्त्र) शामिल माने जाते हैं।"],
+            ["The 'Tattvarthadhigamasutra', regarded as the first book on Jaina philosophy, was authored by:<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>जैन दर्शन पर प्रथम ग्रंथ 'तत्त्वार्थधिगमसूत्र' की रचना किसने की थी?</span>", "Umasvati (उमास्वती)", "Mallinath (मल्लिनाथ)", "Parsvanath (पार्श्वनाथ)", "Mahaveera (महावीर)", "Acharya Umasvati wrote the Tattvartha Sutra, which is accepted as authoritative by all major Jain sects.<br>आचार्य उमास्वती ने तत्त्वार्थ सूत्र लिखा था, जिसे सभी प्रमुख जैन संप्रदायों द्वारा आधिकारिक माना जाता है।"],
+            ["Which doctrine is attributed to Bhagavan Mahavira as a fundamental principle of his philosophical teachings?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>भगवान महावीर के मूलभूत सिद्धांत के रूप में किस सिद्धांत को उनसे जोड़ा जाता है?</span>", "Syādvāda (स्यादवाद)", "Dvaita (द्वैत)", "Vedānta (वेदांत)", "Mīmāṃsā (मीमांसा)", "Syadvada (the theory of conditioned predication) and Anekantavada are the foundational philosophical principles of Jainism.<br>स्यादवाद और अनेकांतवाद जैन धर्म के मूलभूत दार्शनिक सिद्धांत हैं।"],
+            ["Who among the following was the last Tirthankara of Jainism?<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>निम्नलिखित में से कौन जैन धर्म के अंतिम तीर्थंकर थे?</span>", "Mahavira (महावीर)", "Parsvanatha (पार्श्वनाथ)", "Naminatha (नमिनाथ)", "Ajitanatha (अजितानाथ)", "Vardhamana Mahavira is revered as the 24th and the last Tirthankara of the present cosmic age in Jainism.<br>वर्धमान महावीर को जैन धर्म में वर्तमान लौकिक युग के 24वें और अंतिम तीर्थंकर के रूप में पूजा जाता है।"],
+            ["Consider the statements related to Aajivaka Sect: A. Belief in Determinism B. The order of reincarnation can be changed. C. Belief in Austerity<br><span class='text-sm text-stupa-600 dark:text-stupa-400 mt-1 block'>आजीवका संप्रदाय: A. नियतिवाद में विश्वास B. पुनर्जन्म का क्रम बदला जा सकता है। C. तपस्या में विश्वास</span>", "Only A is correct. (केवल A सही है।)", "A and B are correct. (A और B दोनों सही हैं।)", "A and C are correct. (A और C दोनों सही हैं।)", "Only B is correct. (केवल B सही है।)", "Ajivikas strictly believed in Determinism (Niyati) where nothing could be changed by human effort or austerity.<br>आजीवक नियतिवाद (भाग्य) में दृढ़ता से विश्वास करते थे जहां मानवीय प्रयास या तपस्या से कुछ भी नहीं बदला जा सकता था।"]
+        ];
+
+        let questions = [];
+        let quizSequence = []; 
+        let seqIdx = 0; 
+        let currentIdx = 0; 
+        let userAnswers = []; 
+        let autoNext = false;
+        let autoNextTimer = null;
+        let viewingFromGrid = false;
+        let currentScreen = 'home';
+
+        const inspirationalQuotes = [
+            "\"If you want something you never had, you need to do something you never did.\"",
+            "\"मंज़िलें उन्हीं को मिलती हैं, जिनके सपनों में जान होती है; पंखों से कुछ नहीं होता, हौसलों से उड़ान होती है।\"",
+            "\"Success is no accident. It is hard work, perseverance, learning, studying, sacrifice and most of all, love of what you are doing.\"",
+            "\"कठिन परिश्रम का कोई विकल्प नहीं है। (There is no substitute for hard work.)\"",
+            "\"The future belongs to those who believe in the beauty of their dreams.\"",
+            "\"सफलता की कुंजी: जो आप नहीं कर सकते, उसे जो आप कर सकते हैं, उस पर हावी न होने दें।\"",
+            "\"Push yourself, because no one else is going to do it for you.\"",
+            "\"सफलता पहले से की गई तैयारी पर निर्भर करती है, बिना सही तैयारी के असफलता निश्चित है।\""
+        ];
+
+        function updateBackButton() {
+            const backBtn = document.getElementById('nav-back-btn');
+            if (currentScreen === 'home') {
+                backBtn.classList.add('hidden');
+                backBtn.classList.remove('flex');
+            } else {
+                backBtn.classList.remove('hidden');
+                backBtn.classList.add('flex');
+            }
+        }
+
+        function handleGlobalBack() {
+            if (currentScreen === 'quiz') {
+                if (viewingFromGrid) {
+                    backToGrid();
+                } else {
+                    if(confirm("Are you sure you want to exit the test? Your progress will be lost.")) {
+                        location.reload();
+                    }
+                }
+            } else if (currentScreen === 'results') {
+                location.reload();
+            } else if (currentScreen === 'grid') {
+                backToResultsFromGrid();
+            } else if (currentScreen === 'review') {
+                backToResultsFromReview();
+            }
+        }
+
+        function init() {
+            document.getElementById('total-home-count').innerText = rawData.length;
+            
+            // Set random inspirational quote
+            const randomQuote = inspirationalQuotes[Math.floor(Math.random() * inspirationalQuotes.length)];
+            document.getElementById('dynamic-quote').innerText = randomQuote;
+            
+            questions = rawData.map((item, idx) => {
+                const meaning = item[0];
+                const correctWord = item[1];
+                let options = [item[1], item[2], item[3], item[4]];
+                const explanation = item[5] || "Explanation not available.";
+                options.sort(() => Math.random() - 0.5); 
+                return { id: idx + 1, word: correctWord, meaning: meaning, options: options, explanation: explanation };
+            });
+            userAnswers = new Array(questions.length).fill(null);
+            quizSequence = questions.map((_, i) => i);
+            renderAnalysis();
+        }
+
+        function toggleAnalysis() {
+            document.getElementById('analysis-modal').classList.toggle('hide');
+        }
+
+        function renderAnalysis() {
+            const list = document.getElementById('analysis-list');
+            list.innerHTML = questions.map(q => `
+                <div class="bg-white rounded-2xl p-5 md:p-6 border border-stupa-200 shadow-sm hover:border-monk-300 transition-all dark:bg-stupa-900/80 dark:border-stupa-800 dark:hover:border-monk-500">
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="text-sm md:text-base font-extrabold text-monk-600 uppercase bg-bodhi-50 px-3 py-1.5 rounded-md border border-bodhi-100 dark:text-bodhi-400 dark:bg-monk-900/40 dark:border-monk-800/50">Q. ${q.id}</span>
+                    </div>
+                    <p class="text-base md:text-lg text-stupa-800 mt-2 leading-snug mb-4 font-extrabold dark:text-stupa-100">${q.meaning}</p>
+                    
+                    <div class="space-y-3 bg-stupa-50/50 p-4 rounded-xl border border-stupa-100 dark:bg-stupa-950/50 dark:border-stupa-800/50">
+                        ${q.options.map(opt => {
+                            const isCorrect = opt === q.word;
+                            return `
+                            <div class="flex items-start gap-3 text-sm md:text-base leading-snug p-2 rounded-lg ${isCorrect ? 'bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800/50' : ''}">
+                                <span class="font-bold ${isCorrect ? 'text-emerald-700 dark:text-emerald-400' : 'text-stupa-600 dark:text-stupa-400'} flex items-start gap-1.5">
+                                    ${isCorrect ? '<svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>' : '<span class="w-5 h-5 shrink-0 inline-block"></span>'}
+                                    ${opt}
+                                </span>
+                            </div>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <div class="mt-4 p-3 bg-indigo-50 dark:bg-indigo-900/20 rounded-xl border border-indigo-100 dark:border-indigo-800/30">
+                        <span class="text-[10px] font-black uppercase text-indigo-600 dark:text-indigo-400 tracking-wider mb-1 block">Explanation / व्याख्या</span>
+                        <p class="text-sm text-indigo-900 dark:text-indigo-200 font-medium">${q.explanation}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleAutoNext() {
+            autoNext = !autoNext;
+            const btn = document.getElementById('auto-next-btn');
+            const dot = document.getElementById('auto-next-dot');
+            if(autoNext) {
+                btn.classList.replace('bg-stupa-200', 'bg-monk-500');
+                btn.classList.replace('dark:bg-stupa-600', 'dark:bg-monk-500');
+                dot.style.transform = 'translateX(16px)';
+            } else {
+                btn.classList.replace('bg-monk-500', 'bg-stupa-200');
+                btn.classList.replace('dark:bg-monk-500', 'dark:bg-stupa-600');
+                dot.style.transform = 'translateX(0px)';
+                if(autoNextTimer) clearTimeout(autoNextTimer);
+            }
+        }
+
+        function startQuiz() {
+            quizSequence = questions.map((_, i) => i);
+            seqIdx = 0;
+            viewingFromGrid = false;
+            document.getElementById('home-screen').classList.add('hide');
+            document.getElementById('vedic-decorations').classList.add('hide'); 
+            document.getElementById('quiz-screen').classList.remove('hide');
+            currentScreen = 'quiz';
+            updateBackButton();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (viewingFromGrid) {
+                document.getElementById('standard-nav').classList.add('hide');
+                document.getElementById('grid-nav').classList.remove('hide');
+            } else {
+                currentIdx = quizSequence[seqIdx];
+                document.getElementById('standard-nav').classList.remove('hide');
+                document.getElementById('grid-nav').classList.add('hide');
+                
+                document.getElementById('prev-btn').disabled = seqIdx === 0;
+                document.getElementById('next-btn').innerText = seqIdx === quizSequence.length - 1 ? "Finish Test" : "Next Question";
+            }
+            
+            const q = questions[currentIdx];
+            
+            if (viewingFromGrid) {
+                document.getElementById('question-count-text').innerText = currentIdx + 1;
+                document.getElementById('total-q-count').innerText = `/ ${questions.length} (Grid View)`;
+                document.getElementById('progress-bar').style.width = `100%`;
+            } else {
+                document.getElementById('question-count-text').innerText = seqIdx + 1;
+                document.getElementById('total-q-count').innerText = `/ ${quizSequence.length}`;
+                document.getElementById('progress-bar').style.width = `${((seqIdx + 1) / quizSequence.length) * 100}%`;
+            }
+
+            document.getElementById('question-text').innerHTML = q.meaning;
+            
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            
+            q.options.forEach(opt => {
+                const hasAnswered = userAnswers[currentIdx] !== null;
+                const isCorrect = opt === q.word;
+                const isSelected = userAnswers[currentIdx] === opt;
+                
+                let style = "option-btn py-3.5 px-5 rounded-xl border-2 font-bold text-left text-base ";
+                if(hasAnswered) {
+                    if(isCorrect) style += "bg-emerald-50 border-emerald-400 text-emerald-700 dark:bg-emerald-900/30 dark:border-emerald-600 dark:text-emerald-400";
+                    else if(isSelected) style += "bg-rose-50 border-rose-400 text-rose-700 dark:bg-rose-900/30 dark:border-rose-600 dark:text-rose-400";
+                    else style += "bg-white border-stupa-100 opacity-50 dark:bg-stupa-800 dark:border-stupa-700 dark:text-stupa-400";
+                } else {
+                    style += "bg-white border-stupa-200 hover:border-monk-400 text-stupa-700 cursor-pointer dark:bg-stupa-800 dark:border-stupa-700 dark:hover:border-monk-500 dark:text-stupa-200";
+                }
+
+                const btn = document.createElement('button');
+                btn.className = style;
+                btn.innerText = opt;
+                btn.disabled = hasAnswered;
+                btn.onclick = () => selectOption(opt);
+                container.appendChild(btn);
+            });
+
+            const feedback = document.getElementById('feedback-box');
+            const expDiv = document.getElementById('feedback-explanation');
+            const icon = document.getElementById('feedback-icon');
+            const title = document.getElementById('feedback-title');
+            
+            if(userAnswers[currentIdx]) {
+                feedback.classList.remove('hide');
+                const isCorrect = userAnswers[currentIdx] === q.word;
+                
+                if(isCorrect) {
+                    feedback.className = "mt-4 p-4 bg-emerald-50/80 rounded-2xl border-2 border-emerald-100 animate-in fade-in slide-in-from-bottom-2 dark:bg-emerald-900/30 dark:border-emerald-800/50";
+                    icon.className = "w-8 h-8 rounded-xl flex items-center justify-center text-white shrink-0 bg-emerald-500 shadow-sm dark:bg-emerald-600";
+                    icon.innerHTML = '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>';
+                    title.className = "font-black uppercase text-[11px] tracking-wider mb-1 block text-emerald-700 dark:text-emerald-400";
+                    title.innerText = "Correct";
+                } else {
+                    feedback.className = "mt-4 p-4 bg-rose-50/80 rounded-2xl border-2 border-rose-100 animate-in fade-in slide-in-from-bottom-2 dark:bg-rose-900/30 dark:border-rose-800/50";
+                    icon.className = "w-8 h-8 rounded-xl flex items-center justify-center text-white shrink-0 bg-rose-500 shadow-sm dark:bg-rose-600";
+                    icon.innerHTML = '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>';
+                    title.className = "font-black uppercase text-[11px] tracking-wider mb-1 block text-rose-700 dark:text-rose-400";
+                    title.innerText = "Incorrect";
+                }
+                
+                expDiv.className = "mt-3 p-3 bg-indigo-50 dark:bg-indigo-900/30 rounded-xl border border-indigo-100 dark:border-indigo-800/50 text-sm font-medium text-indigo-900 dark:text-indigo-200";
+                expDiv.innerHTML = `<span class="font-black uppercase text-[10px] tracking-wider mb-1 block text-indigo-600 dark:text-indigo-400">Explanation / व्याख्या</span>${q.explanation}`;
+                
+            } else {
+                feedback.classList.add('hide');
+            }
+        }
+
+        function selectOption(opt) {
+            if(userAnswers[currentIdx]) return;
+            userAnswers[currentIdx] = opt;
+            loadQuestion();
+            
+            if(!viewingFromGrid && autoNext && seqIdx < quizSequence.length - 1) {
+                autoNextTimer = setTimeout(nextQuestion, 500);
+            }
+        }
+
+        function nextQuestion() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            if(seqIdx < quizSequence.length - 1) {
+                seqIdx++;
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function prevQuestion() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            if(seqIdx > 0) {
+                seqIdx--;
+                loadQuestion();
+            }
+        }
+
+        function getStats() {
+            let correct = 0, wrong = 0, skipped = 0;
+            questions.forEach((q, idx) => {
+                const ans = userAnswers[idx];
+                if (ans === null) skipped++;
+                else if (ans === q.word) correct++;
+                else wrong++;
+            });
+            return { correct, wrong, skipped };
+        }
+
+        function finishQuiz() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            document.getElementById('quiz-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            currentScreen = 'results';
+            updateBackButton();
+            
+            const stats = getStats();
+            document.getElementById('stat-total').innerText = stats.correct + stats.wrong; 
+            document.getElementById('stat-correct').innerText = stats.correct;
+            document.getElementById('stat-wrong').innerText = stats.wrong;
+            document.getElementById('stat-skipped').innerText = stats.skipped;
+
+            const reattemptBtn = document.getElementById('reattempt-btn');
+            if (stats.wrong === 0) {
+                reattemptBtn.classList.add('opacity-50', 'pointer-events-none');
+            } else {
+                reattemptBtn.classList.remove('opacity-50', 'pointer-events-none');
+            }
+        }
+
+        function reattemptWrong() {
+            let newSequence = [];
+            questions.forEach((q, i) => {
+                if (userAnswers[i] !== null && userAnswers[i] !== q.word) {
+                    newSequence.push(i);
+                    userAnswers[i] = null; 
+                }
+            });
+            
+            if (newSequence.length === 0) return; 
+            
+            quizSequence = newSequence;
+            seqIdx = 0;
+            viewingFromGrid = false;
+            
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.remove('hide');
+            currentScreen = 'quiz';
+            updateBackButton();
+            loadQuestion();
+        }
+
+        function showGrid() {
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('grid-screen').classList.remove('hide');
+            currentScreen = 'grid';
+            updateBackButton();
+            
+            const container = document.getElementById('grid-container');
+            container.innerHTML = questions.map((q, idx) => {
+                const uAns = userAnswers[idx];
+                let bgClass = "bg-stupa-100 text-stupa-500 border-stupa-200 hover:bg-stupa-200 dark:bg-stupa-800 dark:border-stupa-700 dark:text-stupa-400 dark:hover:bg-stupa-700"; 
+                if (uAns === q.word) {
+                    bgClass = "bg-emerald-100 text-emerald-700 border-emerald-300 hover:bg-emerald-200 shadow-sm shadow-emerald-100 dark:bg-emerald-900/50 dark:border-emerald-700 dark:text-emerald-400 dark:shadow-none dark:hover:bg-emerald-800/60";
+                } else if (uAns !== null) {
+                    bgClass = "bg-rose-100 text-rose-700 border-rose-300 hover:bg-rose-200 shadow-sm shadow-rose-100 dark:bg-rose-900/50 dark:border-rose-700 dark:text-rose-400 dark:shadow-none dark:hover:bg-rose-800/60";
+                }
+                
+                return `
+                <button onclick="viewQuestionFromGrid(${idx})" class="w-full aspect-square flex items-center justify-center rounded-xl border-2 font-black text-sm transition-all active:scale-95 ${bgClass}">
+                    ${idx + 1}
+                </button>
+                `;
+            }).join('');
+        }
+
+        function viewQuestionFromGrid(idx) {
+            viewingFromGrid = true;
+            currentIdx = idx;
+            document.getElementById('grid-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.remove('hide');
+            currentScreen = 'quiz';
+            updateBackButton();
+            loadQuestion();
+        }
+
+        function backToGrid() {
+            document.getElementById('quiz-screen').classList.add('hide');
+            showGrid(); 
+        }
+
+        function backToResultsFromGrid() {
+            document.getElementById('grid-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            currentScreen = 'results';
+            updateBackButton();
+        }
+
+        function showReview() {
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('review-screen').classList.remove('hide');
+            currentScreen = 'review';
+            updateBackButton();
+            
+            const list = document.getElementById('review-list');
+            list.innerHTML = questions.map((q, idx) => {
+                const uAns = userAnswers[idx];
+                const isCorrect = uAns === q.word;
+                const isUnanswered = uAns === null;
+
+                let statusBadge = '';
+                let borderClass = '';
+                
+                if (isCorrect) {
+                    statusBadge = `<span class="text-xs font-black text-emerald-600 uppercase tracking-widest bg-emerald-100 px-3 py-1 rounded dark:bg-emerald-900/50 dark:text-emerald-400">Correct</span>`;
+                    borderClass = 'border-l-4 border-l-emerald-500 bg-white dark:bg-stupa-800';
+                } else if (isUnanswered) {
+                    statusBadge = `<span class="text-xs font-black text-stupa-500 uppercase tracking-widest bg-stupa-200 px-3 py-1 rounded dark:bg-stupa-800 dark:text-stupa-400">Skipped</span>`;
+                    borderClass = 'border-l-4 border-l-stupa-400 bg-white dark:bg-stupa-800';
+                } else {
+                    statusBadge = `<span class="text-xs font-black text-rose-600 uppercase tracking-widest bg-rose-100 px-3 py-1 rounded dark:bg-rose-900/50 dark:text-rose-400">Incorrect</span>`;
+                    borderClass = 'border-l-4 border-l-rose-500 bg-rose-50/30 dark:bg-rose-900/10';
+                }
+
+                return `
+                <div class="p-5 rounded-2xl shadow-sm border border-stupa-200 ${borderClass} relative overflow-hidden dark:border-stupa-800 transition-colors">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-extrabold text-stupa-400 dark:text-stupa-500">Q${idx + 1}</span>
+                        ${statusBadge}
+                    </div>
+                    <p class="text-base font-bold text-stupa-800 mb-4 dark:text-stupa-200">${q.meaning}</p>
+                    
+                    <div class="flex flex-col gap-3">
+                        <div class="px-4 py-2 bg-emerald-50 border border-emerald-200 rounded-lg flex items-start gap-2 dark:bg-emerald-900/30 dark:border-emerald-800/50">
+                            <svg class="w-5 h-5 mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            <span class="text-sm font-bold text-emerald-700 dark:text-emerald-400">${q.word}</span>
+                        </div>
+                        ${(!isCorrect && !isUnanswered) ? `
+                        <div class="px-4 py-2 bg-white border border-rose-200 rounded-lg flex items-start gap-2 opacity-80 dark:bg-rose-900/10 dark:border-rose-800/50">
+                            <svg class="w-5 h-5 mt-0.5 shrink-0 text-rose-500 dark:text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            <span class="text-sm font-bold text-rose-500 line-through dark:text-rose-400">${uAns}</span>
+                        </div>` : ''}
+                    </div>
+
+                    <div class="mt-4 p-3 bg-indigo-50 dark:bg-indigo-900/30 rounded-xl border border-indigo-100 dark:border-indigo-800/50">
+                        <span class="text-[10px] font-black uppercase text-indigo-600 dark:text-indigo-400 tracking-wider mb-1 block">Explanation / व्याख्या</span>
+                        <p class="text-sm text-indigo-900 dark:text-indigo-200 font-medium">${q.explanation}</p>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function backToResultsFromReview() {
+            document.getElementById('review-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            currentScreen = 'results';
+            updateBackButton();
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

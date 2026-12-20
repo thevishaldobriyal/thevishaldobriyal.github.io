@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Post Mauryan Empire Master MCQ - Vishal Dobriyal</title>
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { 
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        magadha: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            200: '#fed7aa',
+                            300: '#fdba74',
+                            400: '#fb923c',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                            800: '#9a3412',
+                            900: '#7c2d12',
+                        },
+                        study: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        },
+                        gold: {
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                            700: '#a16207',
+                        },
+                        iron: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fdfaf6; 
+            background-image: radial-gradient(at 0% 0%, hsla(25, 50%, 92%, 1) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, hsla(45, 60%, 90%, 1) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: #1e293b;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+        html.dark body {
+            background-color: #0b0213; 
+            background-image: radial-gradient(at 0% 0%, hsla(25, 70%, 10%, 1) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, hsla(45, 60%, 8%, 1) 0px, transparent 50%);
+            color: #f8fafc;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 10px 30px -10px rgba(249, 115, 22, 0.15);
+        }
+        html.dark .glass-card {
+            background: rgba(25, 5, 45, 0.70);
+            border-color: rgba(255, 255, 255, 0.05);
+        }
+        .progress-bar-flow {
+            background: linear-gradient(90deg, #ea580c, #eab308, #ea580c);
+            background-size: 200% 100%;
+            animation: flow 2s linear infinite;
+        }
+        @keyframes flow {
+            0% { background-position: 100% 0; }
+            100% { background-position: 0% 0; }
+        }
+        .hide { display: none !important; }
+        .slide-in {
+            animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .blob {
+            position: absolute;
+            filter: blur(60px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: float 14s ease-in-out infinite alternate;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) scale(1) rotate(0deg); }
+            100% { transform: translateY(-20px) scale(1.1) rotate(5deg); }
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .indigo-gradient {
+            background: linear-gradient(135deg, #6d28d9 0%, #4c1d95 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Study Guide Drawer (New Indigo Premium Design) -->
+    <div id="analysis-modal" class="fixed inset-0 z-50 hide">
+        <div class="absolute inset-0 bg-iron-900/80 backdrop-blur-md" onclick="toggleAnalysis()"></div>
+        <div class="absolute right-0 top-0 h-full w-11/12 md:w-4/5 max-w-4xl bg-study-50 shadow-2xl flex flex-col slide-in dark:bg-iron-950">
+            <div class="p-6 border-b border-study-200 indigo-gradient flex justify-between items-center sticky top-0 z-10">
+                <div class="text-white">
+                    <h2 class="text-2xl font-black tracking-tight">Master Study Guide</h2>
+                    <p class="text-xs font-bold uppercase tracking-widest opacity-80 mt-1">Detailed Historical Analysis</p>
+                </div>
+                <button onclick="toggleAnalysis()" class="w-12 h-12 bg-white/10 hover:bg-white/20 text-white rounded-2xl flex items-center justify-center transition-all">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <div id="analysis-list" class="flex-1 overflow-y-auto p-4 md:p-8 space-y-6 bg-study-50/50 dark:bg-iron-900/20 no-scrollbar">
+                <!-- Cards Injected Here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Persistent Header -->
+    <nav class="fixed top-0 inset-x-0 z-40 bg-white/80 backdrop-blur-lg border-b border-white/50 px-4 h-16 flex items-center justify-between shadow-sm dark:bg-iron-900/80 dark:border-iron-800">
+        <div class="flex items-center gap-2 md:gap-4">
+            <button id="nav-back-btn" onclick="handleGlobalBack()" class="hidden items-center justify-center w-10 h-10 bg-iron-100 dark:bg-iron-800 text-iron-600 dark:text-iron-300 rounded-full">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+            </button>
+            <div class="flex items-center gap-3 cursor-pointer" onclick="location.reload()">
+                <div class="w-10 h-10 bg-gradient-to-br from-magadha-600 to-gold-500 rounded-xl flex items-center justify-center text-white shadow-md">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                </div>
+                <div>
+                    <div class="flex items-baseline gap-1.5">
+                        <h1 class="font-bold text-iron-900 text-sm dark:text-iron-100 uppercase tracking-tight">Post Mauryan Empire</h1>
+                        <span class="font-['Caveat'] text-base text-gold-600 dark:text-gold-400 font-bold">by Vishal Dobriyal</span>
+                    </div>
+                    <p class="text-[9px] text-magadha-600 font-black uppercase tracking-[0.2em]">Parmar SSC Master Set</p>
+                </div>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <button onclick="toggleDarkMode()" class="w-10 h-10 flex items-center justify-center bg-iron-100 dark:bg-iron-800 rounded-full">
+                <svg class="w-5 h-5 dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+                <svg class="w-5 h-5 hidden dark:block text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+            </button>
+            <button onclick="toggleAnalysis()" class="hidden sm:flex px-4 py-2 bg-study-700 text-white rounded-full text-xs font-black shadow-md hover:bg-study-800 transition-colors uppercase tracking-widest">
+                Guide
+            </button>
+        </div>
+    </nav>
+
+    <!-- App Content Wrapper -->
+    <div class="max-w-4xl mx-auto pt-20 pb-12 px-4 relative">
+        <div class="blob bg-magadha-200 w-56 h-56 rounded-full top-20 left-0 dark:bg-magadha-900/40"></div>
+        <div class="blob bg-gold-200 w-64 h-64 rounded-full bottom-10 right-0 dark:bg-gold-900/20" style="animation-delay: 2s"></div>
+
+        <!-- Home Screen -->
+        <main id="home-screen" class="min-h-[75vh] flex flex-col items-center justify-center text-center py-8">
+            <div class="mb-8 slide-in">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/80 border border-magadha-200 text-magadha-800 rounded-full text-[10px] font-black uppercase tracking-widest mb-5 dark:bg-iron-900/60 dark:border-magadha-800 dark:text-magadha-300">
+                    Crafted by Vishal Dobriyal
+                </div>
+                <h2 class="text-4xl md:text-5xl font-black text-iron-900 leading-tight mb-4 dark:text-iron-50">
+                    Post Mauryan Empire <br> 
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-magadha-600 to-gold-500 italic">Master MCQ Series</span>
+                </h2>
+                
+                <!-- Topic Intro -->
+                <p class="text-iron-600 dark:text-iron-400 font-bold max-w-xl mx-auto mb-6 leading-relaxed text-sm md:text-base">
+                    Explore the transition of India after the fall of Mauryas. From the rise of Shungas and Kanvas to the dominance of Satavahanas and the arrival of Indo-Greeks & Kushanas. This era shaped the religious and administrative fabric of ancient India.
+                </p>
+
+                <div class="bg-white/70 dark:bg-iron-900/70 p-6 rounded-3xl border-l-4 border-study-600 text-left max-w-2xl mx-auto backdrop-blur-md shadow-sm">
+                    <p id="dynamic-quote" class="text-iron-800 dark:text-iron-200 font-bold italic leading-relaxed">
+                        "If you want to achieve greatness stop asking for permission. Success follows the bold."
+                    </p>
+                </div>
+            </div>
+            
+            <div class="w-full max-w-sm space-y-4 slide-in">
+                <button onclick="startQuiz()" class="w-full py-4 bg-gradient-to-r from-study-700 to-study-900 text-white text-lg font-black rounded-2xl shadow-xl transition-all transform hover:-translate-y-1 active:scale-95 uppercase tracking-widest">
+                    Start Test
+                </button>
+                <div class="flex items-center justify-center gap-6 pt-3 text-iron-500">
+                    <div class="flex flex-col items-center">
+                        <span id="total-home-count" class="text-iron-800 font-bold text-lg dark:text-iron-200">58</span>
+                        <span class="text-[9px] uppercase font-black tracking-widest">Questions</span>
+                    </div>
+                    <div class="w-px h-8 bg-iron-300 dark:bg-iron-700"></div>
+                    <div class="flex flex-col items-center">
+                        <span class="text-iron-800 font-bold text-lg dark:text-iron-200">Hindi</span>
+                        <span class="text-[9px] uppercase font-black tracking-widest">Language</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="hide slide-in">
+            <div class="mb-5">
+                <div class="flex justify-between items-end mb-2">
+                    <div>
+                        <span id="q-idx" class="text-2xl font-black text-iron-900 dark:text-white tracking-tighter">1</span>
+                        <span id="q-total" class="text-iron-400 font-bold text-sm">/ 58</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white/80 dark:bg-iron-800/80 p-1.5 px-3 rounded-full border border-iron-200 dark:border-iron-700 shadow-sm">
+                        <span class="text-[10px] font-black text-iron-500 dark:text-iron-300 uppercase tracking-tighter">Auto Advance</span>
+                        <button onclick="toggleAutoNext()" id="auto-next-btn" class="w-10 h-5 bg-iron-200 dark:bg-iron-600 rounded-full relative transition-colors">
+                            <div id="auto-next-dot" class="absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow-sm transition-transform duration-300"></div>
+                        </button>
+                    </div>
+                </div>
+                <div class="h-2 w-full bg-iron-100 dark:bg-iron-800 rounded-full overflow-hidden">
+                    <div id="prog-bar" class="h-full progress-bar-flow w-0 transition-all duration-500 rounded-full"></div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 md:p-8 mb-5">
+                <div class="mb-6">
+                    <div class="text-[10px] font-black text-magadha-600 uppercase tracking-[0.3em] mb-2 opacity-70">Question Narrative</div>
+                    <h3 id="q-text" class="text-lg md:text-xl font-bold text-iron-800 dark:text-iron-100 leading-snug"></h3>
+                </div>
+
+                <div id="options-box" class="grid grid-cols-1 gap-3"></div>
+
+                <div id="feedback-box" class="hide mt-6 p-4 rounded-2xl border-2 animate-in fade-in slide-in-from-bottom-2 transition-colors">
+                    <div class="flex items-start gap-4">
+                        <div id="fb-icon" class="w-10 h-10 rounded-2xl flex items-center justify-center text-white shrink-0 mt-0.5 shadow-md"></div>
+                        <div class="flex-1">
+                            <span id="fb-status" class="font-black uppercase text-[10px] tracking-widest mb-1 block"></span>
+                            <!-- Pure Amber Theme Explanation -->
+                            <div id="fb-expl" class="text-sm font-semibold leading-relaxed p-4 bg-amber-50 dark:bg-amber-900/10 rounded-2xl mt-2 border border-amber-100 dark:border-amber-900/20 text-amber-900 dark:text-amber-200"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="standard-nav" class="flex gap-3">
+                <button onclick="prevQ()" id="btn-prev" class="flex-1 py-4 bg-white dark:bg-iron-800 border border-iron-200 dark:border-iron-700 text-iron-600 dark:text-iron-300 font-black rounded-2xl active:scale-95 transition-all text-sm uppercase">Prev</button>
+                <button onclick="nextQ()" id="btn-next" class="flex-[2] py-4 bg-iron-900 dark:bg-iron-700 text-gold-300 font-black rounded-2xl active:scale-95 transition-all shadow-md text-sm uppercase tracking-widest">Next Question</button>
+            </div>
+            
+            <div id="grid-nav" class="hide">
+                <button onclick="backToGrid()" class="w-full py-4 bg-study-700 text-white font-black rounded-2xl active:scale-95 transition-all shadow-md uppercase text-sm tracking-widest">Return to Grid</button>
+            </div>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="results-screen" class="hide text-center py-10">
+            <div class="mb-8">
+                <div class="w-20 h-20 bg-gradient-to-br from-study-600 to-study-800 rounded-3xl flex items-center justify-center text-white text-3xl mx-auto shadow-xl mb-5">🏁</div>
+                <h2 class="text-3xl font-black text-iron-900 dark:text-white mb-2 tracking-tighter">Performance Summary</h2>
+                <p class="text-iron-600 dark:text-iron-400 font-medium italic">Great job on finishing the Post-Mauryan set!</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+                <div class="bg-white dark:bg-iron-800 p-5 rounded-3xl border border-iron-100 dark:border-iron-700 shadow-sm">
+                    <div id="res-total" class="text-3xl font-black text-iron-700 dark:text-iron-200">0</div>
+                    <div class="text-[9px] font-black text-iron-400 uppercase mt-1 tracking-widest">Solved</div>
+                </div>
+                <div class="bg-white dark:bg-iron-800 p-5 rounded-3xl border border-emerald-100 dark:border-emerald-900/30 shadow-sm">
+                    <div id="res-correct" class="text-3xl font-black text-emerald-500">0</div>
+                    <div class="text-[9px] font-black text-emerald-500 uppercase mt-1 tracking-widest">Correct</div>
+                </div>
+                <div class="bg-white dark:bg-iron-800 p-5 rounded-3xl border border-rose-100 dark:border-rose-900/30 shadow-sm">
+                    <div id="res-wrong" class="text-3xl font-black text-rose-500">0</div>
+                    <div class="text-[9px] font-black text-rose-500 uppercase mt-1 tracking-widest">Wrong</div>
+                </div>
+                <div class="bg-white dark:bg-iron-800 p-5 rounded-3xl border border-iron-100 dark:border-iron-700 shadow-sm">
+                    <div id="res-skipped" class="text-3xl font-black text-iron-400">0</div>
+                    <div class="text-[9px] font-black text-iron-500 uppercase mt-1 tracking-widest">Skipped</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+                <button onclick="showGrid()" class="py-4 bg-study-50 text-study-900 font-black rounded-2xl border border-study-200 dark:bg-study-900/30 dark:text-study-300 uppercase text-xs tracking-widest">Question Grid</button>
+                <button onclick="reattemptWrong()" id="btn-reattempt" class="py-4 bg-rose-50 text-rose-800 font-black rounded-2xl border border-rose-200 dark:bg-rose-900/30 dark:text-rose-400 uppercase text-xs tracking-widest">Fix Mistakes</button>
+                <button onclick="showReview()" class="py-4 bg-iron-900 text-gold-300 font-black rounded-2xl shadow-lg dark:bg-study-700 uppercase text-xs tracking-widest">Full Review</button>
+                <button onclick="location.reload()" class="py-4 bg-white border border-iron-200 text-iron-700 font-black rounded-2xl dark:bg-iron-800 uppercase text-xs tracking-widest">New Attempt</button>
+            </div>
+        </section>
+
+        <!-- Grid View Screen -->
+        <section id="grid-screen" class="hide slide-in">
+            <div class="flex items-center justify-between mb-6 glass-card p-4 rounded-2xl sticky top-16 z-20">
+                <h2 class="text-xl font-black text-iron-900 dark:text-white">Grid Map</h2>
+                <button onclick="backToResultsFromGrid()" class="px-4 py-2 bg-iron-100 text-iron-600 font-black rounded-xl text-[10px] dark:bg-iron-800 dark:text-iron-300 uppercase tracking-widest">Back</button>
+            </div>
+            <div class="grid grid-cols-5 sm:grid-cols-10 gap-3" id="grid-container"></div>
+        </section>
+
+        <!-- Review Screen -->
+        <section id="review-screen" class="hide slide-in">
+            <div class="flex items-center justify-between mb-6 glass-card p-4 rounded-2xl sticky top-16 z-20">
+                <h2 class="text-xl font-black text-iron-900 dark:text-white">Detailed Review</h2>
+                <button onclick="backToResultsFromReview()" class="px-4 py-2 bg-iron-100 text-iron-600 font-black rounded-xl text-[10px] dark:bg-iron-800 dark:text-iron-300 uppercase tracking-widest">Back</button>
+            </div>
+            <div id="review-list" class="space-y-4"></div>
+        </section>
+
+    </div>
+
+    <script>
+        const rawData = [
+            ["प्राचीन भारत में निम्नलिखित कालों (eras) के सही कालानुक्रम (Chronological Order) पर विचार कीजिए: <br>1. शक काल (Saka), 2. कलचुरी काल, 3. विक्रम काल, 4. हर्ष काल, 5. गुप्त काल", "3-1-2-5-4", "1-2-3-4-5", "3-1-5-2-4", "2-3-1-4-5", "सही क्रम: विक्रम काल (57 BC), शक काल (78 AD), कलचुरी काल (248 AD), गुप्त काल (319 AD), और हर्ष काल (606 AD)।"],
+            ["जूनागढ़ शिलालेख के अनुसार, शक संवत् के 72वें वर्ष में रुद्रदमन के शासन के दौरान भीषण तूफान आया था। उस तूफान के आने का समय CE (ईस्वी) में क्या होगा?", "150 CE", "130 CE", "120 CE", "181 CE", "संवत् को ईस्वी में बदलने के लिए: 72 (शक संवत्) + 78 = 150 CE।"],
+            ["200 ईसा पूर्व (BCE) से 300 ईस्वी (CE) के दौरान ढाले गए सिक्कों के बारे में कौन सा कथन सही नहीं है?", "नेगामा सिक्कों का अभाव व्यापार गिल्डों की घटती शक्ति को दर्शाता है", "हिंद-यवनों ने द्विभाषी (Bilingual) सिक्कों की शुरुआत की", "कुषाणों ने सोने और तांबे के सिक्के बड़ी मात्रा में जारी किए", "सातवाहनों ने सीसे (Lead) और पोटीन के सिक्के जारी किए", "वास्तव में 'नेगामा' सिक्के व्यापारिक संघों (Merchant Guilds) की शक्ति का प्रमाण थे।"],
+            ["पुराणों में सातवाहनों को किस विशेष नाम से पहचाना गया है?", "आंध्र (Andhras)", "क्षत्रप (Kshatrapas)", "शुंग (Sungas)", "शक (Shakas)", "पुराणों में सातवाहनों को 'आंध्र-भृत्य' या 'आंध्र' राजवंश के रूप में वर्णित किया गया है।"],
+            ["खारवेल के प्रसिद्ध हाथीगुम्फा शिलालेख में तमिल राज्यों के किस संघ (Confederacy) का उल्लेख है जिसे उन्होंने नष्ट किया था?", "त्रामिरादेस संघटम (Tramiradesa Sanghatam)", "तमिलकम्", "चोल-मंडलम", "पाण्ड्य संघ", "हाथीगुम्फा शिलालेख के अनुसार, खारवेल ने 113 वर्ष पुराने तमिल राज्यों के संघ को नष्ट किया था।"],
+            ["कुषाण शासकों द्वारा प्रतिपादित बंधुता की धारणा (Kinship) को सर्वोत्तम रूप से किसके माध्यम से प्रमाणित किया गया है?", "देवताओं के साथ उनका तादात्म्य (Identification with deities)", "धार्मिक अनुदान", "सिक्के और मूर्तिकला", "शिलालेखीय प्रशस्ति", "कुषाण राजाओं ने खुद को 'देवपुत्र' (ईश्वर का पुत्र) कहकर दैवीय राजत्व का दावा किया।"],
+            ["पतंजलि के 'महाभाष्य' (Mahabhashya) के बारे में कौन सा कथन सही है? <br>1. इसमें कौटिल्य का उल्लेख है। <br>2. यह व्याकरण पर एक पुस्तक है।", "केवल 2", "1 और 2 दोनों", "केवल 1", "न तो 1 न ही 2", "महाभाष्य व्याकरण का ग्रंथ है। इसमें कौटिल्य का उल्लेख नहीं है।"],
+            ["कुषाण मध्य एशिया की किस जनजाति के वंशज थे?", "ग्रेट यूची (Great Yueh-Chi)", "ह्युंग-नु", "वु-सुन", "लिटल यूची", "कुषाण यूची जनजाति की पाँच शाखाओं में से एक 'कुइ-शुआंग' से संबंधित थे।"],
+            ["नाटककार भास (Playwright Bhasa) की रचना निम्नलिखित में से कौन सी है?", "मध्यम-व्यायोग (Madhyama-vyayoga)", "काव्यालंकार", "नाट्यशास्त्र", "महाभाष्य", "भास प्राचीन भारत के महान नाटककार थे, मध्यम-व्यायोग उनकी प्रसिद्ध रचनाओं में से एक है।"],
+            ["भारतीय इतिहास में शासकों के नाम और चित्र वाले पहले सिक्के किसके द्वारा जारी किए गए थे?", "हिंद-यूनानी (Indo-Greeks)", "मौर्य", "कुषाण", "गुप्त", "इंडो-ग्रीक राजाओं ने सबसे पहले ऐसे सिक्के चलाए जिन पर राजाओं के नाम और चित्र अंकित थे।"],
+            ["भारत में किस शहर के निकट कुषाण शासकों की विशाल मूर्तियाँ (Statues) खोजी गई हैं?", "मथुरा (Mathura)", "कन्नौज", "रोपड़", "हिसार", "मथुरा के पास 'माट' (Mat) नामक स्थान से कुषाण राजाओं की विशाल मूर्तियाँ मिली हैं।"],
+            ["'चरक संहिता' (Charaka Samhita) की रचना किस काल के दौरान मानी जाती है?", "तीसरी से दूसरी शताब्दी ईसा पूर्व", "छठी शताब्दी ईसा पूर्व", "चौथी शताब्दी ईसा पूर्व", "पांचवीं शताब्दी ईसा पूर्व", "चरक कनिष्क के राजवैद्य थे, यह ग्रंथ आयुर्वेद का आधार है।"],
+            ["मथुरा कला शैली (Mathura School of Art) में बुद्ध की मूर्तियाँ मुख्यतः किस मुद्रा में बनाई गई हैं?", "अभय मुद्रा (Abhaya Mudra)", "ध्यान मुद्रा", "धर्मचक्र मुद्रा", "वरद मुद्रा", "मथुरा शैली की प्रारंभिक बुद्ध मूर्तियाँ अक्सर 'अभय' (निडरता) की मुद्रा में दिखाई देते हैं।"],
+            ["मौर्य साम्राज्य के पतन के बाद मगध पर किस राजवंश ने शासन किया?", "शुंग (Shunga)", "कण्व", "गुप्त", "कुषाण", "पुष्यमित्र शुंग ने अंतिम मौर्य राजा बृहद्रथ की हत्या कर शुंग वंश की स्थापना की।"],
+            ["मौर्य साम्राज्य के अंतिम शासक की हत्या किसने की थी?", "पुष्यमित्र शुंग", "वासुदेव कण्व", "अग्निमित्र", "अशोक", "अंतिम मौर्य सम्राट बृहद्रथ की हत्या उसके सेनापति पुष्यमित्र शुंग ने 185 BC में की थी।"],
+            ["शुंग वंश के अंतिम शासक देवभूति की हत्या के बाद कण्व वंश की स्थापना किसने की?", "वासुदेव (Vasudeva)", "पुष्यमित्र", "सिमुका", "मेनांडर", "वासुदेव कण्व ने शुंग वंश के अंतिम राजा देवभूति की हत्या कर कण्व राजवंश शुरू किया।"],
+            ["शिलालेखों के अनुसार, पुष्यमित्र शुंग किस देवता के परम भक्त थे?", "शिव (Shiva)", "राम", "कृष्ण", "इंद्र", "पुष्यमित्र शुंग को ब्राह्मण धर्म का पुनरुद्धारक माना जाता है और वह शिव के भक्त थे।"],
+            ["शुंग वंश का अंतिम शासक कौन था?", "देवभूति (Devabhuti)", "अग्निमित्र", "वसुमित्र", "भागभद्र", "देवभूति शुंग वंश का दसवां और अंतिम राजा था।"],
+            ["सातवाहन वंश का सबसे महान राजा किसे माना जाता है, जिसे 'शकों और यवनों का विनाशक' कहा जाता है?", "गौतमीपुत्र सातकर्णि (Gautamiputra Satakarni)", "सिमुका", "हाला", "यज्ञ श्री सातकर्णि", "गौतमीपुत्र सातकर्णि ने सातवाहनों की प्रतिष्ठा को फिर से स्थापित किया।"],
+            ["सातवाहन साम्राज्य के दौरान 'आहार' (Ahara) या 'राष्ट्र' शब्द का क्या अर्थ था?", "एक जिला (A District)", "राजधानी", "कर अधिकारी", "मंदिर की भूमि", "सातवाहन काल में प्रशासनिक सुविधा के लिए राज्य को 'आहारों' (जिलों) में बाँटा गया था।"],
+            ["अमरावती कला शैली (Amaravati School of Art) का विकास किसके संरक्षण में हुआ था?", "सातवाहन (Satavahanas)", "चोल", "चेर", "पाल", "अमरावती शैली का विकास आंध्र प्रदेश में सातवाहन राजाओं के अधीन हुआ।"],
+            ["ब्राह्मणों को भूमि अनुदान (Land Grants) देने की प्रथा सबसे पहले किस राजवंश ने शुरू की थी?", "सातवाहन (Satavahanas)", "कुषाण", "गुप्त", "चोल", "भूमि अनुदान का प्राचीनतम अभिलेखीय प्रमाण सातवाहन काल से मिलता है।"],
+            ["द्विभाषी (Bilingual) सिक्कों को जारी करने वाला प्रसिद्ध इंडो-ग्रीक राजा कौन था?", "मेनांडर प्रथम (Menander I)", "अपोलो डोटस", "डेमेट्रियस", "यूक्रेटाइड्स", "मेनांडर (मिलिंद) के सिक्कों पर यूनानी और खरोष्ठी लिपियों का प्रयोग मिलता है।"],
+            ["रुद्रदमन, जिसने सुदर्शन झील का जीर्णोद्धार करवाया था, किस वंश से संबंधित था?", "शक (Shaka)", "शुंग", "पहलव", "पाल", "रुद्रदमन प्रथम पश्चिमी क्षत्रप (शक) वंश का सबसे प्रभावशाली राजा था।"],
+            ["अजंता की गुफाओं (महाराष्ट्र) में कुल कितनी गुफा संरचनाएं हैं?", "तीस (30)", "बत्तीस", "उनतीस", "इकतीस", "अजंता में वर्तमान में 30 गुफाएं मानी जाती हैं (अधूरे कार्यों को मिलाकर)।"],
+            ["कनिष्क ने चौथी बौद्ध संगीति (Fourth Buddhist Council) का आयोजन कहाँ किया था?", "कुंडलवन (Kundalavana)", "वैशाली", "उज्जैन", "पाटलिपुत्र", "यह संगीति कश्मीर के कुंडलवन में हुई थी, जिसकी अध्यक्षता वसुमित्र ने की थी।"],
+            ["'मिलिंदपन्हो' (Milind Panho) ग्रंथ में राजा मेनांडर और किस बौद्ध भिक्षु के बीच संवाद है?", "नागसेन (Nagasena)", "अश्वघोष", "बुद्धघोष", "वसुमित्र", "इसमें इंडो-ग्रीक राजा मिलिंद के प्रश्नों और नागसेन के उत्तरों का संकलन है।"],
+            ["किस इंडो-ग्रीक शासक के दूत हेलियोडोरस ने विदिशा में 'गरुड़ स्तंभ' स्थापित किया था?", "एंटीयाल्किडास (Antialkidas)", "मेनांडर", "डेमेट्रियस", "डायोडोटस", "हेलियोडोरस ने भागवत धर्म को अपनाकर भगवान विष्णु के सम्मान में स्तंभ बनवाया था।"],
+            ["कुषाण शासकों द्वारा प्रयुक्त 'देवपुत्र' उपाधि का क्या अर्थ है?", "दैवीय उत्पत्ति का दावा (Divine Origin)", "धर्म का रक्षक", "राजवंश का वारिस", "सैन्य विजेता", "यह उपाधि चीनी राजाओं की 'स्वर्ग का पुत्र' उपाधि से प्रेरित थी।"],
+            ["कुषाण वंश का संस्थापक (Founder) कौन था?", "कुजुल कडफिसेस (Kujula Kadphises)", "कनिष्क", "विम कडफिसेस", "वासुदेव प्रथम", "कुजुल कडफिसेस ने काबुल और कंधार क्षेत्रों पर अधिकार कर साम्राज्य की नींव रखी।"],
+            ["विक्रम संवत (Vikram Samvat) ग्रेगोरियन कैलेंडर से कितने वर्ष आगे है?", "57 वर्ष", "78 वर्ष", "66 वर्ष", "46 वर्ष", "विक्रम संवत 57 ईसा पूर्व (BC) में शुरू हुआ था।"],
+            ["चरक संहिता मुख्य रूप से किस विषय पर आधारित ग्रंथ है?", "चिकित्सा (Medicine)", "वास्तुकला", "गणित", "खगोल विज्ञान", "यह आयुर्वेद का एक अत्यंत महत्वपूर्ण और प्राचीन ग्रंथ है।"],
+            ["'मालविकाग्निमित्र' नाटक के रचयिता कौन हैं?", "कालिदास (Kalidasa)", "बाणभट्ट", "भवभूति", "भास", "यह नाटक शुंग राजा अग्निमित्र और मालविका की प्रेम कहानी पर आधारित है।"],
+            ["गांधार कला (Gandhara Art) को किस शासक ने व्यापक समर्थन दिया?", "कनिष्क (Kanishka)", "अशोक", "हर्ष", "समुद्रगुप्त", "गांधार कला में यूनानी तकनीक और भारतीय विषयों (बुद्ध) का मिश्रण है।"],
+            ["सियालकोट (शाकल) को किस इंडो-ग्रीक राजा ने अपनी राजधानी बनाया था?", "मेनांडर (Menander)", "डेमेट्रियस", "अलेक्जेंडर", "यूक्रेटाइड्स", "मेनांडर की राजधानी शाकल (आधुनिक सियालकोट) शिक्षा और व्यापार का केंद्र थी।"],
+            ["कुषाण वंश के द्वितीय शासक विमा कडफिसेस ने कौन सी उपाधि धारण की थी?", "सर्वलोकेश्वर (Sarvalokeshwar)", "महाक्षत्रप", "सिंह चंद्र", "सकरी", "विमा कडफिसेस ने सोने के सिक्के चलाए और 'सर्वलोकेश्वर' की उपाधि ली।"],
+            ["भगवान बुद्ध की सर्वाधिक मूर्तियां किस कला शैली के अंतर्गत बनाई गई थीं?", "गांधार कला (Gandhara Art)", "मथुरा कला", "अमरावती कला", "गुप्त कला", "गांधार कला में बुद्ध की मूर्तियाँ यूनानी देवताओं (जैसे अपोलो) के समान बनाई गईं।"],
+            ["अभिकथन (A): मौर्योत्तर बौद्ध स्तूपों में क्षेत्रीय विविधताएं पाई जाती हैं। <br>कारण (R): विभिन्न स्थानीय सामग्रियों और तकनीकों के उपयोग से अलग शैलियों का उदय हुआ।", "A और R दोनों सत्य हैं, और R, A की सही व्याख्या है", "A और R दोनों सत्य हैं, लेकिन R, A की सही व्याख्या नहीं है", "A सत्य है, लेकिन R असत्य है", "A और R दोनों असत्य हैं", "क्षेत्रीय विविधता स्थानीय निर्माण तकनीकों के कारण ही आई थी।"],
+            ["निम्नलिखित में से कौन मौर्य सम्राट अशोक के धम्म का हिस्सा नहीं था?", "राजा का सम्मान करना", "अपने धर्म से भिन्न धर्मों के प्रति सहिष्णुता", "ब्राह्मणों का सम्मान करना", "अपनी प्रजा के कल्याण को बढ़ावा देना", "अशोक के धम्म में राजा के सम्मान के बजाय माता-पिता और बड़ों के सम्मान पर जोर था।"],
+            ["भारत में शक वंश (Shaka Dynasty) की स्थापना किसने की थी?", "माउज़ (Maues/Moga)", "रुद्रदमन प्रथम", "नहपाना", "मेनेंडर प्रथम", "शक वंश का पहला राजा माउज़ (Moga) था जिसने पश्चिमोत्तर भारत में शासन किया।"],
+            ["वासुदेव प्रथम, जिसने सोने के दीनार और तांबे के सिक्के जारी किए, किस वंश का राजा था?", "कुषाण (Kushana)", "शुंग", "वाकाटक", "शक", "वासुदेव प्रथम कुषाण वंश का एक महत्वपूर्ण शासक था।"],
+            ["सुदर्शन झील का विवरण गिरनार के किस शिलालेख में दिया गया है?", "रुद्रदमन प्रथम (Rudradaman I)", "रुद्रसिम्हा तृतीय", "चश्ताना", "माउज़", "रुद्रदमन के जूनागढ़ शिलालेख में सुदर्शन झील के इतिहास का वर्णन है।"],
+            ["भारत में प्रवेश करने से पहले शकों को किस जनजातीय समूह ने हराया था?", "येह-ची (Yueh-chis)", "हूण", "पार्थियन", "यूनानी", "मध्य एशिया में येह-ची कबीले ने शकों को विस्थापित किया था।"],
+            ["अमरावती के महान स्तूप की दीवारें किस प्रकार की नक्काशी (Relief) से सुशोभित थीं?", "आधा उभरा हुआ उभार (Bas relief)", "धंसा हुआ उभार", "स्वतंत्र रूप से खड़ा हुआ", "ऊंचा उभरा हुआ उभार", "अमरावती स्तूप अपनी उत्कृष्ट बेस-रिलीफ नक्काशी के लिए प्रसिद्ध है।"],
+            ["निम्नलिखित में से कौन सा राजवंश चीन की 'यूएह-चिह' (Yueh-chih) जनजाति से उत्पन्न हुआ था?", "कुषाण (Kushanas)", "गुप्त", "सातवाहन", "पार्थियन", "कुषाण मूल रूप से यूएह-चिह कबीले की एक शाखा थे।"],
+            ["पश्चिमी क्षत्रप वंश का कौन सा शासक सुदर्शन झील के जीर्णोद्धार के लिए प्रसिद्ध है?", "रुद्रदमन प्रथम (Rudradaman I)", "अज़ेस", "नहपाना", "माउज़", "सुदर्शन झील का जीर्णोद्धार रुद्रदमन के जूनागढ़ अभिलेख में वर्णित है।"],
+            ["शकों (Scythians) ने भारत में प्रवेश करने से पहले किस क्षेत्र से पलायन किया था?", "मध्य एशिया (Central Asia)", "पश्चिमी यूरोप", "दक्षिणपूर्व एशिया", "उत्तरी अफ्रीका", "शक मूल रूप से मध्य एशिया के निवासी थे।"],
+            ["मगध में शुंगों के स्थान पर किस राजवंश ने शासन किया?", "कण्व (Kanvas)", "सातवाहन", "गुप्त", "कुषाण", "वासुदेव कण्व ने शुंग साम्राज्य को समाप्त किया था।"],
+            ["शुंग वंश की स्थापना किसके द्वारा की गई थी?", "पुष्यमित्र शुंग", "सातवाहन", "गुप्त", "कण्व", "पुष्यमित्र शुंग ने अंतिम मौर्य राजा को मारकर शासन संभाला।"],
+            ["मथुरा कला शैली के दौरान किस काल में कार्तिकेय, विष्णु और कुबेर जैसे देवताओं की मूर्तियां बनाई गईं?", "कुषाण (Kushana)", "शक", "पार्थियन", "सातवाहन", "कुषाण काल में हिंदू और बौद्ध दोनों देवताओं की मूर्तियाँ बनाई गईं।"],
+            ["कुषाण शासक कनिष्क किस धर्म के संरक्षक थे?", "बौद्ध धर्म (Buddhism)", "ईसाई धर्म", "जैन धर्म", "ज़ोरोस्ट्रियन धर्म", "कनिष्क के शासनकाल में ही बौद्ध धर्म की महायान शाखा का उदय हुआ।"],
+            ["गिरनार में अपने शिलालेख के लिए प्रसिद्ध शक शासक कौन था?", "रुद्रदमन (Rudradaman)", "मेनांडर", "देमेत्रायुस", "रुद्रभूति", "जूनागढ़ या गिरनार अभिलेख रुद्रदमन की उपलब्धियों का वर्णन करता है।"],
+            ["कुषाण वंश के बारे में कौन सा कथन गलत है?", "प्रथम बौद्ध परिषद का आयोजन कनिष्क द्वारा किया गया था", "मौर्योत्तर काल में कुषाण प्रमुख थे", "शासकों ने 'देवपुत्र' की उपाधि ली", "अश्वघोष कनिष्क के दरबारी कवि थे", "कनिष्क ने 'चौथी' बौद्ध परिषद का आयोजन किया था, न कि प्रथम।"],
+            ["'महाभाष्य' के लेखक कौन थे?", "पतंजलि (Patanjali)", "बाण", "पाणिनी", "कौटिल्य", "पतंजलि शुंग राजा पुष्यमित्र के समकालीन थे।"],
+            ["सियालकोट को अपनी राजधानी किसने बनाया था?", "मेनांडर (Menander)", "डेमेट्रियोस", "यूक्रेटाइड्स", "पुष्यमित्र", "मेनांडर (मिलिंद) की राजधानी शाकल या सियालकोट थी।"],
+            ["किस शासक ने गांधार कला को व्यापक रूप से समर्थन दिया?", "कनिष्क (Kanishka)", "अशोक", "समुद्रगुप्त", "हर्ष", "कुषाण राजाओं के काल में गांधार कला अपने चरमोत्कर्ष पर थी।"],
+            ["ब्राह्मणों को भूमि अनुदान देने वाले पहले व्यक्ति कौन थे?", "सातवाहन (Satavahanas)", "शक", "गुप्त", "कुषाण", "भूमि अनुदान की प्रथा का आरम्भ सातवाहनों ने किया था।"],
+            ["'चरकसंहिता' (Charaksamhita) किस विषय पर आधारित ग्रंथ है?", "चिकित्सा (Medicine)", "खगोल विज्ञान", "वास्तुकला", "गणित", "यह चिकित्सा विज्ञान और आयुर्वेद का प्राचीनतम ग्रंथ है।"]
+        ];
+
+        let questions = [];
+        let quizSequence = [];
+        let seqIdx = 0;
+        let currentIdx = 0;
+        let userAnswers = [];
+        let autoNext = false;
+        let autoNextTimer = null;
+        let viewingFromGrid = false;
+        let currentScreen = 'home';
+
+        function init() {
+            questions = rawData.map((item, idx) => ({
+                id: idx + 1,
+                text: item[0],
+                word: item[1],
+                options: [item[1], item[2], item[3], item[4]].sort(() => Math.random() - 0.5),
+                explanation: item[5]
+            }));
+            userAnswers = new Array(questions.length).fill(null);
+            document.getElementById('total-home-count').innerText = questions.length;
+            renderAnalysis();
+        }
+
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        }
+
+        function toggleAnalysis() {
+            document.getElementById('analysis-modal').classList.toggle('hide');
+        }
+
+        function renderAnalysis() {
+            const list = document.getElementById('analysis-list');
+            list.innerHTML = questions.map(q => `
+                <div class="bg-white rounded-3xl p-6 border-b-4 border-study-300 shadow-md dark:bg-iron-900 dark:border-study-800 transition-all hover:-translate-y-1">
+                    <span class="text-[10px] font-black text-study-700 uppercase bg-study-100 px-3 py-1 rounded-full tracking-widest dark:bg-study-900 dark:text-study-300">Analysis Q${q.id}</span>
+                    <p class="text-base font-bold text-iron-800 mt-4 mb-5 dark:text-iron-100 leading-relaxed">${q.text}</p>
+                    <div class="p-4 bg-study-50 dark:bg-study-900/20 rounded-2xl border border-study-200 dark:border-study-800/50">
+                        <span class="text-[9px] font-black uppercase text-study-600 dark:text-study-400 tracking-wider mb-2 block border-b border-study-100 dark:border-study-800 pb-1">Concept Summary</span>
+                        <p class="text-sm font-semibold text-study-900 dark:text-study-200 leading-relaxed">${q.explanation}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleAutoNext() {
+            autoNext = !autoNext;
+            const btn = document.getElementById('auto-next-btn');
+            const dot = document.getElementById('auto-next-dot');
+            if(autoNext) {
+                btn.classList.add('bg-magadha-500');
+                dot.style.transform = 'translateX(20px)';
+            } else {
+                btn.classList.remove('bg-magadha-500');
+                dot.style.transform = 'translateX(0px)';
+                if(autoNextTimer) clearTimeout(autoNextTimer);
+            }
+        }
+
+        function startQuiz() {
+            quizSequence = questions.map((_, i) => i);
+            seqIdx = 0;
+            viewingFromGrid = false;
+            document.getElementById('home-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.remove('hide');
+            document.getElementById('nav-back-btn').classList.remove('hidden');
+            currentScreen = 'quiz';
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (!viewingFromGrid) {
+                currentIdx = quizSequence[seqIdx];
+                document.getElementById('standard-nav').classList.remove('hide');
+                document.getElementById('grid-nav').classList.add('hide');
+                document.getElementById('btn-prev').disabled = seqIdx === 0;
+                document.getElementById('btn-next').innerText = seqIdx === quizSequence.length - 1 ? "Get Summary" : "Next Q";
+                document.getElementById('q-idx').innerText = seqIdx + 1;
+                document.getElementById('q-total').innerText = `/ ${quizSequence.length}`;
+                document.getElementById('prog-bar').style.width = `${((seqIdx + 1) / quizSequence.length) * 100}%`;
+            } else {
+                document.getElementById('standard-nav').classList.add('hide');
+                document.getElementById('grid-nav').classList.remove('hide');
+                document.getElementById('q-idx').innerText = currentIdx + 1;
+                document.getElementById('q-total').innerText = `/ ${questions.length} (Grid Mode)`;
+                document.getElementById('prog-bar').style.width = `100%`;
+            }
+
+            const q = questions[currentIdx];
+            document.getElementById('q-text').innerHTML = q.text;
+            
+            const box = document.getElementById('options-box');
+            box.innerHTML = '';
+            
+            q.options.forEach(opt => {
+                const answered = userAnswers[currentIdx] !== null;
+                const isCorrect = opt === q.word;
+                const isSelected = userAnswers[currentIdx] === opt;
+                
+                let cls = "p-4 rounded-xl border-2 font-bold text-left transition-all duration-200 ";
+                if(answered) {
+                    if(isCorrect) cls += "bg-emerald-50 border-emerald-400 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400";
+                    else if(isSelected) cls += "bg-rose-50 border-rose-400 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400";
+                    else cls += "bg-white border-iron-100 opacity-40 dark:bg-iron-800 dark:border-iron-800 dark:text-iron-500";
+                } else {
+                    cls += "bg-white border-iron-200 hover:border-magadha-400 dark:bg-iron-800 dark:border-iron-700 dark:text-iron-200 dark:hover:border-magadha-500 cursor-pointer";
+                }
+
+                const btn = document.createElement('button');
+                btn.className = cls;
+                btn.innerText = opt;
+                btn.onclick = () => selectOption(opt);
+                box.appendChild(btn);
+            });
+
+            const fb = document.getElementById('feedback-box');
+            if(userAnswers[currentIdx]) {
+                fb.classList.remove('hide');
+                const isCorr = userAnswers[currentIdx] === q.word;
+                fb.className = "mt-6 p-4 rounded-3xl border-2 slide-in " + (isCorr ? "bg-emerald-50 border-emerald-100 dark:bg-emerald-900/10" : "bg-rose-50 border-rose-100 dark:bg-rose-900/10");
+                document.getElementById('fb-icon').className = "w-10 h-10 rounded-2xl flex items-center justify-center text-white shrink-0 mt-0.5 shadow-md " + (isCorr ? "bg-emerald-500" : "bg-rose-500");
+                document.getElementById('fb-icon').innerHTML = isCorr ? '✓' : '✕';
+                document.getElementById('fb-status').innerText = isCorr ? "Great! Correct Response" : "Oops! Incorrect Choice";
+                document.getElementById('fb-status').className = "font-black uppercase text-[11px] tracking-widest mb-1 block " + (isCorr ? "text-emerald-600" : "text-rose-600");
+                document.getElementById('fb-expl').innerHTML = `<span class="text-[9px] font-black uppercase text-amber-600 dark:text-amber-400 tracking-tighter block mb-2 border-b border-amber-200 dark:border-amber-800/50 pb-1">Historical Context / व्याख्या</span>${q.explanation}`;
+            } else {
+                fb.classList.add('hide');
+            }
+        }
+
+        function selectOption(opt) {
+            if(userAnswers[currentIdx]) return;
+            userAnswers[currentIdx] = opt;
+            loadQuestion();
+            if(!viewingFromGrid && autoNext && seqIdx < quizSequence.length - 1) {
+                if(autoNextTimer) clearTimeout(autoNextTimer);
+                autoNextTimer = setTimeout(nextQ, 500);
+            }
+        }
+
+        function nextQ() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            if(seqIdx < quizSequence.length - 1) {
+                seqIdx++;
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function prevQ() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            if(seqIdx > 0) {
+                seqIdx--;
+                loadQuestion();
+            }
+        }
+
+        function finishQuiz() {
+            document.getElementById('quiz-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            currentScreen = 'results';
+            
+            let correct = 0, wrong = 0, skipped = 0;
+            userAnswers.forEach((ans, i) => {
+                if (ans === null) skipped++;
+                else if (ans === questions[i].word) correct++;
+                else wrong++;
+            });
+
+            document.getElementById('res-total').innerText = correct + wrong;
+            document.getElementById('res-correct').innerText = correct;
+            document.getElementById('res-wrong').innerText = wrong;
+            document.getElementById('res-skipped').innerText = skipped;
+            
+            if(wrong === 0) document.getElementById('btn-reattempt').classList.add('hide');
+        }
+
+        function reattemptWrong() {
+            let news = [];
+            questions.forEach((q, i) => {
+                if (userAnswers[i] !== null && userAnswers[i] !== q.word) {
+                    news.push(i);
+                    userAnswers[i] = null;
+                }
+            });
+            quizSequence = news;
+            seqIdx = 0;
+            viewingFromGrid = false;
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.remove('hide');
+            loadQuestion();
+        }
+
+        function showGrid() {
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('grid-screen').classList.remove('hide');
+            currentScreen = 'grid';
+            
+            const cont = document.getElementById('grid-container');
+            cont.innerHTML = questions.map((q, i) => {
+                let color = "bg-iron-100 text-iron-400 border-iron-200 dark:bg-iron-800 dark:border-iron-700";
+                if (userAnswers[i] === q.word) color = "bg-emerald-100 text-emerald-700 border-emerald-300 dark:bg-emerald-900/50 dark:text-emerald-400 dark:border-emerald-700";
+                else if (userAnswers[i] !== null) color = "bg-rose-100 text-rose-700 border-rose-300 dark:bg-rose-900/50 dark:text-rose-400 dark:border-rose-700";
+                
+                return `<button onclick="jumpTo(${i})" class="aspect-square rounded-xl border-2 font-black transition-transform active:scale-90 ${color}">${i+1}</button>`;
+            }).join('');
+        }
+
+        function jumpTo(i) {
+            viewingFromGrid = true;
+            currentIdx = i;
+            document.getElementById('grid-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.remove('hide');
+            loadQuestion();
+        }
+
+        function backToGrid() {
+            document.getElementById('quiz-screen').classList.add('hide');
+            showGrid();
+        }
+
+        function showReview() {
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('review-screen').classList.remove('hide');
+            currentScreen = 'review';
+            
+            const list = document.getElementById('review-list');
+            list.innerHTML = questions.map((q, i) => {
+                const correct = userAnswers[i] === q.word;
+                const skipped = userAnswers[i] === null;
+                return `
+                <div class="p-6 rounded-3xl border-l-8 shadow-sm transition-colors ${correct ? 'border-emerald-500 bg-emerald-50/10' : (skipped ? 'border-iron-400 bg-white dark:bg-iron-900/30' : 'border-rose-500 bg-rose-50/10')} dark:bg-iron-900/40">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-[10px] font-black uppercase text-iron-400 tracking-widest">Question ${i+1}</span>
+                        <span class="text-[9px] font-black uppercase px-3 py-1 rounded-full ${correct ? 'bg-emerald-100 text-emerald-700' : (skipped ? 'bg-iron-100 text-iron-600' : 'bg-rose-100 text-rose-700')}">
+                            ${correct ? 'Success' : (skipped ? 'Skipped' : 'Error')}
+                        </span>
+                    </div>
+                    <p class="font-bold text-iron-800 dark:text-iron-100 mb-6 leading-relaxed">${q.text}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-4 bg-emerald-100/30 rounded-2xl border border-emerald-100">
+                            <span class="text-[9px] font-black uppercase text-emerald-600 block mb-1">Right Option</span>
+                            <p class="text-sm font-bold text-emerald-800 dark:text-emerald-400">${q.word}</p>
+                        </div>
+                        ${!correct && !skipped ? `<div class="p-4 bg-rose-100/30 rounded-2xl border border-rose-100">
+                            <span class="text-[9px] font-black uppercase text-rose-600 block mb-1">Your Choice</span>
+                            <p class="text-sm font-bold text-rose-800 dark:text-rose-400 line-through">${userAnswers[i]}</p>
+                        </div>` : ''}
+                    </div>
+                    <div class="mt-5 p-4 bg-amber-50 dark:bg-amber-950/20 rounded-2xl border border-amber-100 dark:border-amber-900/20">
+                        <p class="text-sm font-semibold text-amber-900 dark:text-amber-200 leading-relaxed"><span class="font-black uppercase text-[9px] tracking-widest block mb-1 text-amber-600">Historical Facts:</span> ${q.explanation}</p>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function backToResultsFromGrid() { document.getElementById('grid-screen').classList.add('hide'); document.getElementById('results-screen').classList.remove('hide'); currentScreen = 'results'; }
+        function backToResultsFromReview() { document.getElementById('review-screen').classList.add('hide'); document.getElementById('results-screen').classList.remove('hide'); currentScreen = 'results'; }
+        
+        function handleGlobalBack() {
+            if (currentScreen === 'quiz') {
+                if(viewingFromGrid) backToGrid();
+                else if(confirm("Discard current progress?")) location.reload();
+            } else if (currentScreen === 'results') location.reload();
+            else if (currentScreen === 'grid') backToResultsFromGrid();
+            else if (currentScreen === 'review') backToResultsFromReview();
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>

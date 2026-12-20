@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mauryan Empire Master MCQ</title>
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { 
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        maurya: {
+                            50: '#fef2f2',
+                            100: '#fee2e2',
+                            200: '#fecaca',
+                            300: '#fca5a5',
+                            400: '#f87171',
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                            800: '#991b1b',
+                            900: '#7f1d1d',
+                            950: '#450a0a',
+                        },
+                        gold: {
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                            700: '#a16207',
+                            800: '#854d0e',
+                            900: '#713f12',
+                        },
+                        pillar: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fffbfb; 
+            background-image: radial-gradient(at 0% 0%, hsla(0, 50%, 95%, 1) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, hsla(45, 60%, 90%, 1) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: #1e293b;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+        
+        /* Dark Mode Dynamic Variables */
+        html.dark body {
+            background-color: #0d0202; 
+            background-image: radial-gradient(at 0% 0%, hsla(0, 70%, 10%, 1) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, hsla(45, 60%, 8%, 1) 0px, transparent 50%);
+            color: #f8fafc;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 10px 30px -10px rgba(220, 38, 38, 0.15), 0 5px 10px -5px rgba(234, 179, 8, 0.05);
+            transition: background-color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+        }
+        html.dark .glass-card {
+            background: rgba(25, 5, 5, 0.70);
+            border-color: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8);
+        }
+        
+        /* CSS overrides for JS-rendered static elements */
+        html.dark nav.bg-white\/80 { background-color: rgba(13, 2, 2, 0.90); border-bottom-color: rgba(255, 255, 255, 0.05); }
+        html.dark .bg-white { background-color: #1a0505; }
+        html.dark .bg-pillar-50 { background-color: #0d0202; }
+        html.dark .bg-pillar-100 { background-color: #1a0505; }
+        html.dark .border-pillar-200 { border-color: #450a0a; }
+        html.dark .border-pillar-100 { border-color: #1a0505; }
+        html.dark .hover\:bg-maurya-50:hover { background-color: #0d0202; }
+        html.dark .hover\:bg-pillar-200:hover { background-color: #450a0a; }
+        html.dark .hover\:border-maurya-400:hover { border-color: #f87171; }
+        html.dark .bg-emerald-50 { background-color: rgba(34, 197, 94, 0.15); border-color: rgba(34, 197, 94, 0.4); }
+        html.dark .text-emerald-700 { color: #4ade80; }
+        html.dark .bg-rose-50 { background-color: rgba(244, 63, 94, 0.15); border-color: rgba(244, 63, 94, 0.4); }
+        html.dark .text-rose-700 { color: #fb7185; }
+        html.dark .border-emerald-100 { border-color: rgba(34, 197, 94, 0.2); }
+        html.dark .border-rose-100 { border-color: rgba(244, 63, 94, 0.2); }
+
+        .progress-bar-flow {
+            background: linear-gradient(90deg, #b91c1c, #eab308, #b91c1c);
+            background-size: 200% 100%;
+            animation: flow 2s linear infinite;
+        }
+        @keyframes flow {
+            0% { background-position: 100% 0; }
+            100% { background-position: 0% 0; }
+        }
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px -3px rgba(220, 38, 38, 0.2);
+        }
+        .option-btn:active:not(:disabled) {
+            transform: scale(0.98) translateY(0);
+        }
+        .hide { display: none !important; }
+        .slide-in {
+            animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .toggle-dot {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(60px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: float 14s ease-in-out infinite alternate;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) scale(1) rotate(0deg); }
+            100% { transform: translateY(-20px) scale(1.1) rotate(5deg); }
+        }
+    </style>
+</head>
+<body class="min-h-screen selection:bg-maurya-200 selection:text-maurya-900">
+
+    <!-- Sidebar/Analysis Modal -->
+    <div id="analysis-modal" class="fixed inset-0 z-50 hide">
+        <div class="absolute inset-0 bg-pillar-900/70 backdrop-blur-sm" onclick="toggleAnalysis()"></div>
+        <div class="absolute right-0 top-0 h-full w-11/12 md:w-5/6 max-w-5xl bg-white shadow-2xl flex flex-col slide-in dark:bg-pillar-950">
+            <div class="p-5 border-b border-maurya-100 flex justify-between items-center bg-white sticky top-0 z-10 dark:bg-pillar-950 dark:border-pillar-800">
+                <div>
+                    <h2 class="text-xl md:text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-maurya-600 to-gold-500">Study Guide</h2>
+                    <p class="text-xs md:text-sm text-pillar-500 font-medium mt-1">Detailed Answer Analysis</p>
+                </div>
+                <button onclick="toggleAnalysis()" class="p-3 bg-pillar-50 hover:bg-maurya-50 text-pillar-600 hover:text-maurya-600 rounded-xl transition-colors dark:bg-pillar-800 dark:hover:bg-pillar-700 dark:text-pillar-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <div id="analysis-list" class="flex-1 overflow-y-auto p-4 md:p-8 space-y-5 no-scrollbar bg-pillar-50/50 dark:bg-pillar-900/50">
+                <!-- Data injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Persistent Header -->
+    <nav class="fixed top-0 inset-x-0 z-40 bg-white/80 backdrop-blur-lg border-b border-white/50 px-4 h-16 flex items-center justify-between shadow-sm transition-colors duration-500">
+        <div class="flex items-center gap-2 md:gap-3">
+            <button id="nav-back-btn" onclick="handleGlobalBack()" class="hidden items-center justify-center w-10 h-10 bg-pillar-100 hover:bg-pillar-200 dark:bg-pillar-800 dark:hover:bg-pillar-700 text-pillar-600 dark:text-pillar-300 rounded-full transition-colors" title="Go Back">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+            </button>
+            <div class="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity" onclick="location.reload()" title="Go to Homepage">
+                <div class="w-10 h-10 bg-gradient-to-br from-maurya-600 to-gold-500 rounded-xl flex items-center justify-center text-white shadow-md shadow-maurya-200 dark:shadow-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+                    </svg>
+                </div>
+                <div class="hidden sm:block">
+                    <div class="flex items-baseline gap-1.5">
+                        <h1 class="font-bold text-pillar-900 text-sm leading-tight dark:text-pillar-100 transition-colors">Mauryan Empire</h1>
+                        <span class="font-['Caveat'] text-lg text-gold-600 dark:text-gold-400 font-bold tracking-wide">Craft: Vishal Dobriyal</span>
+                    </div>
+                    <p class="text-[10px] text-maurya-600 font-bold uppercase tracking-widest dark:text-maurya-400">Ancient History</p>
+                </div>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 md:gap-3">
+            <button onclick="toggleDarkMode()" class="relative w-10 h-10 flex items-center justify-center bg-pillar-100 hover:bg-pillar-200 dark:bg-pillar-800 dark:hover:bg-pillar-700 text-pillar-600 dark:text-pillar-300 rounded-full transition-colors overflow-hidden" title="Toggle Dark Mode">
+                <!-- Sun Icon -->
+                <svg class="w-5 h-5 absolute text-gold-500 transition-all duration-500 transform rotate-90 scale-0 opacity-0 dark:rotate-0 dark:scale-100 dark:opacity-100" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                <!-- Moon Icon -->
+                <svg class="w-5 h-5 absolute text-pillar-600 transition-all duration-500 transform rotate-0 scale-100 opacity-100 dark:-rotate-90 dark:scale-0 dark:opacity-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+            </button>
+            <button onclick="toggleAnalysis()" class="flex items-center gap-2 px-4 py-2.5 md:px-5 bg-pillar-900 hover:bg-pillar-800 text-maurya-300 rounded-full text-sm font-bold transition-all transform active:scale-95 shadow-md border border-pillar-700 dark:bg-pillar-800 dark:hover:bg-pillar-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                <span class="hidden sm:inline">Study Guide</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- App Content Wrapper -->
+    <div class="max-w-4xl mx-auto pt-20 pb-12 px-4 relative">
+        
+        <!-- Theme Decorative Background Elements -->
+        <div class="blob bg-maurya-200/80 w-56 h-56 rounded-full top-20 left-0 dark:bg-maurya-900/40"></div>
+        <div class="blob bg-gold-200/60 w-64 h-64 rounded-full bottom-10 right-0 dark:bg-gold-900/20" style="animation-delay: 2s"></div>
+
+        <!-- Thematic Imperial Cliparts (Background) -->
+        <div id="mauryan-decorations" class="absolute inset-0 pointer-events-none overflow-hidden z-0 flex items-center justify-center">
+            
+            <!-- Ashokan Chakra (Center) -->
+            <div class="absolute w-[30rem] h-[30rem] md:w-[45rem] md:h-[45rem] text-maurya-500/5 dark:text-maurya-400/5 animate-[spin_120s_linear_infinite]">
+                <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1">
+                    <circle cx="50" cy="50" r="45"/>
+                    <circle cx="50" cy="50" r="38" stroke-dasharray="1 2"/>
+                    <circle cx="50" cy="50" r="8"/>
+                    <!-- 24 spokes -->
+                    <path d="M50 5 L50 95 M5 50 L95 50 M18.18 18.18 L81.82 81.82 M18.18 81.82 L81.82 18.18 M32.68 8.44 L67.32 91.56 M8.44 32.68 L91.56 67.32 M8.44 67.32 L91.56 32.68 M32.68 91.56 L67.32 8.44 M25.88 11.96 L74.12 88.04 M11.96 25.88 L88.04 74.12 M11.96 74.12 L88.04 25.88 M25.88 88.04 L74.12 11.96" stroke-width="0.5"/>
+                    <circle cx="50" cy="50" r="3" fill="currentColor"/>
+                </svg>
+            </div>
+
+            <!-- Lion Motif (Top Right) -->
+            <div class="absolute top-20 right-5 md:right-10 w-32 h-32 md:w-48 md:h-48 text-gold-600/10 dark:text-gold-500/10">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-2-5.5h4v-2h-4v2zm0-4h4v-2h-4v2z" />
+                    <!-- Abstract Lion Head -->
+                    <path d="M12 6c-2.21 0-4 1.79-4 4v2h8v-2c0-2.21-1.79-4-4-4z" opacity="0.5"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Home Screen -->
+        <main id="home-screen" class="min-h-[75vh] flex flex-col items-center justify-center text-center py-8 relative z-10">
+            <div class="mb-8 slide-in">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/80 backdrop-blur border border-maurya-200 text-maurya-800 rounded-full text-xs font-bold uppercase tracking-wider mb-5 shadow-sm dark:bg-pillar-900/60 dark:border-maurya-800/50 dark:text-maurya-300 transition-colors">
+                    <svg class="w-4 h-4 text-gold-600 dark:text-gold-500 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                    Ancient History
+                </div>
+                <h2 class="text-4xl md:text-5xl font-black text-pillar-900 leading-[1.1] mb-6 dark:text-pillar-50 transition-colors">
+                    The Mauryan Empire <br> 
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-maurya-600 to-gold-500 dark:from-maurya-400 dark:to-gold-400">Master Test Series</span>
+                </h2>
+                <div class="text-pillar-700 text-base md:text-lg max-w-2xl mx-auto leading-relaxed font-semibold italic border-l-4 border-gold-500 pl-4 text-left dark:text-pillar-300 transition-colors bg-white/50 dark:bg-pillar-900/50 p-4 rounded-r-xl backdrop-blur-sm">
+                    "From the intellect of Chanakya to the Dhamma of Ashoka. Traverse the golden age of India's first great pan-Indian empire."
+                </div>
+            </div>
+
+            <!-- Inspirational Quote block -->
+            <div class="mb-10 w-full max-w-md slide-in" style="animation-delay: 0.1s">
+                <div class="p-6 bg-gradient-to-br from-maurya-50 to-white dark:from-pillar-800 dark:to-pillar-900 border border-maurya-200 dark:border-pillar-700 rounded-3xl shadow-sm relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-gold-500 to-maurya-500"></div>
+                    <svg class="absolute right-4 bottom-4 w-12 h-12 text-maurya-500/10 dark:text-maurya-400/10 transform -rotate-12 group-hover:rotate-0 transition-transform duration-500" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+                    <p id="dynamic-quote" class="text-pillar-800 dark:text-pillar-200 text-sm md:text-base font-extrabold italic relative z-10 leading-relaxed text-left">
+                        <!-- Quote will be dynamically loaded here -->
+                    </p>
+                </div>
+            </div>
+            
+            <div class="w-full max-w-md space-y-4 slide-in" style="animation-delay: 0.2s">
+                <button onclick="startQuiz()" class="w-full py-4 bg-gradient-to-r from-maurya-600 to-gold-600 hover:from-maurya-700 hover:to-gold-700 text-white text-lg font-extrabold rounded-2xl shadow-xl shadow-maurya-900/20 dark:shadow-none transition-all transform hover:-translate-y-1 active:scale-95 border-b-4 border-maurya-800 dark:border-maurya-900">
+                    Start Mock Test
+                </button>
+                <div class="flex items-center justify-center gap-6 pt-3 text-pillar-500 transition-colors">
+                    <div class="flex flex-col items-center">
+                        <span id="total-home-count" class="text-pillar-800 font-bold text-base dark:text-pillar-200"></span>
+                        <span class="text-[10px] uppercase font-bold tracking-tighter">Questions</span>
+                    </div>
+                    <div class="w-px h-8 bg-pillar-300 dark:bg-pillar-700"></div>
+                    <div class="flex flex-col items-center">
+                        <span class="text-pillar-800 font-bold text-base dark:text-pillar-200">Bilingual</span>
+                        <span class="text-[10px] uppercase font-bold tracking-tighter">Eng / Hindi</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="hide slide-in relative z-10">
+            <!-- Progress Bar -->
+            <div class="mb-5">
+                <div class="flex justify-between items-end mb-2">
+                    <div>
+                        <span id="question-count-text" class="text-2xl font-black text-pillar-900 transition-colors">1</span>
+                        <span id="total-q-count" class="text-pillar-500 font-bold text-base"></span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white/80 dark:bg-pillar-800/80 backdrop-blur p-1.5 px-3 rounded-full border border-pillar-200 dark:border-pillar-700 shadow-sm transition-colors">
+                        <span class="text-xs font-bold text-pillar-600 dark:text-pillar-300 uppercase">Auto Next</span>
+                        <button onclick="toggleAutoNext()" id="auto-next-btn" class="w-10 h-5 bg-pillar-200 dark:bg-pillar-600 rounded-full relative transition-colors" title="Toggle Auto-Next (Only triggers on correct answers)">
+                            <div id="auto-next-dot" class="absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow-sm toggle-dot"></div>
+                        </button>
+                    </div>
+                </div>
+                <div class="h-2 w-full bg-gold-100/50 dark:bg-pillar-800 rounded-full overflow-hidden transition-colors border border-pillar-200 dark:border-pillar-700">
+                    <div id="progress-bar" class="h-full progress-bar-flow w-0 transition-all duration-500 rounded-full"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="glass-card rounded-3xl p-5 md:p-8 mb-5">
+                <div class="mb-6">
+                    <div class="text-[11px] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-maurya-600 to-gold-600 uppercase tracking-[0.2em] mb-2">Question</div>
+                    <h3 id="question-text" class="text-lg md:text-xl font-extrabold text-pillar-800 dark:text-pillar-100 leading-snug min-h-[3rem] transition-colors"></h3>
+                </div>
+
+                <div id="options-container" class="grid grid-cols-1 gap-3 mb-5">
+                    <!-- Options -->
+                </div>
+
+                <!-- Correct Answer Feedback -->
+                <div id="feedback-box" class="hide mt-4 p-4 rounded-2xl border-2 animate-in fade-in slide-in-from-bottom-2">
+                    <div class="flex items-start gap-3">
+                        <div id="feedback-icon" class="w-8 h-8 rounded-xl flex items-center justify-center text-white shrink-0 mt-0.5"></div>
+                        <div class="flex-1">
+                            <span id="feedback-title" class="font-bold uppercase text-[11px] tracking-widest mb-1 block"></span>
+                            <div id="feedback-explanation" class="text-sm font-medium leading-relaxed"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div id="standard-nav" class="flex gap-3">
+                <button onclick="prevQuestion()" id="prev-btn" class="flex-1 py-4 bg-white dark:bg-pillar-800 border border-pillar-200 dark:border-pillar-700 text-pillar-600 dark:text-pillar-300 text-base font-bold rounded-2xl hover:bg-gold-50 dark:hover:bg-pillar-700 active:scale-95 transition-all shadow-sm">
+                    Previous
+                </button>
+                <button onclick="nextQuestion()" id="next-btn" class="flex-[2] py-4 bg-pillar-900 dark:bg-pillar-700 text-gold-300 dark:text-gold-400 text-base font-bold rounded-2xl hover:bg-pillar-800 dark:hover:bg-pillar-600 active:scale-95 transition-all shadow-md">
+                    Next Question
+                </button>
+            </div>
+            
+            <div id="grid-nav" class="hide">
+                <button onclick="backToGrid()" class="w-full py-4 bg-gradient-to-r from-maurya-600 to-gold-600 hover:from-maurya-700 text-white text-base font-bold rounded-2xl active:scale-95 transition-all shadow-md">
+                    Back to Grid View
+                </button>
+            </div>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="results-screen" class="hide text-center py-10 slide-in relative z-10">
+            <div class="mb-8">
+                <div class="w-24 h-24 bg-gradient-to-br from-maurya-500 to-gold-500 rounded-3xl flex items-center justify-center text-white text-4xl mx-auto shadow-2xl mb-5 shadow-gold-900/20 dark:shadow-none">🏆</div>
+                <h2 class="text-4xl font-black text-pillar-900 dark:text-white mb-2 transition-colors">Test Complete!</h2>
+                <p class="text-pillar-600 dark:text-pillar-300 text-base font-medium transition-colors">Here's your master performance summary.</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8 max-w-2xl mx-auto">
+                <div class="bg-white/90 dark:bg-pillar-800/90 backdrop-blur p-5 rounded-3xl border border-pillar-200 dark:border-pillar-700 shadow-lg transition-colors">
+                    <div id="stat-total" class="text-4xl font-black text-pillar-700 dark:text-pillar-200">0</div>
+                    <div class="text-[10px] font-bold text-pillar-400 dark:text-pillar-400 uppercase tracking-widest mt-1.5">Attempted Qs</div>
+                </div>
+                <div class="bg-white/90 dark:bg-pillar-800/90 backdrop-blur p-5 rounded-3xl border border-emerald-100 dark:border-emerald-900/50 shadow-lg transition-colors">
+                    <div id="stat-correct" class="text-4xl font-black text-emerald-500 dark:text-emerald-400">0</div>
+                    <div class="text-[10px] font-bold text-emerald-500 dark:text-emerald-400 uppercase tracking-widest mt-1.5">Correct</div>
+                </div>
+                <div class="bg-white/90 dark:bg-pillar-800/90 backdrop-blur p-5 rounded-3xl border border-rose-100 dark:border-rose-900/50 shadow-lg transition-colors">
+                    <div id="stat-wrong" class="text-4xl font-black text-rose-500 dark:text-rose-400">0</div>
+                    <div class="text-[10px] font-bold text-rose-500 dark:text-rose-400 uppercase tracking-widest mt-1.5">Wrong</div>
+                </div>
+                <div class="bg-white/90 dark:bg-pillar-800/90 backdrop-blur p-5 rounded-3xl border border-pillar-200 dark:border-pillar-700 shadow-lg transition-colors">
+                    <div id="stat-skipped" class="text-4xl font-black text-pillar-400 dark:text-pillar-500">0</div>
+                    <div class="text-[10px] font-bold text-pillar-500 dark:text-pillar-500 uppercase tracking-widest mt-1.5">Skipped</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+                <button onclick="showGrid()" class="w-full py-4 bg-gold-50 hover:bg-gold-100 text-gold-900 text-base font-extrabold rounded-2xl shadow-sm transition-all active:scale-95 border border-gold-200 dark:bg-gold-900/30 dark:border-gold-800 dark:text-gold-400 dark:hover:bg-gold-800/50">
+                    View Question Grid
+                </button>
+                <button onclick="reattemptWrong()" id="reattempt-btn" class="w-full py-4 bg-rose-100 hover:bg-rose-200 text-rose-800 text-base font-extrabold rounded-2xl shadow-sm transition-all active:scale-95 border border-rose-200 dark:bg-rose-900/30 dark:border-rose-800 dark:text-rose-400 dark:hover:bg-rose-800/50">
+                    Re-attempt Incorrect & Skipped
+                </button>
+                <button onclick="showReview()" class="w-full py-4 bg-pillar-900 hover:bg-pillar-800 text-gold-300 text-base font-extrabold rounded-2xl shadow-xl transition-all active:scale-95 dark:bg-pillar-700 dark:text-gold-400">
+                    View Detailed Analysis
+                </button>
+                <button onclick="location.reload()" class="w-full py-4 bg-white border border-pillar-200 hover:bg-pillar-50 text-pillar-700 text-base font-extrabold rounded-2xl shadow-sm transition-all active:scale-95 dark:bg-pillar-800 dark:border-pillar-700 dark:text-pillar-300 dark:hover:bg-pillar-700">
+                    Start Fresh
+                </button>
+            </div>
+        </section>
+
+        <!-- Grid View Screen -->
+        <section id="grid-screen" class="hide slide-in relative z-10">
+            <div class="flex items-center justify-between mb-6 glass-card p-4 rounded-2xl sticky top-16 z-20">
+                <h2 class="text-xl font-black text-pillar-900 dark:text-white transition-colors">Question Grid</h2>
+                <button onclick="backToResultsFromGrid()" class="px-4 py-2 bg-pillar-100 text-pillar-600 hover:bg-pillar-200 text-sm font-bold rounded-xl transition-colors dark:bg-pillar-800 dark:text-pillar-300 dark:hover:bg-pillar-700">
+                    Back to Results
+                </button>
+            </div>
+            
+            <div class="flex items-center gap-4 mb-6 justify-center text-xs font-bold uppercase tracking-wide">
+                <div class="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400"><span class="w-3 h-3 rounded-full bg-emerald-400"></span> Correct</div>
+                <div class="flex items-center gap-1.5 text-rose-600 dark:text-rose-400"><span class="w-3 h-3 rounded-full bg-rose-400"></span> Wrong</div>
+                <div class="flex items-center gap-1.5 text-pillar-500 dark:text-pillar-400"><span class="w-3 h-3 rounded-full bg-pillar-300 dark:bg-pillar-600"></span> Skipped</div>
+            </div>
+
+            <div class="grid grid-cols-5 sm:grid-cols-10 gap-2 md:gap-3 mb-6" id="grid-container">
+                <!-- Grid items injected here -->
+            </div>
+        </section>
+
+        <!-- Detailed Review Screen -->
+        <section id="review-screen" class="hide slide-in relative z-10">
+            <div class="flex items-center justify-between mb-6 glass-card p-4 rounded-2xl sticky top-16 z-20">
+                <h2 class="text-xl font-black text-pillar-900 dark:text-white transition-colors">Performance Review</h2>
+                <button onclick="backToResultsFromReview()" class="px-4 py-2 bg-pillar-100 text-pillar-600 hover:bg-pillar-200 text-sm font-bold rounded-xl transition-colors dark:bg-pillar-800 dark:text-pillar-300 dark:hover:bg-pillar-700">
+                    Back
+                </button>
+            </div>
+            <div id="review-list" class="space-y-4">
+                <!-- Generated Review Items -->
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Formatter function to easily add dual-language text
+        const bi = (eng, hin) => `${eng}<br><span class='text-sm text-pillar-500 dark:text-pillar-400 font-medium mt-1 block'>${hin}</span>`;
+
+        const rawData = [
+            [bi("Which one of the following statements is correct?", "निम्नलिखित कथनों में से कौन-सा सही है ?"), 
+                bi("Brahmi, used for writing many Ashokan inscriptions, shows local variations.", "अशोक के अनेक शिलालेखों के लेखन के लिए प्रयुक्त ब्राह्मी, स्थानीय विविधताओं को दर्शाती है।"), 
+                bi("The system of hieroglyphic writing developed in ancient Mesopotamia.", "चित्रलिपि लेखनकला का विकास प्राचीन मेसोपोटामिया में हुआ था।"), 
+                bi("The system of cuneiform writing developed around 3rd millennium BCE in Egypt.", "कीलाकार लेखनकला का विकास मिस्र में लगभग तीसरी सहस्राब्दि BCE में हुआ था।"), 
+                bi("An ancient script Kharoshthi was widely used in the southern part of India.", "एक प्राचीन लिपि खरोष्ठी का प्रयोग भारत के दक्षिणी भाग में व्यापक रूप से होता था।"), 
+                "Brahmi script shows local variations (like Northern and Southern Brahmi). Hieroglyphics were Egyptian, Cuneiform was Mesopotamian, and Kharoshthi was used in the North-West, not South.<br>ब्राह्मी लिपि में स्थानीय विविधताएँ दिखाई देती हैं। चित्रलिपि मिस्र की थी, कीलाकार मेसोपोटामिया की थी, और खरोष्ठी का उपयोग उत्तर-पश्चिम में होता था।"],
+            
+            [bi("Which one of the following statements about Ashoka's inscriptions is correct?", "अशोक के शिलालेखों के बारे में निम्नलिखित में से कौन-सा कथन सही है ?"), 
+                bi("Kalsi in Uttarakhand is a site of Major Rock Edicts.", "उत्तराखंड में कालसी महा शिलालेखों का एक स्थल है।"), 
+                bi("The Major Rock Edict found in Kerala is in Sanskrit.", "केरल में पाया गया महा शिलालेख संस्कृत में है।"), 
+                bi("Minor Rock Edicts in Bihar are found only in Pataliputra.", "बिहार में लघु शिलालेख केवल पाटलिपुत्र में पाए जाते हैं।"), 
+                bi("The Dhauli Major Rock Edict makes a mention of the Kalinga War.", "धौली महा शिलालेख में कलिंग युद्ध का उल्लेख है।"), 
+                "Kalsi (Uttarakhand) is a site of Major Rock Edicts. Dhauli omits the Kalinga War (Rock Edict XIII).<br>कालसी (उत्तराखंड) महा शिलालेखों का स्थल है। धौली अभिलेख में कलिंग युद्ध का उल्लेख नहीं है।"],
+            
+            [bi("Which one of the following present day territories was outside the limits of Ashoka's empire?", "निम्नलिखित में से कौन-सा वर्तमान राज्य-क्षेत्र, अशोक के साम्राज्य की सीमाओं से बाहर था ?"), 
+                bi("Brahmaputra valley, Assam", "ब्रह्मपुत्र घाटी, असम"), 
+                bi("Baluchistan", "बलूचिस्तान"), 
+                bi("North Bengal", "उत्तरी बंगाल"), 
+                bi("Kashmir valley", "कश्मीर घाटी"), 
+                "Assam (Kamarupa) was outside the limits of Ashoka's empire.<br>असम (कामरूप) अशोक के साम्राज्य की सीमाओं से बाहर था।"],
+            
+            [bi("The Dhammapada is a part of :", "धम्मपद किसका भाग है?"), 
+                bi("Khuddaka Nikaya", "खुद्दक निकाय"), 
+                bi("Majjhima Nikaya", "मज्झिम निकाय"), 
+                bi("Vinaya Pitaka", "विनय पिटक"), 
+                bi("Jatakas", "जातक"), 
+                "Dhammapada is a collection of sayings of the Buddha in verse form and one of the most widely read and best known Buddhist scriptures, found in Khuddaka Nikaya.<br>धम्मपद बुद्ध के वचनों का संग्रह है और खुद्दक निकाय का हिस्सा है।"],
+            
+            [bi("In the ancient Sanskrit literature, the name 'Pragjyotisha' was used as a designation for :", "प्राचीन संस्कृत साहित्य में किस राज्य को 'प्रागज्योतिष' नाम से अभिहित किया जाता था ?"), 
+                bi("Assam", "असम"), 
+                bi("Odisha", "ओडिशा"), 
+                bi("Manipur", "मणिपुर"), 
+                bi("Bihar", "बिहार"), 
+                "Pragjyotisha was an ancient mythological kingdom that later came to be associated with the historical Kamarupa (modern Assam).<br>प्रागज्योतिष एक प्राचीन राज्य था जो आधुनिक असम (कामरूप) से जुड़ा था।"],
+            
+            [bi("Ashokan inscriptions suggest that the 'Pradeshika', 'Rajuka' and 'Yukta' were important officers at the:", "जैसा कि अशोक के अभिलेखों से ज्ञात होता है, 'प्रादेशिक', 'राजुक' और 'युक्त' किस स्तर पर महत्त्वपूर्ण अधिकारी थे?"), 
+                bi("district-level administration", "जिला-स्तरीय प्रशासन"), 
+                bi("village-level administration", "ग्राम-स्तरीय प्रशासन"), 
+                bi("provincial administration", "प्रांतीय प्रशासन"), 
+                bi("level of the central administration", "केंद्रीय प्रशासन के स्तर पर"), 
+                "According to Ashoka's 3rd Rock Edict, Yuktas, Rajukas, and Pradeshikas were district-level officers who went on tours every five years.<br>अशोक के तीसरे शिलालेख के अनुसार, ये अधिकारी जिला-स्तरीय प्रशासन का हिस्सा थे।"],
+            
+            [bi("In Kautilya's Arthashashtra, the conqueror king is expected to establish, in the conquered territories, a social order based on the:", "कौटिल्य के अर्थशास्त्र में, विजेता राजा से अपेक्षित था कि वह जीते गए राज्य-क्षेत्र में विशेष सामाजिक व्यवस्था स्थापित करे। यह किस पर आधारित थी ?"), 
+                bi("dharma, varna and ashrama systems", "धर्म, वर्ण और आश्रम व्यवस्था"), 
+                bi("varna system only", "केवल वर्ण व्यवस्था"), 
+                bi("dharma only", "केवल धर्म"), 
+                bi("varna and ashrama systems", "वर्ण और आश्रम व्यवस्था"), 
+                "Kautilya advises the conqueror to respect the local customs and establish a social order based on dharma, varna, and ashrama.<br>विजेता राजा को धर्म, वर्ण और आश्रम व्यवस्था के आधार पर सामाजिक व्यवस्था स्थापित करनी चाहिए।"],
+            
+            [bi("Which one of the following political centers finds a mention in Ashokan inscriptions?", "अशोक के शिलालेखों में, निम्नलिखित राजनीतिक केंद्रों में से किसका उल्लेख मिलता है ?"), 
+                bi("Suvarnagiri", "सुवर्णगिरि"), 
+                bi("Indraprastha", "इन्द्रप्रस्थ"), 
+                bi("Kaushambi", "कौशाम्बी"), 
+                bi("Kandahar", "कंधार"), 
+                "Ashokan inscriptions mention major provincial centers like Tosali, Ujjayini, Taxila, and Suvarnagiri.<br>अशोक के शिलालेखों में तोसाली, उज्जयिनी, तक्षशिला और सुवर्णगिरि जैसे प्रांतीय राजनीतिक केंद्रों का उल्लेख है।"],
+            
+            [bi("Which one of the following animals does not come under the category of four noble animals carved on the round drum of the lion capital at Sarnath?", "निम्नलिखित में से कौन-सा पशु सारनाथ में सिंह शीर्ष के गोल ड्रम (अंड-फलक) पर उत्कीर्ण चार अभिजात पशुओं की श्रेणी में शामिल नहीं है?"), 
+                bi("Deer", "मृग (हिरण)"), 
+                bi("Lion", "सिंह"), 
+                bi("Bull", "वृषभ (बैल)"), 
+                bi("Horse", "अश्व (घोड़ा)"), 
+                "The four noble animals carved on the abacus are the Elephant, Bull, Horse, and Lion. Deer is not included.<br>चार अभिजात पशु हाथी, वृषभ, अश्व और सिंह हैं। मृग इसमें शामिल नहीं है।"],
+            
+            [bi("Which one of the following activities was not a part of the daily time-table for a King as prescribed in Arthashastra?", "अर्थशास्त्र में यथानिर्धारित निम्नलिखित में से कौन-सा कार्यकलाप राजा के दैनिक समय-सारणी का हिस्सा नहीं था ?"), 
+                bi("Visit the town incognito", "गुप्त रूप से नगर का भ्रमण करना"), 
+                bi("Receive reports on defense", "रक्षा संबंधी रिपोर्ट प्राप्त करना"), 
+                bi("Receive revenue in cash", "नकद में राजस्व प्राप्त करना"), 
+                bi("Consult his Council of Ministers", "मंत्रिपरिषद से परामर्श करना"), 
+                "While the king used spies who worked incognito, visiting the town incognito himself was not prescribed as a *daily* timetable activity.<br>राजा का दैनिक कार्यकलाप गुप्त रूप से नगर का भ्रमण करना नहीं था, हालांकि वह जासूसों का उपयोग करता था।"],
+            
+            [bi("Ashokan inscriptions in Afghanistan are written in which one of the following scripts?", "अफगानिस्तान में अशोक के शिलालेखों को निम्नलिखित में से किस लिपि में लिखा गया है?"), 
+                bi("Greek-Aramaic", "ग्रीक-अरामाईक"), 
+                bi("Brahmi", "ब्राह्मी"), 
+                bi("Sharada", "शारदा"), 
+                bi("Kharoshthi", "खरोष्ठी"), 
+                "Inscriptions found in the north-western part of the subcontinent and Afghanistan were written in Aramaic and Greek scripts.<br>अफगानिस्तान में पाए गए शिलालेख अरामाईक और ग्रीक लिपियों में लिखे गए थे।"],
+            
+            [bi("The Mauryan capital of Pataliputra has been associated with the archaeological remains of:", "मौर्य राजधानी पाटलिपुत्र का संबंध निम्नलिखित में से किन पुरातात्विक अवशेषों से है?"), 
+                bi("Kumrahar and Bulandibagh", "कुम्राहार और बुलंदीबाग"), 
+                bi("Bulandibagh and Rajagriha", "बुलंदीबाग और राजगृह"), 
+                bi("Kumrahar and Mocharim", "कुम्राहार और मोचारिम"), 
+                bi("Kumrahar and Jalalgarh", "कुम्राहार और जलालगढ़"), 
+                "Excavations at Kumrahar and Bulandibagh in Patna have revealed the remains of the ancient city of Pataliputra including the wooden palisade.<br>पटना में कुम्राहार और बुलंदीबाग की खुदाई से प्राचीन पाटलिपुत्र के अवशेष मिले हैं।"],
+            
+            [bi("Who among the following Hellenic Kings is not mentioned in the records of King Ashoka?", "सम्राट अशोक के अभिलेखों में, इनमें से किस यूनानी राजा का उल्लेख नहीं है?"), 
+                bi("Alexander of Bactria", "बैक्ट्रिया का अलेक्जेंडर"), 
+                bi("Antiochus of Syria", "सीरिया का एंटिओकस"), 
+                bi("Ptolemy II of Egypt", "मिस्र का टॉलेमी द्वितीय"), 
+                bi("Antigonus of Macedonia", "मैसिडोनिया का एंटीगोनस"), 
+                "Ashoka's 13th Rock Edict mentions Antiochus, Ptolemy, Antigonus, Magas, and Alexander (of Epirus, not Bactria).<br>अशोक के 13वें शिलालेख में बैक्ट्रिया के अलेक्जेंडर का नहीं, बल्कि एपिरस के अलेक्जेंडर का उल्लेख है।"],
+            
+            [bi("Who among the following Kings is said to have destroyed a confederacy of Tamil States in circa 155 BCE?", "निम्नलिखित राजाओं में से किसने लगभग 155 ई० पू० में तमिल राज्यों के संघ को समाप्त कर दिया?"), 
+                bi("Kharavela", "खारवेल"), 
+                bi("Bindusara", "बिंदुसार"), 
+                bi("Karikala", "करिकाल"), 
+                bi("Gautamiputra Satakarni", "गौतमीपुत्र शातकर्णी"), 
+                "The Hathigumpha inscription of King Kharavela of Kalinga mentions that he defeated a confederacy of Tamil states.<br>कलिंग के राजा खारवेल के हाथीगुम्फा शिलालेख में उल्लेख है कि उन्होंने तमिल राज्यों के एक संघ को हराया था।"],
+            
+            [bi("Which of the following statements about Aramaic language is/are correct? 1. Aramaic is a language related to Hebrew and Arabic. 2. Aramaic language has been used in Ashokan inscriptions.", "आरमेइक भाषा के बारे में कौन-सा कथन सही है? 1. आरमेइक भाषा हिब्रू और अरबी से संबंधित है। 2. अशोक के शिलालेखों में भी आरमेइक भाषा का प्रयोग हुआ है।"), 
+                bi("Both 1 and 2", "1 और 2 दोनों"), 
+                bi("1 only", "केवल 1"), 
+                bi("2 only", "केवल 2"), 
+                bi("Neither 1 nor 2", "न तो 1 और न ही 2"), 
+                "Both statements are correct. Aramaic is a Semitic language closely related to Hebrew and Arabic, and Ashoka used it in his north-western edicts.<br>दोनों कथन सही हैं। अरामी भाषा हिब्रू और अरबी से संबंधित है, और अशोक ने इसका उपयोग किया था।"],
+            
+            [bi("The antariya was a garment worn by people during the Mauryan period. It was:", "अंतरीय एक परिधान है जिसे मौर्य काल में लोगों द्वारा पहना जाता था। यह :"), 
+                bi("an unstitched length of cloth draped around the body.", "शरीर के चारों ओर लपेटा जाने वाला बिना सिला हुआ कपड़ा।"), 
+                bi("a sewn garment consisting of a sleeved tunic.", "एक सिला हुआ परिधान जिसमें आस्तीन वाला अंगरखा होता है।"), 
+                bi("a head covering used exclusively by women.", "एक सिर ढकने वाला कपड़ा जो विशेष रूप से महिलाओं द्वारा उपयोग किया जाता है।"), 
+                bi("made of strips sewn together tied at the waist with a cord.", "कमर पर एक डोरी से बंधी एक साथ सिली हुई पट्टियों से बना।"), 
+                "The antariya was an unstitched lower garment, resembling a dhoti, worn during ancient Indian periods.<br>अंतरीय शरीर के निचले हिस्से पर लपेटा जाने वाला बिना सिला हुआ कपड़ा (धोती के समान) था।"],
+            
+            [bi("Consider the following pairs of High Offices and concerned Departments in the Mauryan Administration: 1. Samahartri: Chief Collector 2. Dauvarika: Chief of Army 3. Akshapatala: Records-cum-Audit 4. Samnidhatri: Treasurer. Which pairs are correctly matched?", "मौर्य प्रशासन के उच्च पदों के युग्मों पर विचार कीजिए: 1. समाहर्तृ: मुख्य राजस्व 2. दौवारिक: सेना प्रमुख 3. अक्षपटल: अभिलेख-सह-लेखापरीक्षा 4. संनिधात्री: कोषाध्यक्ष। कौन से युग्म सही सुमेलित हैं?"), 
+                bi("1, 3 and 4 only", "केवल 1, 3 और 4"), 
+                bi("1 and 2 only", "केवल 1 और 2"), 
+                bi("3 and 4 only", "केवल 3 और 4"), 
+                bi("1, 2, 3 and 4", "1, 2, 3 और 4"), 
+                "Dauvarika was the Chief of the Palace/Chamberlain, not the Chief of Army (Senapati).<br>दौवारिक महल का प्रमुख/द्वारपाल होता था, सेना प्रमुख (सेनापति) नहीं।"],
+            
+            [bi("Which of the following is/are the correct components of the 'Lion Capital' at Sarnath? 1. The shaft 2. An elliptical top part devoid of carvings 3. Overflowing inverted petals below the abacus", "सारनाथ स्थित 'सिंह-शीर्ष' के सही घटक हैं? 1. शैफ़्ट 2. शीर्षफलक जो उत्कीर्णन से रहित है 3. शीर्षफलक के नीचे उल्टी पंखुड़ियाँ"), 
+                bi("1 and 3 only", "केवल 1 और 3"), 
+                bi("1 only", "केवल 1"), 
+                bi("2 and 3 only", "केवल 2 और 3"), 
+                bi("1, 2 and 3", "1, 2 और 3"), 
+                "The abacus is NOT devoid of carvings (it has 4 animals). The shaft and the inverted lotus petals are standard components.<br>अबेकस पर 4 जानवरों की नक्काशी है, इसलिए यह उत्कीर्णन से रहित नहीं है। शैफ़्ट और उल्टी कमल की पंखुड़ियाँ सही हैं।"],
+            
+            [bi("Consider statements about Mauryan State and forest people: 1. Forest people subjected to new dominance. 2. State recognised forest produce as sole monopoly of forest people. 3. State concerned with conservation, burning prohibited. 4. Forest people harnessed as troops, spies.", "मौर्य राज्य और वनवासियों के संबंध में: 1. नए प्रकार के राजनीतिक प्रभुत्व 2. वन उपज पर वनवासियों का एकाधिकार 3. वनों को जलाए जाने पर प्रतिबंध 4. सैनिक, जासूस के रूप में उपयोग। कितने कथन सही हैं?"), 
+                bi("3", "3"), 
+                bi("1", "1"), 
+                bi("2", "2"), 
+                bi("4", "4"), 
+                "Statements 1, 3, and 4 are correct. The state did NOT recognize the forest produce as the sole monopoly of the forest people; the state claimed ownership.<br>कथन 1, 3, और 4 सही हैं। वन उपज पर राज्य अपना अधिकार मानता था, वनवासियों का एकाधिकार नहीं था।"],
+            
+            [bi("Consider statements about Kanaganahalli archaeological site: 1. Bank of Bhima river. 2. Remains dated 1st-3rd c CE. 3. Emperor Ashoka's image found.", "कनगनहल्ली पुरातात्त्विक स्थल: 1. भीमा नदी के तट पर। 2. पहली-तीसरी शताब्दी CE के बीच। 3. सम्राट् अशोक की प्रतिमा मिली।"), 
+                bi("1, 2 and 3", "1, 2 और 3"), 
+                bi("1 and 2 only", "केवल 1 और 2"), 
+                bi("2 and 3 only", "केवल 2 और 3"), 
+                bi("1 and 3 only", "केवल 1 और 3"), 
+                "All three statements are correct. Kanaganahalli yielded the first inscribed portrait of Ashoka (Ranyo Ashoka).<br>तीनों कथन सही हैं। कनगनहल्ली से अशोक का पहला उत्कीर्ण चित्र (रान्यो अशोक) मिला था।"],
+            
+            [bi("Who among the following Indian thinkers first spoke of food-for-work programmes to counteract the effects of famines?", "किस भारतीय विचारक ने अकाल के प्रभावों के प्रतिकार के लिए 'काम के बदले भोजन' कार्यक्रम की बात सबसे पहले कही थी ?"), 
+                bi("Kautilya", "कौटिल्य"), 
+                bi("Aryabhatta", "आर्यभट्ट"), 
+                bi("Chandragomin", "चंद्रगोमिन"), 
+                bi("Prabhakara", "प्रभाकर"), 
+                "Kautilya in his Arthashastra mentions that the King should initiate public works (building forts, water works) to provide employment during famines.<br>कौटिल्य ने अर्थशास्त्र में उल्लेख किया है कि राजा को अकाल के दौरान रोजगार प्रदान करने के लिए सार्वजनिक कार्य शुरू करने चाहिए।"],
+            
+            [bi("Consider statements about Ashoka's faith in Buddhism: 1. Rummindei & Nigali Sagar provide clear evidence. 2. Minor Rock Edict-I gives evidence of a sudden change.", "बौद्धमत में अशोक की आस्था: 1. रुम्मिनदेई और निगाली सागर स्पष्ट प्रमाण देते हैं। 2. लघु शिलालेख-1 आस्था में अकस्मात् आए परिवर्तन का प्रमाण देता है ।"), 
+                bi("1 only", "केवल 1"), 
+                bi("2 only", "केवल 2"), 
+                bi("Both 1 and 2", "1 और 2 दोनों"), 
+                bi("Neither 1 nor 2", "न तो 1 और न ही 2"), 
+                "Statement 2 is wrong because Ashoka's conversion was gradual, not sudden (as indicated in Minor Rock Edict I).<br>अशोक का धर्म परिवर्तन अचानक नहीं बल्कि क्रमिक था, इसलिए कथन 2 गलत है।"],
+            
+            [bi("Which one of the following was not a part of Kautilya's Saptanga Theory of the State?", "निम्नलिखित में से कौन-सा एक, कौटिल्य के राज्य के सप्तांग सिद्धांत का अंग नहीं था ?"), 
+                bi("Dhamma", "धम्म"), 
+                bi("Amatya", "अमात्य"), 
+                bi("Janapada", "जनपद"), 
+                bi("Durga", "दुर्ग"), 
+                "The seven limbs (Saptanga) are Swami, Amatya, Janapada, Durga, Kosha, Danda, and Mitra. Dhamma is Ashoka's policy, not Kautilya's theory.<br>सप्तांग सिद्धांत में स्वामी, अमात्य, जनपद, दुर्ग, कोष, दंड और मित्र शामिल हैं। धम्म अशोक की नीति है।"],
+            
+            [bi("The painted illustration of the moving of the Ashoka Pillar at Topra is found in:", "टोपरा स्थित अशोक स्तंभ के परिवहन का चित्रित वर्णन किसमें मिलता है ?"), 
+                bi("Sirat-i-Firuz Shahi", "सीरत-ए-फिरोज़ शाही"), 
+                bi("Tarikh-i-Firuz Shahi", "तारीख-ए-फिरोज़ शाही"), 
+                bi("Tarikh-i-Shahi", "तारीख-ए-शाही"), 
+                bi("Akbar Nama", "अकबर नामा"), 
+                "The manuscript Sirat-i-Firuz Shahi contains an elaborate description and illustrations of the transportation of the Topra pillar to Delhi by Firuz Shah Tughlaq.<br>'सीरत-ए-फिरोज़ शाही' पांडुलिपि में फिरोज शाह तुगलक द्वारा टोपरा स्तंभ को दिल्ली ले जाने का चित्रित वर्णन है।"],
+            
+            [bi("Consider statements about historical evidence of inscriptions: 1. Oldest deciphered are in Brahmi & Kharoshthi. 2. Earliest inscriptions in Tamil language are copper plate grants.", "शिलालेखों के ऐतिहासिक साक्ष्य: 1. प्राचीनतम शिलालेख ब्राह्मी और खरोष्ठी में हैं। 2. तमिल भाषा में आद्यतम शिलालेख ताम्रपत्र अनुदान हैं।"), 
+                bi("1 only", "केवल 1"), 
+                bi("2 only", "केवल 2"), 
+                bi("Both 1 and 2", "1 और 2 दोनों"), 
+                bi("Neither 1 nor 2", "न तो 1 और न ही 2"), 
+                "Statement 2 is false. The earliest Tamil inscriptions are short inscriptions found in natural caves in Tamil-Brahmi script, not copper plates.<br>कथन 2 गलत है। सबसे पुराने तमिल शिलालेख प्राकृतिक गुफाओं में तमिल-ब्राह्मी लिपि में पाए गए हैं, ताम्रपत्र पर नहीं।"],
+            
+            [bi("Tosali is known in Indian History as the name of:", "भारतीय इतिहास में तोसलि (तोशाली), निम्नलिखित में से किस नाम से जाना जाता है ?"), 
+                bi("a provincial centre in Mauryan Empire.", "मौर्य साम्राज्य में एक प्रांतीय केंद्र"), 
+                bi("the Jain brother of the Buddhist Upali.", "बौद्ध उपाली के जैन भाई"), 
+                bi("wife of Mahapadma Nanda.", "महापद्म नंद की पत्नी"), 
+                bi("a sacred river in Andhra Pradesh.", "आंध्र प्रदेश में एक पवित्र नदी"), 
+                "Tosali was the capital of the eastern province (Kalinga) of the Mauryan Empire after its conquest by Ashoka.<br>तोसाली अशोक की विजय के बाद मौर्य साम्राज्य के पूर्वी प्रांत (कलिंग) की राजधानी थी।"],
+            
+            [bi("According to Kautilya's Arthashastra: 1. A person could be a slave as a result of judicial punishment. 2. If a female slave bore her master a son, she was legally free. 3. If a son born to a female slave was fathered by master, son was legally master's son.", "अर्थशास्त्र के अनुसार: 1. न्यायिक दंड से दास। 2. स्त्री दास मालिक के संसर्ग से पुत्र जनन पर मुक्त। 3. पुत्र को मालिक का पुत्र होने का हक़।"), 
+                bi("1, 2 and 3", "1, 2 और 3"), 
+                bi("1 and 2 only", "केवल 1 और 2"), 
+                bi("2 and 3 only", "केवल 2 और 3"), 
+                bi("1 and 3 only", "केवल 1 और 3"), 
+                "All three statements accurately reflect the laws and rights regarding slaves (Dasas) as laid down in the Arthashastra.<br>अर्थशास्त्र में वर्णित दासों के अधिकारों के संबंध में तीनों कथन पूरी तरह से सही हैं।"],
+            
+            [bi("Consider the following pairs: 1. Dhauli - Odisha 2. Erragudi - Andhra Pradesh 3. Jaugada - Madhya Pradesh 4. Kalsi - Karnataka. How many pairs are correctly matched?", "युग्मों पर विचार करें: 1. धौली - ओडिशा 2. एर्रगुडी - आंध्र प्रदेश 3. जौगड़ - मध्य प्रदेश 4. कालसी - कर्नाटक। कितने सही सुमेलित हैं?"), 
+                bi("Only two pairs", "केवल दो युग्म"), 
+                bi("Only one pair", "केवल एक युग्म"), 
+                bi("Only three pairs", "केवल तीन युग्म"), 
+                bi("All four pairs", "सभी चार युग्म"), 
+                "Dhauli and Erragudi are correct. Jaugada is in Odisha (not MP), and Kalsi is in Uttarakhand (not Karnataka). So only two pairs.<br>धौली और एर्रगुडी सही हैं। जौगड़ ओडिशा में है और कालसी उत्तराखंड में है। इसलिए केवल दो युग्म सही हैं।"],
+            
+            [bi("Who among the following was the first to decipher the Ashokan inscriptions?", "निम्नलिखित में से किसने सबसे पहले अशोक के शिलालेखों का गूढ़ अर्थ निकाला (पढ़ा) था?"), 
+                bi("James Prinsep", "जेम्स प्रिंसेप"), 
+                bi("William Jones", "विलियम जोन्स"), 
+                bi("John Marshall", "जॉन मार्शल"), 
+                bi("Alexander Cunningham", "अलेक्जेंडर कनिंघम"), 
+                "James Prinsep, an officer in the mint of the East India Company, deciphered the Brahmi script in 1837.<br>ईस्ट इंडिया कंपनी की टकसाल के एक अधिकारी जेम्स प्रिंसेप ने 1837 में ब्राह्मी लिपि को पढ़ा था।"],
+            
+            [bi("Chronologically arrange the following events: 1. Invasion of Alexander 2. Indo-Greek Rule in the North-West 3. Accession of Kanishka 4. Accession of Chandragupta Maurya", "कालक्रमानुसार व्यवस्थित करें: 1. सिकंदर का आक्रमण 2. पश्चिमोत्तर में हिंद-यूनानी शासन 3. कनिष्क का राज्यारोहण 4. चंद्रगुप्त मौर्य का राज्यारोहण"), 
+                bi("1-4-2-3", "1-4-2-3"), 
+                bi("4-3-1-2", "4-3-1-2"), 
+                bi("2-3-4-1", "2-3-4-1"), 
+                bi("3-4-1-2", "3-4-1-2"), 
+                "Alexander's invasion (326 BCE), Chandragupta's accession (322 BCE), Indo-Greek rule (2nd c. BCE), Kanishka's accession (78 CE).<br>सिकंदर (326 BCE), चंद्रगुप्त (322 BCE), हिंद-यूनानी (दूसरी शताब्दी BCE), कनिष्क (78 CE)।"],
+            
+            [bi("Which one of the following Ashokan Minor Rock Edicts, contains the personal name of the king - Ashoka?", "निम्नलिखित में से अशोक के किस लघु शिलालेख में, राजा का निजी नाम – अशोक - का उल्लेख है ?"), 
+                bi("Maski", "मास्की"), 
+                bi("Bahapur", "बहापुर"), 
+                bi("Bairat", "बैराट"), 
+                bi("Sahasram", "सहसराम"), 
+                "The Maski edict (along with Gujarra, Nittur, Udegolam) is famous for explicitly using the personal name 'Ashoka' instead of just 'Devanampiya'.<br>मास्की शिलालेख में 'देवानांपिय' के बजाय 'अशोक' नाम का स्पष्ट रूप से उपयोग किया गया है।"],
+            
+            [bi("Consider statements about ancient inscriptions: 1. Earliest are in Sanskrit. 2. Kharosthi was deciphered with Indo-Greek coins. 3. Most mention grand events, routine agriculture not mentioned.", "शिलालेखों के बारे में: 1. प्रारंभिक शिलालेख संस्कृत में हैं । 2. खरोष्ठी लिपि हिंद-यूनानी सिक्कों की सहायता से पढ़ी गई । 3. सामान्य कृषि पद्धतियों का उल्लेख नहीं है । कितने सही हैं?"), 
+                bi("2", "2"), 
+                bi("1", "1"), 
+                bi("3", "3"), 
+                bi("None", "कोई नहीं"), 
+                "Statements 2 & 3 are correct. Statement 1 is false because the earliest inscriptions (like Ashoka's) were in Prakrit, not Sanskrit.<br>कथन 2 और 3 सही हैं। कथन 1 गलत है क्योंकि प्रारंभिक शिलालेख (अशोक के) प्राकृत में थे, संस्कृत में नहीं।"],
+            
+            [bi("Which one among the following rulers established Pataliputra as the capital of the Magadhan Empire?", "निम्नलिखित में से किस शासक ने मगध साम्राज्य की राजधानी के रूप में पाटलिपुत्र की स्थापना की ?"), 
+                bi("Ajatashatru", "अजातशत्रु"), 
+                bi("Bimbisara", "बिम्बिसार"), 
+                bi("Bindusara", "बिंदुसार"), 
+                bi("Ashoka", "अशोक"), 
+                "Ajatashatru built the fort at Pataligrama, and his successor Udayin later formally made it the capital. (In this context, Ajatashatru is the most appropriate option provided).<br>अजातशत्रु ने पाटलिग्राम में किले का निर्माण किया, जिसने इसे भविष्य की राजधानी के रूप में स्थापित किया।"],
+            
+            [bi("Who among the following was the author of the famous Sanskrit work 'Mrichchhakatika'?", "प्रसिद्ध संस्कृत ग्रंथ 'मृच्छकटिक' का रचनाकार कौन था ?"), 
+                bi("Shudraka", "शूद्रक"), 
+                bi("Kalidasa", "कालिदास"), 
+                bi("Bhasa", "भास"), 
+                bi("Valmiki", "वाल्मीकि"), 
+                "Mrichchhakatika ('The Little Clay Cart') is a famous ancient Sanskrit play written by King Shudraka.<br>'मृच्छकटिक' (मिट्टी की छोटी गाड़ी) राजा शूद्रक द्वारा लिखित एक प्रसिद्ध प्राचीन संस्कृत नाटक है।"],
+            
+            [bi("Match List-I (Mahamatta) with List-II (Function): A. Anta-mahamatta B. Ithijhakha-mahamatta C. Dhamma-mahamatta D. Nagalaviyohalaka-mahamatta", "सूची-I को सूची-II से सुमेलित कीजिए: अंत-महामात्त, इथिज्झख-महामात्त, धम्म-महामात्त, नगलवियोहलक-महामात्त"), 
+                bi("A-4, B-1, C-2, D-3", "A-4, B-1, C-2, D-3"), 
+                bi("A-3, B-2, C-1, D-4", "A-3, B-2, C-1, D-4"), 
+                bi("A-3, B-1, C-2, D-4", "A-3, B-1, C-2, D-4"), 
+                bi("A-4, B-2, C-1, D-3", "A-4, B-2, C-1, D-3"), 
+                "Anta = Frontier, Ithijhakha = Women's welfare, Dhamma = Spread of Dhamma, Nagalaviyohalaka = City admin/Judges.<br>अंत=सीमांत, इथिज्झख=महिला कल्याण, धम्म=धम्म प्रचार, नगलवियोहलक=नगर प्रशासन।"],
+            
+            [bi("Arthashastra, the classical work of Indian political thought, focuses primarily on:", "भारतीय राजनीतिक विचारधारा का क्लासिकी ग्रंथ, अर्थशास्त्र, मुख्यतः किस पर केन्द्रित है?"), 
+                bi("statecraft", "शासनकला"), 
+                bi("economy", "अर्थव्यवस्था"), 
+                bi("culture", "संस्कृति"), 
+                bi("monarchy", "राजतंत्र"), 
+                "While it covers economics, the Arthashastra is fundamentally a comprehensive treatise on statecraft, diplomacy, and military strategy.<br>यद्यपि यह अर्थशास्त्र को शामिल करता है, लेकिन यह मूलतः शासनकला, कूटनीति और सैन्य रणनीति पर एक ग्रंथ है।"],
+            
+            [bi("Which one of the following was not a part of the dhamma of King Ashoka?", "निम्नलिखित में से कौन-सा, सम्राट अशोक के धम्म का भाग नहीं था ?"), 
+                bi("Honouring the king", "राजा का सम्मान करना"), 
+                bi("Tolerance of religions other than one's own", "अपने धर्म के अलावा अन्य धर्मों के प्रति सहिष्णुता"), 
+                bi("Respecting Brahmanas", "ब्राह्मणों का सम्मान करना"), 
+                bi("Promoting the welfare of his subjects", "अपनी प्रजा के कल्याण को बढ़ावा देना"), 
+                "Ashoka's Dhamma emphasized moral conduct, respect for elders and Brahmanas, and tolerance, but did NOT demand honoring the King as a religious duty.<br>अशोक के धम्म ने नैतिक आचरण, ब्राह्मणों का सम्मान और सहिष्णुता पर जोर दिया, लेकिन राजा के सम्मान की मांग नहीं की।"],
+            
+            [bi("The Mauryan empire was founded by Chandragupta Maurya in which of the following years?", "मौर्य साम्राज्य की स्थापना चंद्रगुप्त मौर्य द्वारा निम्नलिखित में से किस वर्ष में की गई थी?"), 
+                bi("322 BCE", "322 ईसा पूर्व"), 
+                bi("350 BCE", "350 ईसा पूर्व"), 
+                bi("375 BCE", "375 ईसा पूर्व"), 
+                bi("300 BCE", "300 ईसा पूर्व"), 
+                "Chandragupta Maurya founded the Mauryan Empire in 322 BCE after overthrowing the Nanda dynasty.<br>चंद्रगुप्त मौर्य ने नंद वंश को उखाड़ फेंकने के बाद 322 ईसा पूर्व में मौर्य साम्राज्य की स्थापना की थी।"],
+            
+            [bi("Arrange the following Mauryan Emperors in chronological order: I. Bindusara II. Brihadratha III. Samprati IV. Ashoka", "निम्नलिखित मौर्य सम्राटों को कालक्रमानुसार व्यवस्थित करें: I. बिंदुसार II. बृहद्रथ III. समप्रती IV. अशोक"), 
+                bi("I - IV - III - II", "I - IV - III - II"), 
+                bi("I - II - III - IV", "I - II - III - IV"), 
+                bi("IV - I - III - II", "IV - I - III - II"), 
+                bi("II - IV - III - I", "II - IV - III - I"), 
+                "Order: Bindusara (son of Chandragupta), Ashoka (son of Bindusara), Samprati (grandson of Ashoka), Brihadratha (last ruler).<br>क्रम: बिंदुसार -> अशोक -> सम्प्रति -> बृहद्रथ (अंतिम)।"],
+            
+            [bi("Who was the founder of the Maurya Empire?", "मौर्य साम्राज्य के संस्थापक कौन थे?"), 
+                bi("Chandragupta Maurya", "चंद्रगुप्त मौर्य"), 
+                bi("Harshavardhana", "हर्षवर्धन"), 
+                bi("Ashoka", "अशोक"), 
+                bi("Bindusara", "बिंदुसार"), 
+                "Chandragupta Maurya, with the help of Chanakya, established the empire by defeating Dhana Nanda.<br>चाणक्य की मदद से चंद्रगुप्त मौर्य ने धनानंद को हराकर साम्राज्य की स्थापना की।"],
+            
+            [bi("Chandragupta Maurya is said to have converted to:", "कहा जाता है कि चंद्रगुप्त मौर्य ने निम्नलिखित धर्म को अपनाया थाः"), 
+                bi("Jainism", "जैन धर्म"), 
+                bi("Christianity", "ईसाई धर्म"), 
+                bi("Zoroastrianism", "पारसी धर्म"), 
+                bi("Buddhism", "बौद्ध धर्म"), 
+                "Towards the end of his life, he converted to Jainism, abdicated the throne, and went to Shravanabelagola with Bhadrabahu.<br>अपने जीवन के अंत में, उन्होंने जैन धर्म अपना लिया और भद्रबाहु के साथ श्रवणबेलगोला चले गए।"],
+            
+            [bi("Which Mauryan ruler is credited with the establishment of the spy system in his empire?", "मौर्य वंश के किस शासक को अपने साम्राज्य में जासूसी प्रणाली की स्थापना का श्रेय दिया जाता है?"), 
+                bi("Chandragupta Maurya", "चंद्रगुप्त मौर्य"), 
+                bi("Bindusara", "बिंदुसार"), 
+                bi("Brihadratha", "बृहद्रथ"), 
+                bi("Ashoka", "अशोक"), 
+                "Influenced by Kautilya's Arthashastra, Chandragupta Maurya established an extensive and highly organized espionage system.<br>कौटिल्य के अर्थशास्त्र से प्रभावित होकर, चंद्रगुप्त मौर्य ने जासूसी प्रणाली की स्थापना की।"],
+            
+            [bi("According to the Vishnu Purana, who was Chandragupta Maurya's mother?", "विष्णु पुराण के अनुसार, चंद्रगुप्त मौर्य की माता कौन थीं?"), 
+                bi("Mura, daughter of a hunter / wife of Nanda", "मुरा, नंद राजा की पत्नी / शिकारी की बेटी"), 
+                bi("The wife of a Nanda king", "नंद राजा की पत्नी"), 
+                bi("A Greek noblewoman", "एक ग्रीक कुलीन महिला"), 
+                bi("Subhadrangi, daughter of a Brahmin", "सुभद्रांगी, एक ब्राह्मण की बेटी"), 
+                "Later traditions like the Vishnu Purana commentator state he was the son of Mura, a low-caste woman in the Nanda court.<br>विष्णु पुराण के अनुसार, चंद्रगुप्त मुरा (एक निम्न जाति की महिला) के पुत्र थे।"],
+            
+            [bi("Who among the following was the successor of King Bimbisara to the throne of Magadha?", "निम्नलिखित में से कौन बिम्बिसार के बाद मगध के सिंहासन का उत्तराधिकारी था?"), 
+                bi("Ajatashatru", "अजातशत्रु"), 
+                bi("Udayin", "उदयिन"), 
+                bi("Ashoka", "अशोक"), 
+                bi("Chandragupta Maurya", "चंद्रगुप्त मौर्य"), 
+                "Ajatashatru (Haryanka dynasty) succeeded his father Bimbisara after imprisoning and killing him.<br>अजातशत्रु ने अपने पिता बिम्बिसार को कैद कर और उनकी हत्या कर मगध का सिंहासन प्राप्त किया।"],
+            
+            [bi("Who was the Greek envoy who visited the Mauryan capital Pataliputra and whose account is a key source for the Mauryan period?", "वह यूनानी दूत कौन था जिसने मौर्यों की राजधानी पाटलिपुत्र का दौरा किया था?"), 
+                bi("Megasthenes", "मेगस्थनीज"), 
+                bi("Pliny", "प्लिनी"), 
+                bi("Herodotus", "हेरोडोटस"), 
+                bi("Arrian", "एरियन"), 
+                "Megasthenes was sent by Seleucus Nicator to Chandragupta Maurya's court and wrote 'Indica'.<br>मेगस्थनीज को सेल्यूकस निकेटर ने चंद्रगुप्त के दरबार में भेजा था, जिसने 'इंडिका' लिखी।"],
+            
+            [bi("Which Mauryan ruler is famous for spreading Buddhism outside India?", "मौर्य वंश का कौन सा शासक भारत के बाहर बौद्ध धर्म का प्रसार करने के लिए प्रसिद्ध है?"), 
+                bi("Ashoka", "अशोक"), 
+                bi("Brihadratha", "बृहद्रथ"), 
+                bi("Bindusara", "बिंदुसार"), 
+                bi("Chandragupta Maurya", "चंद्रगुप्त मौर्य"), 
+                "Ashoka sent missions to Ceylon (Sri Lanka), Hellenistic kingdoms, and Central Asia to spread Buddhist teachings.<br>अशोक ने बौद्ध शिक्षाओं को फैलाने के लिए श्रीलंका और मध्य एशिया में मिशन भेजे।"],
+            
+            [bi("Which foreign ambassador wrote 'Indica', providing detailed accounts of the Mauryan court?", "किस विदेशी राजदूत ने मौर्य दरबार का विस्तृत विवरण देते हुए 'इंडिका' नामक ग्रंथ लिखा था?"), 
+                bi("Megasthenes", "मेगस्थनीज"), 
+                bi("Dionysius", "डायोनिसियस"), 
+                bi("Fa-Hien", "फाह्यान"), 
+                bi("Deimachus", "डाइमेकस"), 
+                "Megasthenes' 'Indica' gives a detailed account of Pataliputra's administration, military, and society.<br>मेगस्थनीज की 'इंडिका' पाटलिपुत्र के प्रशासन और समाज का विस्तृत विवरण देती है।"],
+            
+            [bi("Who was the first Mauryan king to maintain a standing army?", "मौर्य वंश का पहला राजा कौन था जिसने स्थायी सेना रखी थी?"), 
+                bi("Chandragupta Maurya", "चंद्रगुप्त मौर्य"), 
+                bi("Bindusara", "बिंदुसार"), 
+                bi("Dasharatha", "दशरथ"), 
+                bi("Ashoka", "अशोक"), 
+                "Chandragupta Maurya built upon the Nanda military structure to maintain a massive standing imperial army.<br>चंद्रगुप्त मौर्य ने विशाल स्थायी साम्राज्यवादी सेना को बनाए रखा।"],
+            
+            [bi("Which Mauryan ruler is most closely associated with the policy of Dhamma after the war of Kalinga?", "कलिंग युद्ध के बाद धम्म की नीति से सबसे अधिक निकटता से जुड़ा हुआ मौर्य शासक कौन सा है?"), 
+                bi("Ashoka", "अशोक"), 
+                bi("Bindusara", "बिंदुसार"), 
+                bi("Ajatashatru", "अजातशत्रु"), 
+                bi("Chandragupta Maurya", "चंद्रगुप्त मौर्य"), 
+                "Following the bloodshed of the Kalinga war, Ashoka renounced war and instituted his policy of 'Dhamma'.<br>कलिंग युद्ध के रक्तपात के बाद, अशोक ने युद्ध त्याग दिया और 'धम्म' की नीति अपनाई।"],
+            
+            [bi("Which of the following kings of Kalinga in the 2nd century B.C. professed Jainism in India?", "ईसा पूर्व दूसरी शताब्दी में कलिंग के निम्नलिखित राजाओं में से किसने भारत में जैन धर्म का पालन किया था?"), 
+                bi("Kharavela", "खारवेल"), 
+                bi("Bindusara", "बिंदुसार"), 
+                bi("Samprati", "सम्प्रति"), 
+                bi("Ashoka", "अशोक"), 
+                "King Kharavela of the Mahameghavahana dynasty was a staunch follower and patron of Jainism.<br>महामेघवाहन वंश के राजा खारवेल जैन धर्म के प्रबल अनुयायी और संरक्षक थे।"],
+            
+            [bi("Who succeeded Ashoka to the throne?", "अशोक के बाद सिंहासन पर कौन बैठा?"), 
+                bi("Dasharatha", "दशरथ"), 
+                bi("Bindusara", "बिंदुसार"), 
+                bi("Samprati", "सम्प्रति"), 
+                bi("Chandragupta II", "चंद्रगुप्त द्वितीय"), 
+                "According to Puranic lists, Ashoka was succeeded by his grandson Dasharatha Maurya.<br>अशोक के बाद उनका पोता दशरथ मौर्य सिंहासन पर बैठा।"],
+            
+            [bi("During which period of Indian history were the stupas of Sanchi and Sarnath built, reflecting its architectural style?", "भारतीय इतिहास के किस कालखंड में सांची और सारनाथ के स्तूपों का निर्माण हुआ था?"), 
+                bi("Mauryan rule", "मौर्य शासन"), 
+                bi("Gupta rule", "गुप्त शासन"), 
+                bi("Kushan rule", "कुषाण शासन"), 
+                bi("Vakataka rule", "वाकाटक शासन"), 
+                "The foundation of the great stupas at Sanchi and Sarnath (Dhamek) was laid by Emperor Ashoka during the Mauryan period.<br>सांची और सारनाथ में महान स्तूपों की नींव मौर्य काल में सम्राट अशोक द्वारा रखी गई थी।"],
+            
+            [bi("After which battle did Ashoka embrace Buddhism?", "किस युद्ध के बाद अशोक ने बौद्ध धर्म अपनाया?"), 
+                bi("Battle of Kalinga", "कलिंग का युद्ध"), 
+                bi("Battle of Takshashila", "तक्षशिला का युद्ध"), 
+                bi("Battle of Panipat", "पानीपत का युद्ध"), 
+                bi("Battle of Taxila", "तक्षशिला का युद्ध"), 
+                "The Kalinga War (261 BCE) caused immense destruction, which led Ashoka to embrace Buddhism and non-violence.<br>कलिंग युद्ध (261 ईसा पूर्व) के विनाश के कारण अशोक ने बौद्ध धर्म और अहिंसा अपना लिया।"],
+            
+            [bi("With whose assistance did Chandragupta Maurya overthrow the Nanda dynasty?", "चंद्रगुप्त मौर्य ने किसकी सहायता से नंदा वंश का पतन किया था?"), 
+                bi("Chanakya", "चाणक्य"), 
+                bi("Bimbisara", "बिम्बिसार"), 
+                bi("Megasthenes", "मेगस्थनीज"), 
+                bi("Bindusara", "बिंदुसार"), 
+                "Chanakya (Kautilya), a brilliant strategist, guided Chandragupta to overthrow Dhana Nanda.<br>एक शानदार रणनीतिकार चाणक्य (कौटिल्य) ने धनानंद को हराने में चंद्रगुप्त का मार्गदर्शन किया।"],
+            
+            [bi("Who among the following rulers was defeated in the battle for Pataliputra by Chandragupta Maurya ?", "निम्नलिखित में से किस शासक को चंद्रगुप्त मौर्य ने पाटलिपुत्र के युद्ध में पराजित किया था?"), 
+                bi("Dhana Nanda", "धनानंद"), 
+                bi("Megasthenes", "मेगस्थनीज"), 
+                bi("Seleucus Nicator", "सेल्यूकस निकेटर"), 
+                bi("Elara", "एलारा"), 
+                "Dhana Nanda, the last ruler of the Nanda dynasty, was defeated by Chandragupta to capture the throne of Magadha.<br>नंद वंश के अंतिम शासक धनानंद को चंद्रगुप्त ने हराकर मगध के सिंहासन पर कब्जा कर लिया।"],
+            
+            [bi("What was Ashoka's relation to Bindusara?", "अशोक का बिंदुसार से क्या संबंध था?"), 
+                bi("Son", "पुत्र"), 
+                bi("Brother", "भाई"), 
+                bi("Brother-in-law", "साला/जीजा"), 
+                bi("Grandson", "पोता"), 
+                "Ashoka was the son of Emperor Bindusara and Queen Subhadrangi.<br>अशोक सम्राट बिंदुसार और रानी सुभद्रांगी के पुत्र थे।"],
+            
+            [bi("Who among the following was one of the grandsons of Ashoka?", "निम्नलिखित में से कौन अशोक के पोतों में से एक था?"), 
+                bi("Dasharatha Maurya", "दशरथ मौर्य"), 
+                bi("Brihadratha", "बृहद्रथ"), 
+                bi("Bindusara", "बिंदुसार"), 
+                bi("Chandragupta II", "चंद्रगुप्त द्वितीय"), 
+                "Dasharatha Maurya and Samprati were both grandsons of Emperor Ashoka.<br>दशरथ मौर्य और सम्प्रति दोनों सम्राट अशोक के पोते थे।"],
+            
+            [bi("Chandragupta was succeeded by which of the following rulers, who ruled between 297 and 273 BCE?", "चंद्रगुप्त के बाद निम्नलिखित में से किस शासक ने शासन किया, जिसने 297 से 273 ईसा पूर्व के बीच शासन किया।"), 
+                bi("Bindusara", "बिंदुसार"), 
+                bi("Samprati", "सम्प्रति"), 
+                bi("Devavarman", "देववर्मन"), 
+                bi("Ashoka", "अशोक"), 
+                "Bindusara, the son of Chandragupta, inherited the empire and expanded it further to the south.<br>चंद्रगुप्त के पुत्र बिंदुसार ने साम्राज्य को विरासत में प्राप्त किया और दक्षिण तक इसका विस्तार किया।"],
+            
+            [bi("Who among the following was NOT a Mauryan ruler?", "निम्नलिखित में से कौन मौर्य शासक नहीं था?"), 
+                bi("Pushyamitra", "पुष्यमित्र"), 
+                bi("Brihadratha", "बृहद्रथ"), 
+                bi("Samprati", "सम्प्रति"), 
+                bi("Devavarman", "देववर्मन"), 
+                "Pushyamitra Shunga was a military general who assassinated the last Mauryan king, Brihadratha, to found the Shunga dynasty.<br>पुष्यमित्र शुंग एक सेनापति था जिसने अंतिम मौर्य राजा बृहद्रथ की हत्या कर शुंग वंश की स्थापना की।"],
+            
+            [bi("Ashoka appointed special officers to spread Dhamma, known as:", "अशोक ने धम्म का प्रसार करने के लिए विशेष अधिकारियों को नियुक्त किया, जिन्हें इस प्रकार जाना जाता:"), 
+                bi("Dhamma Mahamatras", "धम्म महामात्र"), 
+                bi("Purohits", "पुरोहित"), 
+                bi("Mahamatras", "महामात्र"), 
+                bi("Rajukas", "राजुक"), 
+                "Dhamma Mahamatras were special officials appointed by Ashoka in his 13th regnal year to propagate morality and Dhamma.<br>अशोक द्वारा अपने शासन के 13वें वर्ष में नैतिकता और धम्म का प्रचार करने के लिए धम्म महामात्रों की नियुक्ति की गई थी।"],
+            
+            [bi("The Mauryan period saw the development of which script for inscriptions?", "मौर्य काल में शिलालेखों के लिए किस लिपि का विकास हुआ?"), 
+                bi("Brahmi", "ब्राह्मी"), 
+                bi("Pali", "पाली"), 
+                bi("Kharosthi", "खरोष्ठी"), 
+                bi("Grantha", "ग्रंथ"), 
+                "The Brahmi script was widely developed and standardized during the Mauryan period for writing edicts.<br>शिलालेख लिखने के लिए मौर्य काल के दौरान ब्राह्मी लिपि को मानकीकृत किया गया था।"],
+            
+            [bi("Which metal was extensively used for coinage in the Mauryan Empire?", "मौर्य साम्राज्य में सिक्कों के निर्माण के लिए किस धातु का व्यापक रूप से उपयोग किया जाता था?"), 
+                bi("Silver", "चाँदी"), 
+                bi("Gold", "सोना"), 
+                bi("Iron", "लोहा"), 
+                bi("Copper", "तांबा"), 
+                "Silver punch-marked coins (Karshapanas) were the standard and most extensively used currency in the Mauryan period.<br>मौर्य काल में चाँदी के पंच-चिह्नित सिक्के (कार्षापण) मानक मुद्रा थे।"],
+            
+            [bi("Ashoka sent his son Mahendra and daughter Sanghmitra to spread the message of Dhamma to which of the following countries?", "अशोक ने अपने पुत्र महेंद्र और पुत्री संघमित्रा को धम्म का संदेश फैलाने के लिए निम्नलिखित में से किस देश में भेजा था?"), 
+                bi("Sri Lanka", "श्रीलंका"), 
+                bi("Burma", "बर्मा"), 
+                bi("China", "चीन"), 
+                bi("Afghanistan", "अफगानिस्तान"), 
+                "They were sent to Ceylon (Sri Lanka) and successfully converted King Devanampiya Tissa to Buddhism.<br>उन्हें सीलोन (श्रीलंका) भेजा गया था और उन्होंने वहाँ के राजा को बौद्ध धर्म में परिवर्तित किया।"],
+            
+            [bi("Which of the following was a Ceylonese chronicle that acted as an important literary source of the Mauryan empire?", "कौन सा श्रीलंकाई इतिहास ग्रंथ मौर्य साम्राज्य के लिए एक महत्वपूर्ण साहित्यिक स्रोत के रूप में कार्य करता था?"), 
+                bi("Mahavamsa", "महावंश"), 
+                bi("Indica", "इंडिका"), 
+                bi("Mudrarakshas", "मुद्राराक्षस"), 
+                bi("Arthasastra", "अर्थशास्त्र"), 
+                "The Mahavamsa (along with Dipavamsa) is a crucial Sri Lankan chronicle detailing Ashoka's reign and Buddhist missions.<br>महावंश एक महत्वपूर्ण श्रीलंकाई ग्रंथ है जो अशोक के शासन और बौद्ध मिशनों का विवरण देता है।"],
+            
+            [bi("How many inscriptions make up the Edicts of Ashoka?", "अशोक के शिलालेखों में कितने शिलालेख शामिल हैं?"), 
+                bi("33", "33"), 
+                bi("25", "25"), 
+                bi("36", "36"), 
+                bi("34", "34"), 
+                "The Edicts of Ashoka are a collection of 33 inscriptions on the Pillars of Ashoka as well as boulders and cave walls.<br>अशोक के शिलालेखों में 33 शिलालेखों का संग्रह है जो स्तंभों, चट्टानों और गुफाओं की दीवारों पर हैं।"],
+            
+            [bi("Which of the following Ashokan rock edicts declares prohibition of animal sacrifice ?", "निम्नलिखित में से कौन सा अशोकन शिलालेख पशु बलि पर प्रतिबंध लगाता है?"), 
+                bi("Major Rock Edict- I", "मेजर रॉक एडिक्ट- I (पहला शिलालेख)"), 
+                bi("Major Rock Edict- IV", "मेजर रॉक एडिक्ट- IV (चौथा शिलालेख)"), 
+                bi("Major Rock Edict- II", "मेजर रॉक एडिक्ट- II (दूसरा शिलालेख)"), 
+                bi("Major Rock Edict- III", "मेजर रॉक एडिक्ट- III (तीसरा शिलालेख)"), 
+                "Major Rock Edict I clearly bans animal sacrifices and festive gatherings involving killing.<br>मेजर रॉक एडिक्ट- I स्पष्ट रूप से पशु बलि और हत्या वाले उत्सवों पर प्रतिबंध लगाता है।"],
+            
+            [bi("What does 'Dhamma' primarily refer to in Ashoka's inscriptions?", "अशोक के शिलालेखों में 'धम्म' शब्द का मुख्य रूप से क्या अर्थ है?"), 
+                bi("Moral law", "नैतिक कानून"), 
+                bi("Buddhist doctrine", "बौद्ध सिद्धांत"), 
+                bi("Royal decree", "शाही फरमान"), 
+                bi("Slogans of Buddha", "बुद्ध के नारे"), 
+                "Ashoka's Dhamma was a broad moral law or code of conduct promoting social harmony and non-violence.<br>अशोक का धम्म सामाजिक सद्भाव और अहिंसा को बढ़ावा देने वाला एक व्यापक नैतिक नियम था।"],
+            
+            [bi("Which of the following was NOT one of the basic attributes of Ashokas' Dhamma?", "निम्नलिखित में से कौन सा अशोक के धम्म का मूल गुण नहीं था?"), 
+                bi("Celibacy", "ब्रह्मचर्य"), 
+                bi("Political unification", "राजनीतिक एकीकरण"), 
+                bi("Ahimsa", "अहिंसा"), 
+                bi("Secularism", "धर्मनिरपेक्षता"), 
+                "Dhamma focused on Ahimsa, respect, and welfare, but Celibacy (Brahmacharya) was not a general requirement for the public.<br>धम्म अहिंसा और कल्याण पर केंद्रित था, लेकिन आम जनता के लिए ब्रह्मचर्य अनिवार्य नहीं था।"],
+            
+            [bi("Which language and script were primarily used in Ashoka's edicts?", "अशोक के शिलालेखों में मुख्य रूप से किस भाषा और लिपि का प्रयोग किया गया था?"), 
+                bi("Prakrit and Brahmi", "प्राकृत और ब्राह्मी"), 
+                bi("Greek and Latin", "ग्रीक और लैटिन"), 
+                bi("Pali and Kharoshti", "पाली और खरोष्ठी"), 
+                bi("Sanskrit and Devanagari", "संस्कृत और देवनागरी"), 
+                "Most edicts inside India were in the common people's language, Prakrit, written in the Brahmi script.<br>भारत के भीतर अधिकांश शिलालेख आम लोगों की भाषा प्राकृत में थे, जो ब्राह्मी लिपि में लिखे गए थे।"],
+            
+            [bi("Ashoka's famous stone pillars were mainly carved from which rock?", "अशोक के प्रसिद्ध पत्थर के स्तंभ मुख्य रूप से किस चट्टान से तराशे गए थे?"), 
+                bi("Sandstone", "बलुआ पत्थर"), 
+                bi("Marble", "संगमरमर"), 
+                bi("Granite", "ग्रेनाइट"), 
+                bi("Basalt", "बेसाल्ट"), 
+                "They were monolithic pillars carved from Chunar sandstone, known for their brilliant Mauryan polish.<br>ये चुनार के बलुआ पत्थर से उकेरे गए अखंड स्तंभ थे, जो अपनी शानदार मौर्यकालीन पॉलिश के लिए जाने जाते थे।"],
+            
+            [bi("Which of the following is true regarding the materials of construction used for Ashokan pillars?", "अशोक स्तंभों के निर्माण में प्रयुक्त सामग्रियों के संबंध में कौन सा कथन सत्य है?"), 
+                bi("They were largely made of stone.", "वे बड़े पैमाने पर पत्थर से बने थे।"), 
+                bi("They were largely made of wood.", "वे बड़े पैमाने पर लकड़ी से बने थे।"), 
+                bi("They were largely made of concrete.", "वे बड़े पैमाने पर कंक्रीट से बने थे।"), 
+                bi("They were largely made of iron.", "वे बड़े पैमाने पर लोहे से बने थे।"), 
+                "Ashokan pillars are monolithic columns made almost entirely of highly polished sandstone.<br>अशोक स्तंभ अखंड हैं जो पूरी तरह से अत्यधिक पॉलिश किए गए बलुआ पत्थर से बने हैं।"],
+            
+            [bi("Consider the following statements: 1. Most inscriptions are in Prakrit and Brahmi. 2. Mansehra and Shahbazgarhi are in Prakrit and Kharoshthi.", "विचार करें: 1. अधिकांश शिलालेख प्राकृत भाषा और ब्राह्मी लिपि में हैं। 2. मनसेहरा और शाहबाजगढ़ी में शिलालेख प्राकृत भाषा और खरोष्ठी लिपि में हैं।"), 
+                bi("Both 1 and 2", "1 और 2 दोनों"), 
+                bi("Only 1", "केवल 1"), 
+                bi("Only 2", "केवल 2"), 
+                bi("Neither 1 nor 2", "न तो 1 और न ही 2"), 
+                "Both statements are correct. In the North-West, Kharoshthi script was used due to Persian influence.<br>दोनों कथन सही हैं। उत्तर-पश्चिम में, फ़ारसी प्रभाव के कारण खरोष्ठी लिपि का उपयोग किया गया था।"],
+            
+            [bi("Consider the following: 1. Dhamma definition is taken from 'Rahulovada-sutta'. 2. In 14th year of coronation, Ashoka appointed Dhamma-mahamatras.", "विचार करें: 1. धम्म की परिभाषा 'राहुलवाद-सूत्र' से ली गई है। 2. अपने राज्याभिषेक के 14वें वर्ष में धम्म-महामात्र नियुक्त किये।"), 
+                bi("Both 1 and 2", "1 और 2 दोनों"), 
+                bi("Neither 1 nor 2", "न तो 1 और न ही 2"), 
+                bi("Only 1", "केवल 1"), 
+                bi("Only 2", "केवल 2"), 
+                "Ashoka's definition of Dhamma is drawn from the Sigalovada and Rahulovada suttas. Dhamma-mahamatras were appointed in his 14th regnal year (13 years completed).<br>दोनों कथन सही हैं। धम्म महामात्रों की नियुक्ति उनके शासन के 14वें वर्ष में की गई थी।"],
+            
+            [bi("Who discovered the Maski Ashoka Inscription?", "मस्की अशोक शिलालेख की खोज किसने की?"), 
+                bi("C Beadon", "सी. बीडन"), 
+                bi("James Prinsep", "जेम्स प्रिंसेप"), 
+                bi("Christian Lassen", "क्रिश्चियन लासेन"), 
+                bi("Lord Canning", "लॉर्ड कैनिंग"), 
+                "The Maski rock edict was discovered by C. Beadon, an engineer, in 1915.<br>मास्की शिलालेख की खोज 1915 में एक इंजीनियर सी. बीडन ने की थी।"],
+            
+            [bi("The Maski Ashoka Inscription is situated in which state of India?", "मस्की अशोक शिलालेख भारत के किस राज्य में स्थित है?"), 
+                bi("Karnataka", "कर्नाटक"), 
+                bi("Bihar", "बिहार"), 
+                bi("Andhra Pradesh", "आंध्र प्रदेश"), 
+                bi("Odisha", "ओडिशा"), 
+                "Maski is an archaeological site located in the Raichur district of Karnataka.<br>मास्की कर्नाटक के रायचूर जिले में स्थित एक पुरातात्विक स्थल है।"],
+            
+            [bi("Statement I: Construction of Stupas, Chaityas, Viharas became significant during 200 B.C.-300 A.D. Statement II: These structures were primarily secular and excluded religious significance.", "कथन I: स्तूपों, चैत्यों का निर्माण 200 ईसा पूर्व से 300 ईस्वी में महत्वपूर्ण प्रवृत्ति बना। कथन II: ये संरचनाएं धर्मनिरपेक्ष थीं।"), 
+                bi("Statement I is true but Statement II is false", "कथन I सत्य है लेकिन कथन II गलत है"), 
+                bi("Both statements are true and Statement II is the correct explanation", "दोनों कथन सत्य हैं और कथन II सही व्याख्या है"), 
+                bi("Both statements are true but Statement II is not the correct explanation", "दोनों कथन सत्य हैं लेकिन कथन II सही व्याख्या नहीं है"), 
+                bi("Both statements are false", "दोनों कथन गलत हैं"), 
+                "Statement I is true, but II is entirely false because these structures were profoundly religious (Buddhist).<br>कथन I सत्य है, लेकिन II पूरी तरह से गलत है क्योंकि ये संरचनाएं अत्यधिक धार्मिक (बौद्ध) थीं।"],
+            
+            [bi("The Lion Capital located at Sarnath, adopted as the national emblem of India, was erected by which Mauryan king?", "सारनाथ में स्थित सिंह स्तंभ, जिसे राष्ट्रीय प्रतीक के रूप में अपनाया गया है, का निर्माण किसने करवाया था?"), 
+                bi("Ashoka", "अशोक"), 
+                bi("Devavarman Maurya", "देववर्मन मौर्य"), 
+                bi("Samprati Maurya", "सम्प्रति मौर्य"), 
+                bi("Bindusara", "बिंदुसार"), 
+                "It was erected by Emperor Ashoka to commemorate the spot where Buddha gave his first sermon.<br>बुद्ध के पहले उपदेश के स्थान को चिह्नित करने के लिए सम्राट अशोक द्वारा इसका निर्माण किया गया था।"],
+            
+            [bi("Which caves are considered as the oldest surviving rock-cut caves in India dating back to the Maurya period?", "मौर्य काल से संबंधित भारत की सबसे प्राचीन जीवित शिला-काटकर बनाई गई गुफाओं में से कौन सी गुफाएं मानी जाती हैं?"), 
+                bi("Barabar and Nagarjuni caves", "बराबर और नागार्जुनी गुफाएं"), 
+                bi("Bagh Caves", "बाघ गुफाएं"), 
+                bi("Elephanta Caves", "एलिफेंटा गुफाएं"), 
+                bi("Ajanta and Ellora Caves", "अजंता और एलोरा गुफाएं"), 
+                "The Barabar caves (and Nagarjuni) in Bihar were cut during the reign of Ashoka and his grandson.<br>बिहार में बराबर गुफाएं अशोक और उनके पोते के शासनकाल के दौरान बनाई गई थीं।"],
+            
+            [bi("Which of the following was the chief collector of revenue in the Mauryan administration?", "मौर्य प्रशासन में निम्नलिखित में से कौन मुख्य राजस्व संग्राहक था?"), 
+                bi("Samaharta", "समाहर्ता"), 
+                bi("Amatya", "अमात्य"), 
+                bi("Sannidhata", "सन्निधाता"), 
+                bi("Dhamma Mahamatta", "धम्म महामात्त"), 
+                "The 'Samaharta' was responsible for the collection of revenue from the entire kingdom.<br>'समाहर्ता' पूरे राज्य से राजस्व संग्रह के लिए जिम्मेदार था।"],
+            
+            [bi("Which Mauryan archaeological site is associated with the remains of a wooden palisade?", "मौर्यकालीन पुरातात्विक स्थल में लकड़ी की बाड़ के अवशेष किस प्रकार पाए जाते हैं?"), 
+                bi("Bulandibagh", "बुलंदीबाग"), 
+                bi("Bhita", "भीटा"), 
+                bi("Taxila", "तक्षशिला"), 
+                bi("Mathura", "मथुरा"), 
+                "Excavations at Bulandibagh in Pataliputra revealed parts of a massive wooden palisade protecting the city.<br>पाटलिपुत्र में बुलंदीबाग की खुदाई से शहर की रक्षा करने वाले एक विशाल लकड़ी के बाड़े (palisade) के हिस्से मिले हैं।"],
+            
+            [bi("During the Mauryan period, the village headman in North India was known by:", "मौर्य काल में, उत्तर भारत में ग्राम प्रधान को किस नाम से जाना जाता था।"), 
+                bi("Gramika", "ग्रामिका"), 
+                bi("Pattakila", "पट्टकिला"), 
+                bi("Mununda", "मुनंडा"), 
+                bi("Gavunda", "गवुंडा"), 
+                "The Gramika was the head of the village administration, directly dealing with the local issues and revenue collection.<br>ग्रामिका गाँव प्रशासन का मुखिया होता था, जो सीधे स्थानीय मुद्दों और राजस्व संग्रह से निपटता था।"],
+            
+            [bi("Who were the 'Rajukas' during the Mauryan period?", "मौर्य काल में 'राजुक' कौन थे?"), 
+                bi("Provincial officials", "प्रांतीय अधिकारी"), 
+                bi("Militias", "लड़ाके (मिलिशिया)"), 
+                bi("Craftsmen", "शिल्पकार"), 
+                bi("Army administrators", "सेना प्रशासक"), 
+                "Rajukas were powerful provincial or district administrators appointed by Ashoka, vested with judicial and revenue powers.<br>राजुक अशोक द्वारा नियुक्त शक्तिशाली प्रांतीय या जिला प्रशासक थे, जिन्हें न्यायिक और राजस्व शक्तियाँ प्राप्त थीं।"],
+            
+            [bi("Which of the following is/are an ancient set of inscriptions, promoting moral values and governance principles?", "प्राचीन शिलालेखों का एक समूह, जो नैतिक मूल्यों और शासन सिद्धांतों को बढ़ावा देता है?"), 
+                bi("Edicts of Ashoka", "अशोक के शिलालेख"), 
+                bi("Arthashastra", "अर्थशास्त्र"), 
+                bi("Vedas", "वेद"), 
+                bi("Upanishads", "उपनिषद"), 
+                "The Edicts of Ashoka are written records carved on rocks and pillars to promote Dhamma and morality.<br>अशोक के शिलालेख धम्म और नैतिकता को बढ़ावा देने के लिए चट्टानों और स्तंभों पर उकेरे गए लिखित अभिलेख हैं।"],
+            
+            [bi("Arthashastra, which formed the basis of governance, discussed which of the following problems of the citizens?", "अर्थशास्त्र में नागरिकों की निम्नलिखित में से किन समस्याओं पर चर्चा की गई है?"), 
+                bi("Socio-economic problems", "सामाजिक-आर्थिक समस्याएं"), 
+                bi("Cross-border and educational issues", "सीमा पार और शैक्षिक मुद्दे"), 
+                bi("Ethical and morality issues of the rulers", "शासकों के नैतिक और सदाचार संबंधी मुद्दे"), 
+                bi("Geo-political problems of the kingdom", "राज्य की भू-राजनीतिक समस्याएं"), 
+                "Arthashastra extensively discusses socio-economic issues, taxation, agriculture, and welfare of citizens.<br>अर्थशास्त्र नागरिकों के सामाजिक-आर्थिक मुद्दों, कराधान और कल्याण पर व्यापक रूप से चर्चा करता है।"],
+            
+            [bi("Which of the following officials toured Mauryan provinces every five years to inspect administration?", "कौन सा अधिकारी प्रशासन का निरीक्षण करने के लिए प्रत्येक पांच वर्ष में मौर्य प्रांतों का दौरा करता था?"), 
+                bi("Pradeshika", "प्रादेशिक"), 
+                bi("Nagarika", "नागरिक"), 
+                bi("Amatya", "अमात्य"), 
+                bi("Rajuka", "राजुक"), 
+                "Ashoka explicitly orders the Pradeshika (along with Yuktas and Rajukas) to tour every 5 years (Anusamyana).<br>अशोक ने स्पष्ट रूप से प्रादेशिक (युक्त और राजुक के साथ) को हर 5 साल में दौरा करने का आदेश दिया।"],
+            
+            [bi("What was the Mauryan administrative head of city governance called, as mentioned in the Arthashastra?", "अर्थशास्त्र में वर्णित मौर्यकालीन नगर प्रशासन के प्रमुख को क्या कहा जाता था?"), 
+                bi("Nagarika", "नागरिक"), 
+                bi("Sthanika", "स्थानिक"), 
+                bi("Gopa", "गोप"), 
+                bi("Pradeshika", "प्रादेशिक"), 
+                "The Nagarika (or Nagaraka) was the officer in charge of the administration of a city.<br>नागरिका (या नगरक) एक शहर के प्रशासन का प्रभारी अधिकारी था।"],
+            
+            [bi(" 'Pradeshtris' word is used for which officers during the Mauryan Empire?", "मौर्य साम्राज्य के दौरान 'प्रादेशित्री' शब्द का प्रयोग किन अधिकारियों के लिए किया जाता था?"), 
+                bi("Officers responsible for suppression of criminals", "अपराधियों के दमन के लिए जिम्मेदार अधिकारी"), 
+                bi("Chief minister", "मुख्यमंत्री"), 
+                bi("Commander of army", "सेनापति"), 
+                bi("Judges", "न्यायाधीश"), 
+                "Pradeshtris were officers associated with the Kantakasodhana (criminal courts) responsible for suppressing criminals.<br>प्रादेशित्री कंटकशोधन (आपराधिक अदालतों) से जुड़े अधिकारी थे जो अपराधियों के दमन के लिए जिम्मेदार थे।"],
+            
+            [bi("Which of the following officers was known as Akaradhyaksha during the Mauryan period?", "मौर्य काल में निम्नलिखित में से किस अधिकारी को आकराध्यक्ष के नाम से जाना जाता था?"), 
+                bi("Superintendent of Mines", "खानों का अधीक्षक"), 
+                bi("Officer in-charge of Agriculture", "कृषि प्रभारी अधिकारी"), 
+                bi("Superintendent of Market", "बाजार का अधीक्षक"), 
+                bi("Superintendent of Iron", "लोहे का अधीक्षक"), 
+                "Akaradhyaksha was the superintendent of mines, a major source of state revenue.<br>आकराध्यक्ष खानों का अधीक्षक होता था, जो राज्य के राजस्व का एक प्रमुख स्रोत था।"],
+            
+            [bi("Which of the following refers to tax paid only in cash during the Mauryan period?", "कौन सा मौर्य काल के दौरान केवल नकद में भुगतान किए गए कर को संदर्भित करता है?"), 
+                bi("Hiranya", "हिरण्य"), 
+                bi("Bali", "बलि"), 
+                bi("Kara", "कर"), 
+                bi("Bhaga", "भाग"), 
+                "Hiranya was a tax that was collected specifically in cash (coins), unlike Bhaga which was a share of produce.<br>हिरण्य एक ऐसा कर था जिसे केवल नकद (सिक्कों) में एकत्र किया जाता था।"],
+            
+            [bi("Who looked after markets and checked wrong practices in the Maurya empire?", "मौर्य साम्राज्य में बाजारों की देखरेख और कुप्रथाओं पर रोक कौन लगाता था?"), 
+                bi("Samsthadhyaksha", "संस्थाध्यक्ष"), 
+                bi("Annapala", "अन्नपाल"), 
+                bi("Durgapala", "दुर्गपाल"), 
+                bi("Rajjukas", "रज्जूक"), 
+                "Samsthadhyaksha was the superintendent of markets ensuring fair trade practices.<br>संस्थाध्यक्ष बाजारों का अधीक्षक था जो निष्पक्ष व्यापार प्रथाओं को सुनिश्चित करता था।"],
+            
+            [bi("Match the columns: A) Halivakara B) Hiranya C) Udranga D) Shulka | I. Ploughshare tax II. Gold tax III. Land tax IV. Customs", "कॉलम मिलाएं: A) हलिवकारा B) हिरण्य C) उदरंगा D) शुल्का | I. हल कर II. नकद कर III. भूमि कर IV. सीमा शुल्क"), 
+                bi("A-I; B-II; C-III; D-IV", "A-I; B-II; C-III; D-IV"), 
+                bi("A-I; B-II; C-IV; D-III", "A-I; B-II; C-IV; D-III"), 
+                bi("A-IV; B-I; C-III; D-II", "A-IV; B-I; C-III; D-II"), 
+                bi("A-III; B-I; C-IV; D-II", "A-III; B-I; C-IV; D-II"), 
+                "Halivakara (plough), Hiranya (gold/cash), Udranga (land/water), Shulka (customs/tolls).<br>हलिवकारा (हल कर), हिरण्य (नकद कर), उदरंगा (भूमि कर), शुल्का (सीमा शुल्क)।"],
+            
+            [bi("Which of the following was the smallest administrative unit in the Mauryan Empire?", "मौर्य साम्राज्य में निम्नलिखित में से कौन सी सबसे छोटी प्रशासनिक इकाई थी?"), 
+                bi("Village", "गाँव (ग्राम)"), 
+                bi("Province", "प्रांत"), 
+                bi("District", "जिला"), 
+                bi("Town", "कस्बा (नगर)"), 
+                "The village (Grama) was the smallest unit of administration, headed by a Gramika.<br>गाँव (ग्राम) प्रशासन की सबसे छोटी इकाई था, जिसका मुखिया ग्रामिका होता था।"],
+            
+            [bi("Who was responsible to look after forts and also known as Head of Royal Fort in the Maurya empire?", "मौर्य साम्राज्य में किलों की देखरेख का दायित्व किसका था और उसे राजकक्ष प्रमुख के रूप में भी जाना जाता था?"), 
+                bi("Durgapala", "दुर्गपाल"), 
+                bi("Samsthadhyaksha", "संस्थाध्यक्ष"), 
+                bi("Rajjukas", "रज्जूक"), 
+                bi("Annapala", "अन्नपाल"), 
+                "The Durgapala was the governor or commander in charge of maintaining and defending the royal forts.<br>दुर्गपाल शाही किलों के रखरखाव और रक्षा के प्रभारी गवर्नर या कमांडर थे।"],
+            
+            [bi("According to Kautilya's Arthashastra, the Commanding Officer of the cavalry in the Mauryan administration was known as:", "कौटिल्य के अर्थशास्त्र के अनुसार, घुड़सवार सेना के सेनापति को निम्नलिखित नाम से जाना जाता था:"), 
+                bi("Ashwadhyaksha", "अश्वाध्यक्ष"), 
+                bi("Rathadhyaksha", "रथाध्यक्ष"), 
+                bi("Hastyadhyaksha", "हस्त्याध्यक्ष"), 
+                bi("Patyadhyaksha", "पत्याध्यक्ष"), 
+                "Ashwadhyaksha means superintendent or commander of the cavalry (Ashwa = horse).<br>अश्वाध्यक्ष का अर्थ घुड़सवार सेना का अधीक्षक या कमांडर है (अश्व = घोड़ा)।"],
+            
+            [bi("Kautilya has mentioned the concept of Saptanga Rajya to understand the State with seven organs and one of them is Danda, which means:", "कौटिल्य ने सप्तांग राज्य में सात अंग बताए हैं, जिनमें से एक दंड है, जिसका अर्थ है:"), 
+                bi("Force", "बल / सेना"), 
+                bi("Ministers", "मंत्री"), 
+                bi("Ally", "सहयोगी / मित्र"), 
+                bi("Fort", "किला / दुर्ग"), 
+                "Danda in the Saptanga theory refers to Force or the Army (military might) of the state.<br>सप्तांग सिद्धांत में 'दंड' का अर्थ राज्य की सेना (सैन्य शक्ति) है।"]
+        ];
+
+        let questions = [];
+        let quizSequence = []; 
+        let seqIdx = 0; 
+        let currentIdx = 0; 
+        let userAnswers = []; 
+        let autoNext = false;
+        let autoNextTimer = null;
+        let viewingFromGrid = false;
+        let currentScreen = 'home';
+
+        const inspirationalQuotes = [
+            "\"If you want something you never had, you need to do something you never did.\"",
+            "\"मंज़िलें उन्हीं को मिलती हैं, जिनके सपनों में जान होती है; पंखों से कुछ नहीं होता, हौसलों से उड़ान होती है।\"",
+            "\"Success is no accident. It is hard work, perseverance, learning, studying, sacrifice and most of all, love of what you are doing.\"",
+            "\"कठिन परिश्रम का कोई विकल्प नहीं है। (There is no substitute for hard work.)\"",
+            "\"The future belongs to those who believe in the beauty of their dreams.\"",
+            "\"सफलता की कुंजी: जो आप नहीं कर सकते, उसे जो आप कर सकते हैं, उस पर हावी न होने दें।\"",
+            "\"Push yourself, because no one else is going to do it for you.\"",
+            "\"सफलता पहले से की गई तैयारी पर निर्भर करती है, बिना सही तैयारी के असफलता निश्चित है।\""
+        ];
+
+        // Added rigorous Fisher-Yates array shuffle for uniform randomness
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function updateBackButton() {
+            const backBtn = document.getElementById('nav-back-btn');
+            if (currentScreen === 'home') {
+                backBtn.classList.add('hidden');
+                backBtn.classList.remove('flex');
+            } else {
+                backBtn.classList.remove('hidden');
+                backBtn.classList.add('flex');
+            }
+        }
+
+        function handleGlobalBack() {
+            if (currentScreen === 'quiz') {
+                if (viewingFromGrid) {
+                    backToGrid();
+                } else {
+                    if(confirm("Are you sure you want to exit the test? Your progress will be lost.")) {
+                        location.reload();
+                    }
+                }
+            } else if (currentScreen === 'results') {
+                location.reload();
+            } else if (currentScreen === 'grid') {
+                backToResultsFromGrid();
+            } else if (currentScreen === 'review') {
+                backToResultsFromReview();
+            }
+        }
+
+        function init() {
+            document.getElementById('total-home-count').innerText = rawData.length;
+            
+            const randomQuote = inspirationalQuotes[Math.floor(Math.random() * inspirationalQuotes.length)];
+            document.getElementById('dynamic-quote').innerText = randomQuote;
+            
+            questions = rawData.map((item, idx) => {
+                const meaning = item[0];
+                const correctWord = item[1];
+                let options = [item[1], item[2], item[3], item[4]];
+                options = shuffle(options); // Uses new strong shuffle
+                const explanation = item[5] || "Explanation not available.";
+                return { id: idx + 1, word: correctWord, meaning: meaning, options: options, explanation: explanation };
+            });
+            userAnswers = new Array(questions.length).fill(null);
+            quizSequence = questions.map((_, i) => i);
+            renderAnalysis();
+        }
+
+        function toggleAnalysis() {
+            document.getElementById('analysis-modal').classList.toggle('hide');
+        }
+
+        function renderAnalysis() {
+            const list = document.getElementById('analysis-list');
+            list.innerHTML = questions.map(q => `
+                <div class="bg-white rounded-2xl p-5 md:p-6 border border-pillar-200 shadow-sm hover:border-maurya-300 transition-all dark:bg-pillar-900/80 dark:border-pillar-800 dark:hover:border-maurya-500">
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="text-sm md:text-base font-extrabold text-maurya-600 uppercase bg-gold-50 px-3 py-1.5 rounded-md border border-gold-100 dark:text-gold-400 dark:bg-maurya-900/40 dark:border-maurya-800/50">Q. ${q.id}</span>
+                    </div>
+                    <p class="text-base md:text-lg text-pillar-800 mt-2 leading-snug mb-4 font-extrabold dark:text-pillar-100">${q.meaning}</p>
+                    
+                    <div class="space-y-3 bg-pillar-50/50 p-4 rounded-xl border border-pillar-100 dark:bg-pillar-950/50 dark:border-pillar-800/50">
+                        ${q.options.map(opt => {
+                            const isCorrect = opt === q.word;
+                            return `
+                            <div class="flex items-start gap-3 text-sm md:text-base leading-snug p-2 rounded-lg ${isCorrect ? 'bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800/50' : ''}">
+                                <div class="font-bold w-full ${isCorrect ? 'text-emerald-700 dark:text-emerald-400' : 'text-pillar-600 dark:text-pillar-400'} flex items-start gap-2">
+                                    ${isCorrect ? '<svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>' : '<span class="w-5 h-5 shrink-0 inline-block"></span>'}
+                                    <div class="flex-1">${opt}</div>
+                                </div>
+                            </div>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <div class="mt-4 p-3 bg-indigo-50 dark:bg-indigo-900/30 rounded-xl border border-indigo-100 dark:border-indigo-800/50">
+                        <span class="text-[10px] font-black uppercase text-indigo-600 dark:text-indigo-400 tracking-wider mb-1 block">Explanation / व्याख्या</span>
+                        <p class="text-sm text-indigo-900 dark:text-indigo-200 font-medium">${q.explanation}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleAutoNext() {
+            autoNext = !autoNext;
+            const btn = document.getElementById('auto-next-btn');
+            const dot = document.getElementById('auto-next-dot');
+            if(autoNext) {
+                btn.classList.replace('bg-pillar-200', 'bg-maurya-500');
+                btn.classList.replace('dark:bg-pillar-600', 'dark:bg-maurya-500');
+                dot.style.transform = 'translateX(16px)';
+            } else {
+                btn.classList.replace('bg-maurya-500', 'bg-pillar-200');
+                btn.classList.replace('dark:bg-maurya-500', 'dark:bg-pillar-600');
+                dot.style.transform = 'translateX(0px)';
+                if(autoNextTimer) clearTimeout(autoNextTimer);
+            }
+        }
+
+        function startQuiz() {
+            quizSequence = questions.map((_, i) => i);
+            seqIdx = 0;
+            viewingFromGrid = false;
+            document.getElementById('home-screen').classList.add('hide');
+            document.getElementById('mauryan-decorations').classList.add('hide'); 
+            document.getElementById('quiz-screen').classList.remove('hide');
+            currentScreen = 'quiz';
+            updateBackButton();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (viewingFromGrid) {
+                document.getElementById('standard-nav').classList.add('hide');
+                document.getElementById('grid-nav').classList.remove('hide');
+            } else {
+                currentIdx = quizSequence[seqIdx];
+                document.getElementById('standard-nav').classList.remove('hide');
+                document.getElementById('grid-nav').classList.add('hide');
+                
+                document.getElementById('prev-btn').disabled = seqIdx === 0;
+                document.getElementById('next-btn').innerText = seqIdx === quizSequence.length - 1 ? "Finish Test" : "Next Question";
+            }
+            
+            const q = questions[currentIdx];
+            
+            if (viewingFromGrid) {
+                document.getElementById('question-count-text').innerText = currentIdx + 1;
+                document.getElementById('total-q-count').innerText = `/ ${questions.length} (Grid View)`;
+                document.getElementById('progress-bar').style.width = `100%`;
+            } else {
+                document.getElementById('question-count-text').innerText = seqIdx + 1;
+                document.getElementById('total-q-count').innerText = `/ ${quizSequence.length}`;
+                document.getElementById('progress-bar').style.width = `${((seqIdx + 1) / quizSequence.length) * 100}%`;
+            }
+
+            document.getElementById('question-text').innerHTML = q.meaning;
+            
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            
+            q.options.forEach(opt => {
+                const hasAnswered = userAnswers[currentIdx] !== null;
+                const isCorrect = opt === q.word;
+                const isSelected = userAnswers[currentIdx] === opt;
+                
+                let style = "option-btn w-full py-3.5 px-5 rounded-xl border-2 font-bold text-left text-base ";
+                if(hasAnswered) {
+                    if(isCorrect) style += "bg-emerald-50 border-emerald-400 text-emerald-700 dark:bg-emerald-900/30 dark:border-emerald-600 dark:text-emerald-400";
+                    else if(isSelected) style += "bg-rose-50 border-rose-400 text-rose-700 dark:bg-rose-900/30 dark:border-rose-600 dark:text-rose-400";
+                    else style += "bg-white border-pillar-100 opacity-50 dark:bg-pillar-800 dark:border-pillar-700 dark:text-pillar-400";
+                } else {
+                    style += "bg-white border-pillar-200 hover:border-maurya-400 text-pillar-700 cursor-pointer dark:bg-pillar-800 dark:border-pillar-700 dark:hover:border-maurya-500 dark:text-pillar-200";
+                }
+
+                const btn = document.createElement('button');
+                btn.className = style;
+                btn.innerHTML = opt;
+                btn.disabled = hasAnswered;
+                btn.onclick = () => selectOption(opt);
+                container.appendChild(btn);
+            });
+
+            const feedback = document.getElementById('feedback-box');
+            const expDiv = document.getElementById('feedback-explanation');
+            const icon = document.getElementById('feedback-icon');
+            const title = document.getElementById('feedback-title');
+            
+            if(userAnswers[currentIdx]) {
+                feedback.classList.remove('hide');
+                const isCorrect = userAnswers[currentIdx] === q.word;
+                
+                if(isCorrect) {
+                    feedback.className = "mt-4 p-4 bg-emerald-50/80 rounded-2xl border-2 border-emerald-100 animate-in fade-in slide-in-from-bottom-2 dark:bg-emerald-900/30 dark:border-emerald-800/50";
+                    icon.className = "w-8 h-8 rounded-xl flex items-center justify-center text-white shrink-0 bg-emerald-500 shadow-sm dark:bg-emerald-600";
+                    icon.innerHTML = '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>';
+                    title.className = "font-black uppercase text-[11px] tracking-wider mb-1 block text-emerald-700 dark:text-emerald-400";
+                    title.innerText = "Correct";
+                } else {
+                    feedback.className = "mt-4 p-4 bg-rose-50/80 rounded-2xl border-2 border-rose-100 animate-in fade-in slide-in-from-bottom-2 dark:bg-rose-900/30 dark:border-rose-800/50";
+                    icon.className = "w-8 h-8 rounded-xl flex items-center justify-center text-white shrink-0 bg-rose-500 shadow-sm dark:bg-rose-600";
+                    icon.innerHTML = '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>';
+                    title.className = "font-black uppercase text-[11px] tracking-wider mb-1 block text-rose-700 dark:text-rose-400";
+                    title.innerText = "Incorrect";
+                }
+                
+                expDiv.className = "mt-3 p-3 bg-indigo-50 dark:bg-indigo-900/30 rounded-xl border border-indigo-100 dark:border-indigo-800/50 text-sm font-medium text-indigo-900 dark:text-indigo-200";
+                expDiv.innerHTML = `<span class="font-black uppercase text-[10px] tracking-wider mb-1 block text-indigo-600 dark:text-indigo-400">Explanation / व्याख्या</span>${q.explanation}`;
+                
+            } else {
+                feedback.classList.add('hide');
+            }
+        }
+
+        function selectOption(opt) {
+            if(userAnswers[currentIdx]) return;
+            
+            userAnswers[currentIdx] = opt;
+            loadQuestion();
+            
+            const isCorrect = opt === questions[currentIdx].word;
+            
+            // Logic Fix: Only trigger auto-next if the answer is CORRECT. 
+            if(!viewingFromGrid && autoNext && seqIdx < quizSequence.length) {
+                if (isCorrect) {
+                    autoNextTimer = setTimeout(nextQuestion, 1200);
+                }
+            }
+        }
+
+        function nextQuestion() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            if(seqIdx < quizSequence.length - 1) {
+                seqIdx++;
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function prevQuestion() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            if(seqIdx > 0) {
+                seqIdx--;
+                loadQuestion();
+            }
+        }
+
+        function getStats() {
+            let correct = 0, wrong = 0, skipped = 0;
+            questions.forEach((q, idx) => {
+                const ans = userAnswers[idx];
+                if (ans === null) skipped++;
+                else if (ans === q.word) correct++;
+                else wrong++;
+            });
+            return { correct, wrong, skipped };
+        }
+
+        function finishQuiz() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            document.getElementById('quiz-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            currentScreen = 'results';
+            updateBackButton();
+            
+            const stats = getStats();
+            document.getElementById('stat-total').innerText = stats.correct + stats.wrong; 
+            document.getElementById('stat-correct').innerText = stats.correct;
+            document.getElementById('stat-wrong').innerText = stats.wrong;
+            document.getElementById('stat-skipped').innerText = stats.skipped;
+
+            const reattemptBtn = document.getElementById('reattempt-btn');
+            
+            if (stats.wrong === 0 && stats.skipped === 0) {
+                reattemptBtn.classList.add('opacity-50', 'pointer-events-none');
+                reattemptBtn.innerText = "All Correct! 🏆";
+            } else {
+                reattemptBtn.classList.remove('opacity-50', 'pointer-events-none');
+                reattemptBtn.innerText = "Re-attempt Incorrect & Skipped";
+            }
+        }
+
+        function reattemptWrong() {
+            let newSequence = [];
+            questions.forEach((q, i) => {
+                if (userAnswers[i] !== q.word) {
+                    newSequence.push(i);
+                    userAnswers[i] = null; 
+                }
+            });
+            
+            if (newSequence.length === 0) return; 
+            
+            quizSequence = newSequence;
+            seqIdx = 0;
+            viewingFromGrid = false;
+            
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.remove('hide');
+            currentScreen = 'quiz';
+            updateBackButton();
+            loadQuestion();
+        }
+
+        function showGrid() {
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('grid-screen').classList.remove('hide');
+            currentScreen = 'grid';
+            updateBackButton();
+            
+            const container = document.getElementById('grid-container');
+            container.innerHTML = questions.map((q, idx) => {
+                const uAns = userAnswers[idx];
+                let bgClass = "bg-pillar-100 text-pillar-500 border-pillar-200 hover:bg-pillar-200 dark:bg-pillar-800 dark:border-pillar-700 dark:text-pillar-400 dark:hover:bg-pillar-700"; 
+                if (uAns === q.word) {
+                    bgClass = "bg-emerald-100 text-emerald-700 border-emerald-300 hover:bg-emerald-200 shadow-sm shadow-emerald-100 dark:bg-emerald-900/50 dark:border-emerald-700 dark:text-emerald-400 dark:shadow-none dark:hover:bg-emerald-800/60";
+                } else if (uAns !== null) {
+                    bgClass = "bg-rose-100 text-rose-700 border-rose-300 hover:bg-rose-200 shadow-sm shadow-rose-100 dark:bg-rose-900/50 dark:border-rose-700 dark:text-rose-400 dark:shadow-none dark:hover:bg-rose-800/60";
+                }
+                
+                return `
+                <button onclick="viewQuestionFromGrid(${idx})" class="w-full aspect-square flex items-center justify-center rounded-xl border-2 font-black text-sm transition-all active:scale-95 ${bgClass}">
+                    ${idx + 1}
+                </button>
+                `;
+            }).join('');
+        }
+
+        function viewQuestionFromGrid(idx) {
+            viewingFromGrid = true;
+            currentIdx = idx;
+            document.getElementById('grid-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.remove('hide');
+            currentScreen = 'quiz';
+            updateBackButton();
+            loadQuestion();
+        }
+
+        function backToGrid() {
+            document.getElementById('quiz-screen').classList.add('hide');
+            showGrid(); 
+        }
+
+        function backToResultsFromGrid() {
+            document.getElementById('grid-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            currentScreen = 'results';
+            updateBackButton();
+        }
+
+        function showReview() {
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('review-screen').classList.remove('hide');
+            currentScreen = 'review';
+            updateBackButton();
+            
+            const list = document.getElementById('review-list');
+            list.innerHTML = questions.map((q, idx) => {
+                const uAns = userAnswers[idx];
+                const isCorrect = uAns === q.word;
+                const isUnanswered = uAns === null;
+
+                let statusBadge = '';
+                let borderClass = '';
+                
+                if (isCorrect) {
+                    statusBadge = `<span class="text-xs font-black text-emerald-600 uppercase tracking-widest bg-emerald-100 px-3 py-1 rounded dark:bg-emerald-900/50 dark:text-emerald-400">Correct</span>`;
+                    borderClass = 'border-l-4 border-l-emerald-500 bg-white dark:bg-pillar-800';
+                } else if (isUnanswered) {
+                    statusBadge = `<span class="text-xs font-black text-pillar-500 uppercase tracking-widest bg-pillar-200 px-3 py-1 rounded dark:bg-pillar-800 dark:text-pillar-400">Skipped</span>`;
+                    borderClass = 'border-l-4 border-l-pillar-400 bg-white dark:bg-pillar-800';
+                } else {
+                    statusBadge = `<span class="text-xs font-black text-rose-600 uppercase tracking-widest bg-rose-100 px-3 py-1 rounded dark:bg-rose-900/50 dark:text-rose-400">Incorrect</span>`;
+                    borderClass = 'border-l-4 border-l-rose-500 bg-rose-50/30 dark:bg-rose-900/10';
+                }
+
+                return `
+                <div class="p-5 rounded-2xl shadow-sm border border-pillar-200 ${borderClass} relative overflow-hidden dark:border-pillar-800 transition-colors">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-extrabold text-pillar-400 dark:text-pillar-500">Q${idx + 1}</span>
+                        ${statusBadge}
+                    </div>
+                    <p class="text-base font-bold text-pillar-800 mb-4 dark:text-pillar-200">${q.meaning}</p>
+                    
+                    <div class="flex flex-col gap-3">
+                        <div class="px-4 py-2 bg-emerald-50 border border-emerald-200 rounded-lg flex items-start gap-2 dark:bg-emerald-900/30 dark:border-emerald-800/50">
+                            <svg class="w-5 h-5 mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            <div class="flex-1 text-sm font-bold text-emerald-700 dark:text-emerald-400">${q.word}</div>
+                        </div>
+                        ${(!isCorrect && !isUnanswered) ? `
+                        <div class="px-4 py-2 bg-white border border-rose-200 rounded-lg flex items-start gap-2 opacity-80 dark:bg-rose-900/10 dark:border-rose-800/50">
+                            <svg class="w-5 h-5 mt-0.5 shrink-0 text-rose-500 dark:text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            <div class="flex-1 text-sm font-bold text-rose-500 line-through dark:text-rose-400">${uAns}</div>
+                        </div>` : ''}
+                    </div>
+
+                    <div class="mt-4 p-3 bg-indigo-50 dark:bg-indigo-900/30 rounded-xl border border-indigo-100 dark:border-indigo-800/50">
+                        <span class="text-[10px] font-black uppercase text-indigo-600 dark:text-indigo-400 tracking-wider mb-1 block">Explanation / व्याख्या</span>
+                        <p class="text-sm text-indigo-900 dark:text-indigo-200 font-medium">${q.explanation}</p>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function backToResultsFromReview() {
+            document.getElementById('review-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            currentScreen = 'results';
+            updateBackButton();
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

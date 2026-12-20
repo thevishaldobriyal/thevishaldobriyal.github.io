@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Indus Valley Civilization Master MCQ</title>
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { 
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        harappa: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                            950: '#042f2e',
+                        },
+                        terra: {
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                            800: '#9a3412',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc; 
+            background-image: radial-gradient(at 0% 0%, hsla(170, 50%, 90%, 1) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, hsla(25, 60%, 90%, 1) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: #0f172a;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+        
+        /* Dark Mode Dynamic Variables */
+        html.dark body {
+            background-color: #020617; 
+            background-image: radial-gradient(at 0% 0%, hsla(170, 50%, 10%, 1) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, hsla(25, 60%, 10%, 1) 0px, transparent 50%);
+            color: #f8fafc;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 10px 30px -10px rgba(13, 148, 136, 0.15), 0 5px 10px -5px rgba(13, 148, 136, 0.05);
+            transition: background-color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+        }
+        html.dark .glass-card {
+            background: rgba(15, 23, 42, 0.85);
+            border-color: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+        }
+        
+        /* CSS overrides for JS-rendered static elements */
+        html.dark nav.bg-white\/80 { background-color: rgba(2, 6, 23, 0.90); border-bottom-color: rgba(255, 255, 255, 0.05); }
+        html.dark .bg-white { background-color: #0f172a; }
+        html.dark .bg-slate-50 { background-color: #020617; }
+        html.dark .bg-slate-100 { background-color: #0f172a; }
+        html.dark .border-slate-200 { border-color: #1e293b; }
+        html.dark .border-slate-100 { border-color: #0f172a; }
+        html.dark .hover\:bg-harappa-50:hover { background-color: #020617; }
+        html.dark .hover\:bg-slate-200:hover { background-color: #1e293b; }
+        html.dark .hover\:border-harappa-400:hover { border-color: #2dd4bf; }
+        html.dark .bg-emerald-50 { background-color: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4); }
+        html.dark .text-emerald-700 { color: #34d399; }
+        html.dark .bg-rose-50 { background-color: rgba(244, 63, 94, 0.15); border-color: rgba(244, 63, 94, 0.4); }
+        html.dark .text-rose-700 { color: #fb7185; }
+        html.dark .border-emerald-100 { border-color: rgba(16, 185, 129, 0.2); }
+        html.dark .border-rose-100 { border-color: rgba(244, 63, 94, 0.2); }
+
+        .progress-bar-flow {
+            background: linear-gradient(90deg, #0d9488, #2dd4bf, #0d9488);
+            background-size: 200% 100%;
+            animation: flow 2s linear infinite;
+        }
+        @keyframes flow {
+            0% { background-position: 100% 0; }
+            100% { background-position: 0% 0; }
+        }
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px -3px rgba(13, 148, 136, 0.15);
+        }
+        .option-btn:active:not(:disabled) {
+            transform: scale(0.98) translateY(0);
+        }
+        .hide { display: none !important; }
+        .slide-in {
+            animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .toggle-dot {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(60px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: float 14s ease-in-out infinite alternate;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) scale(1) rotate(0deg); }
+            100% { transform: translateY(-20px) scale(1.1) rotate(5deg); }
+        }
+    </style>
+</head>
+<body class="min-h-screen selection:bg-harappa-200 selection:text-harappa-900">
+
+    <!-- Sidebar/Analysis Modal -->
+    <div id="analysis-modal" class="fixed inset-0 z-50 hide">
+        <div class="absolute inset-0 bg-slate-900/70 backdrop-blur-sm" onclick="toggleAnalysis()"></div>
+        <div class="absolute right-0 top-0 h-full w-11/12 md:w-5/6 max-w-5xl bg-white shadow-2xl flex flex-col slide-in dark:bg-slate-950">
+            <div class="p-5 border-b border-harappa-100 flex justify-between items-center bg-white sticky top-0 z-10 dark:bg-slate-950 dark:border-slate-800">
+                <div>
+                    <h2 class="text-xl md:text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-harappa-600 to-teal-400">Study Guide</h2>
+                    <p class="text-xs md:text-sm text-slate-500 font-medium mt-1">Detailed Answer Analysis (Indus Valley)</p>
+                </div>
+                <button onclick="toggleAnalysis()" class="p-3 bg-slate-50 hover:bg-harappa-50 text-slate-600 hover:text-harappa-600 rounded-xl transition-colors dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <div id="analysis-list" class="flex-1 overflow-y-auto p-4 md:p-8 space-y-5 no-scrollbar bg-slate-50/50 dark:bg-slate-900/50">
+                <!-- Data injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Persistent Header -->
+    <nav class="fixed top-0 inset-x-0 z-40 bg-white/80 backdrop-blur-lg border-b border-white/50 px-4 h-16 flex items-center justify-between shadow-sm transition-colors duration-500">
+        <div class="flex items-center gap-2 md:gap-3">
+            <button id="nav-back-btn" onclick="handleGlobalBack()" class="hidden items-center justify-center w-10 h-10 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-full transition-colors" title="Go Back">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+            </button>
+            <div class="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity" onclick="location.reload()" title="Go to Homepage">
+                <div class="w-10 h-10 bg-gradient-to-br from-harappa-600 to-teal-400 rounded-xl flex items-center justify-center text-white shadow-md shadow-harappa-200 dark:shadow-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                </div>
+                <div class="hidden sm:block">
+                    <div class="flex items-baseline gap-1.5">
+                        <h1 class="font-bold text-slate-900 text-sm leading-tight dark:text-slate-100 transition-colors">Harappan Civ.</h1>
+                        <span class="font-['Caveat'] text-lg text-terra-600 dark:text-terra-500 font-bold tracking-wide">Craft: Vishal Dobriyal</span>
+                    </div>
+                    <p class="text-[10px] text-harappa-600 font-bold uppercase tracking-widest dark:text-harappa-400">Ancient History</p>
+                </div>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 md:gap-3">
+            <button onclick="toggleDarkMode()" class="relative w-10 h-10 flex items-center justify-center bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-full transition-colors overflow-hidden" title="Toggle Dark Mode">
+                <!-- Sun Icon -->
+                <svg class="w-5 h-5 absolute text-terra-500 transition-all duration-500 transform rotate-90 scale-0 opacity-0 dark:rotate-0 dark:scale-100 dark:opacity-100" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                <!-- Moon Icon -->
+                <svg class="w-5 h-5 absolute text-slate-600 transition-all duration-500 transform rotate-0 scale-100 opacity-100 dark:-rotate-90 dark:scale-0 dark:opacity-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+            </button>
+            <button onclick="toggleAnalysis()" class="flex items-center gap-2 px-4 py-2.5 md:px-5 bg-slate-900 hover:bg-slate-800 text-harappa-300 rounded-full text-sm font-bold transition-all transform active:scale-95 shadow-md border border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                <span class="hidden sm:inline">Study Guide</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- App Content Wrapper -->
+    <div class="max-w-4xl mx-auto pt-20 pb-12 px-4 relative">
+        
+        <!-- Theme Decorative Background Elements -->
+        <div class="blob bg-harappa-200/80 w-56 h-56 rounded-full top-20 left-0 dark:bg-harappa-900/30"></div>
+        <div class="blob bg-orange-100 w-64 h-64 rounded-full bottom-10 right-0 dark:bg-slate-800/80" style="animation-delay: 2s"></div>
+
+        <!-- Thematic Harappan Cliparts (Background) -->
+        <div id="vedic-decorations" class="absolute inset-0 pointer-events-none overflow-hidden z-0 flex items-center justify-center">
+            
+            <!-- Harappan Urban Grid Overlay -->
+            <div class="absolute inset-0 text-slate-400/5 dark:text-slate-500/5">
+                <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+                            <path d="M 60 0 L 0 0 0 60" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                            <rect x="10" y="10" width="15" height="15" fill="currentColor" opacity="0.5"/>
+                            <rect x="35" y="35" width="15" height="15" fill="currentColor" opacity="0.5"/>
+                        </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#grid)" />
+                </svg>
+            </div>
+
+            <!-- Stepped Great Bath Geometry -->
+            <div class="absolute top-20 right-5 md:right-10 w-40 h-40 md:w-56 md:h-56 text-harappa-600/10 dark:text-harappa-500/10 rotate-[15deg]">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <rect x="2" y="2" width="20" height="20" rx="2" />
+                    <rect x="5" y="5" width="14" height="14" rx="1" />
+                    <rect x="8" y="8" width="8" height="8" fill="currentColor" fill-opacity="0.2"/>
+                    <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+                </svg>
+            </div>
+
+            <!-- Pottery / Jar Silhouette -->
+            <div class="absolute bottom-16 left-5 md:left-16 w-32 h-32 md:w-48 md:h-48 text-terra-600/10 dark:text-terra-500/10">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 2h8v2H8V2zM7 4h10v2c0 2.2-1.8 4-4 4h-2c-2.2 0-4-1.8-4-4V4zm-2 6h14c1.1 0 2 .9 2 2v6c0 3.3-2.7 6-6 6H9c-3.3 0-6-2.7-6-6v-6c0-1.1.9-2 2-2zm4 4v4h6v-4H9z" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- Home Screen -->
+        <main id="home-screen" class="min-h-[75vh] flex flex-col items-center justify-center text-center py-8 relative z-10">
+            <div class="mb-8 slide-in">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/80 backdrop-blur border border-harappa-200 text-harappa-800 rounded-full text-xs font-bold uppercase tracking-wider mb-5 shadow-sm dark:bg-slate-900/60 dark:border-slate-700/50 dark:text-harappa-400 transition-colors">
+                    <svg class="w-4 h-4 text-terra-600 dark:text-terra-500 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                    Ancient History
+                </div>
+                <h2 class="text-4xl md:text-5xl font-black text-slate-900 leading-[1.1] mb-6 dark:text-slate-50 transition-colors">
+                    Indus Valley Civilization <br> 
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-harappa-600 to-teal-400 dark:from-harappa-400 dark:to-cyan-400">Master Test Series</span>
+                </h2>
+                <div class="text-slate-700 text-base md:text-lg max-w-2xl mx-auto leading-relaxed font-semibold italic border-l-4 border-terra-500 pl-4 text-left dark:text-slate-300 transition-colors bg-white/50 dark:bg-slate-900/50 p-4 rounded-r-xl backdrop-blur-sm">
+                    "Discover the brilliance of ancient urban planning, terracotta arts, and mystic seals. Conquer the Harappan legacy."
+                </div>
+            </div>
+
+            <!-- Inspirational Quote block -->
+            <div class="mb-10 w-full max-w-md slide-in" style="animation-delay: 0.1s">
+                <div class="p-6 bg-gradient-to-br from-harappa-50 to-white dark:from-slate-800 dark:to-slate-900 border border-harappa-200 dark:border-slate-700 rounded-3xl shadow-sm relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-terra-500 to-harappa-500"></div>
+                    <svg class="absolute right-4 bottom-4 w-12 h-12 text-harappa-500/10 dark:text-harappa-400/10 transform -rotate-12 group-hover:rotate-0 transition-transform duration-500" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+                    <p id="dynamic-quote" class="text-slate-800 dark:text-slate-200 text-sm md:text-base font-extrabold italic relative z-10 leading-relaxed text-left">
+                        <!-- Quote will be dynamically loaded here -->
+                    </p>
+                </div>
+            </div>
+            
+            <div class="w-full max-w-md space-y-4 slide-in" style="animation-delay: 0.2s">
+                <button onclick="startQuiz()" class="w-full py-4 bg-gradient-to-r from-harappa-600 to-teal-500 hover:from-harappa-700 hover:to-teal-600 text-white text-lg font-extrabold rounded-2xl shadow-xl shadow-teal-900/20 dark:shadow-none transition-all transform hover:-translate-y-1 active:scale-95 border-b-4 border-harappa-800 dark:border-harappa-900">
+                    Start Mock Test
+                </button>
+                <div class="flex items-center justify-center gap-6 pt-3 text-slate-500 transition-colors">
+                    <div class="flex flex-col items-center">
+                        <span id="total-home-count" class="text-slate-800 font-bold text-base dark:text-slate-200">72</span>
+                        <span class="text-[10px] uppercase font-bold tracking-tighter">Questions</span>
+                    </div>
+                    <div class="w-px h-8 bg-slate-300 dark:bg-slate-700"></div>
+                    <div class="flex flex-col items-center">
+                        <span class="text-slate-800 font-bold text-base dark:text-slate-200">Bilingual</span>
+                        <span class="text-[10px] uppercase font-bold tracking-tighter">Eng / Hindi</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="hide slide-in relative z-10">
+            <!-- Progress Bar -->
+            <div class="mb-5">
+                <div class="flex justify-between items-end mb-2">
+                    <div>
+                        <span id="question-count-text" class="text-2xl font-black text-slate-900 transition-colors">1</span>
+                        <span id="total-q-count" class="text-slate-500 font-bold text-base"></span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white/80 dark:bg-slate-800/80 backdrop-blur p-1.5 px-3 rounded-full border border-slate-200 dark:border-slate-700 shadow-sm transition-colors">
+                        <span class="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase">Auto Next</span>
+                        <button onclick="toggleAutoNext()" id="auto-next-btn" class="w-10 h-5 bg-slate-200 dark:bg-slate-600 rounded-full relative transition-colors">
+                            <div id="auto-next-dot" class="absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow-sm toggle-dot"></div>
+                        </button>
+                    </div>
+                </div>
+                <div class="h-2 w-full bg-teal-100/50 dark:bg-slate-800 rounded-full overflow-hidden transition-colors border border-slate-200 dark:border-slate-700">
+                    <div id="progress-bar" class="h-full progress-bar-flow w-0 transition-all duration-500 rounded-full"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="glass-card rounded-3xl p-5 md:p-8 mb-5">
+                <div class="mb-6">
+                    <div class="text-[11px] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-harappa-600 to-teal-500 uppercase tracking-[0.2em] mb-2">Question</div>
+                    <h3 id="question-text" class="text-lg md:text-xl font-extrabold text-slate-800 dark:text-slate-100 leading-snug min-h-[3rem] transition-colors"></h3>
+                </div>
+
+                <div id="options-container" class="grid grid-cols-1 gap-3 mb-5">
+                    <!-- Options -->
+                </div>
+
+                <!-- Correct Answer Feedback & Explanation -->
+                <div id="feedback-box" class="hide mt-4 p-4 rounded-2xl border-2 animate-in fade-in slide-in-from-bottom-2">
+                    <div class="flex items-start gap-3">
+                        <div id="feedback-icon" class="w-8 h-8 rounded-xl flex items-center justify-center text-white shrink-0 mt-0.5"></div>
+                        <div class="flex-1">
+                            <span id="feedback-title" class="font-bold uppercase text-[11px] tracking-widest mb-1 block"></span>
+                            <div id="feedback-explanation" class="text-sm font-medium leading-relaxed"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div id="standard-nav" class="flex gap-3">
+                <button onclick="prevQuestion()" id="prev-btn" class="flex-1 py-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-base font-bold rounded-2xl hover:bg-teal-50 dark:hover:bg-slate-700 active:scale-95 transition-all shadow-sm">
+                    Previous
+                </button>
+                <button onclick="nextQuestion()" id="next-btn" class="flex-[2] py-4 bg-slate-900 dark:bg-slate-700 text-teal-300 dark:text-teal-400 text-base font-bold rounded-2xl hover:bg-slate-800 dark:hover:bg-slate-600 active:scale-95 transition-all shadow-md">
+                    Next Question
+                </button>
+            </div>
+            
+            <div id="grid-nav" class="hide">
+                <button onclick="backToGrid()" class="w-full py-4 bg-gradient-to-r from-harappa-600 to-teal-500 hover:from-harappa-700 text-white text-base font-bold rounded-2xl active:scale-95 transition-all shadow-md">
+                    Back to Grid View
+                </button>
+            </div>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="results-screen" class="hide text-center py-10 slide-in relative z-10">
+            <div class="mb-8">
+                <div class="w-24 h-24 bg-gradient-to-br from-harappa-500 to-teal-500 rounded-3xl flex items-center justify-center text-white text-4xl mx-auto shadow-2xl mb-5 shadow-teal-900/20 dark:shadow-none">🏆</div>
+                <h2 class="text-4xl font-black text-slate-900 dark:text-white mb-2 transition-colors">Test Complete!</h2>
+                <p class="text-slate-600 dark:text-slate-300 text-base font-medium transition-colors">Here's your master performance summary.</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8 max-w-2xl mx-auto">
+                <div class="bg-white/90 dark:bg-slate-800/90 backdrop-blur p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-lg transition-colors">
+                    <div id="stat-total" class="text-4xl font-black text-slate-700 dark:text-slate-200">0</div>
+                    <div class="text-[10px] font-bold text-slate-400 dark:text-slate-400 uppercase tracking-widest mt-1.5">Attempted Qs</div>
+                </div>
+                <div class="bg-white/90 dark:bg-slate-800/90 backdrop-blur p-5 rounded-3xl border border-emerald-100 dark:border-emerald-900/50 shadow-lg transition-colors">
+                    <div id="stat-correct" class="text-4xl font-black text-emerald-500 dark:text-emerald-400">0</div>
+                    <div class="text-[10px] font-bold text-emerald-500 dark:text-emerald-400 uppercase tracking-widest mt-1.5">Correct</div>
+                </div>
+                <div class="bg-white/90 dark:bg-slate-800/90 backdrop-blur p-5 rounded-3xl border border-rose-100 dark:border-rose-900/50 shadow-lg transition-colors">
+                    <div id="stat-wrong" class="text-4xl font-black text-rose-500 dark:text-rose-400">0</div>
+                    <div class="text-[10px] font-bold text-rose-500 dark:text-rose-400 uppercase tracking-widest mt-1.5">Wrong</div>
+                </div>
+                <div class="bg-white/90 dark:bg-slate-800/90 backdrop-blur p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-lg transition-colors">
+                    <div id="stat-skipped" class="text-4xl font-black text-slate-400 dark:text-slate-500">0</div>
+                    <div class="text-[10px] font-bold text-slate-500 dark:text-slate-500 uppercase tracking-widest mt-1.5">Skipped</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+                <button onclick="showGrid()" class="w-full py-4 bg-teal-50 hover:bg-teal-100 text-teal-900 text-base font-extrabold rounded-2xl shadow-sm transition-all active:scale-95 border border-teal-200 dark:bg-teal-900/30 dark:border-teal-800 dark:text-teal-400 dark:hover:bg-teal-800/50">
+                    View Question Grid
+                </button>
+                <button onclick="reattemptWrong()" id="reattempt-btn" class="w-full py-4 bg-rose-100 hover:bg-rose-200 text-rose-800 text-base font-extrabold rounded-2xl shadow-sm transition-all active:scale-95 border border-rose-200 dark:bg-rose-900/30 dark:border-rose-800 dark:text-rose-400 dark:hover:bg-rose-800/50">
+                    Re-attempt Wrong
+                </button>
+                <button onclick="showReview()" class="w-full py-4 bg-slate-900 hover:bg-slate-800 text-teal-300 text-base font-extrabold rounded-2xl shadow-xl transition-all active:scale-95 dark:bg-slate-700 dark:text-teal-400">
+                    View Detailed Analysis
+                </button>
+                <button onclick="location.reload()" class="w-full py-4 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-base font-extrabold rounded-2xl shadow-sm transition-all active:scale-95 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-700">
+                    Start Fresh
+                </button>
+            </div>
+        </section>
+
+        <!-- Grid View Screen -->
+        <section id="grid-screen" class="hide slide-in relative z-10">
+            <div class="flex items-center justify-between mb-6 glass-card p-4 rounded-2xl sticky top-16 z-20">
+                <h2 class="text-xl font-black text-slate-900 dark:text-white transition-colors">Question Grid</h2>
+                <button onclick="backToResultsFromGrid()" class="px-4 py-2 bg-slate-100 text-slate-600 hover:bg-slate-200 text-sm font-bold rounded-xl transition-colors dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">
+                    Back to Results
+                </button>
+            </div>
+            
+            <div class="flex items-center gap-4 mb-6 justify-center text-xs font-bold uppercase tracking-wide">
+                <div class="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400"><span class="w-3 h-3 rounded-full bg-emerald-400"></span> Correct</div>
+                <div class="flex items-center gap-1.5 text-rose-600 dark:text-rose-400"><span class="w-3 h-3 rounded-full bg-rose-400"></span> Wrong</div>
+                <div class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400"><span class="w-3 h-3 rounded-full bg-slate-300 dark:bg-slate-600"></span> Skipped</div>
+            </div>
+
+            <div class="grid grid-cols-5 sm:grid-cols-10 gap-2 md:gap-3 mb-6" id="grid-container">
+                <!-- Grid items injected here -->
+            </div>
+        </section>
+
+        <!-- Detailed Review Screen -->
+        <section id="review-screen" class="hide slide-in relative z-10">
+            <div class="flex items-center justify-between mb-6 glass-card p-4 rounded-2xl sticky top-16 z-20">
+                <h2 class="text-xl font-black text-slate-900 dark:text-white transition-colors">Performance Review</h2>
+                <button onclick="backToResultsFromReview()" class="px-4 py-2 bg-slate-100 text-slate-600 hover:bg-slate-200 text-sm font-bold rounded-xl transition-colors dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">
+                    Back
+                </button>
+            </div>
+            <div id="review-list" class="space-y-4">
+                <!-- Generated Review Items -->
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Full verified 72-question set with detailed, bilingual explanations
+        const rawData = [
+            ["The location of the ancient city of Taxila (Takshshila), mentioned in ancient Indian texts, was identified by<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>प्राचीन भारतीय ग्रंथों में वर्णित प्राचीन शहर तक्षशिला की अवस्थिति का निरूपण किसने किया?</span>", "Alexander Cunnigham (अलेक्जेंडर कनिंघम)", "R.D. Banerji (आर.डी. बैनर्जी)", "John Marshall (जॉन मार्शल)", "Daya Ram Sahni (दया राम साहनी)", "Alexander Cunningham, the first Director-General of the ASI, identified the ruins of Taxila in the mid-19th century.<br>अलेक्जेंडर कनिंघम ASI के पहले महानिदेशक थे और उन्होंने तक्षशिला के खंडहरों की पहचान की।"],
+            ["Which one of the following Harappan sites has yielded evidence of a wash basin in the toilet of a house?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>निम्नलिखित में से किस हड़प्पा स्थल में एक घर के शौचालय से धावन पात्र (वाश बेसिन) के साक्ष्य प्राप्त हुए हैं?</span>", "Banawali (बनावली)", "Rakhigarhi (राखीगढ़ी)", "Dholavira (धौलावीरा)", "Lothal (लोथल)", "Banawali has yielded evidence of wash basins placed in toilets, showing their advanced sanitation practices.<br>बनावली में शौचालयों में वाश बेसिन और उन्नत जल निकासी प्रणाली के साक्ष्य मिले हैं।"],
+            ["Which one among the following motifs does not appear on Harappan seals?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>हड़प्पाई मुहरों में निम्नलिखित में से कौन-सा चित्र (motif) नहीं मिलता है?</span>", "Lion (सिंह)", "Humped Bull (कूबड़दार वृषभ)", "Elephant (हाथी)", "Crocodile (मगर)", "The lion is conspicuously absent from Harappan seals, whereas bulls, elephants, tigers, and unicorns are common.<br>हड़प्पा की मुहरों से शेर का चित्र नदारद है, जबकि बैल, हाथी और यूनिकॉर्न आम हैं।"],
+            ["Which one of the following periods has provided the evidence of a ploughed field at Kalibangan in Rajasthan?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>राजस्थान के कालीबंगा में मिले जोते हुए खेत का साक्ष्य निम्नलिखित में से किस काल का है?</span>", "Early Harappan (प्रारंभिक हड़प्पा)", "Mature Harappan (परिपक्व हड़प्पा)", "Late Harappan (उत्तर हड़प्पा)", "Chalcolithic (ताम्रपाषाणकालीन)", "The ploughed field at Kalibangan dates back to the Early Harappan phase, indicating early agricultural advancements.<br>कालीबंगा में जुते हुए खेत प्रारंभिक हड़प्पा चरण के हैं, जो शुरुआती कृषि प्रथाओं को दर्शाते हैं।"],
+            ["In the Harappan Civilization, terracotta models of the plough have been discovered at :<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>हड़प्पा सभ्यता में, हल के टेराकोटा मॉडल कहाँ पर खोजे गए हैं?</span>", "Banawali (बनवाली)", "Harappa (हड़प्पा)", "Kalibangan (कालीबंगा)", "Lothal (लोथल)", "Terracotta models of the plough have been found at sites in Cholistan and at Banawali (Haryana).<br>चोलिस्तान और बनावली (हरियाणा) के स्थलों पर हल के टेराकोटा मॉडल पाए गए हैं।"],
+            ["The famous female figurine known as 'Dancing Girl', found at Mohenjo-daro, is made of<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>मोहनजोदड़ो से प्राप्त 'नाचती हुई लड़की (डांसिंग गर्ल)' नामक प्रख्यात नारी लघुमूर्ति किस पदार्थ की बनी है?</span>", "Bronze (कांस्य)", "Carnelian (इन्द्रगोप मणि)", "Clay (मृत्तिका)", "Gold (स्वर्ण)", "The famous Dancing Girl statue from Mohenjo-daro was cast in bronze using the lost-wax technique.<br>मोहनजोदड़ो की प्रसिद्ध डांसिंग गर्ल की मूर्ति लॉस्ट-वैक्स तकनीक का उपयोग करके कांस्य में ढाली गई थी।"],
+            ["Which among the following materials was used in making the Harappan seals?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>हड़प्पाई मुहरों के निर्माण में, निम्नलिखित में से किस सामग्री का उपयोग किया गया था?</span>", "Steatite (सेलखड़ी)", "Sandstone (बलुआ पत्थर)", "Lapis lazuli (लाजवर्द मणि)", "Jasper (जैस्पर)", "Most Harappan seals were made of steatite, a soft stone that was relatively easy to carve.<br>अधिकांश हड़प्पा मुहरें सेलखड़ी (steatite) से बनी थीं, जो उकेरने में आसान एक नरम पत्थर है।"],
+            ["In the Harappan Civilization, traces of canals have been found at<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>हड़प्पा सभ्यता में, नहरों के अवशेष किस स्थान पर पाए गए?</span>", "Shortughai (शोर्तुघई)", "Banawali (बनावली)", "Lothal (लोथल)", "Dholavira (धौलावीरा)", "Traces of Harappan canals used for irrigation have been found at the site of Shortughai in Afghanistan.<br>अफगानिस्तान के शोर्तुघई नामक स्थल पर सिंचाई के लिए हड़प्पाकालीन नहरों के निशान पाए गए हैं।"],
+            ["Match the following Harappan sites with their locations: Nageshwar, Alamgirpur, Kalibangan, Rakhigarhi.<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>निम्नलिखित हड़प्पा स्थलों का उनके स्थानों से मिलान करें: नागेश्वर, आलमगीरपुर, कालीबंगा, राखीगढ़ी।</span>", "Nageshwar-Saurashtra, Alamgirpur-UP, Kalibangan-Rajasthan, Rakhigarhi-Haryana", "Nageshwar-Rajasthan, Alamgirpur-Haryana, Kalibangan-UP, Rakhigarhi-Saurashtra", "Nageshwar-UP, Alamgirpur-Saurashtra, Kalibangan-Haryana, Rakhigarhi-Rajasthan", "Nageshwar-Haryana, Alamgirpur-Rajasthan, Kalibangan-Saurashtra, Rakhigarhi-UP", "Nageshwar is in Gujarat (Saurashtra), Alamgirpur in UP, Kalibangan in Rajasthan, and Rakhigarhi in Haryana.<br>नागेश्वर गुजरात (सौराष्ट्र) में है, आलमगीरपुर यूपी में, कालीबंगा राजस्थान में, और राखीगढ़ी हरियाणा में है।"],
+            ["Most of the mature Harappan sites in the region of Cholistan had been abandoned during<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>निम्नलिखित में से किस काल-खंड के दौरान चोलिस्तान क्षेत्र में स्थित अधिकांश पूर्ण विकसित हड़प्पा स्थलों का परित्याग कर दिया गया था?</span>", "C. 1800 BCE (लगभग 1800 ई० पू०)", "C. 2250 BCE (लगभग 2250 ई० पू०)", "C. 2000 BCE (लगभग 2000 ई० पू०)", "C. 1700 BCE (लगभग 1700 ई० पू०)", "By c. 1800 BCE most of the Mature Harappan sites in regions such as Cholistan had been abandoned.<br>लगभग 1800 ईसा पूर्व तक चोलिस्तान जैसे क्षेत्रों में अधिकांश परिपक्व हड़प्पा स्थलों को छोड़ दिया गया था।"],
+            ["Consider the statements about Harappan Civilization: 1. Earliest evidence of garlic 2. Ornaments/precious metals discovered 3. Exclusive use of burnt bricks. Which are correct?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>हड़प्पा सभ्यता के बारे में विचार करें: 1. लहसुन का प्राचीनतम प्रमाण 2. गहने/मूल्यवान धातुएँ 3. पकी ईंटों का विशिष्ट प्रयोग। कौन से सही हैं?</span>", "2 and 3 (2 और 3)", "1 and 2 (1 और 2)", "1 only (केवल 1)", "3 only (केवल 3)", "Harappans used burnt bricks extensively and crafted precious ornaments, but garlic was not their defining discovery.<br>हड़प्पावासियों ने पकी ईंटों का उपयोग किया और कीमती आभूषण बनाए, लेकिन लहसुन उनकी प्रमुख खोज नहीं थी।"],
+            ["In the citadel and lower-town areas of which one of the following Harappan cities, have several large cisterns and reservoirs been found?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>किस हड़प्पा नगर के नगर-दुर्ग और निचले-शहरी क्षेत्रों में कई बड़े कुंड और जलाशय मिले हैं?</span>", "Dholavira (धोलावीरा)", "Banawali (बनावली)", "Mohenjodaro (मोहनजोदड़ो)", "Rakhigarhi (राखीगढ़ी)", "Dholavira is unique for its elaborate water management system comprising several large rock-cut reservoirs.<br>धोलावीरा अपनी विस्तृत जल प्रबंधन प्रणाली के लिए अद्वितीय है जिसमें कई बड़े जलाशय शामिल हैं।"],
+            ["Which ancient town is known for the evidence of a ploughed field from its early Harappan levels, with two sets of furrows at right angles?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>कौन-सा प्राचीन शहर प्रारंभिक हड़प्पा स्तरों में समकोण पर हल-रेखाओं वाले जोते हुए खेत के साक्ष्य के लिए जाना जाता है?</span>", "Kalibangan (कालीबंगा)", "Dholavira (धौलावीरा)", "Rakhigarhi (राखीगढ़ी)", "Kunal (कुणाल)", "Kalibangan yielded a ploughed field with furrows at right angles, suggesting two different crops were grown together.<br>कालीबंगा से समकोण पर हल-रेखाओं वाला जुता हुआ खेत मिला, जो दो फसलें एक साथ उगाने का संकेत देता है।"],
+            ["Which statement with reference to the Harappan burial ritual is not correct?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>हड़प्पा शवाधान अनुष्ठान के संदर्भ में कौन-सा कथन सही नहीं है?</span>", "Harappans did not bury mirrors with the dead. (हड़प्पावासी मृतकों के साथ दर्पण नहीं दफनाते थे।)", "At these burials the dead were generally laid in pits. (मृतकों को सामान्यतः गर्तों में दफनाया जाता था।)", "The burial pits were made in several different ways. (शवाधान गर्त अलग-अलग तरीकों से बनाए गए थे।)", "Ornaments have sometimes been found placed in these burials. (कभी-कभी आभूषण रखे हुए पाए गए हैं।)", "Harappans DID bury copper mirrors with the dead in some burials, making the statement incorrect.<br>हड़प्पावासी कुछ कब्रों में मृतकों के साथ तांबे के दर्पण दफनाते थे, इसलिए यह कथन गलत है।"],
+            ["Which of the following does not represent a break between the Early Harappan cultures and the Mature Harappan civilization?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>कौन-सा आरंभिक हड़प्पा संस्कृतियों और विकसित हड़प्पा सभ्यता के मध्य के क्रम-भंग को नहीं दर्शाता है?</span>", "A shift in the course of the Hakra river (हकरा नदी के मार्ग में परिवर्तन)", "Large-scale burning at some sites (कुछ स्थलों पर बड़े पैमाने पर जलाया जाना)", "Abandonment of certain settlements (कुछ बस्तियों का परित्याग)", "Both 1 and 2 (1 और 2 दोनों)", "Large-scale burning and the abandonment of settlements actually DO represent a break. A shift in the river course is more related to its eventual decline.<br>कुछ स्थलों का जलना और बस्तियों का परित्याग चरणों के बीच के संक्रमण (क्रम-भंग) को दर्शाते हैं।"],
+            ["Which among the following was/were the shell-based production centre(s) of the Indus Valley Civilization?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>सिंधु घाटी सभ्यता का सीप-आधारित उत्पादन केंद्र कौन-सा था?</span>", "Balakot and Nageshwar (बालाकोट और नागेश्वर)", "Shortughai (शोर्तुगई)", "Lothal (लोथल)", "Allahdino and Dholavira (अल्लाहदीनो और धोलावीरा)", "Nageshwar and Balakot were specialized centers for making shell objects due to their coastal locations.<br>तटीय स्थानों के कारण नागेश्वर और बालाकोट सीप की वस्तुएं बनाने के विशिष्ट केंद्र थे।"],
+            ["Which ancient town is well-known for its elaborate system of water harvesting and management by building a series of dams and channelizing water into connected reservoirs?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>कौन-सा प्राचीन नगर अपने उन्नत जल संचयन और प्रबंधन प्रणाली के लिए सुप्रसिद्ध है (बाँधों और जलाशयों की श्रृंखला)?</span>", "Dholavira (धौलावीरा)", "Kalibangan (कालीबंगा)", "Rakhigarhi (राखीगढ़ी)", "Ropar (रोपड़)", "Dholavira features an extensive, highly engineered series of dams and reservoirs for water conservation.<br>धोलावीरा में जल संरक्षण के लिए बांधों और जलाशयों की एक विस्तृत श्रृंखला है।"],
+            ["At which among the following Harappan sites are fire altars found?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>निम्नलिखित में से किस हड़प्पा स्थल में यज्ञवेदी (फायर ऑल्टर) मिले हैं?</span>", "Kalibangan (कालीबंगा)", "Harappa (हड़प्पा)", "Mohenjo-daro (मोहनजोदड़ो)", "Rakhi Garhi (राखीगढ़ी)", "Fire altars have been discovered at Kalibangan and Lothal, indicating ritualistic fire worship.<br>कालीबंगा और लोथल में अग्नि वेदियां (Fire altars) खोजी गई हैं, जो अनुष्ठानिक अग्नि पूजा का संकेत देती हैं।"],
+            ["Which one of the following Harappan sites was a specialised centre for making shell objects?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>निम्नलिखित में से कौन-सा हड़प्पा स्थल सीप की वस्तुएँ बनाने के लिए विशिष्ट केंद्र था?</span>", "Balakot (बालाकोट)", "Lothal (लोथल)", "Amri (आमरी)", "Kot Diji (कोट दीजी)", "Balakot, being near the coast, was a major and specialized center for shell-working.<br>बालाकोट, तट के निकट होने के कारण, सीप के काम का एक प्रमुख केंद्र था।"],
+            ["Which of the following is considered the oldest known civilization of the Indian subcontinent?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>किसे भारतीय उपमहाद्वीप की सबसे पुरानी ज्ञात सभ्यता माना जाता है?</span>", "Indus Valley Civilization (सिंधु घाटी सभ्यता)", "Gupta Empire (गुप्त साम्राज्य)", "Maurya Civilization (मौर्य सभ्यता)", "Vedic Civilization (वैदिक सभ्यता)", "The Indus Valley Civilization is the earliest known, major urban culture of the Indian subcontinent.<br>सिंधु घाटी सभ्यता भारतीय उपमहाद्वीप की सबसे पुरानी ज्ञात शहरी संस्कृति है।"],
+            ["The Indus Valley Civilization flourished around:<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>सिंधु घाटी सभ्यता का विकास लगभग इन क्षेत्रों में हुआ:</span>", "2500-1800 BCE (2500-1800 ईसा पूर्व)", "5000-4000 BCE (5000-4000 ईसा पूर्व)", "1000-500 BCE (1000-500 ईसा पूर्व)", "900-200 BCE (900-200 ईसा पूर्व)", "The mature phase of the IVC flourished roughly between 2600 BCE and 1900 BCE (or 2500-1800 BCE).<br>IVC का परिपक्व चरण मोटे तौर पर 2500-1800 ईसा पूर्व के बीच फला-फूला।"],
+            ["The Harappa site of the Indus Valley Civilisation was discovered in which year?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>सिंधु घाटी सभ्यता के हड़प्पा स्थल की खोज किस वर्ष हुई थी?</span>", "1921", "1939", "1967", "1821", "Daya Ram Sahni discovered Harappa in 1921, making it the first IVC site to be excavated.<br>दया राम साहनी ने 1921 में हड़प्पा की खोज की, जो खुदाई करने वाला पहला IVC स्थल था।"],
+            ["On the banks of which river was the Harappan site of 'Harappa' discovered in 1920-22?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>1920-22 में हड़प्पा सभ्यता के स्थल 'हड़प्पा' की खोज किस नदी के किनारे हुई थी?</span>", "Ravi (रवि)", "Ganga (गंगा)", "Luni (लूणी)", "Yamuna (यमुना)", "Harappa is situated on the old banks of the Ravi River in present-day Pakistan.<br>हड़प्पा वर्तमान पाकिस्तान में रावी नदी के तट पर स्थित है।"],
+            ["Assertion (A): Rows of circular brick platforms at Harappa were used for religious ceremonies. Reason (R): These platforms were found to contain wheat and barley grains.<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>अभिकथन (A): हड़प्पा में गोलाकार ईंटों से बने चबूतरे धार्मिक अनुष्ठानों के लिए उपयोग किए जाते थे। कारण (R): इन चबूतरों में गेहूँ और जौ के दाने पाए गए।</span>", "A is false, but R is true (A असत्य है, लेकिन R सत्य है।)", "Both A and R are false (A और R दोनों असत्य हैं।)", "Both A and R are true, and R explains A (A और R दोनों सत्य हैं, और R, A की व्याख्या करता है।)", "Both A and R are true, but R does not explain A (A और R दोनों सत्य हैं, लेकिन R, A की व्याख्या नहीं करता है।)", "The circular brick platforms were used for threshing grains, not religious ceremonies, as evidenced by grain husks.<br>गोलाकार चबूतरों का उपयोग अनाज की गहाई (threshing) के लिए किया जाता था, न कि धार्मिक समारोहों के लिए।"],
+            ["Which of the following sites provides evidence of early urban planning during the Middle Iron Age in India?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>कौन सा स्थल भारत में मध्य लौह युग के दौरान प्रारंभिक शहरी नियोजन के साक्ष्य प्रदान करता है?</span>", "Kaushambi (कौशांबी)", "Mohenjo Daro (मोहनजोदड़ो)", "Harappa (हड़प्पा)", "Lothal (लोथल)", "Kaushambi is an Iron Age site known for early urban planning, unlike the Bronze Age Harappan sites.<br>कौशाम्बी एक लौह युग का स्थल है जो प्रारंभिक शहरी नियोजन के लिए जाना जाता है, हड़प्पा स्थल कांस्य युग के हैं।"],
+            ["Which of the following sites is linked to the Indus Valley Civilisation?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>निम्नलिखित में से कौन सा स्थल सिंधु घाटी सभ्यता से संबंधित है?</span>", "Mohenjo-Daro (मोहनजोदड़ो)", "Sanchi (सांची)", "Ajanta (अजंता)", "Bhimbetka (भीमबेटका)", "Mohenjo-Daro is one of the most prominent and famous cities of the Indus Valley Civilization.<br>मोहनजोदड़ो सिंधु घाटी सभ्यता के सबसे प्रमुख शहरों में से एक है।"],
+            ["Which of the following statements is true about the Great Bath of the Indus Valley Civilisation?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>सिंधु घाटी सभ्यता के महान स्नानागार के बारे में कौन सा कथन सत्य है?</span>", "It was probably used for religious purpose (संभवतः इसका उपयोग धार्मिक उद्देश्यों के लिए किया जाता था।)", "It was used for grain storage. (इसका उपयोग अनाज भंडारण के लिए किया जाता था।)", "It was used for farming (इसका उपयोग खेती के लिए किया जाता था।)", "It was used as the water tank of the city. (इसका उपयोग शहर के जल टैंक के रूप में किया जाता था।)", "The Great Bath was a large public structure likely used for ritual bathing and religious ceremonies.<br>महान स्नानागार का उपयोग संभवतः अनुष्ठानिक स्नान और धार्मिक समारोहों के लिए किया जाता था।"],
+            ["The Indus Valley Civilization flourished under which economy?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>सिंधु घाटी सभ्यता किस अर्थव्यवस्था के अंतर्गत फली-फूली?</span>", "Barter system (वस्तु विनिमय प्रणाली)", "Currency-based economy (मुद्रा आधारित अर्थव्यवस्था)", "Feudal economy (सामंती अर्थव्यवस्था)", "Industrial economy (औद्योगिक अर्थव्यवस्था)", "The IVC economy lacked currency and relied heavily on a well-organized barter system for trade.<br>IVC अर्थव्यवस्था में मुद्रा का अभाव था और व्यापार के लिए मुख्य रूप से वस्तु विनिमय प्रणाली पर निर्भर थी।"],
+            ["Harappan cities had a grid pattern of layout with roads that cut each other at right angles.<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>हड़प्पा सभ्यता के शहरों की संरचना एक ग्रिड पैटर्न की थी, जिसमें सड़कें एक दूसरे को समकोण पर काटती थीं, जो बनाता था:</span>", "Rectangular (आयताकार)", "Circular (वृत्ताकार)", "Hexagonal (षट्भुजाकार)", "Triangular (त्रिकोणीय)", "Streets cutting at perfect right angles created a rectangular grid pattern for the cities.<br>समकोण पर काटती सड़कों ने शहरों के लिए एक आयताकार ग्रिड (Rectangular block) पैटर्न बनाया।"],
+            ["Assertion (A): The Chalcolithic people in India did not benefit much from the technological knowledge of the Indus Valley Civilization. Reason (R): Chalcolithic cultures were generally younger and more isolated than the Indus people.<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>अभिकथन (A): ताम्रपाषाण काल के लोगों को सिंधु घाटी सभ्यता के तकनीकी ज्ञान से अधिक लाभ नहीं हुआ। कारण (R): ताम्रपाषाण काल की संस्कृतियाँ सिंधु घाटी सभ्यता की तुलना में नई और अधिक पृथक थीं।</span>", "Both A and R are true, and R is the correct explanation of A (A और R दोनों सत्य हैं, और R, A की सही व्याख्या है।)", "Both A and R are true, but R is not the correct explanation of A (A और R दोनों सत्य हैं, लेकिन R, A की सही व्याख्या नहीं है।)", "A is true, but R is false (A सत्य है, लेकिन R असत्य है।)", "A is false, but R is true (A असत्य है, लेकिन R सत्य है।)", "Chalcolithic cultures were mostly rural and geographically isolated from the advanced urban IVC knowledge.<br>ताम्रपाषाण संस्कृतियाँ अक्सर ग्रामीण थीं और IVC की शहरी तकनीकी प्रगति से अलग-थलग थीं।"],
+            ["Which of the following features is not characteristic of the Indus Valley Civilization?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>निम्नलिखित में से कौन सी विशेषता सिंधु घाटी सभ्यता की विशेषता नहीं है?</span>", "Use of iron tools for agriculture. (कृषि के लिए लोहे के औजारों का उपयोग।)", "Well-planned urban centers with grid patterns. (ग्रिड पैटर्न वाले सुनियोजित शहरी केंद्र।)", "Advanced drainage and water management systems. (उन्नत जल निकासी और जल प्रबंधन प्रणालियाँ।)", "Presence of a Great Bath and granaries. (एक विशाल स्नानघर और अन्न भंडारों की उपस्थिति।)", "The IVC was a Bronze Age civilization; the use of iron was not known to them.<br>IVC एक कांस्य युग की सभ्यता थी; उन्हें लोहे (Iron) का ज्ञान नहीं था।"],
+            ["The Priest King, one of the most well-known artefacts from the Indus Valley Civilisation, is made from which of the following material?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>सिंधु घाटी सभ्यता की सबसे प्रसिद्ध कलाकृति, पुरोहित राजा, किस सामग्री से बना है?</span>", "Steatite (स्टीटाइट)", "Terracotta (टेराकोटा)", "Bronze (कांस्य)", "Red sandstone (लाल बलुआ पत्थर)", "The famous bust of the Priest King is beautifully carved from steatite (soapstone).<br>पुरोहित राजा (Priest King) की प्रसिद्ध मूर्ति सेलखड़ी (steatite) से उकेरी गई है।"],
+            ["Which of the following was NOT a typical feature of Harappan architecture?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>कौन सी विशेषता हड़प्पा वास्तुकला की विशिष्ट विशेषता नहीं थी?</span>", "Pyramidal temples (पिरामिडनुमा मंदिर)", "Drainage systems (जल निकासी व्यवस्था)", "Large granaries (बड़े अन्न भंडार)", "Public baths (सार्वजनिक स्नानघर)", "Unlike Mesopotamia or Egypt, the IVC shows no clear evidence of monumental pyramidal temples or palaces.<br>IVC में स्मारकीय पिरामिडनुमा मंदिरों या महलों का कोई स्पष्ट प्रमाण नहीं मिलता है।"],
+            ["Which material was predominantly used for constructing the foundations of most buildings of Dholavira sites of Harappan architecture?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>धोलावीरा स्थलों की अधिकांश इमारतों की नींव के निर्माण में मुख्य रूप से किस सामग्री का उपयोग किया गया था?</span>", "Stones (पत्थर)", "Sandstone (बलुआ पत्थर)", "Bricks (ईंटें)", "Granite (ग्रेनाइट)", "Unlike other Harappan cities that primarily used burnt bricks, Dholavira extensively used stone for construction.<br>पकी ईंटों का उपयोग करने वाले अन्य शहरों के विपरीत, धोलावीरा ने निर्माण के लिए बड़े पैमाने पर पत्थर का उपयोग किया।"],
+            ["The Indus Valley people used standardized _____ as a building material.<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>सिंधु घाटी के लोग मानकीकृत _____ का उपयोग निर्माण सामग्री के रूप में करते थे।</span>", "burnt mud-bricks (जली हुई मिट्टी की ईंटें)", "Rocks (पत्थर)", "fly ash (राख)", "black soil (काली मिट्टी)", "Standardized burnt mud-bricks were the hallmark of Harappan urban architecture and town planning.<br>मानकीकृत पकी हुई ईंटें हड़प्पा की शहरी वास्तुकला की प्रमुख पहचान थीं।"],
+            ["The larger Harappan cities were built according to precise plans and were separated in how many distinct parts?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>हड़प्पा के बड़े शहर सटीक योजनाओं के अनुसार बनाए गए थे और उन्हें कितने अलग-अलग भागों में विभाजित किया गया था?</span>", "Two (दो)", "Three (तीन)", "Five (पाँच)", "Four (चार)", "Most large Harappan cities were divided into two main parts: the raised Citadel and the Lower Town.<br>अधिकांश बड़े हड़प्पा शहर दो मुख्य भागों में विभाजित थे: गढ़ (Citadel) और निचला शहर।"],
+            ["Which Harappan site shows evidence of sophisticated water management with reservoirs?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>किस हड़प्पा स्थल पर जलाशयों सहित परिष्कृत जल प्रबंधन के प्रमाण मिलते हैं?</span>", "Dholavira (धोलावीरा)", "Kalibangan (कालीबंगा)", "Banawali (बनावली)", "Lothal (लोथल)", "Dholavira is renowned globally for its highly sophisticated water harvesting and rock-cut reservoir systems.<br>धोलावीरा अपनी परिष्कृत जल संचयन और जलाशय प्रणालियों के लिए प्रसिद्ध है।"],
+            ["Which material was predominantly used for constructing Harappan houses?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>हड़प्पाकालीन घरों के निर्माण में मुख्य रूप से किस सामग्री का उपयोग किया जाता था?</span>", "Bricks (ईंटें)", "Granite (ग्रेनाइट)", "Timber (लकड़ी)", "Sandstone (बलुआ पत्थर)", "Burnt bricks of standardized uniform ratios (4:2:1) were predominantly used for building houses.<br>मानकीकृत अनुपात (4:2:1) की पकी ईंटों का उपयोग मुख्य रूप से आवास के लिए किया जाता था।"],
+            ["The famous male torso from Harappa, remarkable for its naturalistic pose and chiselled in the round, is made of<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>हड़प्पा से मिली प्रसिद्ध पुरुष धड़ की मूर्ति, जो अपनी यथार्थवादी मुद्रा और गोलाकार नक्काशी के लिए उल्लेखनीय है, _____ से बनी है।</span>", "red limestone (लाल चूना पत्थर)", "bronze (कांस्य)", "steatite (स्टीटाइट)", "terracotta (टेराकोटा)", "The stunningly realistic male torso found at Harappa is carved from red limestone/sandstone.<br>हड़प्पा में पाया गया यथार्थवादी पुरुष धड़ लाल चूना पत्थर (red limestone) से उकेरा गया है।"],
+            ["Which of the following substances constitutes the primary material of the 'Mother Goddess' sculpture originating from the Indus Valley Civilisation?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>कौन सा पदार्थ सिंधु घाटी सभ्यता से उत्पन्न 'मातृ देवी' की मूर्ति की प्राथमिक सामग्री है?</span>", "Terracotta (टेरकोटा)", "Steatite (साबुन का पत्थर)", "Limestone (चूना पत्थर)", "Bronze (कांस्य)", "Numerous terracotta (baked clay) figurines of the heavily jewelled 'Mother Goddess' have been found.<br>IVC स्थलों पर 'मातृ देवी' की कई टेराकोटा मूर्तियां पाई गई हैं।"],
+            ["During the Indus Valley Civilisation, the presence of jewellery made from precious metals and semi precious stones in small-town settings supports the argument that<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>सिंधु घाटी सभ्यता के दौरान, छोटे शहरों में कीमती धातुओं और अर्ध-कीमती पत्थरों से बने आभूषणों की उपस्थिति इस तर्क का समर्थन करती है कि</span>", "there was an equal access to material goods (भौतिक वस्तुओं तक सभी की समान पहुँच थी।)", "there was strong social stratification (वहाँ प्रबल सामाजिक स्तरीकरण था।)", "the civilisation was ruled by autocratic priest-kings (सभ्यता पर निरंकुश पुरोहित-राजाओं का शासन था।)", "only the elite had access to luxury items. (केवल अभिजात वर्ग को ही विलासिता की वस्तुओं तक पहुँच प्राप्त थी।)", "The widespread presence of precious jewellery across various settlements suggests relatively equal access to material goods.<br>विभिन्न बस्तियों में कीमती आभूषणों की व्यापक उपस्थिति भौतिक वस्तुओं तक अपेक्षाकृत समान पहुंच का सुझाव देती है।"],
+            ["Which of the following is cited as evidence for a highly centralised administration in the Indus-Sarasvati civilisation?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>किसे सिंधु-सरस्वती सभ्यता में अत्यधिक केंद्रीकृत प्रशासन के प्रमाण के रूप में उद्धृत किया जाता है?</span>", "Standardised weights and measures (मानकीकृत वजन और माप)", "Elaborate royal tombs (विशाल शाही मकबरे)", "Monumental palaces and temples (विशाल महल और मंदिर)", "Absence of seals and standard script (मुहरों और मानक लिपि का अभाव)", "The incredible uniformity of weights, measures, and brick sizes across a vast region indicates a centralized administrative authority.<br>एक विशाल क्षेत्र में वजन, माप और ईंटों की एकरूपता एक केंद्रीकृत प्रशासन को इंगित करती है।"],
+            ["Which of the following techniques was used by the Harappans to create bronze sculptures?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>हड़प्पावासियों द्वारा कांस्य मूर्तियां बनाने के लिए किस तकनीक का उपयोग किया गया था?</span>", "Lost-wax casting (लॉस्ट-वैक्स कास्टिंग)", "Engraving (नक्काशी)", "Stone carving (पत्थर की नक्काशी)", "Hand-molding (हस्तनिर्मित सांचा)", "The 'cire perdue' or lost-wax technique was expertly used to cast detailed bronze figures like the Dancing Girl.<br>'लॉस्ट-वैक्स' (cire perdue) तकनीक का उपयोग कांस्य आकृतियों को ढालने के लिए किया गया था।"],
+            ["The Harappans were first in Eurasia to grow<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>हड़प्पावासी यूरेशिया में सबसे पहले _____ की खेती करने वाले थे।</span>", "Cotton (कपास)", "Indigo (नील)", "Mustard Seeds (सरसों के बीज)", "Potato (आलू)", "The Harappans were the earliest known cultivators of cotton in the world, trading it extensively.<br>हड़प्पावासी दुनिया में कपास के सबसे पहले ज्ञात कृषक थे।"],
+            ["Crafted using the lost-wax technique in Mohenjo-daro, the prehistoric Dancing Girl figurine is primarily made of which of the following materials?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>मोहनजो दारो में लॉस्ट-वैक्स तकनीक का उपयोग करके बनाई गई, प्रागैतिहासिक नर्तकी की मूर्ति मुख्य रूप से किस सामग्री से बनी है?</span>", "Bronze (कांस्य)", "Copper (तांबा)", "Terracotta (टेराकोटा)", "Stone (पत्थर)", "The Dancing Girl is a famous bronze statuette dating back to around 2300 BCE.<br>डांसिंग गर्ल एक प्रसिद्ध कांस्य मूर्ति है जो लगभग 2300 ईसा पूर्व की है।"],
+            ["Which of the following groups of people is said to have migrated into the late Indus Valley era India from Central Asia?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>किस समूह के लोगों के बारे में कहा जाता है कि वे सिंधु घाटी युग के उत्तरार्ध में मध्य एशिया से भारत में आकर बसे थे?</span>", "Aryans (आर्य)", "Shakas (शक)", "Mesopotamians (मेसोपोटामियाई)", "Dravidas (द्रविड़)", "The Indo-Aryan migration theory suggests that Aryans migrated into India from Central Asia as the IVC declined.<br>आर्य प्रवास सिद्धांत बताता है कि IVC के पतन के बाद आर्य मध्य एशिया से भारत आए थे।"],
+            ["Harappan trade relations extended to:<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>हड़प्पा के व्यापारिक संबंध निम्नलिखित क्षेत्रों तक विस्तारित थेः</span>", "Mesopotamia (मेसोपोटामिया)", "Rome (रोम)", "Persia (फ़ारस)", "Greece (ग्रीस)", "Mesopotamian texts refer to extensive trade with 'Meluhha', widely identified as the Harappan civilization.<br>मेसोपोटामिया के ग्रंथ 'मेलुहा' के साथ व्यापार का उल्लेख करते हैं, जिसे हड़प्पा सभ्यता माना जाता है।"],
+            ["Which site provides archaeological evidence of the earliest known urban civilisation in the Indian subcontinent with planned city structures?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>कौन सा स्थल भारतीय उपमहाद्वीप में नियोजित शहरी संरचनाओं के साथ ज्ञात सबसे प्राचीन शहरी सभ्यता के पुरातात्विक साक्ष्य प्रदान करता है?</span>", "Harappa (हड़प्पा)", "Lothal (लोथल)", "Mehrgarh (मेहरगढ़)", "Kalibangan (कालीबंगा)", "Harappa represents the earliest excavated and known planned urban civilization in the Indian subcontinent.<br>हड़प्पा भारतीय उपमहाद्वीप में सबसे पुरानी ज्ञात नियोजित शहरी सभ्यता का प्रतिनिधित्व करता है।"],
+            ["Which key urban feature of Indus Valley cities shows advanced planning with streets intersecting at right angles and covered drains?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>सिंधु घाटी के शहरों की कौन सी प्रमुख शहरी विशेषता उन्नत नियोजन को दर्शाती है?</span>", "Grid-pattern layout (ग्रिड-पैटर्न लेआउट)", "Citadel only (केवल गढ़)", "Slums (झुग्गी-झोपड़ियाँ)", "Forts (किले)", "The grid-pattern layout of intersecting streets is a defining feature of Harappan advanced urban planning.<br>समकोण पर काटती सड़कों का ग्रिड-पैटर्न हड़प्पा के उन्नत शहरी नियोजन की एक परिभाषित विशेषता है।"],
+            ["Which of the following is a well-known bronze artefact from the Indus Valley Civilisation, dating to around 2500 BCE?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>कौन सी सिंधु घाटी सभ्यता की एक प्रसिद्ध कांस्य कलाकृति है?</span>", "Dancing Girl statue from Mohenjo-daro (नृत्य करती कन्या की प्रतिमा)", "Painted pottery vase from Dholavira (चित्रित मिट्टी का कलश)", "Priest-King statue from Mohenjo-daro (पुजारी-राजा की प्रतिमा)", "Stone seal of unicorn from Lothal (एक सींग वाले सींग की पत्थर की मुहर)", "The Dancing Girl from Mohenjo-daro is an iconic masterpiece of Harappan bronze craftsmanship.<br>मोहनजोदड़ो की डांसिंग गर्ल हड़प्पा की कांस्य शिल्प कौशल की एक उत्कृष्ट कृति है।"],
+            ["Which of the following is INCORRECT about the Harappans?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>हड़प्पावासियों के बारे में कौन सा कथन गलत है?</span>", "The Harappans used only gold to make tools, pots and pans. (हड़प्पावासी औजार, बर्तन बनाने के लिए केवल सोने का उपयोग करते थे।)", "They exported ornaments, timber, some objects of daily use. (वे आभूषण, लकड़ी निर्यात करते थे।)", "The Harappans were engaged in active trade. (हड़प्पावासी सक्रिय व्यापार में लगे हुए थे।)", "The most favoured ornaments were beads of carnelian. (सबसे पसंदीदा आभूषण कार्नेलियन के मनके थे।)", "They used various materials like copper, bronze, steatite, and clay for tools/pots; using only gold is incorrect.<br>उन्होंने औजारों/बर्तनों के लिए तांबे, कांस्य और मिट्टी का उपयोग किया; केवल सोने का उपयोग गलत है।"],
+            ["Which of the following was the unique feature of Dholavira's city layout during the Indus Valley Civilisation?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>धोलावीरा शहर की संरचना की कौन सी अनूठी विशेषता थी?</span>", "It was divided into three distinct parts. (इसे तीन अलग-अलग भागों में विभाजित किया गया था।)", "It was a single unique tomb. (यह एक अद्वितीय मकबरा था।)", "It was divided into two distinct parts. (इसे दो अलग-अलग भागों में विभाजित किया गया था।)", "It was divided into eight parts. (इसे आठ भागों में विभाजित किया गया था।)", "Unlike most Harappan cities which were divided into two parts, Dholavira was uniquely divided into three distinct parts.<br>अधिकांश हड़प्पा शहरों के विपरीत, धोलावीरा विशिष्ट रूप से तीन भागों (Three distinct parts) में विभाजित था।"],
+            ["What feature of Indus Valley town planning indicates advanced civic amenities and engineering skills of the civilisation?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>नगर योजना की कौन सी विशेषता उन्नत नागरिक सुविधाओं और इंजीनियरिंग कौशल को दर्शाती है?</span>", "Drainage systems (जल निकासी प्रणालियाँ)", "Temples (मंदिर)", "Underground railways (भूमिगत रेलगाड़ियाँ)", "Rock-cut caves (पत्थर काटकर बनाई गई गुफाएँ)", "The covered, elaborate drainage system is a prime testament to their advanced civic engineering and hygiene focus.<br>ढकी हुई, विस्तृत जल निकासी प्रणाली उनके उन्नत नागरिक इंजीनियरिंग और स्वच्छता फोकस का प्रमाण है।"],
+            ["The sculpture of bearded man, found in Mohenjo-daro, is made of which material?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>मोहनजोदड़ो में मिली दाढ़ी वाले आदमी की मूर्ति किस सामग्री से बनी है?</span>", "Stone (पत्थर)", "Bronze (पीतल)", "Terracotta (टेराकोटा)", "Copper (ताँबा)", "The 'Priest King' or bearded man statue is meticulously carved out of steatite (a type of soft stone).<br>'पुरोहित राजा' या दाढ़ी वाले आदमी की मूर्ति सेलखड़ी (Steatite - एक प्रकार का पत्थर) से उकेरी गई है।"],
+            ["The evidence of the earliest cotton cultivation in the Indus valley is found at which site?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>कपास की सबसे प्रारंभिक खेती के प्रमाण किस स्थल पर मिलते हैं?</span>", "Mehrgarh (मेहरगढ़)", "Kalibangan (कालीबंगा)", "Harappa (हड़प्पा)", "Rakhigarhi (राखीगढ़ी)", "Evidence of early cotton cultivation, dating back to around 5000 BCE, was found at Mehrgarh.<br>5000 ईसा पूर्व की कपास की प्रारंभिक खेती के प्रमाण मेहरगढ़ में मिले थे।"],
+            ["What was the main purpose of the citadel in Harappan cities?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>हड़प्पा सभ्यता के शहरों में गढ़ का मुख्य उद्देश्य क्या था?</span>", "To organise administrative and public functions (प्रशासनिक और सार्वजनिक कार्यों का आयोजन करना)", "To organise religious ceremonies (धार्मिक समारोहों का आयोजन करना)", "To function as a residential area (आवासीय क्षेत्र के रूप में कार्य करना)", "To function as a marketplace (बाजार के रूप में कार्य करना)", "The Citadel housed important public buildings like the Great Bath and Granary, primarily for administrative functions.<br>गढ़ में महत्वपूर्ण सार्वजनिक इमारतें थीं, जिनका उपयोग प्रशासनिक/सार्वजनिक कार्यों के लिए किया जाता था।"],
+            ["Which animal/bird was commonly depicted on Harappan seals?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>हड़प्पा की मुहरों पर आमतौर पर किस जानवर/पक्षी का चित्र अंकित होता था?</span>", "Unicorn (यूनिकॉर्न)", "Peacock (मोर)", "Sparrow (गौरैया)", "Horse (घोड़ा)", "The mythical 'unicorn' (a one-horned bull-like creature) is the most frequently depicted animal on Harappan seals.<br>पौराणिक 'यूनिकॉर्न' हड़प्पा की मुहरों पर सबसे अधिक बार चित्रित जानवर है।"],
+            ["Dholavira site of Indus Valley Civilization is best known for which of the following practices?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>धोलावीरा स्थल निम्नलिखित में से किस प्रथा के लिए सबसे अधिक प्रसिद्ध है?</span>", "Water conservation system (जल संरक्षण प्रणाली)", "Making of carts (गाड़ी निर्माण)", "Rock-cut architecture (पत्थर काटकर बनाई गई वास्तुकला)", "Use of iron implements (लोहे के औजारों का उपयोग)", "Dholavira is globally recognized for its sophisticated water harvesting dams and massive reservoirs.<br>धोलावीरा अपनी परिष्कृत जल संचयन और प्रबंधन प्रणालियों के लिए विश्व स्तर पर मान्यता प्राप्त है।"],
+            ["Which Harappan site shows evidence of ploughed fields?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>किस हड़प्पा स्थल पर जुते हुए खेतों के प्रमाण मिलते हैं?</span>", "Kalibangan (कालीबंगा)", "Mohenjo-daro (मोहन जोदड़ो)", "Dholavira (धोलावीरा)", "Lothal (लोथल)", "Excavations at Kalibangan revealed an early Harappan ploughed field with intersecting furrows.<br>कालीबंगा में खुदाई से प्रारंभिक हड़प्पा के जुते हुए खेत का पता चला।"],
+            ["Which ancient civilisations flourished in the Thar Desert area about 5000 years ago?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>लगभग 5000 वर्ष पूर्व थार रेगिस्तान क्षेत्र में कौन सी प्राचीन सभ्यताएँ फली-फूलीं?</span>", "Indus Valley Civilisation (सिंधु घाटी सभ्यता)", "Greek Civilisation (यूनानी सभ्यता)", "Babylonian Civilisation (बेबिलोनियन सभ्यता)", "Egyptian Civilisation (मिस्र सभ्यता)", "The IVC flourished in the Indus River basin and extended well into the regions of the Thar desert (e.g., Kalibangan).<br>IVC सिंधु बेसिन में फला-फूला और थार रेगिस्तान (जैसे, कालीबंगा) के क्षेत्रों तक फैला।"],
+            ["Which of the following Harappan trading ports is found in Afghanistan?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>कौन सा हड़प्पाकालीन व्यापारिक बंदरगाह अफगानिस्तान में स्थित है?</span>", "Shortugai (शोरतुगई)", "Padri (पड़री)", "Rangpur (रंगपुर)", "Alamgirpur (आलमगीरपुर)", "Shortugai was an IVC trading colony in northern Afghanistan, crucial for the lapis lazuli trade.<br>शोर्तुगई अफगानिस्तान में एक IVC व्यापारिक उपनिवेश था, जो लाजवर्द मणि व्यापार के लिए महत्वपूर्ण था।"],
+            ["With which of the following-coloured sandstones was a Male Torso found in Harappa?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>हड़प्पा में निम्नलिखित में से किस रंग के बलुआ पत्थर के साथ एक पुरुष का धड़ पाया गया था?</span>", "Red (लाल)", "Green (हरा)", "Brown (भूरा)", "Yellow (पीला)", "A magnificent and highly anatomically accurate red sandstone male torso was discovered at Harappa.<br>हड़प्पा में एक शानदार लाल बलुआ पत्थर का पुरुष धड़ खोजा गया था।"],
+            ["Which of the following statements is/are correct in the context of Harappan religious practices? I. Harappans used to worship female goddesses associated with fertility. II. Harappans also worshipped male gods such as Pashupati.<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>हड़प्पा सभ्यता की धार्मिक प्रथाओं के संदर्भ में: I. देवियों की पूजा करते थे। II. पशुपति जैसे पुरुष देवताओं की भी पूजा करते थे।</span>", "Both I and II (I और II दोनों)", "Neither I nor II (न तो I, न ही II)", "Only II (केवल II)", "Only I (केवल I)", "Harappans worshipped both female figures (Mother Goddess) and male deities (Proto-Shiva/Pashupati).<br>हड़प्पावासी देवी (मातृ देवी) और पुरुष देवताओं (प्रोटो-शिव/पशुपति) दोनों की पूजा करते थे।"],
+            ["Where is the Rakhigarhi Indus Valley site located?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>राखीगढ़ी सिंधु घाटी स्थल कहाँ स्थित है?</span>", "Haryana (हरियाणा)", "Gujarat (गुजरात)", "Punjab (पंजाब)", "Rajasthan (राजस्थान)", "Rakhigarhi, officially one of the largest Harappan sites ever discovered, is located in Haryana.<br>सबसे बड़े हड़प्पा स्थलों में से एक राखीगढ़ी, हरियाणा के हिसार जिले में स्थित है।"],
+            ["The economy of the Harappan Civilisation was primarily based on:<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>हड़प्पा सभ्यता की अर्थव्यवस्था मुख्यतः निम्नलिखित पर आधारित थीः</span>", "agriculture and trade (कृषि और व्यापार)", "nomadic herding (घुमंतू पशुपालन)", "metalworking and shipbuilding (धातु का काम और जहाज निर्माण)", "fishing and hunting (मत्स्य पालन और शिकार)", "The prosperity of the IVC was built on surplus agriculture and extensive domestic and international trade networks.<br>IVC की समृद्धि अधिशेष कृषि और व्यापक घरेलू/अंतर्राष्ट्रीय व्यापार पर बनी थी।"],
+            ["Match Harappan Site - Present State: Lothal, Kalibangan, Daimabad, Bhirrana with Haryana, Gujarat, Rajasthan, Maharashtra.<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>हड़प्पा स्थल - वर्तमान स्थिति का मिलान करें: लोथल, कालीबंगा, दैमाबाद, भिर्राना।</span>", "A-II; B-III; C-IV; D-I", "A-I; B-II; C-III; D-IV", "A-III; B-IV; C-II; D-I", "A-IV; B-I; C-III; D-II", "Lothal is in Gujarat, Kalibangan in Rajasthan, Daimabad in Maharashtra, and Bhirrana in Haryana.<br>लोथल गुजरात में है, कालीबंगा राजस्थान में है, दैमाबाद महाराष्ट्र में है, और भिर्राना हरियाणा में है।"],
+            ["Match Indus Valley Civilisation Site - Excavator: Harappa, Dholavira, Surkotada, Lothal with SR Rao, JP Joshi, RS Bisht, Daya Ram Sahni.<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>सिंधु घाटी सभ्यता के उत्खननकर्ता का मिलान करें: हड़प्पा, धोलावीरा, सुरकोटदा, लोथल।</span>", "A-IV; B-III; C-II; D-I", "A-I; B-III; C-II; D-IV", "A-II; B-IV; C-III; D-I", "A-III; B-I; C-IV; D-II", "Harappa: D.R. Sahni; Dholavira: R.S. Bisht; Surkotada: J.P. Joshi; Lothal: S.R. Rao.<br>हड़प्पा: डी.आर. साहनी; धोलावीरा: आर.एस. बिष्ट; सुरकोटदा: जे.पी. जोशी; लोथल: एस.आर. राव।"],
+            ["What were the cities of the Indus Valley generally enclosed with?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>सिंधु घाटी के शहर आम तौर पर किन चीजों से घिरे होते थे?</span>", "Fortified walls with gateways (द्वारों वाली किलेबंद दीवारें)", "Wooden fences (लकड़ी की बाड़)", "Stone barricades (पत्थर की बैरिकेडिंग)", "Moats and drawbridges (खाई और पुल)", "Major Harappan cities were protected by massive fortified walls made of baked or mud bricks.<br>प्रमुख हड़प्पा शहरों को पकी या मिट्टी की ईंटों से बनी विशाल किलेबंद दीवारों द्वारा संरक्षित किया गया था।"],
+            ["Where was 'carnelian', a stone used by the Harappans for making beads, mostly found?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>हड़प्पावासियों द्वारा मनके बनाने के लिए इस्तेमाल किया जाने वाला पत्थर 'कार्नेलियन' मुख्य रूप से कहाँ पाया जाता था?</span>", "Gujarat (गुजरात)", "Assam (असम)", "Punjab (पंजाब)", "Bihar (बिहार)", "Carnelian, a reddish semi-precious stone used extensively for beads, was primarily procured from Bharuch in Gujarat.<br>मनकों के लिए उपयोग किया जाने वाला लाल रंग का पत्थर कार्नेलियन मुख्य रूप से गुजरात से प्राप्त किया जाता था।"],
+            ["Which of the following statements is correct?<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>निम्नलिखित कथनों में से कौन सही है?</span>", "At burials in Harappan sites the dead were generally laid in pits. (हड़प्पा स्थलों पर कब्रों में मृतकों को आमतौर पर गड्ढों में रखा जाता था।)", "The script of the Harappan culture has been deciphered by historians. (हड़प्पा संस्कृति की लिपि को समझा जा चुका है।)", "Harappan culture spread only to Sindh and Punjab. (हड़प्पा संस्कृति केवल सिंध और पंजाब तक ही फैली थी।)", "Granaries in the Indus Valley Civilization were found in Harappa only. (अन्न भंडार केवल हड़प्पा में ही पाए गए हैं।)", "The script remains undeciphered, IVC spread far beyond Sindh/Punjab, and granaries were found in multiple cities.<br>लिपि को अभी तक समझा नहीं जा सका है। केवल गर्तों (pits) में दफनाने वाला कथन सही है।"],
+            ["Drains exiting from Mohenjo-Daro had ___ doors that were probably closed at night.<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>मोहनजो दारो से निकलने वाली नालियों में ___ दरवाजे थे जिन्हें रात में बंद कर दिया जाता था।</span>", "wooden (लकड़ी)", "sandstone (बलुआ पत्थर)", "Mud (मिट्टी)", "iron (लोहा)", "Drains exiting the city's main walls sometimes had wooden doors that could be closed at night for security.<br>शहर से निकलने वाली नालियों में कभी-कभी लकड़ी के दरवाजे होते थे जिन्हें रात में बंद किया जा सकता था।"],
+            ["Statement I: Most of the Harappan cities were divided into two parts: Higher Town and Lower Town. Statement II: The archaeologists describe the lower part of the towns as Citadel.<br><span class='text-sm text-slate-600 dark:text-slate-400 mt-1 block'>कथन 1: अधिकांश हड़प्पा शहर दो भागों में विभाजित थेः ऊपरी शहर और निचला शहर। कथन 2: पुरातत्वविदों ने शहरों के निचले भाग को गढ़ के रूप में वर्णित किया है।</span>", "Only Statement I is true (केवल कथन 1 सत्य है।)", "Both Statement I and Statement II are true. (कथन 1 और कथन 2 दोनों सत्य हैं।)", "Only Statement II is true. (केवल कथन 2 सत्य है।)", "Neither Statement I nor Statement II is true. (न तो कथन 1 और न ही कथन 2 सत्य है।)", "Statement I is true. Statement II is false because the HIGHER (raised) part is called the Citadel, not the lower part.<br>कथन 1 सत्य है। कथन 2 गलत है क्योंकि ऊंचे भाग को गढ़ (Citadel) कहा जाता है, निचले भाग को नहीं।"]
+        ];
+
+        let questions = [];
+        let quizSequence = []; // Array of indices currently being tested
+        let seqIdx = 0; // Current position in the sequence
+        let currentIdx = 0; // The actual question index 
+        let userAnswers = []; 
+        let autoNext = false;
+        let autoNextTimer = null;
+        let viewingFromGrid = false;
+        let currentScreen = 'home';
+
+        const inspirationalQuotes = [
+            "\"If you want something you never had, you need to do something you never did.\"",
+            "\"मंज़िलें उन्हीं को मिलती हैं, जिनके सपनों में जान होती है; पंखों से कुछ नहीं होता, हौसलों से उड़ान होती है।\"",
+            "\"Success is no accident. It is hard work, perseverance, learning, studying, sacrifice and most of all, love of what you are doing.\"",
+            "\"There are no shortcuts to any place worth going.\"",
+            "\"कठिन परिश्रम का कोई विकल्प नहीं है। (There is no substitute for hard work.)\"",
+            "\"The future belongs to those who believe in the beauty of their dreams.\"",
+            "\"Push yourself, because no one else is going to do it for you.\"",
+            "\"सफलता की कुंजी: जो आप नहीं कर सकते, उसे जो आप कर सकते हैं, उस पर हावी न होने दें।\""
+        ];
+
+        function updateBackButton() {
+            const backBtn = document.getElementById('nav-back-btn');
+            if (currentScreen === 'home') {
+                backBtn.classList.add('hidden');
+                backBtn.classList.remove('flex');
+            } else {
+                backBtn.classList.remove('hidden');
+                backBtn.classList.add('flex');
+            }
+        }
+
+        function handleGlobalBack() {
+            if (currentScreen === 'quiz') {
+                if (viewingFromGrid) {
+                    backToGrid();
+                } else {
+                    if(confirm("Are you sure you want to exit the test? Your progress will be lost.")) {
+                        location.reload();
+                    }
+                }
+            } else if (currentScreen === 'results') {
+                location.reload();
+            } else if (currentScreen === 'grid') {
+                backToResultsFromGrid();
+            } else if (currentScreen === 'review') {
+                backToResultsFromReview();
+            }
+        }
+
+        function init() {
+            document.getElementById('total-home-count').innerText = rawData.length;
+            
+            // Set random inspirational quote
+            const randomQuote = inspirationalQuotes[Math.floor(Math.random() * inspirationalQuotes.length)];
+            document.getElementById('dynamic-quote').innerText = randomQuote;
+            
+            questions = rawData.map((item, idx) => {
+                const meaning = item[0];
+                const correctWord = item[1];
+                let options = [item[1], item[2], item[3], item[4]];
+                const explanation = item[5] || "Explanation not available.";
+                options.sort(() => Math.random() - 0.5); 
+                return { id: idx + 1, word: correctWord, meaning: meaning, options: options, explanation: explanation };
+            });
+            userAnswers = new Array(questions.length).fill(null);
+            quizSequence = questions.map((_, i) => i);
+            renderAnalysis();
+        }
+
+        function toggleAnalysis() {
+            document.getElementById('analysis-modal').classList.toggle('hide');
+        }
+
+        function renderAnalysis() {
+            const list = document.getElementById('analysis-list');
+            list.innerHTML = questions.map(q => `
+                <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm hover:border-harappa-300 transition-all dark:bg-slate-900/80 dark:border-slate-800 dark:hover:border-harappa-500">
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="text-sm md:text-base font-extrabold text-harappa-600 uppercase bg-teal-50 px-3 py-1.5 rounded-md border border-teal-100 dark:text-teal-400 dark:bg-harappa-900/40 dark:border-harappa-800/50">Q. ${q.id}</span>
+                    </div>
+                    <p class="text-base md:text-lg text-slate-800 mt-2 leading-snug mb-4 font-extrabold dark:text-slate-100">${q.meaning}</p>
+                    
+                    <div class="space-y-3 bg-slate-50/50 p-4 rounded-xl border border-slate-100 dark:bg-slate-950/50 dark:border-slate-800/50">
+                        ${q.options.map(opt => {
+                            const isCorrect = opt === q.word;
+                            return `
+                            <div class="flex items-start gap-3 text-sm md:text-base leading-snug p-2 rounded-lg ${isCorrect ? 'bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800/50' : ''}">
+                                <span class="font-bold ${isCorrect ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-600 dark:text-slate-400'} flex items-start gap-1.5">
+                                    ${isCorrect ? '<svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>' : '<span class="w-5 h-5 shrink-0 inline-block"></span>'}
+                                    ${opt}
+                                </span>
+                            </div>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <div class="mt-4 p-3 bg-indigo-50 dark:bg-indigo-900/20 rounded-xl border border-indigo-100 dark:border-indigo-800/30">
+                        <span class="text-[10px] font-black uppercase text-indigo-600 dark:text-indigo-400 tracking-wider mb-1 block">Explanation / व्याख्या</span>
+                        <p class="text-sm text-indigo-900 dark:text-indigo-200 font-medium">${q.explanation}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleAutoNext() {
+            autoNext = !autoNext;
+            const btn = document.getElementById('auto-next-btn');
+            const dot = document.getElementById('auto-next-dot');
+            if(autoNext) {
+                btn.classList.replace('bg-slate-200', 'bg-harappa-500');
+                btn.classList.replace('dark:bg-slate-600', 'dark:bg-harappa-500');
+                dot.style.transform = 'translateX(16px)';
+            } else {
+                btn.classList.replace('bg-harappa-500', 'bg-slate-200');
+                btn.classList.replace('dark:bg-harappa-500', 'dark:bg-slate-600');
+                dot.style.transform = 'translateX(0px)';
+                if(autoNextTimer) clearTimeout(autoNextTimer);
+            }
+        }
+
+        function startQuiz() {
+            quizSequence = questions.map((_, i) => i);
+            seqIdx = 0;
+            viewingFromGrid = false;
+            document.getElementById('home-screen').classList.add('hide');
+            document.getElementById('vedic-decorations').classList.add('hide'); 
+            document.getElementById('quiz-screen').classList.remove('hide');
+            currentScreen = 'quiz';
+            updateBackButton();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (viewingFromGrid) {
+                document.getElementById('standard-nav').classList.add('hide');
+                document.getElementById('grid-nav').classList.remove('hide');
+            } else {
+                currentIdx = quizSequence[seqIdx];
+                document.getElementById('standard-nav').classList.remove('hide');
+                document.getElementById('grid-nav').classList.add('hide');
+                
+                document.getElementById('prev-btn').disabled = seqIdx === 0;
+                document.getElementById('next-btn').innerText = seqIdx === quizSequence.length - 1 ? "Finish Test" : "Next Question";
+            }
+            
+            const q = questions[currentIdx];
+            
+            if (viewingFromGrid) {
+                document.getElementById('question-count-text').innerText = currentIdx + 1;
+                document.getElementById('total-q-count').innerText = `/ ${questions.length} (Grid View)`;
+                document.getElementById('progress-bar').style.width = `100%`;
+            } else {
+                document.getElementById('question-count-text').innerText = seqIdx + 1;
+                document.getElementById('total-q-count').innerText = `/ ${quizSequence.length}`;
+                document.getElementById('progress-bar').style.width = `${((seqIdx + 1) / quizSequence.length) * 100}%`;
+            }
+
+            document.getElementById('question-text').innerHTML = q.meaning;
+            
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            
+            q.options.forEach(opt => {
+                const hasAnswered = userAnswers[currentIdx] !== null;
+                const isCorrect = opt === q.word;
+                const isSelected = userAnswers[currentIdx] === opt;
+                
+                let style = "option-btn py-3.5 px-5 rounded-xl border-2 font-bold text-left text-base ";
+                if(hasAnswered) {
+                    if(isCorrect) style += "bg-emerald-50 border-emerald-400 text-emerald-700 dark:bg-emerald-900/30 dark:border-emerald-600 dark:text-emerald-400";
+                    else if(isSelected) style += "bg-rose-50 border-rose-400 text-rose-700 dark:bg-rose-900/30 dark:border-rose-600 dark:text-rose-400";
+                    else style += "bg-white border-slate-100 opacity-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-400";
+                } else {
+                    style += "bg-white border-slate-200 hover:border-harappa-400 text-slate-700 cursor-pointer dark:bg-slate-800 dark:border-slate-700 dark:hover:border-harappa-500 dark:text-slate-200";
+                }
+
+                const btn = document.createElement('button');
+                btn.className = style;
+                btn.innerText = opt;
+                btn.disabled = hasAnswered;
+                btn.onclick = () => selectOption(opt);
+                container.appendChild(btn);
+            });
+
+            const feedback = document.getElementById('feedback-box');
+            const expDiv = document.getElementById('feedback-explanation');
+            const icon = document.getElementById('feedback-icon');
+            const title = document.getElementById('feedback-title');
+            
+            if(userAnswers[currentIdx]) {
+                feedback.classList.remove('hide');
+                const isCorrect = userAnswers[currentIdx] === q.word;
+                
+                if(isCorrect) {
+                    feedback.className = "mt-4 p-4 bg-emerald-50/80 rounded-2xl border-2 border-emerald-100 animate-in fade-in slide-in-from-bottom-2 dark:bg-emerald-900/30 dark:border-emerald-800/50";
+                    icon.className = "w-8 h-8 rounded-xl flex items-center justify-center text-white shrink-0 bg-emerald-500 shadow-sm dark:bg-emerald-600";
+                    icon.innerHTML = '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>';
+                    title.className = "font-black uppercase text-[11px] tracking-wider mb-1 block text-emerald-700 dark:text-emerald-400";
+                    title.innerText = "Correct";
+                } else {
+                    feedback.className = "mt-4 p-4 bg-rose-50/80 rounded-2xl border-2 border-rose-100 animate-in fade-in slide-in-from-bottom-2 dark:bg-rose-900/30 dark:border-rose-800/50";
+                    icon.className = "w-8 h-8 rounded-xl flex items-center justify-center text-white shrink-0 bg-rose-500 shadow-sm dark:bg-rose-600";
+                    icon.innerHTML = '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>';
+                    title.className = "font-black uppercase text-[11px] tracking-wider mb-1 block text-rose-700 dark:text-rose-400";
+                    title.innerText = "Incorrect";
+                }
+                
+                expDiv.className = "mt-3 p-3 bg-indigo-50 dark:bg-indigo-900/30 rounded-xl border border-indigo-100 dark:border-indigo-800/50 text-sm font-medium text-indigo-900 dark:text-indigo-200";
+                expDiv.innerHTML = `<span class="font-black uppercase text-[10px] tracking-wider mb-1 block text-indigo-600 dark:text-indigo-400">Explanation / व्याख्या</span>${q.explanation}`;
+                
+            } else {
+                feedback.classList.add('hide');
+            }
+        }
+
+        function selectOption(opt) {
+            if(userAnswers[currentIdx]) return;
+            userAnswers[currentIdx] = opt;
+            loadQuestion();
+            
+            if(!viewingFromGrid && autoNext && seqIdx < quizSequence.length - 1) {
+                autoNextTimer = setTimeout(nextQuestion, 500);
+            }
+        }
+
+        function nextQuestion() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            if(seqIdx < quizSequence.length - 1) {
+                seqIdx++;
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function prevQuestion() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            if(seqIdx > 0) {
+                seqIdx--;
+                loadQuestion();
+            }
+        }
+
+        function getStats() {
+            let correct = 0, wrong = 0, skipped = 0;
+            questions.forEach((q, idx) => {
+                const ans = userAnswers[idx];
+                if (ans === null) skipped++;
+                else if (ans === q.word) correct++;
+                else wrong++;
+            });
+            return { correct, wrong, skipped };
+        }
+
+        function finishQuiz() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            document.getElementById('quiz-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            currentScreen = 'results';
+            updateBackButton();
+            
+            const stats = getStats();
+            document.getElementById('stat-total').innerText = stats.correct + stats.wrong; 
+            document.getElementById('stat-correct').innerText = stats.correct;
+            document.getElementById('stat-wrong').innerText = stats.wrong;
+            document.getElementById('stat-skipped').innerText = stats.skipped;
+
+            const reattemptBtn = document.getElementById('reattempt-btn');
+            if (stats.wrong === 0) {
+                reattemptBtn.classList.add('opacity-50', 'pointer-events-none');
+            } else {
+                reattemptBtn.classList.remove('opacity-50', 'pointer-events-none');
+            }
+        }
+
+        function reattemptWrong() {
+            let newSequence = [];
+            questions.forEach((q, i) => {
+                if (userAnswers[i] !== null && userAnswers[i] !== q.word) {
+                    newSequence.push(i);
+                    userAnswers[i] = null; 
+                }
+            });
+            
+            if (newSequence.length === 0) return; 
+            
+            quizSequence = newSequence;
+            seqIdx = 0;
+            viewingFromGrid = false;
+            
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.remove('hide');
+            currentScreen = 'quiz';
+            updateBackButton();
+            loadQuestion();
+        }
+
+        function showGrid() {
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('grid-screen').classList.remove('hide');
+            currentScreen = 'grid';
+            updateBackButton();
+            
+            const container = document.getElementById('grid-container');
+            container.innerHTML = questions.map((q, idx) => {
+                const uAns = userAnswers[idx];
+                let bgClass = "bg-slate-100 text-slate-500 border-slate-200 hover:bg-slate-200 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-700"; 
+                if (uAns === q.word) {
+                    bgClass = "bg-emerald-100 text-emerald-700 border-emerald-300 hover:bg-emerald-200 shadow-sm shadow-emerald-100 dark:bg-emerald-900/50 dark:border-emerald-700 dark:text-emerald-400 dark:shadow-none dark:hover:bg-emerald-800/60";
+                } else if (uAns !== null) {
+                    bgClass = "bg-rose-100 text-rose-700 border-rose-300 hover:bg-rose-200 shadow-sm shadow-rose-100 dark:bg-rose-900/50 dark:border-rose-700 dark:text-rose-400 dark:shadow-none dark:hover:bg-rose-800/60";
+                }
+                
+                return `
+                <button onclick="viewQuestionFromGrid(${idx})" class="w-full aspect-square flex items-center justify-center rounded-xl border-2 font-black text-sm transition-all active:scale-95 ${bgClass}">
+                    ${idx + 1}
+                </button>
+                `;
+            }).join('');
+        }
+
+        function viewQuestionFromGrid(idx) {
+            viewingFromGrid = true;
+            currentIdx = idx;
+            document.getElementById('grid-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.remove('hide');
+            currentScreen = 'quiz';
+            updateBackButton();
+            loadQuestion();
+        }
+
+        function backToGrid() {
+            document.getElementById('quiz-screen').classList.add('hide');
+            showGrid(); 
+        }
+
+        function backToResultsFromGrid() {
+            document.getElementById('grid-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            currentScreen = 'results';
+            updateBackButton();
+        }
+
+        function showReview() {
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('review-screen').classList.remove('hide');
+            currentScreen = 'review';
+            updateBackButton();
+            
+            const list = document.getElementById('review-list');
+            list.innerHTML = questions.map((q, idx) => {
+                const uAns = userAnswers[idx];
+                const isCorrect = uAns === q.word;
+                const isUnanswered = uAns === null;
+
+                let statusBadge = '';
+                let borderClass = '';
+                
+                if (isCorrect) {
+                    statusBadge = `<span class="text-xs font-black text-emerald-600 uppercase tracking-widest bg-emerald-100 px-3 py-1 rounded dark:bg-emerald-900/50 dark:text-emerald-400">Correct</span>`;
+                    borderClass = 'border-l-4 border-l-emerald-500 bg-white dark:bg-slate-800';
+                } else if (isUnanswered) {
+                    statusBadge = `<span class="text-xs font-black text-slate-500 uppercase tracking-widest bg-slate-200 px-3 py-1 rounded dark:bg-slate-800 dark:text-slate-400">Skipped</span>`;
+                    borderClass = 'border-l-4 border-l-slate-400 bg-white dark:bg-slate-800';
+                } else {
+                    statusBadge = `<span class="text-xs font-black text-rose-600 uppercase tracking-widest bg-rose-100 px-3 py-1 rounded dark:bg-rose-900/50 dark:text-rose-400">Incorrect</span>`;
+                    borderClass = 'border-l-4 border-l-rose-500 bg-rose-50/30 dark:bg-rose-900/10';
+                }
+
+                return `
+                <div class="p-5 rounded-2xl shadow-sm border border-slate-200 ${borderClass} relative overflow-hidden dark:border-slate-800 transition-colors">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-extrabold text-slate-400 dark:text-slate-500">Q${idx + 1}</span>
+                        ${statusBadge}
+                    </div>
+                    <p class="text-base font-bold text-slate-800 mb-4 dark:text-slate-200">${q.meaning}</p>
+                    
+                    <div class="flex flex-col gap-3">
+                        <div class="px-4 py-2 bg-emerald-50 border border-emerald-200 rounded-lg flex items-start gap-2 dark:bg-emerald-900/30 dark:border-emerald-800/50">
+                            <svg class="w-5 h-5 mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            <span class="text-sm font-bold text-emerald-700 dark:text-emerald-400">${q.word}</span>
+                        </div>
+                        ${(!isCorrect && !isUnanswered) ? `
+                        <div class="px-4 py-2 bg-white border border-rose-200 rounded-lg flex items-start gap-2 opacity-80 dark:bg-rose-900/10 dark:border-rose-800/50">
+                            <svg class="w-5 h-5 mt-0.5 shrink-0 text-rose-500 dark:text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            <span class="text-sm font-bold text-rose-500 line-through dark:text-rose-400">${uAns}</span>
+                        </div>` : ''}
+                    </div>
+
+                    <div class="mt-4 p-3 bg-indigo-50 dark:bg-indigo-900/30 rounded-xl border border-indigo-100 dark:border-indigo-800/50">
+                        <span class="text-[10px] font-black uppercase text-indigo-600 dark:text-indigo-400 tracking-wider mb-1 block">Explanation / व्याख्या</span>
+                        <p class="text-sm text-indigo-900 dark:text-indigo-200 font-medium">${q.explanation}</p>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function backToResultsFromReview() {
+            document.getElementById('review-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            currentScreen = 'results';
+            updateBackButton();
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

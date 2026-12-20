@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jainism & Buddhism Master Quiz</title>
+    <style>
+        :root {
+            --primary: #d97706; /* Saffron */
+            --primary-dark: #b45309;
+            --secondary: #065f46; /* Emerald */
+            --accent: #f59e0b;
+            --success: #10b981;
+            --error: #ef4444;
+            --bg: #fffbeb;
+            --card: #ffffff;
+            --text: #451a03;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 15px;
+        }
+
+        .quiz-container {
+            background: var(--card);
+            width: 100%;
+            max-width: 850px;
+            border-radius: 24px;
+            box-shadow: 0 20px 25px -5px rgba(217, 119, 6, 0.1), 0 8px 10px -6px rgba(217, 119, 6, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 92vh;
+            position: relative;
+            border: 1px solid #fde68a;
+        }
+
+        /* Home Page Styles */
+        #startScreen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px;
+            height: 100%;
+            background: linear-gradient(135deg, #ffffff 0%, #fff7ed 100%);
+        }
+
+        .wheel-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            color: var(--primary);
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+        }
+
+        .main-title {
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .sub-title {
+            font-size: 1rem;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .stats-preview {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-item {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 15px;
+            border: 1px solid #fcd34d;
+            box-shadow: 0 4px 0 #f59e0b;
+        }
+
+        .stat-val { display: block; font-size: 1.5rem; font-weight: 800; color: var(--primary-dark); }
+        .stat-lbl { font-size: 0.8rem; color: #92400e; font-weight: 600; }
+
+        .btn-start {
+            background: var(--primary);
+            color: white;
+            padding: 18px 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 15px -3px rgba(217, 119, 6, 0.3);
+        }
+
+        .btn-start:hover {
+            transform: translateY(-3px);
+            background: var(--primary-dark);
+            box-shadow: 0 15px 20px -3px rgba(217, 119, 6, 0.4);
+        }
+
+        /* Progress Bar */
+        .progress-track { background: #fde68a; height: 6px; width: 100%; display: none; }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        /* Header */
+        .header {
+            padding: 15px 30px;
+            background: #fff;
+            border-bottom: 1px solid #fef3c7;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chapter-title {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            text-transform: uppercase;
+        }
+
+        .score-badge {
+            background: #fffbeb;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            border: 1px solid #fde68a;
+        }
+
+        /* Content */
+        .content {
+            padding: 30px;
+            overflow-y: auto;
+            flex-grow: 1;
+            display: none;
+        }
+
+        .question-block { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2 { margin: 0 0 20px 0; font-size: 1.2rem; line-height: 1.5; color: #292524; }
+
+        .statement-box {
+            background: #fff7ed;
+            border: 1px dashed #f97316;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            white-space: pre-line;
+            color: #7c2d12;
+            line-height: 1.6;
+        }
+
+        /* Options */
+        .options-grid { display: flex; flex-direction: column; gap: 12px; }
+
+        .option-btn {
+            padding: 16px 20px;
+            border: 2px solid #e5e7eb;
+            background: white;
+            border-radius: 14px;
+            cursor: pointer;
+            font-size: 1rem;
+            text-align: left;
+            transition: all 0.2s;
+            color: #4b5563;
+            font-weight: 500;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #fffbeb;
+            padding-left: 28px;
+        }
+
+        .option-btn.correct { border-color: var(--success); background: #ecfdf5; color: #065f46; font-weight: 700; }
+        .option-btn.wrong { border-color: var(--error); background: #fef2f2; color: #991b1b; }
+
+        /* Explanation */
+        .explanation {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f0fdf4;
+            border-radius: 15px;
+            color: #166534;
+            display: none;
+            border: 1px solid #bbf7d0;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 20px 30px;
+            border-top: 1px solid #fef3c7;
+            background: #fff;
+            display: none;
+            justify-content: space-between;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-prev { background: #f3f4f6; color: #6b7280; }
+        .btn-next { background: var(--primary); color: white; display: none; }
+
+        /* Results */
+        .result-screen {
+            display: none;
+            flex-direction: column;
+            padding: 40px;
+            text-align: center;
+            overflow-y: auto;
+            height: 100%;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            position: relative;
+            background: #fef3c7;
+        }
+        .score-circle::after {
+            content: ""; width: 130px; height: 130px; background: white; border-radius: 50%; position: absolute;
+        }
+        .score-text { position: relative; z-index: 2; font-size: 2.5rem; font-weight: 800; color: var(--primary); }
+
+        .review-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            text-align: left;
+            border-left: 6px solid var(--error);
+        }
+
+        @media (max-width: 600px) {
+            .main-title { font-size: 1.8rem; }
+            .stats-preview { flex-direction: column; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <!-- Home Screen -->
+    <div id="startScreen">
+        <div class="wheel-icon">☸️</div>
+        <div class="main-title">Jainism & Buddhism</div>
+        <div class="sub-title">Path to Enlightenment Quiz</div>
+        
+        <div class="stats-preview">
+            <div class="stat-item">
+                <span class="stat-val">80</span>
+                <span class="stat-lbl">Questions</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-val">Dhamma</span>
+                <span class="stat-lbl">Spirituality</span>
+            </div>
+        </div>
+        
+        <p style="color: #57534e; margin-bottom: 30px; max-width: 450px; line-height: 1.6;">
+            Explore the philosophy of Mahavira and Gautama Buddha. Test your knowledge of the Tripitakas, Tirthankaras, and the path to Nirvana.
+        </p>
+        
+        <button class="btn-start" onclick="startQuiz()">Begin Journey</button>
+    </div>
+
+    <!-- Quiz Progress -->
+    <div class="progress-track" id="progTrack"><div class="progress-fill" id="progressBar"></div></div>
+    
+    <div class="header" id="header">
+        <div class="chapter-title">Jainism & Buddhism</div>
+        <div class="score-badge">Progress: <span id="score">0</span> / 80</div>
+    </div>
+
+    <div class="content" id="quizContent">
+        <div class="question-block" id="qBlock">
+            <h2 id="qText"></h2>
+            <div id="qStatement" class="statement-box" style="display:none;"></div>
+            <div class="options-grid" id="optBox"></div>
+            <div class="explanation" id="expBox"></div>
+        </div>
+    </div>
+
+    <div class="footer" id="footer">
+        <button class="btn btn-prev" id="prevBtn" onclick="changeQ(-1)" disabled>Previous</button>
+        <button class="btn btn-next" id="nextBtn" onclick="changeQ(1)">Next Question</button>
+    </div>
+
+    <!-- Results -->
+    <div class="result-screen" id="resultScreen">
+        <div class="score-circle" id="scoreCircle">
+            <div class="score-text" id="finalPct">0%</div>
+        </div>
+        <h2 style="color: var(--primary-dark);">Enlightenment Reached</h2>
+        <p id="finalMsg" style="color: #57534e; margin-bottom: 30px;">Your score reflects your mastery over the ancient teachings.</p>
+        <button class="btn" style="background:var(--primary); color:white; margin:0 auto;" onclick="location.reload()">Restart Journey</button>
+        
+        <div style="text-align:left; margin-top:40px;">
+            <h3 style="color:var(--primary-dark); border-bottom:2px solid #fde68a; padding-bottom:10px;">Review Earthly Mistakes</h3>
+            <div id="reviewBox"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const quizData = [
+        { q: "बौद्ध देवी हारीती के बारे में निम्नलिखित में से कौन-सा कथन सही है?", o: ["बुद्ध ने उसे रक्त-पिपासु यक्षी से एक परोपकारी मातृ-स्वरूपा में परिवर्तित कर दिया था", "वह ज्ञान की मानवी रूप हैं", "वह लोगों को आठ महान भय से बचाती हैं", "वह उषा-काल से संबद्ध एक योद्धा देवी हैं"], a: 0, e: "हारीती को बुद्ध ने एक राक्षस से बच्चों की रक्षक देवी में बदल दिया था।" },
+        { q: "निम्नलिखित में से किस राज्य में गुंटुपल्ली बौद्ध गुफाएँ स्थित हैं?", o: ["आंध्र प्रदेश", "कर्नाटक", "तमिलनाडु", "केरल"], a: 0, e: "गुंटुपल्ली समूह की बौद्ध गुफाएं आंध्र प्रदेश के एलुरु जिले में हैं।" },
+        { q: "सांची स्तूप में पाई गई निम्नलिखित मूर्तिकलाओं में से कौन-सा, प्रत्यक्षतः बौद्ध विचारों से प्रेरित नहीं है?", o: ["रिक्त सिंहासन", "शालभंजिका", "स्तूप", "चक्र"], a: 1, e: "शालभंजिका एक प्राचीन भारतीय लोक प्रतीक है, जो सीधे बौद्ध धर्म से नहीं जुड़ा था।" },
+        { q: "प्राचीन भारत में निम्नलिखित में से किन्हें 'थेरी' के रूप में जाना जाता था?", o: ["बौद्ध धर्म में वरिष्ठ साध्वी", "श्रद्धेय महिलाएँ", "भिक्षुणी पद से वंचित महिलाएँ", "बौद्ध संघ से निष्कासित महिलाएँ"], a: 0, e: "'थेरी' का अर्थ है वरिष्ठ और अनुभवी बौद्ध भिक्षुणियां।" },
+        { q: "साँची स्थित मूर्तिशिल्पों के बारे में निम्नलिखित कथनों पर विचार करें:", s: "1. कुछ मूर्तिशिल्पों में शालभंजिका का प्रतिरूपण है।\n2. शालभंजिका की आकृति कमल-पुष्पों और हाथियों से घिरी एक स्त्री द्वारा प्रतिरूपित की गई है।\n3. शालभंजिका का रूपांकन बौद्ध विचारों से प्रत्यक्षतः प्रेरित नहीं था।", o: ["1 और 3", "केवल 2 और 3", "केवल 2", "1, 2 और 3"], a: 0, e: "कथन 2 गलत है क्योंकि हाथियों से घिरी स्त्री 'गजलक्ष्मी' है।" },
+        { q: "निम्नलिखित में से किसने मध्य प्रदेश में साँची के प्राचीन स्थल के परिरक्षण में योगदान नहीं दिया?", o: ["शाहजहाँ बेगम", "जॉन मार्शल", "सुल्तान जहाँ बेगम", "जे.एम. केनोयर"], a: 3, e: "जे.एम. केनोयर हड़प्पा सभ्यता के विशेषज्ञ हैं।" },
+        { q: "प्राचीन भारत के संदर्भ में, गौतम बुद्ध को सामान्यतः किन उपनामों से जाना जाता था?", s: "1. नायपुत्त\n2. शाक्यमुनि\n3. तथागत", o: ["केवल 2 और 3", "केवल 1", "1, 2 और 3", "कोई भी नहीं"], a: 0, e: "नायपुत्त महावीर का नाम था। बुद्ध को शाक्यमुनि और तथागत कहा जाता था।" },
+        { q: "कुशीनगर के ऐतिहासिक महत्त्व के संबंध में निम्नलिखित में से कौन-सा कथन सही है?", o: ["सिद्धार्थ गौतम ने यहाँ महाप्रस्थान किया", "सिद्धार्थ गौतम को यहाँ ज्ञान की प्राप्ति हुई", "बुद्ध ने यहाँ पहला उपदेश दिया", "बुद्ध ने यहाँ देह-त्याग किया"], a: 3, e: "कुशीनगर वह स्थान है जहाँ बुद्ध ने महापरिनिर्वाण प्राप्त किया।" },
+        { q: "प्राचीन भारत के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:", s: "1. स्तूप की संकल्पना मूलतः बौद्ध संकल्पना है।\n2. स्तूप आमतौर पर अवशेषों का निक्षेपागार होता था।\n3. बौद्ध परंपरा में स्तूप एक संकल्प अर्पित या स्मारक संरचना होती थी।", o: ["केवल दो कथन", "केवल एक कथन", "सभी तीन कथन", "कोई भी नहीं"], a: 0, e: "कथन 1 गलत है क्योंकि स्तूपों का निर्माण बौद्ध धर्म से पहले भी होता था।" },
+        { q: "संघभूति, एक भारतीय बौद्ध भिक्षु जिन्होंने चीन की यात्रा की, निम्नलिखित में से किस पर भाष्य के लेखक थे?", o: ["सर्वास्तिवाद विनय", "प्रज्ञापारमिता सूत्र", "विसुद्धिमग्गो", "ललितविस्तर"], a: 0, e: "संघभूति ने 'सर्वास्तिवाद विनय' पर एक टीका लिखी थी।" },
+        { q: "प्रारंभिक बौद्ध मूर्तिकारों ने बुद्ध को किन प्रतीकों के माध्यम से दर्शाया था?", o: ["रिक्त आसन, चक्र, वृक्ष और स्तूप", "केवल रिक्त आसन और स्तूप", "केवल चक्र और वृक्ष", "केवल चक्र, वृक्ष और स्तूप"], a: 0, e: "शुरुआती कला में बुद्ध को प्रतीकों द्वारा दर्शाया जाता था।" },
+        { q: "जैन परंपरा के अनुसार, प्रथम जैन तीर्थंकर कौन थे?", o: ["ऋषभदेव", "नेमिनाथ", "पार्श्वनाथ", "वर्धमान"], a: 0, e: "ऋषभदेव पहले तीर्थंकर थे।" },
+        { q: "निम्नलिखित में से कौन-सा, जैन धर्म के 'तीन रत्नों' में से एक है?", o: ["सम्यग्-दर्शन", "ब्रह्मचर्य", "सूनृता", "अस्तेय"], a: 0, e: "जैन त्रिरत्न: सम्यग् दर्शन, सम्यग् ज्ञान, सम्यग् चरित्र।" },
+        { q: "जैनधर्म के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:", s: "1. वर्धमान महावीर ने ऋजुपालिका नदी के तट पर कैवल्यज्ञान प्राप्त किया।\n2. वह अवस्था जब कर्म तत्त्व वास्तव में जीव की दिशा में प्रवाहित होने लगते हैं उसे 'आस्रव' कहते हैं।", o: ["1 और 2 दोनों", "केवल 1", "केवल 2", "न तो 1, न ही 2"], a: 0, e: "दोनों कथन सही हैं।" },
+        { q: "जैन धर्म के श्वेतांबर संप्रदाय के बारे में निम्नलिखित में से कौन-सा कथन सही नहीं है?", o: ["वे भिक्षु जिन्होंने दक्षिण की ओर प्रवास किया", "वे भिक्षु जो श्वेत वस्त्र पहनते हैं", "उन्होंने 12 अंगों को मान्यता दी", "वे मानते थे कि स्त्रियाँ मोक्ष प्राप्त कर सकती हैं"], a: 0, e: "दक्षिण जाने वाले भिक्षु दिगंबर थे।" },
+        { q: "निम्नलिखित में से कौन जैन आचार्य नहीं हैं?", o: ["खेमा", "भद्रबाहु", "हरिभद्र", "सिद्धसेना दिवाकर"], a: 0, e: "खेमा एक बौद्ध भिक्षुणी थीं।" },
+        { q: "जैन धर्म में, निम्नलिखित में से कौन-सा त्रि-रत्न का भाग नहीं है?", o: ["सम्यक् पंच-महाव्रत", "सम्यक् ज्ञान", "सम्यक् चरित्र", "सम्यक् दर्शन"], a: 0, e: "पंच-महाव्रत आचरण के नियम हैं।" },
+        { q: "'आत्मा केवल जंतु और पादप जीवन की संपदा नहीं है, बल्कि शिलाओं और जलधाराओं की भी है' यह किस संप्रदाय का विश्वास है?", o: ["जैन परंपरा", "बौद्ध परंपरा", "शैव परंपरा", "वैष्णव परंपरा"], a: 0, e: "जैन धर्म का मानना है कि पत्थर और पानी में भी जीव है।" },
+        { q: "निम्नलिखित में से कौन-से जैन ग्रन्थ हैं?", s: "1. नेत्तिपकरण\n2. परिशिष्टपर्वन\n3. अवदानशतक\n4. त्रिशष्टिलक्षण महापुराण", o: ["केवल 2 और 4", "1, 2 और 3", "1, 3 और 4", "2, 3 और 4"], a: 0, e: "परिशिष्टपर्वन और महापुराण जैन ग्रंथ हैं।" },
+        { q: "आजीविकों के बारे में निम्नलिखित में से कौन-सा कथन सही नहीं है?", o: ["उन्होंने बौद्धों के विरुद्ध जैनियों के साथ संगठन बनाया", "उन्होंने जाति के आधार पर भेदभाव नहीं किया", "उनके पास धर्म-वैधानिक ग्रंथ थे", "वे कठोर तपस्या करते थे"], a: 0, e: "आजीविकों का जैनियों के साथ कोई औपचारिक गठबंधन नहीं था।" },
+        { q: "युग्मों पर विचार करें (ऐतिहासिक व्यक्ति - पहचान):", s: "1. आर्यदेव - जैन विद्वान\n2. दिग्नाग - बौद्ध विद्वान\n3. नाथमुनि - वैष्णव विद्वान", o: ["केवल दो युग्म", "कोई भी युग्म नहीं", "केवल एक युग्म", "सभी तीन युग्म"], a: 0, e: "आर्यदेव बौद्ध विद्वान थे।" },
+        { q: "जैन धर्म और बौद्ध धर्म के उदय का मुख्य कारण किस सदी की धार्मिक अशांति थी?", o: ["छठी शताब्दी ईसा पूर्व", "चौथी शताब्दी ईसा पूर्व", "सातवीं शताब्दी ईसा पूर्व", "पाँचवीं शताब्दी ईसा पूर्व"], a: 0, e: "6वीं शताब्दी ईसा पूर्व में धार्मिक आंदोलनों का उदय हुआ।" },
+        { q: "गौतम बुद्ध का जन्म लगभग किस वर्ष हुआ माना जाता है?", o: ["560 BCE", "483 BCE", "322 BCE", "712 BCE"], a: 0, e: "मानक तिथि 563 BCE है।" },
+        { q: "बिहार के बोधगया में गौतम बुद्ध ने किस आयु में ज्ञान प्राप्त किया?", o: ["35 वर्ष", "42 वर्ष", "29 वर्ष", "49 वर्ष"], a: 0, e: "35 वर्ष की आयु में ज्ञान प्राप्त किया।" },
+        { q: "सिद्धार्थ गौतम ने किस स्थान पर दीर्घ ध्यान किया था जहाँ उन्हें ज्ञान प्राप्त हुआ?", o: ["बोधगया", "सारनाथ", "कुशीनगर", "राजगृह"], a: 0, e: "बोधगया में ज्ञान मिला।" },
+        { q: "तीनों पिटकों में से अभिधम्म पिटक निम्नलिखित विषयों से संबंधित है:", o: ["दार्शनिक विषय", "सारनाथ स्तंभ से जुड़ी कहानियां", "बुद्ध की शिक्षाएं", "संघ के नियम"], a: 0, e: "अभिधम्म पिटक में बौद्ध दर्शन का वर्णन है।" },
+        { q: "निम्नलिखित में से कौन सा कथन सही है?", s: "1. गौतम बुद्ध शाक्य गण से संबंधित क्षत्रिय थे।\n2. गौतम बुद्ध का निधन कुशीनार में हुआ।", o: ["1 और 2 दोनों", "केवल 1", "न तो 1 और न ही 2", "केवल 2"], a: 0, e: "दोनों कथन सही हैं।" },
+        { q: "महायान बौद्ध धर्म के संदर्भ में सही कथन चुनें:", s: "1. स्त्री देवियाँ रक्षक हैं।\n2. प्रज्ञापारमिता को ज्ञान की देवी माना गया है।\n3. प्रज्ञापारमिता सभी बुद्धों की माता हैं।", o: ["1, 2 और 3", "केवल 1 और 2", "केवल 2", "केवल 3"], a: 0, e: "महायान में प्रज्ञापारमिता का केंद्रीय स्थान है।" },
+        { q: "किस बौद्ध ग्रंथ में बौद्ध भिक्षुओं और भिक्षुणियों के लिए नियमों का उल्लेख है?", o: ["विनय पिटक", "धम्मपद", "अभिधम्म पिटक", "सुत्त पिटक"], a: 0, e: "विनय पिटक में अनुशासन के नियम हैं।" },
+        { q: "निम्नलिखित में से कौन से बौद्ध ग्रंथ संस्कृत भाषा में लिखे गए थे?", s: "A. दिव्यवदान\nB. दीपवंश\nC. महावंश\nD. आर्यमंजुश्री मूलकल्प", o: ["A और D", "A और C", "A और B", "B और C"], a: 0, e: "दीपवंश और महावंश पाली भाषा में हैं।" },
+        { q: "बौद्ध धर्म का प्रमुख ग्रंथ, विशु‌द्धिमग्ग, किस विद्वान द्वारा लिखा गया था?", o: ["बुद्धघोष", "वसुबंधु", "नागार्जुन", "आर्यदेव"], a: 0, e: "बुद्धघोष ने इसकी रचना की।" },
+        { q: "सांची स्तूप के प्रवेश द्वारों पर पाई जाने वाली नक्काशी की विशेषता क्या है?", o: ["जातक कथाएँ", "यक्ष और किन्नर", "बुद्ध का जीवन", "मौर्य वंश"], a: 0, e: "तोरण द्वारों पर जातक कथाओं का चित्रण है।" },
+        { q: "किस बौद्ध ग्रंथ को अक्सर 'बौद्ध धर्म की गीता' कहा जाता है?", o: ["धम्मपद", "सद्धर्मपुण्डरीक सूत्र", "महायान सूत्र", "वामसठपकासिनी"], a: 0, e: "धम्मपद को बौद्ध धर्म की गीता माना जाता है।" },
+        { q: "द्वितीय बौद्ध परिषद का आयोजन किस राजा के शासनकाल में हुआ था?", o: ["कालाशोक", "बिम्बिसार", "अजातशत्रु", "अशोक"], a: 0, e: "कालाशोक के समय दूसरी परिषद हुई थी।" },
+        { q: "बाघ गुफाओं की कलात्मक शैली मुख्य रूप से किस धर्म से संबंधित है?", o: ["बौद्ध धर्म", "जैन धर्म", "हिंदू धर्म", "इस्लाम"], a: 0, e: "बाघ की गुफाएं बौद्ध चित्रों के लिए प्रसिद्ध हैं।" },
+        { q: "किस बौद्ध ग्रंथ में बुद्ध के पूर्व जन्मों से संबंधित कहानियां हैं?", o: ["जातक", "अर्थशास्त्र", "मनुस्मृति", "पंचतंत्र"], a: 0, e: "जातक कथाएं पूर्व जन्मों की कहानियां हैं।" },
+        { q: "किस शासक ने सबसे अधिक बौद्ध स्तूपों का निर्माण करवाया था?", o: ["अशोक", "चन्द्रगुप्त मौर्य", "बिम्बिसार", "पुष्यमित्र शुंग"], a: 0, e: "सम्राट अशोक ने हजारों स्तूप बनवाए।" },
+        { q: "किस बौद्ध वास्तुकला के भीतर बुद्ध के अवशेष पाए जाते हैं?", o: ["स्तूप", "चैत्य हॉल", "शिलालेख", "अशोक के स्तंभ"], a: 0, e: "स्तूप बुद्ध के अवशेषों पर बनाए गए थे।" },
+        { q: "भित्ति चित्रों के लिए प्रसिद्ध अजंता और एलोरा की गुफाएं किस राज्य में हैं?", o: ["महाराष्ट्र", "मध्य प्रदेश", "राजस्थान", "कर्नाटक"], a: 0, e: "ये महाराष्ट्र में स्थित हैं।" },
+        { q: "अजंता गुफाओं में कुल कितनी गुफा संरचनाएं हैं?", o: ["30", "32", "29", "31"], a: 0, e: "अजंता में कुल 30 गुफाएं हैं।" },
+        { q: "कौन सा स्तूप उस स्थान को चिह्नित करता है जहां बुद्ध ने अपना पहला उपदेश दिया?", o: ["धमेक स्तूप", "सांची स्तूप", "महाबोधि स्तूप", "अमरावती स्तूप"], a: 0, e: "सारनाथ का धमेक स्तूप प्रथम उपदेश का स्थल है।" },
+        { q: "सुत्त पिटक नामक पुस्तक में किस धार्मिक उपदेशक के वचन समाहित है?", o: ["बुद्ध", "गुरु नानक देव", "सूरदास", "महावीर"], a: 0, e: "सुत्त पिटक में बुद्ध के उपदेश हैं।" },
+        { q: "अभिधम्म पिटक में कितनी पुस्तकें हैं?", o: ["सात", "नौ", "पाँच", "ग्यारह"], a: 0, e: "अभिधम्म पिटक 7 पुस्तकों का संग्रह है।" },
+        { q: "बौद्ध साहित्य 'महावंस' मूल रूप से किस भाषा में लिखी गई थी?", o: ["पाली", "तिब्बती", "प्राकृत", "चीनी"], a: 0, e: "महावंस पाली भाषा में है।" },
+        { q: "गौतम बुद्ध ने आम लोगों की किस सरल भाषा में उपदेश दिया?", o: ["प्राकृत", "संस्कृत", "सिंधी", "अवधी"], a: 0, e: "बुद्ध ने पाली/प्राकृत भाषा में उपदेश दिए।" },
+        { q: "चैत्य मुख्य रूप से किस उद्देश्य की पूर्ति करते थे?", o: ["प्रार्थना कक्ष", "आवासीय कक्ष", "भंडारण स्थल", "प्रवेश द्वार"], a: 0, e: "चैत्य पूजा स्थल होते थे।" },
+        { q: "गौतम बुद्ध की शिक्षाओं के अनुसार, मानव पीड़ा का प्राथमिक स्रोत क्या है?", o: ["अज्ञान और आसक्ति", "इच्छा और भय", "अभिमान और क्रोध", "जन्म और मृत्यु"], a: 0, e: "दुःख का मूल कारण अज्ञान है।" },
+        { q: "बौद्ध संरचना में 'मेधी' भाग क्या है?", o: ["गोलाकार चबूतरा", "औपचारिक द्वार", "नीची दीवार", "छातानुमा संरचना"], a: 0, e: "मेधी वह चबूतरा है जिस पर गुंबद बना होता है।" },
+        { q: "बौद्ध वास्तुकला के संदर्भ में सही कथन चुनें:", s: "i. उद्देशिका स्तूप का निर्माण एक स्मारक के रूप में किया गया था।\nii. परिभोगिका स्तूप में बुद्ध के उपयोग की वस्तुएं हैं।\niii. भरहुत स्तूप उत्तर प्रदेश में है।", o: ["केवल i और ii", "i, ii और iii", "केवल i और iii", "कोई नहीं"], a: 0, e: "भरहुत स्तूप मध्य प्रदेश में है।" },
+        { q: "चौथी बौद्ध परिषद में बौद्ध धर्म हीनयान और महायान में किस शासनकाल में विभाजित हुआ?", o: ["कुषाण", "पार्थियन", "गुप्त", "शक"], a: 0, e: "कनिष्क (कुषाण) के समय यह विभाजन हुआ।" },
+        { q: "भरहुत स्तूप पर स्थित विशाल मूर्तियां किसका चित्रण हैं?", o: ["यक्ष और यक्षिणियां", "महावीर", "बुद्ध", "बोधिसत्व"], a: 0, e: "भरहुत पर यक्ष-यक्षिणियों की मूर्तियां हैं।" },
+        { q: "निम्नलिखित में से गलत कथन का चयन करें:", o: ["पिपरावा स्तूप सिक्किम में स्थित है", "सांची स्तूप मध्य प्रदेश में है", "बाविकोंडा स्तूप आंध्र प्रदेश में है", "धामेक स्तूप उत्तर प्रदेश में है"], a: 0, e: "पिपरावा स्तूप उत्तर प्रदेश में है।" },
+        { q: "बुद्ध की जीवनी 'बुद्धचरित' किसने लिखी है?", o: ["अश्वघोष", "नागार्जुन", "वसुमित्र", "चरक"], a: 0, e: "अश्वघोष कनिष्क के दरबारी कवि थे।" },
+        { q: "बौद्ध धर्म में भिक्षुणी के रूप में दीक्षा प्राप्त करने वाली पहली महिला थीं:", o: ["महापजापति गौतमी", "धम्मानंद भिक्खुनी", "सुजाता", "संघमित्रा"], a: 0, e: "गौतमी पहली भिक्षुणी थीं।" },
+        { q: "सिंह स्तंभ का निर्माण बुद्ध के किस ऐतिहासिक घटना की स्मृति में किया गया था?", o: ["पहला उपदेश", "घर का परित्याग", "ज्ञान की प्राप्ति", "मृत्यु"], a: 0, e: "सारनाथ का सिंह स्तंभ प्रथम उपदेश का प्रतीक है।" },
+        { q: "गुफा स्थलों का उनकी विशेषताओं से मिलान करें:", s: "A. उदयगिरि - चैत्य\nB. गुंटापल्ले - रॉक रेंडरिंग\nC. खंडगिरि - बरामदा", o: ["A-3, B-1, C-2", "A-1, B-2, C-3", "A-2, B-1, C-3", "A-1, B-3, C-2"], a: 1, e: "सही मिलान के अनुसार विकल्प 1 सही है।" },
+        { q: "गांधार शैली की बुद्ध मूर्तियों में हेलेनिस्टिक विशेषताएं हैं क्योंकि:", o: ["A और R दोनों सत्य हैं", "A सत्य, R असत्य", "A असत्य, R सत्य", "दोनों असत्य"], a: 0, e: "गांधार कला पर यूनानी प्रभाव था।" },
+        { q: "अजंता एकमात्र स्थल है जिसमें 1st सदी BCE और 5th सदी CE दोनों के चित्र हैं:", o: ["कथन सत्य है", "कथन असत्य है", "आंशिक सत्य", "ज्ञात नहीं"], a: 0, e: "अजंता में दोनों कालों के चित्र मिलते हैं।" },
+        { q: "उदयगिरि और खंडगिरि गुफाओं के बारे में सही कथन:", s: "1. ये भुवनेश्वर के पास हैं और जैन भिक्षुओं के लिए थीं।\n2. सभी गुफाएं फूल के आकार की हैं।", o: ["केवल 1", "सभी सही हैं", "1 और 2", "कोई नहीं"], a: 0, e: "ये गुफाएं मुख्य रूप से जैन धर्म से संबंधित हैं।" },
+        { q: "स्तूपों के बारे में सही कथन चुनें:", s: "A. 'स्तूप' का अर्थ है संचय द्वारा निर्मित वस्तु।", o: ["कथन सत्य है", "कथन असत्य है", "विवादास्पद", "ज्ञात नहीं"], a: 0, e: "स्तूप का शाब्दिक अर्थ टीला या संचय है।" },
+        { q: "जैन धर्म में, 'जैन' शब्द संस्कृत शब्द 'जिन' से लिया गया है, जिसका अर्थ है:", o: ["विजेता", "अमर", "शक्ति", "स्पष्टवादिता"], a: 0, e: "जिन का अर्थ है विजेता।" },
+        { q: "जैन धर्मग्रंथों का पहला व्यवस्थितीकरण कहाँ हुआ था?", o: ["पाटलिपुत्र", "मथुरा", "लुंबिनी", "वल्लभी"], a: 0, e: "प्रथम जैन संगीति पाटलिपुत्र में हुई थी।" },
+        { q: "वर्धमान महावीर ने किस उम्र में सांसारिक जीवन का त्याग किया?", o: ["30 वर्ष", "18 वर्ष", "24 वर्ष", "42 वर्ष"], a: 0, e: "30 वर्ष की आयु में गृहत्याग किया।" },
+        { q: "जैन धर्म का कौन सा ग्रंथ भिक्षु आचरण के लिए जाना जाता है?", o: ["आचारांग सूत्र", "उत्तराध्ययन सूत्र", "कल्प सूत्र", "भगवती सूत्र"], a: 0, e: "आचारांग सूत्र में आचरण के नियम हैं।" },
+        { q: "512 ईस्वी में वल्लभी में कौन सी जैन परिषद आयोजित की गई थी?", o: ["दूसरी", "तीसरा", "चौथा", "पहला"], a: 0, e: "वल्लभी में द्वितीय जैन संगीति हुई थी।" },
+        { q: "निम्नलिखित में से कौन सा जैन धर्म का सिद्धांत नहीं है?", o: ["कर्म के सिद्धांत का खंडन", "संपूर्ण जगत में जीवन है", "अहिंसा का अभ्यास", "त्याग ही मोक्ष का मार्ग है"], a: 0, e: "जैन धर्म कर्म के सिद्धांत में विश्वास रखता है।" },
+        { q: "आजीविकों के संदर्भ में सही कथन:", s: "a) मक्खली गोशाला प्रमुख शिक्षक थे।\nb) आजीविक भाग्यवाद में विश्वास करते थे।", o: ["दोनों a और b", "न तो a और न ही b", "केवल b", "केवल a"], a: 0, e: "आजीविक नियतिवाद में विश्वास करते थे।" },
+        { q: "पवित्र नगर जिसे प्रथम और चतुर्थ तीर्थंकरों की जन्मभूमि माना जाता है:", o: ["अयोध्या", "वाराणसी", "द्वारिका", "गया"], a: 0, e: "अयोध्या कई तीर्थंकरों की जन्मभूमि है।" },
+        { q: "पट्टाडकल स्थित जैन मंदिर का निर्माण किसने किया?", o: ["राष्ट्रकूट", "चालुक्य", "चोल", "होयसला"], a: 0, e: "यह मंदिर राष्ट्रकूटों द्वारा बनवाया गया था।" },
+        { q: "जैन धर्म के पांच नियमों में, 'अपरिग्रह' का अर्थ क्या है?", o: ["अनासक्ति", "ब्रह्मचर्य", "चोरी न करना", "अहिंसा"], a: 0, e: "अपरिग्रह का अर्थ है संग्रह न करना।" },
+        { q: "स्वामी महावीर का जन्म कहाँ हुआ था?", o: ["कुंडग्राम", "पावापुरी", "पाटलिपुत्र", "लुंबिनी"], a: 0, e: "महावीर का जन्म वैशाली के कुंडग्राम में हुआ था।" },
+        { q: "24वें तीर्थंकर वर्धमान महावीर का जन्म किस नगर के निकट हुआ था?", o: ["वैशाली", "पाटलिपुत्र", "राजगृह", "उज्जैन"], a: 0, e: "कुंडग्राम वैशाली के पास है।" },
+        { q: "जैन धर्म में श्वेतांबर ग्रंथ में कितने आगम शामिल हैं?", o: ["45", "12", "35", "6"], a: 0, e: "श्वेतांबर परंपरा 45 आगम मानती है।" },
+        { q: "जैन दर्शन पर प्रथम ग्रंथ 'तत्त्वार्थधिगमसूत्र' की रचना किसने की?", o: ["उमास्वती", "मल्लिनाथ", "पार्श्वनाथ", "महावीर"], a: 0, e: "उमास्वती ने इसकी रचना की।" },
+        { q: "भगवान महावीर के दार्शनिक उपदेशों का मूलभूत सिद्धांत क्या है?", o: ["स्यादवाद", "द्वैत", "वेदांत", "मीमांसा"], a: 0, e: "स्यादवाद जैन दर्शन का मूल है।" },
+        { q: "जैन धर्म के अंतिम तीर्थंकर कौन थे?", o: ["महावीर", "पार्श्वनाथ", "नमिनाथ", "अजितनाथ"], a: 0, e: "महावीर 24वें और अंतिम तीर्थंकर थे।" },
+        { q: "आजीविक संप्रदाय के बारे में सही:", o: ["केवल नियतिवाद में विश्वास", "पुनर्जन्म का क्रम बदला जा सकता है", "अहिंसा में विश्वास नहीं", "कोई नहीं"], a: 0, e: "आजीविकों के अनुसार नियति अटल है।" },
+        { q: "जैन धर्म के 24 तीर्थंकरों में से अंतिम कौन थे?", o: ["महावीर", "पार्श्वनाथ", "ऋषभनाथ", "अरिष्टनेमि"], a: 0, e: "महावीर अंतिम तीर्थंकर थे।" },
+        { q: "जैन साहित्य में 'आगम' क्या हैं?", o: ["महावीर के उपदेश", "तीर्थंकरों की जीवनियां", "ब्रह्मांड विज्ञान", "नियम पुस्तक"], a: 0, e: "आगम महावीर के उपदेशों का संकलन हैं।" },
+        { q: "कौन सा प्रतीक 24वें तीर्थंकर महावीर से जुड़ा है?", o: ["सिंह", "बैल", "सर्प", "हाथी"], a: 0, e: "महावीर का प्रतीक शेर (सिंह) है।" }
+    ];
+
+    let currIdx = 0;
+    let userAns = new Array(quizData.length).fill(null);
+
+    const d = {
+        start: document.getElementById('startScreen'),
+        progTrack: document.getElementById('progTrack'),
+        header: document.getElementById('header'),
+        footer: document.getElementById('footer'),
+        score: document.getElementById('score'),
+        qBlock: document.getElementById('qBlock'),
+        qText: document.getElementById('qText'),
+        qStmt: document.getElementById('qStatement'),
+        optBox: document.getElementById('optBox'),
+        expBox: document.getElementById('expBox'),
+        nextBtn: document.getElementById('nextBtn'),
+        prevBtn: document.getElementById('prevBtn'),
+        quizContent: document.getElementById('quizContent'),
+        resultScreen: document.getElementById('resultScreen'),
+        finalPct: document.getElementById('finalPct'),
+        scoreCircle: document.getElementById('scoreCircle'),
+        reviewBox: document.getElementById('reviewBox'),
+        prog: document.getElementById('progressBar')
+    };
+
+    function startQuiz() {
+        d.start.style.display = 'none';
+        d.progTrack.style.display = 'block';
+        d.header.style.display = 'flex';
+        d.quizContent.style.display = 'block';
+        d.footer.style.display = 'flex';
+        loadQ(0);
+    }
+
+    function loadQ(idx) {
+        window.scrollTo(0,0);
+        d.qBlock.style.animation = 'none';
+        d.qBlock.offsetHeight; 
+        d.qBlock.style.animation = 'fadeIn 0.4s ease-out';
+
+        const item = quizData[idx];
+        const answered = userAns[idx] !== null;
+
+        d.qText.innerText = `${idx + 1}. ${item.q}`;
+        
+        if(item.s) {
+            d.qStmt.innerText = item.s;
+            d.qStmt.style.display = 'block';
+        } else {
+            d.qStmt.style.display = 'none';
+        }
+
+        d.optBox.innerHTML = '';
+        d.expBox.style.display = 'none';
+        d.expBox.innerText = `💡 ${item.e}`;
+        d.nextBtn.style.display = answered ? 'block' : 'none';
+        
+        d.prog.style.width = `${((idx) / quizData.length) * 100}%`;
+        d.prevBtn.disabled = (idx === 0);
+
+        item.o.forEach((opt, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = opt;
+            btn.onclick = () => selectOpt(idx, i, btn);
+            
+            if(answered) {
+                btn.disabled = true;
+                if(i === item.a) btn.classList.add('correct');
+                if(i === userAns[idx] && i !== item.a) btn.classList.add('wrong');
+            }
+            d.optBox.appendChild(btn);
+        });
+
+        if(answered) {
+            d.expBox.style.display = 'block';
+            d.nextBtn.innerText = (idx === quizData.length - 1) ? 'See Results' : 'Next Question';
+        }
+    }
+
+    function selectOpt(qIdx, oIdx, btn) {
+        userAns[qIdx] = oIdx;
+        const item = quizData[qIdx];
+        const allBtns = d.optBox.children;
+
+        if(oIdx === item.a) {
+            btn.classList.add('correct');
+        } else {
+            btn.classList.add('wrong');
+            allBtns[item.a].classList.add('correct');
+        }
+
+        for(let b of allBtns) b.disabled = true;
+
+        d.expBox.style.display = 'block';
+        d.nextBtn.style.display = 'block';
+        
+        const score = userAns.filter((a, i) => a === quizData[i].a).length;
+        d.score.innerText = score;
+
+        d.nextBtn.innerText = (qIdx === quizData.length - 1) ? 'See Results' : 'Next Question';
+        d.expBox.scrollIntoView({behavior:'smooth', block:'nearest'});
+    }
+
+    function changeQ(dir) {
+        const newIdx = currIdx + dir;
+        if(newIdx >= 0 && newIdx < quizData.length) {
+            currIdx = newIdx;
+            loadQ(currIdx);
+        } else if (newIdx === quizData.length) {
+            finish();
+        }
+    }
+
+    function finish() {
+        d.header.style.display = 'none';
+        d.footer.style.display = 'none';
+        d.progTrack.style.display = 'none';
+        d.quizContent.style.display = 'none';
+        d.resultScreen.style.display = 'flex';
+
+        const score = userAns.filter((a, i) => a === quizData[i].a).length;
+        const pct = Math.round((score / quizData.length) * 100);
+        
+        d.finalPct.innerText = `${pct}%`;
+        d.scoreCircle.style.background = `conic-gradient(var(--primary) ${pct}%, #fde68a 0%)`;
+
+        d.reviewBox.innerHTML = '';
+        let mistakes = 0;
+        
+        quizData.forEach((item, i) => {
+            if(userAns[i] !== null && userAns[i] !== item.a) {
+                mistakes++;
+                const div = document.createElement('div');
+                div.className = 'review-card';
+                div.innerHTML = `
+                    <strong style="display:block; margin-bottom:8px; color:var(--primary-dark);">Q${i+1}: ${item.q}</strong>
+                    <div style="color:#ef4444; margin-bottom:4px; font-weight:500;">✖ Incorrect: ${item.o[userAns[i]]}</div>
+                    <div style="color:#059669; font-weight:600;">✔ Correct: ${item.o[item.a]}</div>
+                    <div style="margin-top:5px; font-size:0.9rem; color:#4b5563; font-style:italic;">${item.e}</div>
+                `;
+                d.reviewBox.appendChild(div);
+            }
+        });
+
+        if(mistakes === 0) d.reviewBox.innerHTML = '<div style="padding:20px; text-align:center; background:#ecfdf5; color:#059669; border-radius:12px; font-weight:bold;">✨ Nirvana Achieved! (Perfect Score)</div>';
+    }
+</script>
+</body>
+</html>

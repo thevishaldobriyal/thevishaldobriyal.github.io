@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sangam Age Master MCQ</title>
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { 
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        sangam: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                            950: '#022c22',
+                        },
+                        dravidian: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                            800: '#92400e',
+                            900: '#78350f',
+                            950: '#451a03',
+                        },
+                        iron: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    },
+                    animation: {
+                        'gradient-x': 'gradient-x 15s ease infinite',
+                        'float-slow': 'float 20s ease-in-out infinite',
+                        'spin-slow': 'spin 120s linear infinite',
+                    },
+                    keyframes: {
+                        'gradient-x': {
+                            '0%, 100%': {
+                                'background-size': '400% 400%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '400% 400%',
+                                'background-position': 'right center'
+                            },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0) scale(1)' },
+                            '50%': { transform: 'translateY(-30px) scale(1.05)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #1e293b;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.5s ease, color 0.5s ease;
+            overflow-x: hidden;
+        }
+
+        /* Slow Animated Background Design */
+        .animated-bg {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -2;
+            background: linear-gradient(-45deg, #ecfdf5, #fffbeb, #ffffff, #d1fae5);
+            background-size: 400% 400%;
+            animation: gradient-x 20s ease infinite;
+        }
+        
+        html.dark .animated-bg {
+            background: linear-gradient(-45deg, #020617, #022c22, #0f172a, #1a2e05);
+            background-size: 400% 400%;
+            animation: gradient-x 25s ease infinite;
+            color: #f8fafc;
+        }
+
+        /* Floating Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            z-index: -1;
+            animation: float-slow 20s infinite alternate ease-in-out;
+        }
+        .orb-1 { background: rgba(5, 150, 105, 0.3); width: 300px; height: 300px; top: 10%; left: -5%; }
+        .orb-2 { background: rgba(217, 119, 6, 0.25); width: 400px; height: 400px; bottom: -10%; right: -10%; animation-delay: -5s; }
+        .orb-3 { background: rgba(16, 185, 129, 0.2); width: 250px; height: 250px; top: 40%; left: 50%; animation-delay: -10s; }
+        
+        html.dark .orb-1 { background: rgba(5, 150, 105, 0.15); }
+        html.dark .orb-2 { background: rgba(217, 119, 6, 0.15); }
+        html.dark .orb-3 { background: rgba(16, 185, 129, 0.1); }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 25px 50px -12px rgba(5, 150, 105, 0.15);
+            transition: all 0.5s ease;
+        }
+        html.dark .glass-card {
+            background: rgba(15, 23, 42, 0.75);
+            border-color: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+        }
+
+        .progress-bar-flow {
+            background: linear-gradient(90deg, #059669, #fbbf24, #059669);
+            background-size: 200% 100%;
+            animation: flow 2s linear infinite;
+        }
+        @keyframes flow {
+            0% { background-position: 100% 0; }
+            100% { background-position: 0% 0; }
+        }
+        
+        .option-btn { transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px -5px rgba(5, 150, 105, 0.2);
+        }
+        .option-btn:active:not(:disabled) { transform: scale(0.98) translateY(0); }
+        .hide { display: none !important; }
+        .slide-in { animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .toggle-dot { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="min-h-screen selection:bg-sangam-200 selection:text-sangam-900 text-iron-900 dark:text-iron-100">
+
+    <!-- Slow Animated Background Elements -->
+    <div class="animated-bg"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Background Golden Mandala Decoration -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-[-1] flex items-center justify-center opacity-10 dark:opacity-[0.03]">
+        <svg class="w-[40rem] h-[40rem] md:w-[60rem] md:h-[60rem] animate-spin-slow text-sangam-600" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="0.5">
+            <circle cx="50" cy="50" r="45"/>
+            <circle cx="50" cy="50" r="35" stroke-dasharray="2 4"/>
+            <path d="M50 5 L50 95 M5 50 L95 50 M18.18 18.18 L81.82 81.82 M18.18 81.82 L81.82 18.18 M32.68 8.44 L67.32 91.56 M8.44 32.68 L91.56 67.32 M8.44 67.32 L91.56 32.68 M32.68 91.56 L67.32 8.44" />
+            <circle cx="50" cy="50" r="15"/>
+        </svg>
+    </div>
+
+    <!-- Sidebar/Analysis Modal -->
+    <div id="analysis-modal" class="fixed inset-0 z-50 hide">
+        <div class="absolute inset-0 bg-iron-900/80 backdrop-blur-md transition-opacity" onclick="toggleAnalysis()"></div>
+        <div class="absolute right-0 top-0 h-full w-11/12 md:w-4/5 max-w-4xl bg-white shadow-2xl flex flex-col slide-in dark:bg-iron-950 border-l border-iron-200 dark:border-iron-800">
+            <div class="p-4 border-b border-sangam-200 flex justify-between items-center bg-gradient-to-r from-sangam-50 to-white sticky top-0 z-10 dark:from-iron-900 dark:to-iron-950 dark:border-iron-800">
+                <div>
+                    <h2 class="text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-sangam-600 to-dravidian-600 dark:from-sangam-400 dark:to-dravidian-400">Master Study Guide</h2>
+                    <p class="text-[10px] font-bold text-iron-500 uppercase tracking-widest mt-1">Sangam Literature Analysis</p>
+                </div>
+                <button onclick="toggleAnalysis()" class="p-2.5 bg-white hover:bg-sangam-50 text-iron-600 hover:text-sangam-600 rounded-xl shadow-sm transition-all dark:bg-iron-800 dark:hover:bg-iron-700 dark:text-iron-300 border border-iron-200 dark:border-iron-700">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <div id="analysis-list" class="flex-1 overflow-y-auto p-4 md:p-6 space-y-4 no-scrollbar bg-iron-50/50 dark:bg-iron-950/50">
+                <!-- Data injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Persistent Header -->
+    <nav class="fixed top-0 inset-x-0 z-40 bg-white/70 backdrop-blur-xl border-b border-white/40 px-4 h-14 flex items-center justify-between shadow-sm transition-colors duration-500 dark:bg-iron-900/70 dark:border-iron-800/50">
+        <div class="flex items-center gap-2 md:gap-4">
+            <button id="nav-back-btn" onclick="handleGlobalBack()" class="hidden items-center justify-center w-8 h-8 bg-white shadow-sm border border-iron-200 hover:bg-sangam-50 dark:bg-iron-800 dark:border-iron-700 dark:hover:bg-iron-700 text-iron-600 dark:text-iron-300 rounded-full transition-colors">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+            </button>
+            <div class="flex items-center gap-3 cursor-pointer group" onclick="location.reload()">
+                <div class="w-8 h-8 bg-gradient-to-br from-sangam-500 to-dravidian-600 rounded-lg flex items-center justify-center text-white shadow-md shadow-sangam-500/30 group-hover:scale-105 transition-transform dark:shadow-none">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14v7" />
+                    </svg>
+                </div>
+                <div class="hidden sm:block">
+                    <div class="flex items-baseline gap-1.5">
+                        <h1 class="font-bold text-iron-900 text-xs leading-tight dark:text-iron-100 uppercase tracking-tight">संगम युग</h1>
+                        <span class="font-['Caveat'] text-base text-dravidian-600 dark:text-dravidian-400 font-bold tracking-wide">Sangam Era</span>
+                    </div>
+                    <p class="text-[8px] text-sangam-600 font-black uppercase tracking-[0.2em] dark:text-sangam-400">Master MCQ Set</p>
+                </div>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 md:gap-3">
+            <button onclick="toggleDarkMode()" class="relative w-8 h-8 flex items-center justify-center bg-white shadow-sm border border-iron-200 hover:bg-iron-50 dark:bg-iron-800 dark:border-iron-700 dark:hover:bg-iron-700 text-iron-600 dark:text-iron-300 rounded-full transition-colors overflow-hidden">
+                <svg class="w-4 h-4 absolute text-sangam-500 transition-all duration-500 transform rotate-90 scale-0 opacity-0 dark:rotate-0 dark:scale-100 dark:opacity-100" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                <svg class="w-4 h-4 absolute text-iron-600 transition-all duration-500 transform rotate-0 scale-100 opacity-100 dark:-rotate-90 dark:scale-0 dark:opacity-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+            </button>
+            <button onclick="toggleAnalysis()" class="flex items-center gap-1.5 px-4 py-2 bg-iron-900 hover:bg-iron-800 text-sangam-300 rounded-full text-xs font-bold transition-all transform active:scale-95 shadow-md border border-iron-700 dark:bg-iron-800 dark:hover:bg-iron-700 uppercase tracking-widest">
+                <svg class="h-3 w-3 hidden sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477-4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                Guide
+            </button>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto pt-20 pb-4 px-4 relative z-10">
+        
+        <!-- Home Screen -->
+        <main id="home-screen" class="min-h-[65vh] flex flex-col items-center justify-center text-center py-4">
+            <div class="mb-6 slide-in">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-white/70 backdrop-blur-md border border-sangam-200 text-sangam-800 rounded-full text-[10px] font-black uppercase tracking-widest mb-4 shadow-sm dark:bg-iron-800/60 dark:border-sangam-800/50 dark:text-sangam-400">
+                    <svg class="w-4 h-4 text-dravidian-500 animate-pulse" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 2a1 1 0 011 1v1h1a1 1 0 010 2H6v1a1 1 0 01-2 0V6H3a1 1 0 010-2h1V3a1 1 0 011-1zm0 10a1 1 0 011 1v1h1a1 1 0 110 2H6v1a1 1 0 11-2 0v-1H3a1 1 0 110-2h1v-1a1 1 0 011-1zM12 2a1 1 0 01.967.744L14.146 7.2 17.5 9.134a1 1 0 010 1.732l-3.354 1.935-1.18 4.455a1 1 0 01-1.933 0L9.854 12.8 6.5 10.866a1 1 0 010-1.732l3.354-1.935 1.18-4.455A1 1 0 0112 2z" clip-rule="evenodd"></path></svg>
+                    The Heritage of South India
+                </div>
+                <h2 class="text-3xl md:text-5xl font-black text-iron-900 leading-[1.1] mb-4 dark:text-white drop-shadow-sm">
+                    Sangam Age <br> 
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-sangam-600 to-dravidian-600 dark:from-sangam-400 dark:to-dravidian-400 italic">Master Series</span>
+                </h2>
+                
+                <div class="text-iron-700 text-sm max-w-2xl mx-auto leading-relaxed font-semibold border-l-4 border-dravidian-500 pl-4 text-left dark:text-iron-300 bg-white/60 dark:bg-iron-900/60 p-3 rounded-r-2xl backdrop-blur-sm shadow-sm">
+                    "Explore the era of the Cholas, Cheras, and Pandyas. Test your knowledge of the twin epics, the Tolkappiyam, and the vibrant maritime culture of early South India."
+                </div>
+                
+                <div class="flex items-center justify-center gap-4 mt-5 opacity-60">
+                    <div class="h-px w-16 md:w-24 bg-gradient-to-r from-transparent to-sangam-600 dark:to-sangam-400"></div>
+                    <svg class="w-5 h-5 text-sangam-600 dark:text-sangam-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                    <div class="h-px w-16 md:w-24 bg-gradient-to-l from-transparent to-sangam-600 dark:to-sangam-400"></div>
+                </div>
+            </div>
+            
+            <div class="w-full max-w-sm space-y-4 slide-in" style="animation-delay: 0.1s">
+                <button onclick="startQuiz()" class="w-full py-3 bg-gradient-to-r from-sangam-600 to-dravidian-600 hover:from-sangam-700 hover:to-dravidian-700 text-white text-lg font-black rounded-xl shadow-xl shadow-sangam-900/20 dark:shadow-none transition-all transform hover:-translate-y-1 active:scale-95 border-b-4 border-dravidian-800 uppercase tracking-widest">
+                    Start Mock Test
+                </button>
+                <div class="flex items-center justify-center gap-6 pt-1 text-iron-600 dark:text-iron-400">
+                    <div class="flex flex-col items-center bg-white/50 dark:bg-iron-800/50 px-3 py-1.5 rounded-lg backdrop-blur-sm">
+                        <span id="total-home-count" class="text-iron-900 font-black text-lg dark:text-white">35</span>
+                        <span class="text-[9px] uppercase font-bold tracking-widest opacity-80">Questions</span>
+                    </div>
+                    <div class="flex flex-col items-center bg-white/50 dark:bg-iron-800/50 px-3 py-1.5 rounded-lg backdrop-blur-sm">
+                        <span class="text-iron-900 font-black text-lg dark:text-white">Hindi</span>
+                        <span class="text-[9px] uppercase font-bold tracking-widest opacity-80">Language</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="hide slide-in">
+            <!-- Header/Progress -->
+            <div class="mb-4">
+                <div class="flex justify-between items-end mb-2">
+                    <div>
+                        <span id="question-count-text" class="text-2xl font-black text-iron-900 dark:text-white tracking-tighter">1</span>
+                        <span id="total-q-count" class="text-iron-500 font-bold text-xs ml-1 uppercase tracking-widest"></span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white/90 dark:bg-iron-800/90 backdrop-blur px-3 py-1 rounded-full border border-iron-200 dark:border-iron-700 shadow-sm transition-colors cursor-pointer" onclick="toggleAutoNext()">
+                        <span class="text-[10px] font-black text-iron-600 dark:text-iron-300 uppercase tracking-wider select-none">Auto Next</span>
+                        <div id="auto-next-btn" class="w-8 h-4 bg-iron-200 dark:bg-iron-600 rounded-full relative transition-colors">
+                            <div id="auto-next-dot" class="absolute top-0.5 left-0.5 w-3 h-3 bg-white rounded-full shadow-sm toggle-dot"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="h-2 w-full bg-iron-200/60 dark:bg-iron-800 rounded-full overflow-hidden border border-iron-200 dark:border-iron-700">
+                    <div id="progress-bar" class="h-full progress-bar-flow w-0 transition-all duration-500 rounded-full"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="glass-card rounded-2xl p-4 md:p-6 mb-4">
+                <div class="mb-4">
+                    <div class="inline-flex items-center gap-2 text-[9px] font-black text-sangam-600 dark:text-sangam-400 uppercase tracking-[0.3em] mb-2 bg-sangam-50 dark:bg-sangam-900/30 px-2 py-1 rounded-md">
+                        <span class="w-1.5 h-1.5 rounded-full bg-sangam-500"></span> Details
+                    </div>
+                    <h3 id="question-text" class="text-base md:text-lg font-extrabold text-iron-800 dark:text-iron-50 leading-snug"></h3>
+                    <div id="question-statement" class="hide mt-3 p-3 bg-dravidian-50/60 dark:bg-dravidian-900/20 border border-dravidian-200 dark:border-dravidian-800/50 rounded-xl text-sm font-semibold text-iron-700 dark:text-iron-300 whitespace-pre-line leading-relaxed shadow-sm"></div>
+                </div>
+
+                <div id="options-container" class="grid grid-cols-1 gap-2 mb-2">
+                    <!-- Options injected here -->
+                </div>
+
+                <!-- Feedback Box -->
+                <div id="feedback-box" class="hide mt-4 p-4 rounded-xl border-2 animate-in fade-in slide-in-from-bottom-2">
+                    <div class="flex items-start gap-3">
+                        <div id="feedback-icon" class="w-8 h-8 rounded-xl flex items-center justify-center text-white shrink-0 mt-0.5 shadow-md"></div>
+                        <div class="flex-1">
+                            <span id="feedback-title" class="font-black uppercase text-[10px] tracking-widest mb-1 block"></span>
+                            <div id="feedback-explanation" class="text-xs font-semibold leading-relaxed"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Controls -->
+            <div id="standard-nav" class="flex gap-3">
+                <button onclick="prevQuestion()" id="prev-btn" class="flex-[1] py-3 bg-white dark:bg-iron-800 border border-iron-200 dark:border-iron-700 text-iron-600 dark:text-iron-300 text-sm font-black uppercase tracking-widest rounded-xl hover:bg-iron-50 dark:hover:bg-iron-700 active:scale-95 transition-all shadow-sm">
+                    Back
+                </button>
+                <button onclick="nextQuestion()" id="next-btn" class="flex-[2] py-3 bg-iron-900 dark:bg-iron-700 text-sangam-300 dark:text-sangam-400 text-sm font-black uppercase tracking-widest rounded-xl hover:bg-iron-800 dark:hover:bg-iron-600 active:scale-95 transition-all shadow-md shadow-iron-900/20 dark:shadow-none">
+                    Next Question
+                </button>
+            </div>
+            
+            <div id="grid-nav" class="hide">
+                <button onclick="backToGrid()" class="w-full py-3 bg-gradient-to-r from-sangam-600 to-dravidian-600 text-white font-black uppercase tracking-widest rounded-xl active:scale-95 transition-all shadow-md">
+                    Return to Grid View
+                </button>
+            </div>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="results-screen" class="hide text-center py-6 slide-in">
+            <div class="mb-6">
+                <div class="w-16 h-16 bg-gradient-to-br from-sangam-500 to-dravidian-600 rounded-2xl flex items-center justify-center text-white text-3xl mx-auto shadow-xl mb-4 shadow-dravidian-900/20">🌴</div>
+                <h2 class="text-3xl font-black text-iron-900 dark:text-white mb-1 tracking-tight">Sangam Laureate</h2>
+                <p class="text-iron-600 dark:text-iron-400 font-medium text-sm">Your performance in the Sangam Era assessment.</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6 max-w-3xl mx-auto">
+                <div class="glass-card p-4 rounded-2xl border border-iron-200 dark:border-iron-700">
+                    <div id="stat-total" class="text-3xl font-black text-iron-800 dark:text-iron-200">0</div>
+                    <div class="text-[9px] font-black text-iron-500 uppercase tracking-widest mt-1">Attempted</div>
+                </div>
+                <div class="glass-card p-4 rounded-2xl border border-emerald-200 dark:border-emerald-900/50 bg-emerald-50/30 dark:bg-emerald-900/10">
+                    <div id="stat-correct" class="text-3xl font-black text-emerald-600 dark:text-emerald-400">0</div>
+                    <div class="text-[9px] font-black text-emerald-600 dark:text-emerald-500 uppercase tracking-widest mt-1">Correct</div>
+                </div>
+                <div class="glass-card p-4 rounded-2xl border border-rose-200 dark:border-rose-900/50 bg-rose-50/30 dark:bg-rose-900/10">
+                    <div id="stat-wrong" class="text-3xl font-black text-rose-600 dark:text-rose-400">0</div>
+                    <div class="text-[9px] font-black text-rose-600 dark:text-rose-500 uppercase tracking-widest mt-1">Incorrect</div>
+                </div>
+                <div class="glass-card p-4 rounded-2xl border border-iron-200 dark:border-iron-700">
+                    <div id="stat-skipped" class="text-3xl font-black text-iron-400 dark:text-iron-500">0</div>
+                    <div class="text-[9px] font-black text-iron-500 uppercase tracking-widest mt-1">Skipped</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto">
+                <button onclick="showGrid()" class="w-full py-3 bg-sangam-50 hover:bg-sangam-100 text-sangam-900 text-sm font-black uppercase tracking-widest rounded-xl transition-all active:scale-95 border border-sangam-200 dark:bg-sangam-900/20 dark:border-sangam-800/50 dark:text-sangam-400 dark:hover:bg-sangam-800/40">
+                    Nav Grid
+                </button>
+                <button onclick="reattemptWrong()" id="reattempt-btn" class="w-full py-3 bg-rose-50 hover:bg-rose-100 text-rose-800 text-sm font-black uppercase tracking-widest rounded-xl transition-all active:scale-95 border border-rose-200 dark:bg-rose-900/20 dark:border-rose-800/50 dark:text-rose-400 dark:hover:bg-rose-800/40">
+                    Retry Mistakes
+                </button>
+                <button onclick="showReview()" class="w-full py-3 bg-iron-900 hover:bg-iron-800 text-sangam-300 text-sm font-black uppercase tracking-widest rounded-xl shadow-md transition-all active:scale-95 dark:bg-iron-700 dark:text-sangam-400 border border-iron-800 dark:border-iron-600">
+                    Full Analysis
+                </button>
+                <button onclick="location.reload()" class="w-full py-3 bg-white border border-iron-200 hover:bg-iron-50 text-iron-700 text-sm font-black uppercase tracking-widest rounded-xl shadow-sm transition-all active:scale-95 dark:bg-iron-800 dark:border-iron-700 dark:text-iron-300 dark:hover:bg-iron-700">
+                    Restart Test
+                </button>
+            </div>
+        </section>
+
+        <!-- Grid View Screen -->
+        <section id="grid-screen" class="hide slide-in">
+            <div class="flex items-center justify-between mb-4 glass-card p-4 rounded-xl sticky top-20 z-20">
+                <h2 class="text-lg font-black text-iron-900 dark:text-white">Question Navigator</h2>
+                <button onclick="backToResultsFromGrid()" class="px-4 py-1.5 bg-iron-100 hover:bg-iron-200 text-iron-700 text-[10px] font-black uppercase tracking-widest rounded-lg transition-colors dark:bg-iron-800 dark:text-iron-300 dark:hover:bg-iron-700">
+                    Back
+                </button>
+            </div>
+            
+            <div class="flex items-center justify-center gap-4 mb-6 text-[9px] font-black uppercase tracking-widest">
+                <div class="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-sm"></span> Correct</div>
+                <div class="flex items-center gap-1.5 text-rose-600 dark:text-rose-400"><span class="w-2.5 h-2.5 rounded-full bg-rose-400 shadow-sm"></span> Wrong</div>
+                <div class="flex items-center gap-1.5 text-iron-500 dark:text-iron-400"><span class="w-2.5 h-2.5 rounded-full bg-iron-300 dark:bg-iron-600 shadow-sm"></span> Skipped</div>
+            </div>
+
+            <div class="grid grid-cols-6 sm:grid-cols-12 gap-2" id="grid-container">
+                <!-- Grid items -->
+            </div>
+        </section>
+
+        <!-- Detailed Review Screen -->
+        <section id="review-screen" class="hide slide-in">
+            <div class="flex items-center justify-between mb-4 glass-card p-4 rounded-xl sticky top-20 z-20">
+                <h2 class="text-lg font-black text-iron-900 dark:text-white">Comprehensive Review</h2>
+                <button onclick="backToResultsFromReview()" class="px-4 py-1.5 bg-iron-100 hover:bg-iron-200 text-iron-700 text-[10px] font-black uppercase tracking-widest rounded-lg transition-colors dark:bg-iron-800 dark:text-iron-300 dark:hover:bg-iron-700">
+                    Back
+                </button>
+            </div>
+            <div id="review-list" class="space-y-4">
+                <!-- Review Items -->
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        const rawData = [
+            { q: "प्राचीन दक्षिण भारत के संदर्भ में 'विचित्रचित्त', 'चित्रकारपुलि' और 'चैत्यकारी' शब्द किससे संबंधित हैं?", o: ["बाजार", "मंदिर", "उपाधि", "रंग बनाने के केन्द्र"], a: 2, e: "ये पल्लव राजा महेंद्रवर्मन प्रथम की उपाधियाँ थीं, जो उनकी कलात्मक अभिरुचि को दर्शाती हैं।" },
+            { q: "तोल्काप्पियम (Tolkappiyam) के बारे में निम्नलिखित कथनों में से कौन-सा सही नहीं है?", o: ["यह व्याकरण की एक पुस्तक है", "यह पहली से चौथी शताब्दी के बीच रची गई", "यह संगम साहित्य का एक अंग थी", "यह पाणिनि द्वारा रची गई थी"], a: 3, e: "तोल्काप्पियम की रचना 'तोल्काप्पियर' ने की थी, न कि पाणिनि ने।" },
+            { q: "पांड्य साम्राज्य की राजधानी मदुरै के संबंध में कौन सा सही है?", s: "1. मदुरैकंची में वर्णित है।\n2. अर्थशास्त्र में सूती वस्त्र केंद्र बताया गया है।\n3. प्रमुख शिल्प केंद्र था।", o: ["केवल 1", "केवल 1 और 2", "केवल 2 और 3", "1, 2 और 3"], a: 3, e: "मदुरै पांड्यों की प्रसिद्ध राजधानी और कपास के व्यापार का मुख्य केंद्र था।" },
+            { q: "तोल्काप्पियम (Tolkappiyam) क्या है?", o: ["व्याकरण ग्रंथ", "राजेंद्र चोल की प्रशंसा में कविता", "प्राचीन उपदेशात्मक कृति", "चेर राजा द्वारा रचित नाटक"], a: 0, e: "यह तमिल का आधारभूत व्याकरण ग्रंथ है जिसे 'तोलकाप्पियर' ने लिखा था।" },
+            { q: "कौन-सा एक महत्त्वपूर्ण पांड्य बंदरगाह था, जो मोतियों के लिए विख्यात था?", o: ["मुसीरी", "कोरकाई", "पुहार", "अरेकामेड"], a: 1, e: "कोरकाई अपने मोतियों के व्यापार के लिए सुविख्यात था और पांड्यों का मुख्य पत्तन था।" },
+            { q: "निम्नलिखित में से कौन-सा तमिल ग्रंथ व्याकरण से संबंधित है?", o: ["मणिमेकलई", "सिलप्पादिकारम", "तोल्काप्पियम", "पदिश्मतु"], a: 2, e: "तोल्काप्पियम तमिल भाषा का सबसे पुराना व्याकरण ग्रंथ है।" },
+            { q: "संगम कविताओं में वर्णित 'वटकिरुतल' (Vattakirutal) की प्रथा क्या है?", o: ["महिला अंगरक्षिकाओं की नियुक्ति", "विद्वानों का विचार-विमर्श", "कृषि क्षेत्रों की निगरानी", "पराजित राजा का अनशन कर मृत्युवरण"], a: 3, e: "वटकिरुतल में पराजित राजा उत्तर दिशा की ओर मुख कर उपवास द्वारा मृत्यु का वरण करता था।" },
+            { q: "प्राचीन दक्षिण भारत में संगम साहित्य के बारे में कौन सा कथन सही है?", o: ["भौतिक संस्कृति का सन्दर्भ नहीं है", "वर्ण का सामाजिक वर्गीकरण ज्ञात था", "समर शौर्य का सन्दर्भ नहीं है", "जादुई ताकतों को असंगत बताया गया"], a: 1, e: "संगम कवियों को वर्ण व्यवस्था का ज्ञान था, जिसका उल्लेख साहित्य में मिलता है।" },
+            { q: "प्राचीन दक्षिण भारत के संदर्भ में, कोरकई, पूमपुहार और मुचीरि किस रूप में विख्यात थे?", o: ["राजधानी नगर", "बंदरगाह", "लोह निर्माण केंद्र", "जैन तीर्थंकरों के चैत्य"], a: 1, e: "ये तीनों महत्वपूर्ण संगमकालीन बंदरगाह (Ports) थे।" },
+            { q: "सही कालानुक्रम व्यवस्थित करें: 1. चरक संहिता, 2. नाट्यशास्त्र, 3. संगम साहित्य, 4. अष्टाध्यायी।", o: ["1-3-4-2", "2-4-1-3", "4-3-1-2", "3-1-2-4"], a: 2, e: "अष्टाध्यायी (5th BC) -> संगम साहित्य (3rd BC-3rd AD) -> चरक संहिता (1-2 AD) -> नाट्यशास्त्र (2nd AD)।" },
+            { q: "'संगम' शब्द निम्नलिखित में से किसे संदर्भित करता है?", o: ["तमिल विद्वानों का सम्मेलन", "धार्मिक ग्रंथ", "तमिल कविता का प्रकार", "तमिल राजवंश"], a: 0, e: "संगम का अर्थ 'सभा' या विद्वानों का साहित्यिक सम्मेलन है।" },
+            { q: "संगम सभाएँ मुख्य रूप से कहाँ आयोजित की गई थीं?", o: ["मदुरै", "कांचीपुरम", "तंजावुर", "पुहार"], a: 0, e: "पांड्य राजाओं के संरक्षण में संगम सभाएं मदुरै में हुईं।" },
+            { q: "अभिकथन (A): तिरुमलईपुरम गुफाओं के भित्तिचित्र पांड्य कला के उदाहरण हैं। कारण (R): ये मंदिरों की बाहरी दीवारों पर पाए जाते हैं।", o: ["A और R दोनों सत्य, R सही व्याख्या है", "A और R दोनों सत्य, R व्याख्या नहीं", "A सत्य, R असत्य", "दोनों असत्य"], a: 2, e: "ये चित्र गुफाओं के आंतरिक भाग (छत और खंभों) में पाए जाते हैं, बाहरी दीवारों पर नहीं।" },
+            { q: "नीरनिलाई वरियाम और नीधि वरियाम जैसी समितियाँ किस राजवंश की अनूठी प्रशासनिक विशेषता थीं?", o: ["चोल", "मौर्य", "सातवाहन", "गुप्त"], a: 0, e: "वरियाम समितियाँ (जैसे सिंचाई समिति) चोल प्रशासन की स्थानीय प्रबंधन का मुख्य हिस्सा थीं।" },
+            { q: "निम्नलिखित में से किस ग्रंथ को सबसे प्राचीन तमिल व्याकरण ग्रंथ माना जाता है?", o: ["मनिमेकलै", "तोलकाप्पियम", "शिलप्पादिकारम", "कुरल"], a: 1, e: "तोलकाप्पियम तमिल व्याकरण का सबसे पुराना ग्रंथ है।" },
+            { q: "कौन सा दक्षिण भारतीय राज्य उत्तर में गंगा नदी को पार करने वाली विजय के लिए जाना जाता है?", o: ["पल्लव", "पांड्य", "चालुक्य", "चोल"], a: 3, e: "राजेंद्र चोल प्रथम ने उत्तर भारत पर हमला किया और गंगा तक विजय प्राप्त की थी।" },
+            { q: "एरिथ्रियन सागर का पेरिप्लस (Periplus of the Erythraean Sea) किस समय लिखा गया था?", o: ["पहली शताब्दी ईस्वी", "दूसरी शताब्दी BC", "पाँचवीं शताब्दी AD", "तीसरी शताब्दी AD"], a: 0, e: "यह पहली शताब्दी ईस्वी का एक महत्वपूर्ण समुद्री व्यापार मार्ग दर्शक ग्रंथ है।" },
+            { q: "निम्नलिखित में से कौन सा राजवंश संगम काल से संबंधित नहीं है?", o: ["चेरा", "पांड्या", "गुप्ता", "चोल"], a: 2, e: "संगम काल में चोल, चेर और पांड्य का वर्चस्व था। गुप्त वंश अलग काल का है।" },
+            { q: "किसे सबसे प्राचीन जीवित तमिल कविता संग्रह (Anthology) माना जाता है?", o: ["एट्टुटोगई (Ettuthogai)", "पथिनेंकिलकनक्कु", "पटुप्पटू", "मणिमेखलाई"], a: 0, e: "एट्टुटोगई (आठ संकलन) सबसे प्राचीन जीवित तमिल कविता संग्रह है, जो संगम काल से संबंधित है।" },
+            { q: "संगम साहित्य की रचना किस शास्त्रीय भाषा में हुई थी?", o: ["उड़िया", "मलयालम", "तमिल", "संस्कृत"], a: 2, e: "संगम साहित्य की भाषा तमिल है।" },
+            { q: "विजयालय के उत्तराधिकारियों ने किन क्षेत्रों को चोल साम्राज्य का हिस्सा बनाया?", o: ["पल्लव और चेर", "पांडियन और पल्लव", "राष्ट्रकूट और चेर", "वाकाटक और सातवाहन"], a: 1, e: "विजयालय के बाद चोलों ने पांड्यों और पल्लवों के क्षेत्रों को जीता था।" },
+            { q: "सिलप्पाथिकारम (Silappathikaram) महाकाव्य किसके द्वारा लिखा गया था?", o: ["तोलकाप्पियार", "इलांगो आदिगल", "सीतालाई सत्तनार", "तिरुमलीसाई अलवर"], a: 1, e: "इस महाकाव्य की रचना चेर राजकुमार इलांगो आदिगल ने की थी।" },
+            { q: "तमिल महाकाव्य 'मणिमेकलै' (Manimekalai) के रचयिता कौन थे?", o: ["तोलकाप्पियार", "इलांगो आदिगल", "सीतालाई सत्तनार", "तिरुमलीसाई अलवर"], a: 2, e: "मणिमेकलै की रचना सीतालाई सत्तनार द्वारा की गई थी।" },
+            { q: "पम्पा, पोन्ना और रन्ना को किस साहित्य के 'तीन रत्न' कहा जाता है?", o: ["कन्नड़", "तेलुगु", "तमिल", "संस्कृत"], a: 0, e: "ये तीन कवि कन्नड़ साहित्य के रत्नत्रय कहलाते हैं।" },
+            { q: "तोलकाप्पियार द्वारा रचित कौन सी कृति सबसे प्राचीन तमिल साहित्य है?", o: ["तोलकाप्पियम", "एट्टुटोगई", "कलित्टोकाई", "नत्रिनई"], a: 0, e: "तोलकाप्पियम तोलकाप्पियार की व्याकरण संबंधी रचना है।" },
+            { q: "पांड्य साम्राज्य की राजधानी कहाँ थी?", o: ["तंजावुर", "उरैयू", "मदुरै", "कावेरीपट्टनम"], a: 2, e: "पांड्यों का मुख्य केंद्र और राजधानी मदुरै थी।" },
+            { q: "पांड्य साम्राज्य का कौन सा प्रसिद्ध बंदरगाह शहर था?", o: ["डिंडीगुल", "कोरकाई", "तेनकासी", "विरुधुनगर"], a: 1, e: "कोरकाई पांड्यों का सुविख्यात पत्तन था।" },
+            { q: "सियालकोट (साकल) को किसने अपनी राजधानी बनाया था?", o: ["मेनांडर", "डेमेट्रियोस", "यूक्रेटाइड्स", "पुष्यमित्र"], a: 0, e: "इंडो-ग्रीक राजा मेनांडर की राजधानी साकल (सियालकोट) थी।" },
+            { q: "चेरा राजवंश का प्रतीक चिन्ह (Emblem) क्या था?", o: ["पक्षी", "मछली", "धनुष और बाण", "बाघ"], a: 2, e: "चेरों का राजसी प्रतीक धनुष और बाण था।" },
+            { q: "निम्नलिखित में से कौन पांड्य राजवंश का एक प्रसिद्ध शासक था?", o: ["नेदुन्जेलियन II", "करिकाला", "अशोक", "निज़ाम शाह"], a: 0, e: "नेदुन्जेलियन द्वितीय पांड्य वंश के महान शासकों में से एक थे।" },
+            { q: "संगम कविताओं में प्रयुक्त तमिल शब्द 'मुवेन्दार' (Muvendar) का अर्थ क्या है?", o: ["तीन कर", "तीन प्रमुख राजा", "तीन बंदरगाह", "तीन घोड़े"], a: 1, e: "मुवेन्दार का अर्थ तीन प्रमुख राजा (चोल, चेर और पांड्य) है, जिन्होंने प्राचीन दक्षिण भारत पर शासन किया।" },
+            { q: "संगम साहित्य के संबंध में कौन सा सही है?", s: "I. कवियों की सभाओं में रचित।\nII. सभाएँ मदुरै में आयोजित होती थीं।", o: ["न तो I, न ही II", "I और II दोनों", "केवल I", "केवल II"], a: 1, e: "संगम साहित्य पांड्य मदुरै की सभाओं में संकलित किया गया था।" },
+            { q: "श्रीलंका की प्राचीन राजधानी अनुराधापुर को 10वीं शताब्दी में किसने नष्ट किया था?", o: ["वेंगी के चालुक्य", "बादामी के चालुक्य", "चोल", "राष्ट्रकुट"], a: 2, e: "चोल सम्राट राजराजा प्रथम ने श्रीलंका पर आक्रमण कर अनुराधापुर को नष्ट किया था।" },
+            { q: "संगम साहित्य की परंपरा लगभग कितने वर्ष पहले की मानी जाती है?", o: ["5000 वर्ष", "6500 वर्ष", "2300 वर्ष", "3200 वर्ष"], a: 2, e: "यह लगभग 2300 वर्ष पुरानी साहित्यिक परंपरा है।" },
+            { q: "तमिल इतिहास के प्रारंभिक काल में 'संगम' शब्द का क्या अर्थ है?", o: ["औपचारिक उत्सव", "रणनीतिक परिषद", "व्यापारियों का संघ", "विद्वानों और कवियों की सभा"], a: 3, e: "संगम का अर्थ विद्वानों और कवियों की सभा या सम्मेलन है।" }
+        ];
+
+        let questions = [];
+        let quizSequence = []; 
+        let seqIdx = 0; 
+        let currentIdx = 0; 
+        let userAnswers = []; 
+        let autoNext = false;
+        let autoNextTimer = null;
+        let viewingFromGrid = false;
+        let currentScreen = 'home';
+
+        function updateBackButton() {
+            const backBtn = document.getElementById('nav-back-btn');
+            if (currentScreen === 'home') {
+                backBtn.classList.add('hidden');
+                backBtn.classList.remove('flex');
+            } else {
+                backBtn.classList.remove('hidden');
+                backBtn.classList.add('flex');
+            }
+        }
+
+        function handleGlobalBack() {
+            if (currentScreen === 'quiz') {
+                if (viewingFromGrid) {
+                    backToGrid();
+                } else {
+                    if(confirm("Are you sure you want to exit the test? Your progress will be lost.")) {
+                        location.reload();
+                    }
+                }
+            } else if (currentScreen === 'results') {
+                location.reload();
+            } else if (currentScreen === 'grid') {
+                backToResultsFromGrid();
+            } else if (currentScreen === 'review') {
+                backToResultsFromReview();
+            }
+        }
+
+        function init() {
+            document.getElementById('total-home-count').innerText = rawData.length;
+            
+            questions = rawData.map((item, idx) => {
+                const meaning = item.q;
+                const statement = item.s || null;
+                const correctWord = item.o[item.a];
+                let options = [...item.o]; 
+                
+                // Prevent shuffling for options that depend on logical sequence
+                const preventShuffle = options.some(opt => 
+                    opt.includes('केवल') || 
+                    opt.includes('दोनों') || 
+                    opt.includes('सभी') || 
+                    opt.includes('न तो')
+                );
+                
+                if (!preventShuffle) {
+                    options.sort(() => Math.random() - 0.5); 
+                }
+                
+                return { id: idx + 1, word: correctWord, meaning: meaning, statement: statement, options: options, explanation: item.e };
+            });
+            userAnswers = new Array(questions.length).fill(null);
+            quizSequence = questions.map((_, i) => i);
+            renderAnalysis();
+        }
+
+        function toggleAnalysis() {
+            document.getElementById('analysis-modal').classList.toggle('hide');
+        }
+
+        function renderAnalysis() {
+            const list = document.getElementById('analysis-list');
+            list.innerHTML = questions.map(q => `
+                <div class="bg-white rounded-2xl p-4 md:p-5 border border-iron-200 shadow-sm hover:shadow-md transition-all dark:bg-iron-900/60 dark:border-iron-800">
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="text-sm md:text-base font-extrabold text-sangam-800 uppercase bg-sangam-50 px-3 py-1.5 rounded-lg border border-sangam-100 dark:text-sangam-400 dark:bg-iron-800/50 dark:border-sangam-800/50 shadow-sm">Q. ${q.id}</span>
+                    </div>
+                    <p class="text-base md:text-lg text-iron-900 mt-2 leading-snug mb-3 font-black dark:text-iron-50">${q.meaning}</p>
+                    
+                    ${q.statement ? `<div class="mb-3 p-3 bg-dravidian-50/50 dark:bg-dravidian-900/10 border border-dravidian-200 dark:border-dravidian-800/50 rounded-xl text-sm font-semibold text-iron-700 dark:text-iron-300 whitespace-pre-line leading-relaxed">${q.statement}</div>` : ''}
+
+                    <div class="space-y-3 bg-iron-50/70 p-4 rounded-2xl border border-iron-100 dark:bg-iron-950/40 dark:border-iron-800/40">
+                        ${q.options.map(opt => {
+                            const isCorrect = opt === q.word;
+                            return `
+                            <div class="flex items-start gap-3 text-sm md:text-base leading-snug p-2 rounded-xl ${isCorrect ? 'bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800/30' : ''}">
+                                <span class="font-bold ${isCorrect ? 'text-emerald-700 dark:text-emerald-400' : 'text-iron-600 dark:text-iron-400'} flex items-start gap-1.5">
+                                    ${isCorrect ? '<svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>' : '<span class="w-5 h-5 shrink-0 inline-block"></span>'}
+                                    ${opt}
+                                </span>
+                            </div>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <div class="mt-3 p-3 bg-gradient-to-r from-sangam-50 to-dravidian-50 dark:from-iron-800/50 dark:to-iron-900/50 rounded-xl border border-sangam-200 dark:border-iron-700">
+                        <span class="text-[10px] font-black uppercase text-sangam-800 dark:text-sangam-400 tracking-widest mb-1.5 block border-b border-sangam-200 dark:border-iron-700 pb-1">Historical Fact</span>
+                        <p class="text-sm text-iron-800 dark:text-iron-200 font-semibold leading-relaxed mt-2">${q.explanation}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleAutoNext() {
+            autoNext = !autoNext;
+            const btn = document.getElementById('auto-next-btn');
+            const dot = document.getElementById('auto-next-dot');
+            if(autoNext) {
+                btn.classList.replace('bg-iron-200', 'bg-sangam-500');
+                btn.classList.replace('dark:bg-iron-600', 'dark:bg-sangam-500');
+                dot.style.transform = 'translateX(16px)';
+            } else {
+                btn.classList.replace('bg-sangam-500', 'bg-iron-200');
+                btn.classList.replace('dark:bg-sangam-500', 'dark:bg-iron-600');
+                dot.style.transform = 'translateX(0px)';
+                if(autoNextTimer) clearTimeout(autoNextTimer);
+            }
+        }
+
+        function startQuiz() {
+            quizSequence = questions.map((_, i) => i);
+            seqIdx = 0;
+            viewingFromGrid = false;
+            document.getElementById('home-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.remove('hide');
+            currentScreen = 'quiz';
+            updateBackButton();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (viewingFromGrid) {
+                document.getElementById('standard-nav').classList.add('hide');
+                document.getElementById('grid-nav').classList.remove('hide');
+            } else {
+                currentIdx = quizSequence[seqIdx];
+                document.getElementById('standard-nav').classList.remove('hide');
+                document.getElementById('grid-nav').classList.add('hide');
+                
+                document.getElementById('prev-btn').disabled = seqIdx === 0;
+                document.getElementById('next-btn').innerText = seqIdx === quizSequence.length - 1 ? "Finish Test" : "Next Question";
+            }
+            
+            const q = questions[currentIdx];
+            
+            if (viewingFromGrid) {
+                document.getElementById('question-count-text').innerText = currentIdx + 1;
+                document.getElementById('total-q-count').innerText = `/ ${questions.length} (Grid Mode)`;
+                document.getElementById('progress-bar').style.width = `100%`;
+            } else {
+                document.getElementById('question-count-text').innerText = seqIdx + 1;
+                document.getElementById('total-q-count').innerText = `/ ${quizSequence.length}`;
+                document.getElementById('progress-bar').style.width = `${((seqIdx + 1) / quizSequence.length) * 100}%`;
+            }
+
+            document.getElementById('question-text').innerHTML = q.meaning;
+            
+            const stmtEl = document.getElementById('question-statement');
+            if (q.statement) {
+                stmtEl.innerText = q.statement;
+                stmtEl.classList.remove('hide');
+            } else {
+                stmtEl.classList.add('hide');
+            }
+            
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            
+            q.options.forEach(opt => {
+                const hasAnswered = userAnswers[currentIdx] !== null;
+                const isCorrect = opt === q.word;
+                const isSelected = userAnswers[currentIdx] === opt;
+                
+                let style = "option-btn py-3 px-4 rounded-xl border-2 font-bold text-left text-base ";
+                if(hasAnswered) {
+                    if(isCorrect) style += "bg-emerald-50 border-emerald-400 text-emerald-800 dark:bg-emerald-900/30 dark:border-emerald-600 dark:text-emerald-400 shadow-sm";
+                    else if(isSelected) style += "bg-rose-50 border-rose-400 text-rose-800 dark:bg-rose-900/30 dark:border-rose-600 dark:text-rose-400 shadow-sm";
+                    else style += "bg-white border-iron-100 opacity-40 dark:bg-iron-800 dark:border-iron-800 dark:text-iron-500";
+                } else {
+                    style += "bg-white border-iron-200 hover:border-sangam-400 text-iron-800 cursor-pointer dark:bg-iron-800/80 dark:border-iron-700 dark:hover:border-sangam-500 dark:text-iron-200 shadow-sm";
+                }
+
+                const btn = document.createElement('button');
+                btn.className = style;
+                btn.innerText = opt;
+                btn.disabled = hasAnswered;
+                btn.onclick = () => selectOption(opt);
+                container.appendChild(btn);
+            });
+
+            const feedback = document.getElementById('feedback-box');
+            const expDiv = document.getElementById('feedback-explanation');
+            const icon = document.getElementById('feedback-icon');
+            const title = document.getElementById('feedback-title');
+            
+            if(userAnswers[currentIdx]) {
+                feedback.classList.remove('hide');
+                const isCorrect = userAnswers[currentIdx] === q.word;
+                
+                if(isCorrect) {
+                    feedback.className = "mt-4 p-4 bg-emerald-50/90 backdrop-blur rounded-2xl border border-emerald-200 animate-in fade-in slide-in-from-bottom-2 dark:bg-emerald-900/20 dark:border-emerald-800/50";
+                    icon.className = "w-8 h-8 rounded-xl flex items-center justify-center text-white shrink-0 bg-emerald-500 shadow-md dark:bg-emerald-600";
+                    icon.innerHTML = '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>';
+                    title.className = "font-black uppercase text-[11px] tracking-widest mb-1 block text-emerald-800 dark:text-emerald-400";
+                    title.innerText = "Excellent! Correct";
+                } else {
+                    feedback.className = "mt-4 p-4 bg-rose-50/90 backdrop-blur rounded-2xl border border-rose-200 animate-in fade-in slide-in-from-bottom-2 dark:bg-rose-900/20 dark:border-rose-800/50";
+                    icon.className = "w-8 h-8 rounded-xl flex items-center justify-center text-white shrink-0 bg-rose-500 shadow-md dark:bg-rose-600";
+                    icon.innerHTML = '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>';
+                    title.className = "font-black uppercase text-[11px] tracking-widest mb-1 block text-rose-800 dark:text-rose-400";
+                    title.innerText = "Incorrect";
+                }
+                
+                expDiv.className = "mt-2 p-3 bg-white/60 dark:bg-iron-900/50 rounded-xl border border-iron-200 dark:border-iron-700/50 text-xs font-semibold text-iron-800 dark:text-iron-200";
+                expDiv.innerHTML = `<span class="font-black uppercase text-[9px] tracking-widest mb-1 block text-sangam-600 dark:text-sangam-400">Context / संदर्भ</span>${q.explanation}`;
+                
+            } else {
+                feedback.classList.add('hide');
+            }
+        }
+
+        function selectOption(opt) {
+            if(userAnswers[currentIdx]) return;
+            userAnswers[currentIdx] = opt;
+            loadQuestion();
+            
+            if(!viewingFromGrid && autoNext && seqIdx < quizSequence.length - 1) {
+                autoNextTimer = setTimeout(nextQuestion, 500);
+            }
+        }
+
+        function nextQuestion() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            if(seqIdx < quizSequence.length - 1) {
+                seqIdx++;
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function prevQuestion() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            if(seqIdx > 0) {
+                seqIdx--;
+                loadQuestion();
+            }
+        }
+
+        function getStats() {
+            let correct = 0, wrong = 0, skipped = 0;
+            questions.forEach((q, idx) => {
+                const ans = userAnswers[idx];
+                if (ans === null) skipped++;
+                else if (ans === q.word) correct++;
+                else wrong++;
+            });
+            return { correct, wrong, skipped };
+        }
+
+        function finishQuiz() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            document.getElementById('quiz-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            currentScreen = 'results';
+            updateBackButton();
+            
+            const stats = getStats();
+            document.getElementById('stat-total').innerText = stats.correct + stats.wrong; 
+            document.getElementById('stat-correct').innerText = stats.correct;
+            document.getElementById('stat-wrong').innerText = stats.wrong;
+            document.getElementById('stat-skipped').innerText = stats.skipped;
+
+            const reattemptBtn = document.getElementById('reattempt-btn');
+            if (stats.wrong === 0) {
+                reattemptBtn.classList.add('opacity-50', 'pointer-events-none');
+            } else {
+                reattemptBtn.classList.remove('opacity-50', 'pointer-events-none');
+            }
+        }
+
+        function reattemptWrong() {
+            let newSequence = [];
+            questions.forEach((q, i) => {
+                if (userAnswers[i] !== null && userAnswers[i] !== q.word) {
+                    newSequence.push(i);
+                    userAnswers[i] = null; 
+                }
+            });
+            
+            if (newSequence.length === 0) return; 
+            
+            quizSequence = newSequence;
+            seqIdx = 0;
+            viewingFromGrid = false;
+            
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.remove('hide');
+            currentScreen = 'quiz';
+            updateBackButton();
+            loadQuestion();
+        }
+
+        function showGrid() {
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('grid-screen').classList.remove('hide');
+            currentScreen = 'grid';
+            updateBackButton();
+            
+            const container = document.getElementById('grid-container');
+            container.innerHTML = questions.map((q, idx) => {
+                const uAns = userAnswers[idx];
+                let bgClass = "bg-iron-100/50 text-iron-500 border-iron-200 hover:bg-iron-200 dark:bg-iron-800 dark:border-iron-700 dark:text-iron-400 dark:hover:bg-iron-700"; 
+                if (uAns === q.word) {
+                    bgClass = "bg-emerald-100 text-emerald-800 border-emerald-300 hover:bg-emerald-200 shadow-sm dark:bg-emerald-900/40 dark:border-emerald-700 dark:text-emerald-400 dark:hover:bg-emerald-800/60";
+                } else if (uAns !== null) {
+                    bgClass = "bg-rose-100 text-rose-800 border-rose-300 hover:bg-rose-200 shadow-sm dark:bg-rose-900/40 dark:border-rose-700 dark:text-rose-400 dark:hover:bg-rose-800/60";
+                }
+                
+                return `
+                <button onclick="viewQuestionFromGrid(${idx})" class="w-full aspect-square flex items-center justify-center rounded-xl border-2 font-black text-sm transition-all active:scale-95 ${bgClass}">
+                    ${idx + 1}
+                </button>
+                `;
+            }).join('');
+        }
+
+        function viewQuestionFromGrid(idx) {
+            viewingFromGrid = true;
+            currentIdx = idx;
+            document.getElementById('grid-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.remove('hide');
+            currentScreen = 'quiz';
+            updateBackButton();
+            loadQuestion();
+        }
+
+        function backToGrid() {
+            document.getElementById('quiz-screen').classList.add('hide');
+            showGrid(); 
+        }
+
+        function backToResultsFromGrid() {
+            document.getElementById('grid-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            currentScreen = 'results';
+            updateBackButton();
+        }
+
+        function showReview() {
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('review-screen').classList.remove('hide');
+            currentScreen = 'review';
+            updateBackButton();
+            
+            const list = document.getElementById('review-list');
+            list.innerHTML = questions.map((q, idx) => {
+                const uAns = userAnswers[idx];
+                const isCorrect = uAns === q.word;
+                const isUnanswered = uAns === null;
+
+                let statusBadge = '';
+                let borderClass = '';
+                
+                if (isCorrect) {
+                    statusBadge = `<span class="text-[9px] font-black text-emerald-700 uppercase tracking-widest bg-emerald-100 px-2.5 py-1 rounded-md dark:bg-emerald-900/50 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">Correct</span>`;
+                    borderClass = 'border-l-[4px] border-l-emerald-500 bg-white/80 dark:bg-iron-900/50';
+                } else if (isUnanswered) {
+                    statusBadge = `<span class="text-[9px] font-black text-iron-600 uppercase tracking-widest bg-iron-200 px-2.5 py-1 rounded-md dark:bg-iron-800 dark:text-iron-300 border border-iron-300 dark:border-iron-700">Skipped</span>`;
+                    borderClass = 'border-l-[4px] border-l-iron-400 bg-white/80 dark:bg-iron-900/50';
+                } else {
+                    statusBadge = `<span class="text-[9px] font-black text-rose-700 uppercase tracking-widest bg-rose-100 px-2.5 py-1 rounded-md dark:bg-rose-900/50 dark:text-rose-400 border border-rose-200 dark:border-rose-800">Incorrect</span>`;
+                    borderClass = 'border-l-[4px] border-l-rose-500 bg-rose-50/20 dark:bg-rose-900/10';
+                }
+
+                return `
+                <div class="p-4 rounded-2xl shadow-sm border border-iron-200 ${borderClass} relative overflow-hidden dark:border-iron-800/80 transition-colors backdrop-blur-sm">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-xs font-black text-iron-400 dark:text-iron-500">Q${idx + 1}</span>
+                        ${statusBadge}
+                    </div>
+                    <p class="text-sm font-bold text-iron-800 mb-2 dark:text-iron-100">${q.meaning}</p>
+                    
+                    ${q.statement ? `<div class="mb-3 p-2.5 bg-dravidian-50/50 dark:bg-dravidian-900/10 border border-dravidian-200 dark:border-dravidian-800/50 rounded-lg text-xs font-semibold text-iron-700 dark:text-iron-300 whitespace-pre-line leading-relaxed">${q.statement}</div>` : ''}
+
+                    <div class="flex flex-col gap-2">
+                        <div class="px-3 py-2.5 bg-emerald-50/80 border border-emerald-200 rounded-lg flex items-start gap-2.5 dark:bg-emerald-900/20 dark:border-emerald-800/40">
+                            <svg class="w-4 h-4 mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            <span class="text-xs font-bold text-emerald-800 dark:text-emerald-300">${q.word}</span>
+                        </div>
+                        ${(!isCorrect && !isUnanswered) ? `
+                        <div class="px-3 py-2.5 bg-white/60 border border-rose-200 rounded-lg flex items-start gap-2.5 opacity-90 dark:bg-rose-900/10 dark:border-rose-800/40">
+                            <svg class=\"w-4 h-4 mt-0.5 shrink-0 text-rose-500 dark:text-rose-400\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3\" d=\"M6 18L18 6M6 6l12 12\"></path></svg>
+                            <span class="text-xs font-bold text-rose-600 line-through dark:text-rose-400">${uAns}</span>
+                        </div>` : ''}
+                    </div>
+
+                    <div class="mt-3 p-3 bg-gradient-to-r from-sangam-50/80 to-dravidian-50/80 dark:from-iron-800/50 dark:to-iron-900/50 rounded-lg border border-sangam-100 dark:border-iron-700">
+                        <span class="text-[9px] font-black uppercase text-sangam-800 dark:text-sangam-400 tracking-widest mb-1 block">Historical Context</span>
+                        <p class="text-xs text-iron-800 dark:text-iron-200 font-semibold leading-relaxed">${q.explanation}</p>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function backToResultsFromReview() {
+            document.getElementById('review-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            currentScreen = 'results';
+            updateBackButton();
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

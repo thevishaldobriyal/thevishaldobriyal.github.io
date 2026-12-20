@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Vedic Age Master MCQ - Ancient History</title>
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { 
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        stone: {
+                            850: '#24201e',
+                            900: '#1c1917',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --stone-900: #1c1917;
+            --stone-800: #292524;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fafaf9; /* Very light stone */
+            background-image: radial-gradient(at 0% 0%, hsla(38, 100%, 90%, 1) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, hsla(24, 100%, 90%, 1) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--stone-800);
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+        
+        /* Dark Mode Dynamic Variables */
+        html.dark body {
+            background-color: #1c1917;
+            background-image: radial-gradient(at 0% 0%, hsla(38, 100%, 10%, 1) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, hsla(24, 100%, 8%, 1) 0px, transparent 50%);
+            color: #fafaf9;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 30px -10px rgba(217, 119, 6, 0.15), 0 5px 10px -5px rgba(217, 119, 6, 0.05);
+            transition: background-color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+        }
+        html.dark .glass-card {
+            background: rgba(41, 37, 36, 0.85);
+            border-color: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* CSS overrides for JS-rendered static elements */
+        html.dark nav.bg-white\/80 { background-color: rgba(28, 25, 23, 0.85); border-bottom-color: rgba(255, 255, 255, 0.1); }
+        html.dark .text-stone-900 { color: #fafaf9; }
+        html.dark .text-stone-800 { color: #f5f5f4; }
+        html.dark .text-stone-700 { color: #e7e5e4; }
+        html.dark .text-stone-600 { color: #d6d3d1; }
+        html.dark .text-stone-500 { color: #a8a29e; }
+        html.dark .bg-white { background-color: #292524; }
+        html.dark .bg-stone-50 { background-color: #1c1917; }
+        html.dark .bg-stone-100 { background-color: #292524; }
+        html.dark .border-stone-200 { border-color: #44403c; }
+        html.dark .border-stone-100 { border-color: #292524; }
+        html.dark .hover\:bg-amber-50:hover { background-color: #1c1917; }
+        html.dark .hover\:bg-stone-200:hover { background-color: #44403c; }
+        html.dark .hover\:border-amber-400:hover { border-color: #fbbf24; }
+        html.dark .bg-emerald-50 { background-color: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4); }
+        html.dark .text-emerald-700 { color: #34d399; }
+        html.dark .bg-rose-50 { background-color: rgba(244, 63, 94, 0.15); border-color: rgba(244, 63, 94, 0.4); }
+        html.dark .text-rose-700 { color: #fb7185; }
+        html.dark .border-emerald-100 { border-color: rgba(16, 185, 129, 0.2); }
+        html.dark .border-rose-100 { border-color: rgba(244, 63, 94, 0.2); }
+        html.dark .bg-amber-50 { background-color: rgba(245, 158, 11, 0.15); }
+        html.dark .border-amber-100 { border-color: rgba(245, 158, 11, 0.2); }
+        html.dark .border-amber-200 { border-color: rgba(245, 158, 11, 0.3); }
+
+        .progress-bar-flow {
+            background: linear-gradient(90deg, #d97706, #fbbf24, #d97706);
+            background-size: 200% 100%;
+            animation: flow 2s linear infinite;
+        }
+        @keyframes flow {
+            0% { background-position: 100% 0; }
+            100% { background-position: 0% 0; }
+        }
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px -3px rgba(217, 119, 6, 0.1);
+        }
+        .option-btn:active:not(:disabled) {
+            transform: scale(0.98) translateY(0);
+        }
+        .hide { display: none !important; }
+        .slide-in {
+            animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .toggle-dot {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(60px);
+            z-index: -1;
+            opacity: 0.3;
+            animation: float 12s ease-in-out infinite alternate;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) scale(1) rotate(0deg); }
+            100% { transform: translateY(-20px) scale(1.1) rotate(10deg); }
+        }
+    </style>
+</head>
+<body class="min-h-screen selection:bg-amber-200 selection:text-amber-900">
+
+    <!-- Sidebar/Analysis Modal -->
+    <div id="analysis-modal" class="fixed inset-0 z-50 hide">
+        <div class="absolute inset-0 bg-stone-900/60 backdrop-blur-sm" onclick="toggleAnalysis()"></div>
+        <div class="absolute right-0 top-0 h-full w-11/12 md:w-5/6 max-w-5xl bg-white shadow-2xl flex flex-col slide-in dark:bg-stone-900">
+            <div class="p-5 border-b border-amber-100 flex justify-between items-center bg-white sticky top-0 z-10 dark:bg-stone-900 dark:border-stone-700">
+                <div>
+                    <h2 class="text-xl md:text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-orange-500">Study Guide</h2>
+                    <p class="text-xs md:text-sm text-stone-500 font-medium mt-1">Detailed Answer Analysis (Ancient History)</p>
+                </div>
+                <button onclick="toggleAnalysis()" class="p-3 bg-stone-50 hover:bg-amber-50 text-stone-600 hover:text-amber-600 rounded-xl transition-colors dark:bg-stone-800 dark:hover:bg-stone-700 dark:text-stone-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <div id="analysis-list" class="flex-1 overflow-y-auto p-4 md:p-8 space-y-5 no-scrollbar bg-stone-50/50 dark:bg-stone-900/50">
+                <!-- Data injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Persistent Header -->
+    <nav class="fixed top-0 inset-x-0 z-40 bg-white/80 backdrop-blur-lg border-b border-white/50 px-4 h-16 flex items-center justify-between shadow-sm transition-colors duration-500">
+        <div class="flex items-center gap-2 md:gap-3">
+            <button id="nav-back-btn" onclick="handleGlobalBack()" class="hidden items-center justify-center w-10 h-10 bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-600 dark:text-stone-300 rounded-full transition-colors" title="Go Back">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+            </button>
+            <div class="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity" onclick="location.reload()" title="Go to Homepage">
+                <div class="w-10 h-10 bg-gradient-to-br from-amber-500 to-orange-500 rounded-xl flex items-center justify-center text-white shadow-md shadow-amber-200 dark:shadow-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                </div>
+                <div class="hidden sm:block">
+                    <div class="flex items-baseline gap-1.5">
+                        <h1 class="font-bold text-stone-900 text-sm leading-tight dark:text-stone-100 transition-colors">Vedic Age</h1>
+                        <span class="font-['Caveat'] text-lg text-amber-600 dark:text-amber-400 font-bold tracking-wide">Craft: Vishal Dobriyal</span>
+                    </div>
+                    <p class="text-[10px] text-orange-600 font-bold uppercase tracking-widest dark:text-orange-400">Ancient History</p>
+                </div>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 md:gap-3">
+            <button onclick="toggleDarkMode()" class="relative w-10 h-10 flex items-center justify-center bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-600 dark:text-stone-300 rounded-full transition-colors overflow-hidden" title="Toggle Dark Mode">
+                <!-- Sun Icon -->
+                <svg class="w-5 h-5 absolute text-amber-500 transition-all duration-500 transform rotate-90 scale-0 opacity-0 dark:rotate-0 dark:scale-100 dark:opacity-100" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                <!-- Moon Icon -->
+                <svg class="w-5 h-5 absolute text-stone-600 transition-all duration-500 transform rotate-0 scale-100 opacity-100 dark:-rotate-90 dark:scale-0 dark:opacity-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+            </button>
+            <button onclick="toggleAnalysis()" class="flex items-center gap-2 px-4 py-2.5 md:px-5 bg-stone-900 hover:bg-stone-800 text-amber-300 rounded-full text-sm font-bold transition-all transform active:scale-95 shadow-md border border-stone-700 dark:bg-stone-800 dark:hover:bg-stone-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                <span class="hidden sm:inline">Study Guide</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- App Content Wrapper -->
+    <div class="max-w-4xl mx-auto pt-20 pb-12 px-4 relative">
+        
+        <!-- Theme Decorative Background Elements -->
+        <div class="blob bg-amber-200 w-56 h-56 rounded-full top-20 left-0 dark:bg-orange-900/30"></div>
+        <div class="blob bg-orange-200 w-64 h-64 rounded-full bottom-10 right-0 dark:bg-amber-900/30" style="animation-delay: 2s"></div>
+
+        <!-- Thematic Vedic Cliparts (Background) -->
+        <div id="vedic-decorations" class="absolute inset-0 pointer-events-none overflow-hidden z-0 flex items-center justify-center">
+            <!-- Center Spinning Mandala -->
+            <div class="absolute w-[30rem] h-[30rem] md:w-[45rem] md:h-[45rem] text-amber-700/5 dark:text-amber-500/5 animate-[spin_120s_linear_infinite]">
+                <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1">
+                    <circle cx="50" cy="50" r="48" stroke-dasharray="2 3"/>
+                    <circle cx="50" cy="50" r="38"/>
+                    <circle cx="50" cy="50" r="15"/>
+                    <path d="M50 2 L50 98 M2 50 L98 50 M16 16 L84 84 M16 84 L84 16"/>
+                    <path d="M50 12 Q 65 35 50 50 Q 35 35 50 12" fill="currentColor" fill-opacity="0.1"/>
+                    <path d="M50 88 Q 35 65 50 50 Q 65 65 50 88" fill="currentColor" fill-opacity="0.1"/>
+                    <path d="M12 50 Q 35 35 50 50 Q 35 65 12 50" fill="currentColor" fill-opacity="0.1"/>
+                    <path d="M88 50 Q 65 65 50 50 Q 65 35 88 50" fill="currentColor" fill-opacity="0.1"/>
+                    <circle cx="50" cy="50" r="5" fill="currentColor" fill-opacity="0.5"/>
+                </svg>
+            </div>
+            
+            <!-- Top Right Sun (Surya) -->
+            <div class="absolute top-10 right-0 md:right-10 w-32 h-32 md:w-48 md:h-48 text-amber-600/10 dark:text-amber-400/10 animate-[spin_60s_linear_infinite]">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="12" cy="12" r="5" fill="currentColor" fill-opacity="0.2"/>
+                    <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                    <path d="M8.46 8.46l-1.41-1.41m10.89 10.89l-1.41-1.41M8.46 15.54l-1.41 1.41m10.89-10.89l-1.41 1.41" opacity="0.5"/>
+                </svg>
+            </div>
+
+            <!-- Bottom Left Yajna Fire (Agni) -->
+            <div class="absolute bottom-20 left-0 md:left-10 w-36 h-36 md:w-52 md:h-52 text-orange-600/10 dark:text-orange-500/10 animate-pulse">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21C12 21 19 15 19 9.5C19 5.814 15.866 3 12 3C8.134 3 5 5.814 5 9.5C5 15 12 21 12 21ZM12 16C10.343 16 9 14.657 9 13C9 11.343 12 8 12 8C12 8 15 11.343 15 13C15 14.657 13.657 16 12 16Z"/>
+                    <rect x="5" y="21" width="14" height="1.5" rx="0.5"/>
+                    <rect x="3" y="23" width="18" height="1.5" rx="0.5"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Home Screen -->
+        <main id="home-screen" class="min-h-[75vh] flex flex-col items-center justify-center text-center py-8 relative z-10">
+            <div class="mb-8 slide-in">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/80 backdrop-blur border border-amber-200 text-amber-800 rounded-full text-xs font-bold uppercase tracking-wider mb-5 shadow-sm dark:bg-amber-900/40 dark:border-amber-700/50 dark:text-amber-300 transition-colors">
+                    <svg class="w-4 h-4 text-amber-600 dark:text-amber-400 animate-pulse" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C12 2 7 7.5 7 12.5C7 15.5 9.2 18 12 18C14.8 18 17 15.5 17 12.5C17 7.5 12 2ZM12 15.5C10.6 15.5 9.5 14.4 9.5 13C9.5 11.6 12 8.5 12 8.5C12 8.5 14.5 11.6 14.5 13C14.5 14.4 13.4 15.5 12 15.5Z"/>
+                    </svg>
+                    Ancient History
+                </div>
+                <h2 class="text-4xl md:text-5xl font-black text-stone-900 leading-[1.1] mb-6 dark:text-fafaf9 transition-colors">
+                    The Vedic Age <br> 
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-orange-500 dark:from-amber-400 dark:to-orange-400">Master Test Series</span>
+                </h2>
+                <div class="text-stone-700 text-base md:text-lg max-w-2xl mx-auto leading-relaxed font-semibold italic border-l-4 border-amber-500 pl-4 text-left dark:text-stone-300 transition-colors bg-white/40 dark:bg-stone-900/40 p-4 rounded-r-xl backdrop-blur-sm">
+                    "The roots of our present lie deep in the wisdom of our past. Uncover the legacy of the Vedic Age and dominate your exams."
+                </div>
+            </div>
+
+            <!-- Inspirational Quote block -->
+            <div class="mb-10 w-full max-w-md slide-in" style="animation-delay: 0.1s">
+                <div class="p-6 bg-gradient-to-br from-amber-50 to-white dark:from-stone-800 dark:to-stone-900 border border-amber-200 dark:border-stone-700 rounded-3xl shadow-sm relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-orange-500 to-amber-500"></div>
+                    <svg class="absolute right-4 bottom-4 w-12 h-12 text-amber-500/10 dark:text-amber-400/10 transform -rotate-12 group-hover:rotate-0 transition-transform duration-500" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+                    <p id="dynamic-quote" class="text-stone-800 dark:text-stone-200 text-sm md:text-base font-extrabold italic relative z-10 leading-relaxed text-left">
+                        <!-- Quote will be dynamically loaded here -->
+                    </p>
+                </div>
+            </div>
+            
+            <div class="w-full max-w-md space-y-4 slide-in" style="animation-delay: 0.2s">
+                <button onclick="startQuiz()" class="w-full py-4 bg-gradient-to-r from-amber-600 to-orange-500 hover:from-amber-700 hover:to-orange-600 text-white text-lg font-extrabold rounded-2xl shadow-xl shadow-amber-200/50 dark:shadow-none transition-all transform hover:-translate-y-1 active:scale-95 border-b-4 border-amber-800 dark:border-amber-900">
+                    Start Mock Test
+                </button>
+                <div class="flex items-center justify-center gap-6 pt-3 text-stone-500 transition-colors">
+                    <div class="flex flex-col items-center">
+                        <span id="total-home-count" class="text-stone-800 font-bold text-base dark:text-stone-200">60</span>
+                        <span class="text-[10px] uppercase font-bold tracking-tighter">Questions</span>
+                    </div>
+                    <div class="w-px h-8 bg-stone-300 dark:bg-stone-700"></div>
+                    <div class="flex flex-col items-center">
+                        <span class="text-stone-800 font-bold text-base dark:text-stone-200">Bilingual</span>
+                        <span class="text-[10px] uppercase font-bold tracking-tighter">Eng / Hindi</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="hide slide-in relative z-10">
+            <!-- Progress Bar -->
+            <div class="mb-5">
+                <div class="flex justify-between items-end mb-2">
+                    <div>
+                        <span id="question-count-text" class="text-2xl font-black text-stone-900 transition-colors">1</span>
+                        <span id="total-q-count" class="text-stone-500 font-bold text-base"></span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white/80 dark:bg-stone-800/80 backdrop-blur p-1.5 px-3 rounded-full border border-amber-100 dark:border-stone-700 shadow-sm transition-colors">
+                        <span class="text-xs font-bold text-stone-600 dark:text-stone-300 uppercase">Auto Next</span>
+                        <button onclick="toggleAutoNext()" id="auto-next-btn" class="w-10 h-5 bg-stone-200 dark:bg-stone-600 rounded-full relative transition-colors">
+                            <div id="auto-next-dot" class="absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow-sm toggle-dot"></div>
+                        </button>
+                    </div>
+                </div>
+                <div class="h-2 w-full bg-amber-100/50 dark:bg-stone-800 rounded-full overflow-hidden transition-colors">
+                    <div id="progress-bar" class="h-full progress-bar-flow w-0 transition-all duration-500 rounded-full"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="glass-card rounded-3xl p-5 md:p-8 mb-5">
+                <div class="mb-6">
+                    <div class="text-[11px] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-orange-500 uppercase tracking-[0.2em] mb-2">Question</div>
+                    <h3 id="question-text" class="text-lg md:text-xl font-extrabold text-stone-800 dark:text-stone-100 leading-snug min-h-[3rem] transition-colors"></h3>
+                </div>
+
+                <div id="options-container" class="grid grid-cols-1 gap-3 mb-5">
+                    <!-- Options -->
+                </div>
+
+                <!-- Correct Answer Feedback & Explanation -->
+                <div id="feedback-box" class="hide mt-4 p-4 rounded-2xl border-2 animate-in fade-in slide-in-from-bottom-2">
+                    <div class="flex items-start gap-3">
+                        <div id="feedback-icon" class="w-8 h-8 rounded-xl flex items-center justify-center text-white shrink-0 mt-0.5"></div>
+                        <div class="flex-1">
+                            <span id="feedback-title" class="font-bold uppercase text-[11px] tracking-widest mb-1 block"></span>
+                            <div id="feedback-explanation" class="text-sm font-medium leading-relaxed"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div id="standard-nav" class="flex gap-3">
+                <button onclick="prevQuestion()" id="prev-btn" class="flex-1 py-4 bg-white dark:bg-stone-800 border border-amber-200 dark:border-stone-700 text-stone-600 dark:text-stone-300 text-base font-bold rounded-2xl hover:bg-amber-50 dark:hover:bg-stone-700 active:scale-95 transition-all shadow-sm">
+                    Previous
+                </button>
+                <button onclick="nextQuestion()" id="next-btn" class="flex-[2] py-4 bg-stone-900 dark:bg-stone-700 text-amber-300 dark:text-amber-400 text-base font-bold rounded-2xl hover:bg-stone-800 dark:hover:bg-stone-600 active:scale-95 transition-all shadow-md">
+                    Next Question
+                </button>
+            </div>
+            
+            <div id="grid-nav" class="hide">
+                <button onclick="backToGrid()" class="w-full py-4 bg-gradient-to-r from-amber-600 to-orange-500 hover:from-amber-700 text-white text-base font-bold rounded-2xl active:scale-95 transition-all shadow-md">
+                    Back to Grid View
+                </button>
+            </div>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="results-screen" class="hide text-center py-10 slide-in relative z-10">
+            <div class="mb-8">
+                <div class="w-24 h-24 bg-gradient-to-br from-amber-500 to-orange-500 rounded-3xl flex items-center justify-center text-white text-4xl mx-auto shadow-2xl mb-5 shadow-amber-200 dark:shadow-none">🏆</div>
+                <h2 class="text-4xl font-black text-stone-900 dark:text-white mb-2 transition-colors">Test Complete!</h2>
+                <p class="text-stone-600 dark:text-stone-300 text-base font-medium transition-colors">Here's your master performance summary.</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8 max-w-2xl mx-auto">
+                <div class="bg-white/90 dark:bg-stone-800/90 backdrop-blur p-5 rounded-3xl border border-amber-100 dark:border-stone-700 shadow-lg transition-colors">
+                    <div id="stat-total" class="text-4xl font-black text-stone-700 dark:text-stone-200">0</div>
+                    <div class="text-[10px] font-bold text-stone-400 dark:text-stone-400 uppercase tracking-widest mt-1.5">Attempted Qs</div>
+                </div>
+                <div class="bg-white/90 dark:bg-stone-800/90 backdrop-blur p-5 rounded-3xl border border-emerald-100 dark:border-emerald-900/50 shadow-lg transition-colors">
+                    <div id="stat-correct" class="text-4xl font-black text-emerald-500 dark:text-emerald-400">0</div>
+                    <div class="text-[10px] font-bold text-emerald-500 dark:text-emerald-400 uppercase tracking-widest mt-1.5">Correct</div>
+                </div>
+                <div class="bg-white/90 dark:bg-stone-800/90 backdrop-blur p-5 rounded-3xl border border-rose-100 dark:border-rose-900/50 shadow-lg transition-colors">
+                    <div id="stat-wrong" class="text-4xl font-black text-rose-500 dark:text-rose-400">0</div>
+                    <div class="text-[10px] font-bold text-rose-500 dark:text-rose-400 uppercase tracking-widest mt-1.5">Wrong</div>
+                </div>
+                <div class="bg-white/90 dark:bg-stone-800/90 backdrop-blur p-5 rounded-3xl border border-stone-200 dark:border-stone-700 shadow-lg transition-colors">
+                    <div id="stat-skipped" class="text-4xl font-black text-stone-400 dark:text-stone-500">0</div>
+                    <div class="text-[10px] font-bold text-stone-500 dark:text-stone-500 uppercase tracking-widest mt-1.5">Skipped</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+                <button onclick="showGrid()" class="w-full py-4 bg-amber-100 hover:bg-amber-200 text-amber-800 text-base font-extrabold rounded-2xl shadow-sm transition-all active:scale-95 border border-amber-200 dark:bg-amber-900/30 dark:border-amber-800 dark:text-amber-400 dark:hover:bg-amber-800/50">
+                    View Question Grid
+                </button>
+                <button onclick="reattemptWrong()" id="reattempt-btn" class="w-full py-4 bg-rose-100 hover:bg-rose-200 text-rose-800 text-base font-extrabold rounded-2xl shadow-sm transition-all active:scale-95 border border-rose-200 dark:bg-rose-900/30 dark:border-rose-800 dark:text-rose-400 dark:hover:bg-rose-800/50">
+                    Re-attempt Wrong
+                </button>
+                <button onclick="showReview()" class="w-full py-4 bg-stone-900 hover:bg-stone-800 text-amber-300 text-base font-extrabold rounded-2xl shadow-xl transition-all active:scale-95 dark:bg-stone-700 dark:text-amber-400">
+                    View Detailed Analysis
+                </button>
+                <button onclick="location.reload()" class="w-full py-4 bg-white border border-amber-200 hover:bg-amber-50 text-stone-700 text-base font-extrabold rounded-2xl shadow-sm transition-all active:scale-95 dark:bg-stone-800 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-700">
+                    Start Fresh
+                </button>
+            </div>
+        </section>
+
+        <!-- Grid View Screen -->
+        <section id="grid-screen" class="hide slide-in relative z-10">
+            <div class="flex items-center justify-between mb-6 glass-card p-4 rounded-2xl sticky top-16 z-20">
+                <h2 class="text-xl font-black text-stone-900 dark:text-white transition-colors">Question Grid</h2>
+                <button onclick="backToResultsFromGrid()" class="px-4 py-2 bg-stone-100 text-stone-600 hover:bg-stone-200 text-sm font-bold rounded-xl transition-colors dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700">
+                    Back to Results
+                </button>
+            </div>
+            
+            <div class="flex items-center gap-4 mb-6 justify-center text-xs font-bold uppercase tracking-wide">
+                <div class="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400"><span class="w-3 h-3 rounded-full bg-emerald-400"></span> Correct</div>
+                <div class="flex items-center gap-1.5 text-rose-600 dark:text-rose-400"><span class="w-3 h-3 rounded-full bg-rose-400"></span> Wrong</div>
+                <div class="flex items-center gap-1.5 text-stone-500 dark:text-stone-400"><span class="w-3 h-3 rounded-full bg-stone-300 dark:bg-stone-600"></span> Skipped</div>
+            </div>
+
+            <div class="grid grid-cols-5 sm:grid-cols-10 gap-2 md:gap-3 mb-6" id="grid-container">
+                <!-- Grid items injected here -->
+            </div>
+        </section>
+
+        <!-- Detailed Review Screen -->
+        <section id="review-screen" class="hide slide-in relative z-10">
+            <div class="flex items-center justify-between mb-6 glass-card p-4 rounded-2xl sticky top-16 z-20">
+                <h2 class="text-xl font-black text-stone-900 dark:text-white transition-colors">Performance Review</h2>
+                <button onclick="backToResultsFromReview()" class="px-4 py-2 bg-stone-100 text-stone-600 hover:bg-stone-200 text-sm font-bold rounded-xl transition-colors dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700">
+                    Back
+                </button>
+            </div>
+            <div id="review-list" class="space-y-4">
+                <!-- Generated Review Items -->
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Full verified 60-question set with detailed, bilingual explanations
+        const rawData = [
+            ["Which one of the following statements about Rig Vedic goddesses is correct?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>ऋग्वेद की देवियों के बारे में, निम्नलिखित में से कौन-सा कथन सही है?</span>", "Sinivali bestows children. (सिनीवाली संतान प्रदान करती है।)", "Ushas represents freedom from sickness. (ऊषस् अस्वस्थता से मुक्ति का प्रतीक है।)", "Aditi is goddess of dawn. (अदिति उषा-काल की देवी है।)", "Raka is goddess of speech. (राका वाणी की देवी है।)", "Sinivali is a Vedic goddess associated with fertility and bestowing children.<br>सिनीवाली एक वैदिक देवी है जो प्रजनन और संतान प्राप्ति से जुड़ी है।"],
+            ["In the Rig Veda Samhita, use of the terms ishukrit and isukara referred to the maker of:<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>ऋग्वेद संहिता में, इषुकृत और इषुकार शब्दों का प्रयोग निम्नलिखित में से किसके निर्माता के लिए किया जाता था?</span>", "Arrows (बाण)", "Swords (खड्ग)", "Vajra (वज्र)", "Maces (गदा)", "In the Rigveda, 'Ishukrit' and 'Isukara' refer to the makers of arrows.<br>ऋग्वेद में 'इषुकृत' और 'इषुकार' का अर्थ बाण (तीर) बनाने वालों से है।"],
+            ["Which one among the following is the earliest text?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>निम्नलिखित ग्रंथों में से कौन-सा सबसे प्राचीन है?</span>", "Ashtadhyayi (अष्टाध्यायी)", "Natyashastra of Bharata (भरत का नाट्यशास्त्र)", "Sushruta Samhita (सुश्रुत संहिता)", "Manusmriti (मनुस्मृति)", "The Ashtadhyayi by Panini (5th-4th c. BCE) is the earliest text among the given options.<br>अष्टाध्यायी (पाणिनि द्वारा रचित) इन विकल्पों में सबसे प्राचीन ग्रंथ है।"],
+            ["Who among the following Rigvedic Gods was considered to be the guardian of roads, herdsmen, and straying cattle?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>निम्नलिखित ऋग्वेदीय देवताओं में से किसे मार्ग, पशुपालक और पथभ्रष्ट पशुओं का संरक्षक माना जाता था?</span>", "Pushan (पूषन)", "Vayu (वायु)", "Rudra (रूद्र)", "Varuna (वरुण)", "Pushan was the Rigvedic deity protecting roads, journeys, and cattle.<br>पूषन ऋग्वेद में मार्गों, यात्राओं और पशुओं के रक्षक देवता थे।"],
+            ["Who among the following is the most frequently invoked God in the Rig Veda?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>ऋग्वेद में निम्नलिखित में से किस देवता का सबसे अधिक बार आह्वान किया गया है?</span>", "Indra (इंद्र)", "Agni (अग्नि)", "Surya (सूर्य)", "Varuna (वरुण)", "Indra is the most frequently invoked deity in the Rig Veda, with exactly 250 hymns dedicated to him.<br>ऋग्वेद में इंद्र का सबसे अधिक (250 सूक्तों में) आह्वान किया गया है।"],
+            ["Match List-I with List-II: A. Drishadvati, B. Askini, C. Vitasta, D. Purushni | 1. Chenab, 2. Chautang, 3. Ravi, 4. Jhelum<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>सूची-I को सूची-II के साथ सुमेलित कीजिए: A. दृशद्वती, B. आस्किनी, C. वितस्ता, D. परुष्णी | 1. चेनाब, 2. चौटांग, 3. रावी, 4. झेलम</span>", "A-2, B-1, C-4, D-3", "A-2, B-4, C-1, D-3", "A-3, B-1, C-4, D-2", "A-3, B-4, C-1, D-2", "Drishadvati=Chautang, Askini=Chenab, Vitasta=Jhelum, Purushni=Ravi.<br>आस्किनी का अर्थ चेनाब, वितस्ता का अर्थ झेलम और परुष्णी का अर्थ रावी नदी है।"],
+            ["The terms used for cereals in the Rig Veda are:<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>ऋग्वेद में अनाज के लिए किन शब्दों का प्रयोग किया गया है?</span>", "Yava and Dhanya (यव और धान्य)", "Godhuma and Vrihi (गोधूम और व्रीहि)", "Tila and Khala (तिल और खल)", "Priyangu and Shyamaka (प्रियंगु और श्यामाक)", "Yava (barley) and Dhanya (grain) were the primary terms used for cereals.<br>ऋग्वेद में यव (जौ) और धान्य (अनाज) मुख्य रूप से उपयोग किए गए शब्द थे।"],
+            ["Which one of the following statements about Rig Veda is not correct?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>ऋग्वेद के सम्बन्ध में निम्नलिखित कथनों में कौन-सा एक सही नहीं है?</span>", "The sacrifices were performed in the temples (यज्ञ मन्दिरों में सम्पन्न किए जाते थे)", "Deities were worshipped through prayer and sacrificial rituals (देवों की पूजा, प्रार्थना एवं यज्ञीय कर्मकाण्डों द्वारा की जाती थी)", "The Gods are presented as powerful... (देवताओं को शक्तिशाली निरूपित किया गया है...)", "The Gods were supposed to partake of the offerings... (जो अर्पण अग्नि द्वारा उपभुक्त होता है वह देवताओं द्वारा ग्रहण किया जाता है)", "Temples did not exist in the Early Vedic period; worship was done in the open.<br>प्रारंभिक वैदिक काल में मंदिरों का अस्तित्व नहीं था; पूजा खुले में की जाती थी।"],
+            ["Statement I: The early Aryans did not develop any political structure... Statement II: Kingship was the same as tribal chiefship...<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>कथन I: आरंभिक आर्यों ने कोई राजनीतिक संरचना विकसित नहीं की थी... कथन II: राजतंत्र वैसा ही था जैसा कि जनजाति मुखियातंत्र...</span>", "Statement I is false but Statement II is true", "Both the statements are individually true and Statement II is the correct explanation of Statement I", "Both the statements are individually true but Statement II is not the correct explanation", "Statement I is true but Statement II is false", "Statement I is false as they had a basic political structure (Sabha, Samiti). Statement II is true.<br>कथन I असत्य है क्योंकि उनकी राजनीतिक संरचना (सभा, समिति) थी।"],
+            ["Which of the following characteristic(s) describes the nature of religion according to the Rig Veda? (1) naturalistic polytheism (2) similarities with Iranian Avesta (3) sacrifices in house of priest (4) sacrifices of two kinds<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>ऋग्वेद के अनुसार धर्म के स्वरूप को वर्णित करता है? (1) प्रकृतिवादी बहुदेववाद (2) ईरानी अवेस्ता से समानता (3) पुरोहित के घर यज्ञ (4) वैदिक यज्ञ दो प्रकार के थे</span>", "1 and 2 only (केवल 1 और 2)", "1, 2 and 4 only (केवल 1, 2 और 4)", "3 only (केवल 3)", "1, 2, 3 and 4 (1, 2, 3 और 4)", "Rigvedic religion was naturalistic polytheism and has similarities with the Iranian Avesta.<br>ऋग्वैदिक धर्म प्रकृतिवादी बहुदेववाद था और इसकी ईरानी अवेस्ता के साथ समानताएं हैं।"],
+            ["In the 10th Mandala of the Rigveda, which one of the following hymns reflects upon the marriage ceremonies?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>ऋग्वेद के 10वें मंडल में, निम्नलिखित में से कौन-सा स्तोत्र विवाह-समारोहों पर प्रकाश डालता है?</span>", "Surya Sukta (सूर्य सूक्त)", "Purusha Sukta (पुरुष सूक्त)", "Dana Stutis (दान स्तुति)", "Urna Sutra (उर्ण सूत्र)", "The Surya Sukta (or marriage hymn) in the 10th Mandala describes marriage rituals.<br>10वें मंडल का सूर्य सूक्त विवाह अनुष्ठानों का वर्णन करता है।"],
+            ["At the banks of which of the following rivers was the Battle of Ten Kings fought in the Early Vedic Period?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>प्रारंभिक वैदिक काल में निम्नलिखित में से किस नदी के तट पर दस राजन युद्ध हुआ था?</span>", "Parushni (परुषणी)", "Sarasvati (सरस्वती)", "Drishadvati (दृशद्वती)", "Shutudri (शुतुद्रि)", "The Dasharajna (Battle of Ten Kings) was fought on the banks of the Parushni (Ravi) river.<br>दशराज्ञ युद्ध (दस राजाओं का युद्ध) परुष्णी (रावी) नदी के तट पर लड़ा गया था।"],
+            ["Consider the following statements about the literary language Apabhramsha: 1. It appeared in recognizable forms by the sixth century. 2. It developed out of mixtures of regional vernaculars with the Prakrits and Sanskrit.<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>अपभ्रंश के विषय में: 1. छठी शताब्दी तक अभिज्ञेय रूप में आ गई थी। 2. प्राकृत और संस्कृत के साथ क्षेत्रीय भाषाओं के मिश्रण से विकसित हुई।</span>", "Both 1 and 2 (1 और 2 दोनों)", "1 only (केवल 1)", "2 only (केवल 2)", "Neither 1 nor 2 (न तो 1, न ही 2)", "Apabhramsha developed from regional dialects and appeared recognizably by the 6th century. Both statements are correct.<br>अपभ्रंश का विकास क्षेत्रीय बोलियों से हुआ और यह छठी शताब्दी तक स्पष्ट रूप में सामने आया।"],
+            ["Which of the following can be considered a part of the ancient Indian Smriti Literature? 1. Puranas 2. Ramayana 3. Kalpa-Sutra 4. Vedas<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>किसे प्राचीन भारतीय स्मृति साहित्य का भाग समझा जा सकता है? 1. पुराण 2. रामायण 3. कल्प-सूत्र 4. वेद</span>", "1, 2 and 3 only (केवल 1, 2 और 3)", "3 and 4 only (केवल 3 और 4)", "1 and 2 only (केवल 1 और 2)", "1, 2, 3 and 4 (1, 2, 3 और 4)", "Puranas, Ramayana, and Kalpa-Sutras are Smriti (remembered), while Vedas are Shruti (heard).<br>पुराण, रामायण और कल्प-सूत्र 'स्मृति' साहित्य हैं, जबकि वेद 'श्रुति' हैं।"],
+            ["The word 'Veda' is derived from which of the following root words?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>'वेद' शब्द निम्नलिखित में से किस मूल शब्द से व्युत्पन्न हुआ है?</span>", "Vid (विद)", "Vedi (वेदी)", "Vit (विट)", "Ved (वेद)", "The word 'Veda' comes from the Sanskrit root 'Vid', meaning to know.<br>'वेद' शब्द संस्कृत के मूल 'विद' से बना है, जिसका अर्थ है जानना।"],
+            ["Rigveda, the oldest of the sacred books of Hinduism, is written in which language?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>हिंदू धर्म के सबसे प्राचीन पवित्र ग्रंथों में से एक, ऋग्वेद, किस भाषा में लिखा गया है?</span>", "Vedic Sanskrit (वैदिक संस्कृत)", "Vedic Pali (वैदिक पालि)", "Devanagari (देवनागरी)", "Hindi (हिंदी)", "The Rigveda is composed in an ancient form of Sanskrit known as Vedic Sanskrit.<br>ऋग्वेद प्राचीन संस्कृत के एक रूप में रचित है जिसे वैदिक संस्कृत कहा जाता है।"],
+            ["The Gopatha Brahmana is related to which of the following Vedas?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>गोपथ ब्राह्मण निम्नलिखित में से किस वेद से संबंधित है?</span>", "Atharvaveda (अथर्ववेद)", "Rigveda (ऋग्वेद)", "Yajurveda (यजुर्वेद)", "Samaveda (सामवेद)", "The Gopatha Brahmana is the only Brahmana text associated with the Atharvaveda.<br>गोपथ ब्राह्मण अथर्ववेद से जुड़ा एकमात्र ब्राह्मण ग्रंथ है।"],
+            ["Which of the following Vedas mentions dance (Nrti) and danseuse (Nrtu)?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>निम्नलिखित में से किस वेद में नृत्य (नृति) और नृत्यांगना (नृतु) का उल्लेख है?</span>", "Rigveda (ऋग्वेद)", "Atharvaveda (अथर्ववेद)", "Yajurveda (यजुर्वेद)", "Samaveda (सामवेद)", "The Rigveda contains early references to dance (Nrti) and female dancers (Nrtu).<br>ऋग्वेद में नृत्य (नृति) और नृत्यांगनाओं (नृतु) का प्रारंभिक उल्लेख मिलता है।"],
+            ["How many times has the Ganga River been mentioned in the Rigveda?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>ऋग्वेद में गंगा नदी का कितनी बार उल्लेख किया गया है?</span>", "1 (एक)", "4 (चार)", "2 (दो)", "3 (तीन)", "The Ganga river is mentioned only once in the Rigveda, indicating its lesser importance early on.<br>ऋग्वेद में गंगा नदी का केवल एक बार उल्लेख किया गया है।"],
+            ["In ancient times, who among the following categorically mentioned that 'there are 360 bones in a human body'?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>प्राचीन काल में, निम्नलिखित में से किसने स्पष्ट रूप से कहा था कि 'मानव शरीर में 360 हड्डियाँ होती हैं'?</span>", "Charaka (चरक)", "Shudaraka (शूदारक)", "Patanjali (पतंजलि)", "Chanakya (चाणक्य)", "Maharishi Charaka, in his Charaka Samhita, stated that the human body has 360 bones.<br>महर्षि चरक ने अपनी 'चरक संहिता' में बताया था कि मानव शरीर में 360 हड्डियां होती हैं।"],
+            ["What is the Vedic name of the river Sutlej, which is a part of the Sapta Sindhu rivers mentioned in the Rigveda?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>ऋग्वेद में वर्णित सप्त सिंधु नदियों के समूह का हिस्सा, सतलुज नदी का वैदिक नाम क्या है?</span>", "Shutudri (शुतुद्रि)", "Askini (अस्किनी)", "Vitasta (वितस्ता)", "Purushini (परुष्णी)", "The ancient Vedic name for the Sutlej river is Shutudri.<br>सतलुज नदी का प्राचीन वैदिक नाम शुतुद्रि है।"],
+            ["Which of the following rivers is NOT mentioned in Rigveda?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>निम्नलिखित में से किस नदी का उल्लेख ऋग्वेद में नहीं है?</span>", "Krishna (कृष्णा)", "Yamuna (यमुना)", "Saraswati (सरस्वती)", "Sindhu (सिंधु)", "The Krishna river is located in South India and is not mentioned in the Rigveda.<br>कृष्णा नदी दक्षिण भारत में स्थित है और इसका उल्लेख ऋग्वेद में नहीं है।"],
+            ["Which of the following Vedas is primarily the collection of magic spells and charms to ward off evil spirits and diseases?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>निम्नलिखित में से कौन सा वेद मुख्य रूप से बुरी आत्माओं और बीमारियों को दूर करने के लिए जादुई मंत्रों और टोटकों का संग्रह है?</span>", "Atharvaveda (अथर्ववेद)", "Samaveda (सामवेद)", "Rigveda (ऋग्वेद)", "Yajurveda (यजुर्वेद)", "The Atharvaveda contains magic spells, charms, and early medical knowledge.<br>अथर्ववेद में जादुई मंत्र, टोटके और प्रारंभिक चिकित्सा ज्ञान शामिल हैं।"],
+            ["Sukta was known as hymns of which of the following Vedic books?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>सूक्त को निम्नलिखित में से किस वैदिक ग्रंथ के भजन के रूप में जाना जाता था?</span>", "Rigveda (ऋग्वेद)", "Samaveda (सामवेद)", "Atharvaveda (अथर्ववेद)", "Yajurveda (यजुर्वेद)", "Hymns in the Rigveda are known as Suktas, meaning 'well spoken'.<br>ऋग्वेद के भजनों को सूक्त कहा जाता है, जिसका अर्थ है 'अच्छी तरह से बोला गया'।"],
+            ["The Rigveda points to an organized society. What kind of marriage existed there?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>ऋग्वेद एक संगठित समाज की ओर इशारा करता है। उस समय किस प्रकार का विवाह प्रचलित था?</span>", "Monogamy was general rule but some princes practiced polygamy (एकविवाह प्रथा सामान्य नियम था, लेकिन कुछ राजकुमार बहुविवाह प्रथा का पालन करते थे।)", "Only monogamy was practiced (केवल एकविवाह प्रथा प्रचलित थी।)", "Only polygamy was practiced (केवल बहुविवाह प्रथा प्रचलित थी।)", "Both monogamy and polygamy was practiced equally (एकविवाह और बहुविवाह दोनों समान रूप से प्रचलित थे।)", "Monogamy was the norm, but polygamy was practiced by royalty and nobles.<br>एकविवाह सामान्य था, लेकिन शाही और कुलीन लोग बहुविवाह का पालन करते थे।"],
+            ["Which Mandal of the Rigveda is devoted to soma drink?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>ऋग्वेद का कौन सा मंडल सोमा पेय को समर्पित है?</span>", "Ninth (नौवाँ)", "Seventh (सातवाँ)", "Eleventh (ग्यारहवाँ)", "Thirteenth (तेरहवाँ)", "The entire 9th Mandala of the Rigveda is dedicated to the deity Soma and the Soma drink.<br>ऋग्वेद का 9वां मंडल पूरी तरह से सोम देवता और सोमरस को समर्पित है।"],
+            ["The term 'Jana' in the Rig Vedic period primarily referred to a:<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>ऋग्वैदिक काल में 'जना' शब्द मुख्य रूप से निम्नलिखित को संदर्भित करता थाः</span>", "Tribe or a group of related families. (जनजाति या संबंधित परिवारों का समूह।)", "Large kingdom or empire. (बड़ा राज्य या साम्राज्य।)", "Village unit. (ग्राम इकाई।)", "Professional guild. (पेशेवर संघ।)", "In the Rigveda, 'Jana' refers to a tribe or a group of related families.<br>ऋग्वेद में, 'जन' का अर्थ जनजाति या संबंधित परिवारों का समूह होता था।"],
+            ["Which one of the following is NOT related to the Rigvedic period (c. 1500-1000 BCE)?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>निम्नलिखित में से कौन सा ऋग्वैदिक काल (लगभग 1500-1000 ईसा पूर्व) से संबंधित नहीं है?</span>", "Gargi (गार्गी)", "Ghosha (घोषा)", "Apala (अपला)", "Vishvavara (विश्ववरा)", "Gargi belongs to the Later Vedic period (Upanishadic era), unlike Ghosha, Apala, and Vishvavara.<br>गार्गी उत्तर वैदिक काल (उपनिषद युग) से संबंधित हैं, जबकि घोषा, अपला और विश्ववरा ऋग्वैदिक काल की हैं।"],
+            ["Which of the following Vedas is divided into two branches as Krishna and Shukla?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>निम्नलिखित में से कौन सा वेद कृष्ण और शुक्ल नामक दो शाखाओं में विभाजित है?</span>", "Yajur Veda (यजुर्वेद)", "Rig Veda (ऋग्वेद)", "Sama Veda (सामवेद)", "Atharva Veda (अथर्ववेद)", "The Yajur Veda is broadly divided into two versions: Shukla (white) and Krishna (black).<br>यजुर्वेद को मोटे तौर पर दो शाखाओं में बांटा गया है: शुक्ल (सफेद) और कृष्ण (काला)।"],
+            ["Separate Brahmin texts were written for each Veda. The Brahmin text related to Yajurveda is:<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>प्रत्येक वेद के लिए अलग-अलग ब्राह्मण ग्रंथ लिखे गए थे। यजुर्वेद से संबंधित ब्राह्मण ग्रंथ है:</span>", "Taittiriya and Shatapatha (तैत्तिरीय और शतपथ)", "Gopatha (गोपथ)", "Panchvish and Jaiminiya (पंचविश और जैमिनीय)", "Aitareya and Kaushitaki (ऐतरेय और कौशीतकी)", "The Taittiriya and Shatapatha Brahmanas are linked to the Yajurveda.<br>तैत्तिरीय और शतपथ ब्राह्मण यजुर्वेद से संबंधित हैं।"],
+            ["Which of the four Vedas is traditionally paired with the Upaveda known as Gandharvaveda?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>चार वेदों में से कौन सा वेद परंपरागत रूप से गंधर्ववेद के साथ जोड़ा जाता है?</span>", "Samaveda (सामवेद)", "Atharvaveda (अथर्ववेद)", "Rigveda (ऋग्वेद)", "Yajurveda (यजुर्वेद)", "Gandharvaveda is the Upaveda associated with the Samaveda, dealing with music and arts.<br>गंधर्ववेद सामवेद से जुड़ा उपवेद है, जो संगीत और कला से संबंधित है।"],
+            ["The term gomat in the Rigveda refers to which of the following?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>ऋग्वेद में गोमत शब्द का तात्पर्य निम्नलिखित में से किससे है?</span>", "A wealthy person (एक धनी व्यक्ति)", "A milkmaid (एक दूधवाली)", "A warrior (एक योद्धा)", "A priest (एक पुजारी)", "A wealthy person in the Vedic age was called 'Gomat', meaning the owner of many cows.<br>वैदिक काल में एक धनी व्यक्ति को 'गोमत' कहा जाता था, जिसका अर्थ है कई गायों का मालिक।"],
+            ["The indigenous inhabitants of India who were hostile, dark skinned and did not follow the Vedic system are referred to in Vedic texts as:<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>भारत के वे मूल निवासी जो शत्रुतापूर्ण थे, काले रंग के थे और वैदिक प्रणाली का पालन नहीं करते थे, उन्हें वैदिक ग्रंथों में इस प्रकार संदर्भित किया गया है:</span>", "Dasyus (दास्यु)", "Aryans (आर्यन)", "Dravidas (द्रविड़)", "Dasas (दास)", "The indigenous people who resisted the Aryans were called Dasyus or Dasas.<br>आर्यों का विरोध करने वाले मूल निवासियों को दास्यु या दास कहा जाता था।"],
+            ["During the Later Vedic period, which of the following animals was specifically mentioned as useful for ploughing swampy land?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>उत्तर वैदिक काल के दौरान, निम्नलिखित में से किस जानवर का विशेष रूप से उल्लेख दलदली भूमि की जुताई के लिए उपयोगी बताया गया था?</span>", "Buffalo (भैंस)", "Elephant (हाथी)", "Horse (घोड़ा)", "Cow (गाय)", "Buffaloes were mentioned in Later Vedic texts as useful for ploughing swampy agricultural lands.<br>उत्तर वैदिक ग्रंथों में भैंसों का उल्लेख दलदली कृषि भूमि की जुताई के लिए उपयोगी के रूप में किया गया था।"],
+            ["Which of the following Vedas mentions the names of some learned ladies like Viswavara, Apala and Ghosa who composed mantras and attained the rank of Rishis?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>निम्नलिखित में से किस वेद में विश्ववर, अपाला और घोषा जैसी कुछ विद्वान महिलाओं के नाम का उल्लेख है जिन्होंने मंत्रों की रचना की और ऋषियों का दर्जा प्राप्त किया?</span>", "The Rigveda (ऋग्वेद)", "The Atharvaveda (अथर्ववेद)", "The Yajurveda (यजुर्वेद)", "The Samaveda (सामवेद)", "The Rigveda mentions female seers like Viswavara, Apala, and Ghosha who composed hymns.<br>ऋग्वेद में विश्ववरा, अपाला और घोषा जैसी महिला ऋषियों का उल्लेख है जिन्होंने भजनों की रचना की।"],
+            ["What is the main content of the four Vedas composed during the Early Vedic period?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>प्रारंभिक वैदिक काल में रचित चारों वेदों की मुख्य विषयवस्तु क्या है?</span>", "Prayers and hymns (प्रार्थनाएँ और भजन)", "War strategies (युद्ध रणनीतियाँ)", "Agricultural manuals (कृषि नियमावली)", "Laws and rituals (कानून और रीति-रिवाज)", "The early Vedas primarily consist of prayers, hymns, and invocations to various deities.<br>प्रारंभिक वेदों में मुख्य रूप से विभिन्न देवताओं की प्रार्थनाएं और भजन शामिल हैं।"],
+            ["Social life in the Vedic period was divided into how many ashramas?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>वैदिक काल में सामाजिक जीवन को कितने आश्रमों में विभाजित किया गया था?</span>", "Four (चार)", "Ten (दस)", "Six (छह)", "Three (तीन)", "Later Vedic social life was divided into four Ashramas: Brahmacharya, Grihastha, Vanaprastha, and Sanyasa.<br>उत्तर वैदिक सामाजिक जीवन को चार आश्रमों में विभाजित किया गया था।"],
+            ["What is the name of the ancient Indian text on dramaturgy and theatre?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>नाट्यकला और रंगमंच पर लिखे गए प्राचीन भारतीय ग्रंथ का नाम क्या है?</span>", "Natya Shastra (नाट्यशास्त्र)", "Manusmriti (मनुस्मृति)", "Arthashastra (अर्थशास्त्र)", "Rigveda (ऋग्वेद)", "The Natya Shastra, attributed to Bharata Muni, is the ancient text on theatre and dramaturgy.<br>भरत मुनि द्वारा रचित नाट्यशास्त्र, रंगमंच और नाट्यकला पर प्राचीन ग्रंथ है।"],
+            ["The four Vedas, together with their Brahmanas are also known as:<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>चारों वेदों को उनके ब्राह्मण ग्रंथों सहित किस नाम से भी जाना जाता है?</span>", "Shruti (श्रुति)", "Vedangas (वेदांग)", "Upavedas (उपवेद)", "Puranas (पुराण)", "The Vedas and their Brahmanas are collectively termed 'Shruti' (that which is heard).<br>वेदों और उनके ब्राह्मण ग्रंथों को सामूहिक रूप से 'श्रुति' (जो सुना गया है) कहा जाता है।"],
+            ["The word 'vaishya' comes from which word in the Vedic period?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>वैदिक काल में 'वैश्य' शब्द किस शब्द से आया है?</span>", "Vish (विश)", "Vidaya (विदया)", "Vasnva (वष्णव)", "Vigraha (विग्रह)", "The term 'Vaishya' evolved from 'Vish', which meant the common people or masses.<br>'वैश्य' शब्द 'विश' से विकसित हुआ है, जिसका अर्थ आम लोग या जनता था।"],
+            ["What was used in the Vedic period as a unit of money in the barter system?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>वैदिक काल में वस्तु विनिमय प्रणाली में मुद्रा की इकाई के रूप में किसका उपयोग किया जाता था?</span>", "Cattle (मवेशी)", "Arms (हथियार)", "Copper coins (तांबे के सिक्के)", "Silver coins (चांदी के सिक्के)", "Cattle (cows), specifically 'Nishka' later, served as standard units of value in trade.<br>मवेशी (विशेषकर गाय) व्यापार में मूल्य की मानक इकाई के रूप में काम करते थे।"],
+            ["In the early Vedic period, the varna system was based on:<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>प्रारंभिक वैदिक काल में, वर्ण व्यवस्था किस पर आधारित थी?</span>", "Occupation (व्यवसाय)", "Religion (धर्म)", "Knowledge (ज्ञान)", "Birth (जन्म)", "In the Early Vedic period, the Varna system was flexible and based on occupation, not birth.<br>प्रारंभिक वैदिक काल में, वर्ण व्यवस्था लचीली थी और जन्म के बजाय व्यवसाय पर आधारित थी।"],
+            ["Which of the following statements is/are correct in the context of Vedic Brahamans? I. Aitareya Brahmana was associated with Rigveda. II. Panchavimsha Brahmana was associated with Samveda.<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>वैदिक ब्राह्मणों के संदर्भ में: I. ऐतरेय ब्राह्मण ऋग्वेद से संबंधित था। II. पंचविंश ब्राह्मण सामवेद से संबंधित था।</span>", "Both I and II (I और II दोनों)", "Only II (केवल II)", "Neither I nor II (न तो I और न ही II)", "Only I (केवल I)", "Aitareya belongs to Rigveda, and Panchavimsha to Samaveda. Both statements are correct.<br>ऐतरेय ऋग्वेद से और पंचविंश सामवेद से संबंधित है। दोनों कथन सही हैं।"],
+            ["What was the role of the 'Rajanya' in society during the Vedic period?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>वैदिक काल में समाज में 'राजन्य' की क्या भूमिका थी?</span>", "Kings and warriors (राजा और योद्धा)", "Priests and scholars (पुजारी और विद्वान)", "Merchants and traders (व्यापारी और सौदागर)", "Farmers and labourers (किसान और मजदूर)", "'Rajanya' referred to the ruling and warrior class, which later became known as Kshatriyas.<br>'राजन्य' शासक और योद्धा वर्ग को संदर्भित करता था, जिसे बाद में क्षत्रिय कहा गया।"],
+            ["Purusha Sukta is mentioned in which of the following Vedas?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>पुरुष सूक्त का उल्लेख निम्नलिखित में से किस वेद में मिलता है?</span>", "Rigveda (ऋग्वेद)", "Samaveda (सामवेद)", "Atharvaveda (अथर्ववेद)", "Yajurveda (यजुर्वेद)", "The Purusha Sukta is a famous hymn found in the 10th Mandala of the Rigveda.<br>पुरुष सूक्त ऋग्वेद के 10वें मंडल में पाया जाने वाला एक प्रसिद्ध भजन है।"],
+            ["Which of the following sacred texts provide(s) most of the information about the social and economic life of the early Vedic period?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>निम्नलिखित में से कौन सा पवित्र ग्रंथ प्रारंभिक वैदिक काल के सामाजिक और आर्थिक जीवन के बारे में सबसे अधिक जानकारी प्रदान करता है?</span>", "Vedas (वेद)", "Ramayana (रामायण)", "Upnishadas (उपनिषदों)", "Mahabhatarta (महाभारत)", "The Vedas provide the foundational literary evidence for early Vedic social and economic life.<br>वेद प्रारंभिक वैदिक सामाजिक और आर्थिक जीवन के लिए मूलभूत साहित्यिक साक्ष्य प्रदान करते हैं।"],
+            ["The Rigveda comprises a compilation of 1028 hymns that are categorised into how many Mandalas?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>ऋग्वेद में 1028 भजन संकलित हैं, जिन्हें कितने मंडलों में वर्गीकृत किया गया है?</span>", "10", "12", "8", "15", "The Rigveda is systematically divided into 10 books or Mandalas.<br>ऋग्वेद को व्यवस्थित रूप से 10 पुस्तकों या मंडलों में विभाजित किया गया है।"],
+            ["Which Veda contains hymns mostly taken from the Rigveda, arranged for singing? I. Samaveda II. Yajurveda<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>किस वेद में अधिकतर ऋग्वेद से लिए गए भजन हैं, जिन्हें गायन के लिए व्यवस्थित किया गया है? I. सामवेद II. यजुर्वेद</span>", "Only I (केवल I)", "Only II (केवल II)", "Both I and II (I और II दोनों)", "Neither I nor II (न तो I और न ही II)", "Only Samaveda consists mainly of Rigvedic hymns arranged for musical chanting.<br>केवल सामवेद में मुख्य रूप से संगीत गायन के लिए व्यवस्थित ऋग्वैदिक भजन शामिल हैं।"],
+            ["What were the class of people who performed various rituals in the Vedic period?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>वैदिक काल में विभिन्न अनुष्ठान करने वाले लोगों का वर्ग क्या था?</span>", "Brahmins (ब्राह्मणों)", "Vaishyas (वैश्य)", "Shudras (शूद्रों)", "Kshatriyas (क्षत्रिय)", "The Brahmins were the priestly class designated to perform complex religious rituals.<br>ब्राह्मण पुजारी वर्ग थे जिन्हें जटिल धार्मिक अनुष्ठान करने के लिए नामित किया गया था।"],
+            ["The economy of the Vedic period was mainly a combination of:<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>वैदिक काल की अर्थव्यवस्था मुख्यतः किसका संयोजन थी?</span>", "Agriculture and animal husbandry (कृषि और पशुपालन)", "Agriculture and cotton trade (कृषि और कपास व्यापार)", "Agriculture and industries (कृषि और उद्योग)", "Agriculture and arms trade (कृषि और शस्त्र व्यापार)", "The Early Vedic economy was pastoral (animal husbandry) supplemented by agriculture.<br>प्रारंभिक वैदिक अर्थव्यवस्था देहाती (पशुपालन) थी जो कृषि द्वारा समर्थित थी।"],
+            ["Which Rigvedic God is considered an intermediary between God and men?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>ऋग्वैदों में वर्णित किस देवता को ईश्वर और मनुष्यों के बीच मध्यस्थ माना जाता है?</span>", "Agni (अग्नि)", "Indra (इंद्र)", "Varuna (वरुण)", "Yama (यम)", "Agni (Fire) was considered the messenger transmitting human offerings to the Gods.<br>अग्नि को मनुष्यों की आहुतियों को देवताओं तक पहुंचाने वाला दूत माना जाता था।"],
+            ["According to the Ashrama system of Vedic life, which of the following was the third stage of life?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>वैदिक जीवन की आश्रम प्रणाली के अनुसार, निम्नलिखित में से कौन सा जीवन का तीसरा चरण था?</span>", "Vanaprastha (वानप्रस्थ)", "Grihastha (गृहस्थ)", "Sanyasa (संन्यास)", "Brahmacharya (ब्रह्मचर्य)", "Vanaprastha (retirement to the forest) is the third stage of the Ashrama system.<br>वानप्रस्थ (जंगल में सेवानिवृत्ति) आश्रम प्रणाली का तीसरा चरण है।"],
+            ["According to the Varna system that was prevalent in the Vedic period, which of the following was NOT a Varna?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>वैदिक काल में प्रचलित वर्ण व्यवस्था के अनुसार, निम्नलिखित में से कौन सा वर्ण नहीं था?</span>", "Samiti (समिति)", "Brahmanas (ब्राह्मण)", "Kshatriyas (क्षत्रिय)", "Vaishyas (वैश्य)", "Samiti was a tribal assembly, not a Varna. The four varnas were Brahmin, Kshatriya, Vaishya, Shudra.<br>समिति एक जनजातीय सभा थी, वर्ण नहीं।"],
+            ["Which among the following was NOT a part of the three sections of the Rigvedic tribe?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>निम्नलिखित में से कौन सा ऋग्वैदिक जनजाति के तीन वर्गों का हिस्सा नहीं था?</span>", "Craftsman (शिल्पकार)", "Ordinary people (आम लोग)", "Priests (पुजारी)", "Warriors (योद्धा)", "The early Rigvedic society had warriors, priests, and ordinary people. Craftsmen were not a distinct primary section initially.<br>प्रारंभिक ऋग्वैदिक समाज में शिल्पकार प्रारंभ में एक अलग प्राथमिक वर्ग नहीं थे।"],
+            ["The earliest reference to the term 'Bharata' is found in which of the following Indian literary sources?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>'भारत' शब्द का सबसे प्राचीन उल्लेख निम्नलिखित में से किस भारतीय साहित्यिक ग्रंथ में मिलता है?</span>", "Rigveda (ऋग्वेद)", "Ramayana (रामायण)", "Meghadutam (मेघदूतम्)", "Mahabharata (महाभारत)", "The term 'Bharata' as a tribe is first mentioned in the Rigveda (Battle of Ten Kings).<br>एक जनजाति के रूप में 'भरत' शब्द का पहली बार ऋग्वेद में उल्लेख मिलता है।"],
+            ["Which of the statements given below is/are factually correct? I. Vedic society was structured into four distinct social orders (varnas). II. Early Hindu philosophical thought laid down the concept of four successive stages of human life (āśramas).<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>1. वैदिक समाज चार विशिष्ट सामाजिक वर्गों (वर्णों) में संरचित था। II. प्रारंभिक हिंदू दार्शनिक चिंतन ने मानव जीवन के चार क्रमिक चरणों (आश्रमों) की अवधारणा को प्रतिपादित किया।</span>", "Both I and II (I और II दोनों)", "Only I (केवल I)", "Only II (केवल II)", "Neither I nor II (न तो I और न ही II)", "Later Vedic society had 4 Varnas, and philosophy later formalized 4 Ashramas. Both are correct.<br>वैदिक समाज में 4 वर्ण थे, और बाद में दर्शन ने 4 आश्रमों को औपचारिक रूप दिया।"],
+            ["In the social structure of the Vedic period, which varna was primarily associated with commerce, trade, and economic activities?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>वैदिक काल की सामाजिक व्यवस्था में किस वर्ण का मुख्य कार्य व्यापार, वाणिज्य तथा आर्थिक गतिविधियाँ माना जाता था?</span>", "Vaishya (वैश्य)", "Brahmin (ब्राह्मण)", "Shudra (शूद्र)", "Kshatriya (क्षत्रिय)", "The Vaishya varna was designated for agriculture, commerce, and economic pursuits.<br>वैश्य वर्ण को कृषि, वाणिज्य और आर्थिक कार्यों के लिए नामित किया गया था।"],
+            ["Besides Sanskrit, which two other languages are known to have developed and gained prominence in ancient India during the Vedic-early historic phase?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>संस्कृत के अलावा, वैदिक-प्रारंभिक ऐतिहासिक काल के दौरान प्राचीन भारत में विकसित और प्रमुखता प्राप्त करने वाली अन्य दो भाषाएँ कौन सी हैं?</span>", "Pali and Prakrit (पाली और प्राकृत)", "Hindi and Urdu (हिंदी और उर्दू)", "Bengali and Tamil (बंगाली और तमिल)", "English and Persian (अंग्रेजी और फारसी)", "Pali and Prakrit emerged as popular vernacular languages alongside Sanskrit in early historic India.<br>पाली और प्राकृत प्रारंभिक ऐतिहासिक भारत में संस्कृत के साथ लोकप्रिय भाषाओं के रूप में उभरीं।"],
+            ["According to early Indian tradition, to whom is the composition of the Vedic hymns traditionally attributed?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>प्राचीन भारतीय परंपरा के अनुसार, वैदिक भजनों की रचना का श्रेय परंपरागत रूप से किसे दिया जाता है?</span>", "Rishis and Rishikas (ऋषि और ऋषिका)", "Kings (राजा)", "Scholars of Nalanda (नालंदा के विद्वान)", "Village elders (ग्रामीण बुजुर्ग)", "Tradition attributes the composition of Vedic hymns to inspired male and female sages (Rishis and Rishikas).<br>परंपरा के अनुसार वैदिक भजनों की रचना ऋषि और ऋषिकाओं (विद्वान महिलाओं) ने की थी।"],
+            ["Within the framework of the four puruṣārthas of life in Vedic thought, what does the concept of 'moksha' signify?<br><span class='text-sm text-stone-600 dark:text-stone-400 mt-1 block'>वैदिक विचारधारा में जीवन के चार पुरुषार्थों के संदर्भ में 'मोक्ष' की अवधारणा किस अर्थ को व्यक्त करती है?</span>", "Spiritual freedom (आध्यात्मिक स्वतंत्रता)", "Pursuit of desires (इच्छाओं की पूर्ति)", "Social status (सामाजिक प्रतिष्ठा)", "Wealth accumulation (धन संचय)", "Moksha signifies ultimate spiritual liberation from the cycle of birth and rebirth.<br>मोक्ष जन्म और पुनर्जन्म के चक्र से अंतिम आध्यात्मिक मुक्ति का प्रतीक है।"]
+        ];
+
+        let questions = [];
+        let quizSequence = []; // Array of indices currently being tested
+        let seqIdx = 0; // Current position in the sequence
+        let currentIdx = 0; // The actual question index 
+        let userAnswers = []; 
+        let autoNext = false;
+        let autoNextTimer = null;
+        let viewingFromGrid = false;
+        let currentScreen = 'home';
+
+        const inspirationalQuotes = [
+            "\"If you want something you never had, you need to do something you never did.\"",
+            "\"मंज़िलें उन्हीं को मिलती हैं, जिनके सपनों में जान होती है; पंखों से कुछ नहीं होता, हौसलों से उड़ान होती है।\"",
+            "\"Success is no accident. It is hard work, perseverance, learning, studying, sacrifice and most of all, love of what you are doing.\"",
+            "\"There are no shortcuts to any place worth going.\"",
+            "\"कठिन परिश्रम का कोई विकल्प नहीं है। (There is no substitute for hard work.)\"",
+            "\"The future belongs to those who believe in the beauty of their dreams.\"",
+            "\"Push yourself, because no one else is going to do it for you.\"",
+            "\"सफलता की कुंजी: जो आप नहीं कर सकते, उसे जो आप कर सकते हैं, उस पर हावी न होने दें।\""
+        ];
+
+        function updateBackButton() {
+            const backBtn = document.getElementById('nav-back-btn');
+            if (currentScreen === 'home') {
+                backBtn.classList.add('hidden');
+                backBtn.classList.remove('flex');
+            } else {
+                backBtn.classList.remove('hidden');
+                backBtn.classList.add('flex');
+            }
+        }
+
+        function handleGlobalBack() {
+            if (currentScreen === 'quiz') {
+                if (viewingFromGrid) {
+                    backToGrid();
+                } else {
+                    if(confirm("Are you sure you want to exit the test? Your progress will be lost.")) {
+                        location.reload();
+                    }
+                }
+            } else if (currentScreen === 'results') {
+                location.reload();
+            } else if (currentScreen === 'grid') {
+                backToResultsFromGrid();
+            } else if (currentScreen === 'review') {
+                backToResultsFromReview();
+            }
+        }
+
+        function init() {
+            document.getElementById('total-home-count').innerText = rawData.length;
+            
+            // Set random inspirational quote
+            const randomQuote = inspirationalQuotes[Math.floor(Math.random() * inspirationalQuotes.length)];
+            document.getElementById('dynamic-quote').innerText = randomQuote;
+            
+            questions = rawData.map((item, idx) => {
+                const meaning = item[0];
+                const correctWord = item[1];
+                let options = [item[1], item[2], item[3], item[4]];
+                const explanation = item[5] || "Explanation not available.";
+                options.sort(() => Math.random() - 0.5); 
+                return { id: idx + 1, word: correctWord, meaning: meaning, options: options, explanation: explanation };
+            });
+            userAnswers = new Array(questions.length).fill(null);
+            quizSequence = questions.map((_, i) => i);
+            renderAnalysis();
+        }
+
+        function toggleAnalysis() {
+            document.getElementById('analysis-modal').classList.toggle('hide');
+        }
+
+        function renderAnalysis() {
+            const list = document.getElementById('analysis-list');
+            list.innerHTML = questions.map(q => `
+                <div class="bg-white rounded-2xl p-5 md:p-6 border border-stone-200 shadow-sm hover:border-amber-300 transition-all dark:bg-stone-800 dark:border-stone-700 dark:hover:border-amber-500">
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="text-sm md:text-base font-extrabold text-amber-600 uppercase bg-amber-50 px-3 py-1.5 rounded-md border border-amber-100 dark:text-amber-400 dark:bg-amber-900/40 dark:border-amber-800/50">Q. ${q.id}</span>
+                    </div>
+                    <p class="text-base md:text-lg text-stone-800 mt-2 leading-snug mb-4 font-extrabold dark:text-stone-100">${q.meaning}</p>
+                    
+                    <div class="space-y-3 bg-stone-50/50 p-4 rounded-xl border border-stone-100 dark:bg-stone-900/50 dark:border-stone-700/50">
+                        ${q.options.map(opt => {
+                            const isCorrect = opt === q.word;
+                            return `
+                            <div class="flex items-start gap-3 text-sm md:text-base leading-snug p-2 rounded-lg ${isCorrect ? 'bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800/50' : ''}">
+                                <span class="font-bold ${isCorrect ? 'text-emerald-700 dark:text-emerald-400' : 'text-stone-600 dark:text-stone-400'} flex items-start gap-1.5">
+                                    ${isCorrect ? '<svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>' : '<span class="w-5 h-5 shrink-0 inline-block"></span>'}
+                                    ${opt}
+                                </span>
+                            </div>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <div class="mt-4 p-3 bg-indigo-50 dark:bg-indigo-900/20 rounded-xl border border-indigo-100 dark:border-indigo-800/30">
+                        <span class="text-[10px] font-black uppercase text-indigo-600 dark:text-indigo-400 tracking-wider mb-1 block">Explanation / व्याख्या</span>
+                        <p class="text-sm text-indigo-900 dark:text-indigo-200 font-medium">${q.explanation}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleAutoNext() {
+            autoNext = !autoNext;
+            const btn = document.getElementById('auto-next-btn');
+            const dot = document.getElementById('auto-next-dot');
+            if(autoNext) {
+                btn.classList.replace('bg-stone-200', 'bg-amber-500');
+                btn.classList.replace('dark:bg-stone-600', 'dark:bg-amber-500');
+                dot.style.transform = 'translateX(16px)';
+            } else {
+                btn.classList.replace('bg-amber-500', 'bg-stone-200');
+                btn.classList.replace('dark:bg-amber-500', 'dark:bg-stone-600');
+                dot.style.transform = 'translateX(0px)';
+                if(autoNextTimer) clearTimeout(autoNextTimer);
+            }
+        }
+
+        function startQuiz() {
+            quizSequence = questions.map((_, i) => i);
+            seqIdx = 0;
+            viewingFromGrid = false;
+            document.getElementById('home-screen').classList.add('hide');
+            document.getElementById('vedic-decorations').classList.add('hide'); // Hide background SVGs to keep quiz clean
+            document.getElementById('quiz-screen').classList.remove('hide');
+            currentScreen = 'quiz';
+            updateBackButton();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (viewingFromGrid) {
+                // Keep currentIdx as set by the grid click
+                document.getElementById('standard-nav').classList.add('hide');
+                document.getElementById('grid-nav').classList.remove('hide');
+            } else {
+                currentIdx = quizSequence[seqIdx];
+                document.getElementById('standard-nav').classList.remove('hide');
+                document.getElementById('grid-nav').classList.add('hide');
+                
+                document.getElementById('prev-btn').disabled = seqIdx === 0;
+                document.getElementById('next-btn').innerText = seqIdx === quizSequence.length - 1 ? "Finish Test" : "Next Question";
+            }
+            
+            const q = questions[currentIdx];
+            
+            if (viewingFromGrid) {
+                document.getElementById('question-count-text').innerText = currentIdx + 1;
+                document.getElementById('total-q-count').innerText = `/ ${questions.length} (Grid View)`;
+                document.getElementById('progress-bar').style.width = `100%`;
+            } else {
+                document.getElementById('question-count-text').innerText = seqIdx + 1;
+                document.getElementById('total-q-count').innerText = `/ ${quizSequence.length}`;
+                document.getElementById('progress-bar').style.width = `${((seqIdx + 1) / quizSequence.length) * 100}%`;
+            }
+
+            document.getElementById('question-text').innerHTML = q.meaning;
+            
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            
+            q.options.forEach(opt => {
+                const hasAnswered = userAnswers[currentIdx] !== null;
+                const isCorrect = opt === q.word;
+                const isSelected = userAnswers[currentIdx] === opt;
+                
+                let style = "option-btn py-3.5 px-5 rounded-xl border-2 font-bold text-left text-base ";
+                if(hasAnswered) {
+                    if(isCorrect) style += "bg-emerald-50 border-emerald-400 text-emerald-700 dark:bg-emerald-900/30 dark:border-emerald-600 dark:text-emerald-400";
+                    else if(isSelected) style += "bg-rose-50 border-rose-400 text-rose-700 dark:bg-rose-900/30 dark:border-rose-600 dark:text-rose-400";
+                    else style += "bg-white border-stone-100 opacity-50 dark:bg-stone-800 dark:border-stone-700 dark:text-stone-400";
+                } else {
+                    style += "bg-white border-stone-200 hover:border-amber-400 text-stone-700 cursor-pointer dark:bg-stone-800 dark:border-stone-700 dark:hover:border-amber-500 dark:text-stone-200";
+                }
+
+                const btn = document.createElement('button');
+                btn.className = style;
+                btn.innerText = opt;
+                btn.disabled = hasAnswered;
+                btn.onclick = () => selectOption(opt);
+                container.appendChild(btn);
+            });
+
+            const feedback = document.getElementById('feedback-box');
+            const expDiv = document.getElementById('feedback-explanation');
+            const icon = document.getElementById('feedback-icon');
+            const title = document.getElementById('feedback-title');
+            
+            if(userAnswers[currentIdx]) {
+                feedback.classList.remove('hide');
+                const isCorrect = userAnswers[currentIdx] === q.word;
+                
+                if(isCorrect) {
+                    feedback.className = "mt-4 p-4 bg-emerald-50/80 rounded-2xl border-2 border-emerald-100 animate-in fade-in slide-in-from-bottom-2 dark:bg-emerald-900/30 dark:border-emerald-800/50";
+                    icon.className = "w-8 h-8 rounded-xl flex items-center justify-center text-white shrink-0 bg-emerald-500 shadow-sm dark:bg-emerald-600";
+                    icon.innerHTML = '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>';
+                    title.className = "font-black uppercase text-[11px] tracking-wider mb-1 block text-emerald-700 dark:text-emerald-400";
+                    title.innerText = "Correct";
+                } else {
+                    feedback.className = "mt-4 p-4 bg-rose-50/80 rounded-2xl border-2 border-rose-100 animate-in fade-in slide-in-from-bottom-2 dark:bg-rose-900/30 dark:border-rose-800/50";
+                    icon.className = "w-8 h-8 rounded-xl flex items-center justify-center text-white shrink-0 bg-rose-500 shadow-sm dark:bg-rose-600";
+                    icon.innerHTML = '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>';
+                    title.className = "font-black uppercase text-[11px] tracking-wider mb-1 block text-rose-700 dark:text-rose-400";
+                    title.innerText = "Incorrect";
+                }
+                
+                expDiv.className = "mt-3 p-3 bg-indigo-50 dark:bg-indigo-900/30 rounded-xl border border-indigo-100 dark:border-indigo-800/50 text-sm font-medium text-indigo-900 dark:text-indigo-200";
+                expDiv.innerHTML = `<span class="font-black uppercase text-[10px] tracking-wider mb-1 block text-indigo-600 dark:text-indigo-400">Explanation / व्याख्या</span>${q.explanation}`;
+                
+            } else {
+                feedback.classList.add('hide');
+            }
+        }
+
+        function selectOption(opt) {
+            if(userAnswers[currentIdx]) return;
+            userAnswers[currentIdx] = opt;
+            loadQuestion();
+            
+            if(!viewingFromGrid && autoNext && seqIdx < quizSequence.length - 1) {
+                autoNextTimer = setTimeout(nextQuestion, 500);
+            }
+        }
+
+        function nextQuestion() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            if(seqIdx < quizSequence.length - 1) {
+                seqIdx++;
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function prevQuestion() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            if(seqIdx > 0) {
+                seqIdx--;
+                loadQuestion();
+            }
+        }
+
+        function getStats() {
+            let correct = 0, wrong = 0, skipped = 0;
+            questions.forEach((q, idx) => {
+                const ans = userAnswers[idx];
+                if (ans === null) skipped++;
+                else if (ans === q.word) correct++;
+                else wrong++;
+            });
+            return { correct, wrong, skipped };
+        }
+
+        function finishQuiz() {
+            if(autoNextTimer) clearTimeout(autoNextTimer);
+            document.getElementById('quiz-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            currentScreen = 'results';
+            updateBackButton();
+            
+            const stats = getStats();
+            document.getElementById('stat-total').innerText = stats.correct + stats.wrong; 
+            document.getElementById('stat-correct').innerText = stats.correct;
+            document.getElementById('stat-wrong').innerText = stats.wrong;
+            document.getElementById('stat-skipped').innerText = stats.skipped;
+
+            const reattemptBtn = document.getElementById('reattempt-btn');
+            if (stats.wrong === 0) {
+                reattemptBtn.classList.add('opacity-50', 'pointer-events-none');
+            } else {
+                reattemptBtn.classList.remove('opacity-50', 'pointer-events-none');
+            }
+        }
+
+        function reattemptWrong() {
+            let newSequence = [];
+            questions.forEach((q, i) => {
+                // Strictly filtering out unattempted (skipped) questions
+                if (userAnswers[i] !== null && userAnswers[i] !== q.word) {
+                    newSequence.push(i);
+                    userAnswers[i] = null; // Clear their previous incorrect answer
+                }
+            });
+            
+            if (newSequence.length === 0) return; 
+            
+            quizSequence = newSequence;
+            seqIdx = 0;
+            viewingFromGrid = false;
+            
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.remove('hide');
+            currentScreen = 'quiz';
+            updateBackButton();
+            loadQuestion();
+        }
+
+        function showGrid() {
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('grid-screen').classList.remove('hide');
+            currentScreen = 'grid';
+            updateBackButton();
+            
+            const container = document.getElementById('grid-container');
+            container.innerHTML = questions.map((q, idx) => {
+                const uAns = userAnswers[idx];
+                let bgClass = "bg-stone-100 text-stone-500 border-stone-200 hover:bg-stone-200 dark:bg-stone-800 dark:border-stone-700 dark:text-stone-400 dark:hover:bg-stone-700"; // unattempted/skipped
+                if (uAns === q.word) {
+                    bgClass = "bg-emerald-100 text-emerald-700 border-emerald-300 hover:bg-emerald-200 shadow-sm shadow-emerald-100 dark:bg-emerald-900/50 dark:border-emerald-700 dark:text-emerald-400 dark:shadow-none dark:hover:bg-emerald-800/60";
+                } else if (uAns !== null) {
+                    bgClass = "bg-rose-100 text-rose-700 border-rose-300 hover:bg-rose-200 shadow-sm shadow-rose-100 dark:bg-rose-900/50 dark:border-rose-700 dark:text-rose-400 dark:shadow-none dark:hover:bg-rose-800/60";
+                }
+                
+                return `
+                <button onclick="viewQuestionFromGrid(${idx})" class="w-full aspect-square flex items-center justify-center rounded-xl border-2 font-black text-sm transition-all active:scale-95 ${bgClass}">
+                    ${idx + 1}
+                </button>
+                `;
+            }).join('');
+        }
+
+        function viewQuestionFromGrid(idx) {
+            viewingFromGrid = true;
+            currentIdx = idx;
+            document.getElementById('grid-screen').classList.add('hide');
+            document.getElementById('quiz-screen').classList.remove('hide');
+            currentScreen = 'quiz';
+            updateBackButton();
+            loadQuestion();
+        }
+
+        function backToGrid() {
+            document.getElementById('quiz-screen').classList.add('hide');
+            showGrid(); 
+        }
+
+        function backToResultsFromGrid() {
+            document.getElementById('grid-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            currentScreen = 'results';
+            updateBackButton();
+        }
+
+        function showReview() {
+            document.getElementById('results-screen').classList.add('hide');
+            document.getElementById('review-screen').classList.remove('hide');
+            currentScreen = 'review';
+            updateBackButton();
+            
+            const list = document.getElementById('review-list');
+            list.innerHTML = questions.map((q, idx) => {
+                const uAns = userAnswers[idx];
+                const isCorrect = uAns === q.word;
+                const isUnanswered = uAns === null;
+
+                let statusBadge = '';
+                let borderClass = '';
+                
+                if (isCorrect) {
+                    statusBadge = `<span class="text-xs font-black text-emerald-600 uppercase tracking-widest bg-emerald-100 px-3 py-1 rounded dark:bg-emerald-900/50 dark:text-emerald-400">Correct</span>`;
+                    borderClass = 'border-l-4 border-l-emerald-500 bg-white dark:bg-stone-800';
+                } else if (isUnanswered) {
+                    statusBadge = `<span class="text-xs font-black text-stone-500 uppercase tracking-widest bg-stone-200 px-3 py-1 rounded dark:bg-stone-700 dark:text-stone-300">Skipped</span>`;
+                    borderClass = 'border-l-4 border-l-stone-400 bg-white dark:bg-stone-800';
+                } else {
+                    statusBadge = `<span class="text-xs font-black text-rose-600 uppercase tracking-widest bg-rose-100 px-3 py-1 rounded dark:bg-rose-900/50 dark:text-rose-400">Incorrect</span>`;
+                    borderClass = 'border-l-4 border-l-rose-500 bg-rose-50/30 dark:bg-rose-900/10';
+                }
+
+                return `
+                <div class="p-5 rounded-2xl shadow-sm border border-stone-200 ${borderClass} relative overflow-hidden dark:border-stone-700 transition-colors">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-extrabold text-stone-400 dark:text-stone-500">Q${idx + 1}</span>
+                        ${statusBadge}
+                    </div>
+                    <p class="text-base font-bold text-stone-800 mb-4 dark:text-stone-200">${q.meaning}</p>
+                    
+                    <div class="flex flex-col gap-3">
+                        <div class="px-4 py-2 bg-emerald-50 border border-emerald-200 rounded-lg flex items-start gap-2 dark:bg-emerald-900/30 dark:border-emerald-800/50">
+                            <svg class="w-5 h-5 mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            <span class="text-sm font-bold text-emerald-700 dark:text-emerald-400">${q.word}</span>
+                        </div>
+                        ${(!isCorrect && !isUnanswered) ? `
+                        <div class="px-4 py-2 bg-white border border-rose-200 rounded-lg flex items-start gap-2 opacity-80 dark:bg-rose-900/10 dark:border-rose-800/50">
+                            <svg class="w-5 h-5 mt-0.5 shrink-0 text-rose-500 dark:text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            <span class="text-sm font-bold text-rose-500 line-through dark:text-rose-400">${uAns}</span>
+                        </div>` : ''}
+                    </div>
+
+                    <div class="mt-4 p-3 bg-indigo-50 dark:bg-indigo-900/30 rounded-xl border border-indigo-100 dark:border-indigo-800/50">
+                        <span class="text-[10px] font-black uppercase text-indigo-600 dark:text-indigo-400 tracking-wider mb-1 block">Explanation / व्याख्या</span>
+                        <p class="text-sm text-indigo-900 dark:text-indigo-200 font-medium">${q.explanation}</p>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function backToResultsFromReview() {
+            document.getElementById('review-screen').classList.add('hide');
+            document.getElementById('results-screen').classList.remove('hide');
+            currentScreen = 'results';
+            updateBackButton();
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

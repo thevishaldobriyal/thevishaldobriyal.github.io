@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maratha Empire & British Expansion Master Quiz</title>
+    <style>
+        :root {
+            --primary: #f97316; /* Maratha Saffron */
+            --primary-dark: #c2410c;
+            --accent: #475569; /* Fort Stone Gray */
+            --accent-light: #f1f5f9;
+            --success: #15803d;
+            --error: #b91c1c;
+            --bg: #fafaf9;
+            --card: #ffffff;
+            --text: #1c1917;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 15px;
+        }
+
+        .quiz-container {
+            background: var(--card);
+            width: 100%;
+            max-width: 850px;
+            border-radius: 24px;
+            box-shadow: 0 20px 25px -5px rgba(249, 115, 22, 0.1), 0 8px 10px -6px rgba(249, 115, 22, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 92vh;
+            position: relative;
+            border: 1px solid #fed7aa;
+        }
+
+        /* Home Page Styles */
+        #startScreen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px;
+            height: 100%;
+            background: linear-gradient(135deg, #ffffff 0%, #fff7ed 100%);
+        }
+
+        .icon-header { font-size: 70px; margin-bottom: 20px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); }
+        .main-title { font-size: 2.5rem; color: var(--primary-dark); font-weight: 800; margin-bottom: 5px; letter-spacing: -1px; }
+        .sub-title { font-size: 1rem; color: var(--accent); font-weight: 700; margin-bottom: 40px; text-transform: uppercase; letter-spacing: 2px; }
+
+        .stats-grid { display: flex; gap: 20px; margin-bottom: 40px; }
+        .stat-card {
+            background: white; padding: 15px 30px; border-radius: 15px;
+            border: 1px solid #fdba74; box-shadow: 0 4px 0 #f97316;
+        }
+        .stat-v { display: block; font-size: 1.5rem; font-weight: 800; color: var(--primary-dark); }
+        .stat-l { font-size: 0.8rem; color: #c2410c; font-weight: 600; }
+
+        .btn-start {
+            background: var(--primary); color: white; padding: 18px 65px;
+            font-size: 1.2rem; font-weight: 700; border-radius: 50px;
+            border: none; cursor: pointer; transition: all 0.3s;
+            box-shadow: 0 10px 15px -3px rgba(249, 115, 22, 0.4);
+        }
+        .btn-start:hover { transform: translateY(-3px); background: var(--primary-dark); }
+
+        /* Quiz Logic UI */
+        .progress-track { background: #ffedd5; height: 6px; width: 100%; display: none; }
+        .progress-fill {
+            height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 0%; transition: width 0.4s ease;
+        }
+
+        .header {
+            padding: 15px 30px; background: #fff; border-bottom: 1px solid #fed7aa;
+            display: none; justify-content: space-between; align-items: center;
+        }
+        .chapter-label { font-size: 0.9rem; font-weight: 800; color: var(--primary-dark); text-transform: uppercase; }
+        .score-box {
+            background: #fff7ed; padding: 6px 14px; border-radius: 8px;
+            font-weight: 700; color: var(--primary-dark); border: 1px solid #fed7aa;
+        }
+
+        .content { padding: 30px; overflow-y: auto; flex-grow: 1; display: none; }
+        .q-block { animation: slideIn 0.4s ease-out; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2 { margin: 0 0 25px 0; font-size: 1.2rem; line-height: 1.6; color: #0f172a; }
+        .lang-split { color: var(--primary); font-weight: 800; margin: 0 8px; }
+
+        .options-stack { display: flex; flex-direction: column; gap: 12px; }
+        .opt-btn {
+            padding: 16px 20px; border: 2px solid #e2e8f0; background: white;
+            border-radius: 14px; cursor: pointer; font-size: 1rem; text-align: left;
+            transition: all 0.2s; color: #334155; display: flex; align-items: center;
+        }
+        .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #fff7ed; }
+        .opt-btn.correct { border-color: var(--success); background: #f0fdf4; color: #166534; font-weight: 700; }
+        .opt-btn.wrong { border-color: var(--error); background: #fef2f2; color: #991b1b; }
+
+        .fact-box {
+            margin-top: 25px; padding: 20px; background: #fffbeb; border-radius: 15px;
+            color: #92400e; display: none; border: 1px solid #fde68a; line-height: 1.6;
+            font-size: 0.95rem; border-left: 6px solid var(--primary);
+        }
+
+        .footer {
+            padding: 20px 30px; border-top: 1px solid #e2e8f0; background: #fff;
+            display: none; justify-content: space-between;
+        }
+        .btn-ui { padding: 12px 24px; border-radius: 10px; font-weight: 700; border: none; cursor: pointer; transition: 0.2s; }
+        .btn-prev { background: #f1f5f9; color: #64748b; }
+        .btn-next { background: var(--primary); color: white; display: none; }
+
+        /* Results Screen */
+        .result-screen {
+            display: none; flex-direction: column; padding: 40px; text-align: center;
+            overflow-y: auto; height: 100%;
+        }
+        .score-radial {
+            width: 140px; height: 140px; border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; margin: 0 auto 25px; position: relative; background: #e2e8f0;
+        }
+        .score-radial::after { content: ""; width: 120px; height: 120px; background: white; border-radius: 50%; position: absolute; }
+        .score-val { position: relative; z-index: 2; font-size: 2.5rem; font-weight: 800; color: var(--primary-dark); }
+
+        .review-item {
+            background: white; border: 1px solid #e2e8f0; border-radius: 16px;
+            padding: 20px; margin-bottom: 15px; text-align: left; border-left: 6px solid var(--error);
+        }
+
+        @media (max-width: 600px) {
+            .main-title { font-size: 1.8rem; }
+            .stats-grid { flex-direction: column; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <!-- Home Screen -->
+    <div id="startScreen">
+        <div class="icon-header">🚩⚔️</div>
+        <div class="main-title">The Maratha Empire</div>
+        <div class="sub-title">Lecture 8 Master Quiz (55 Qs)</div>
+        
+        <div class="stats-grid">
+            <div class="stat-card"><span class="stat-v">55</span><span class="stat-l">Factual Moves</span></div>
+            <div class="stat-card"><span class="stat-v">Imperial</span><span class="stat-l">Medieval Era</span></div>
+        </div>
+        
+        <button class="btn-start" onclick="beginQuiz()">Begin Campaign</button>
+    </div>
+
+    <!-- Quiz Logic UI -->
+    <div class="progress-track" id="progTrack"><div class="progress-fill" id="progressBar"></div></div>
+    
+    <div class="header" id="header">
+        <div class="chapter-label">Marathas & Expansion</div>
+        <div class="score-box">Victory: <span id="score">0</span> / 55</div>
+    </div>
+
+    <div class="content" id="quizContent">
+        <div class="q-block" id="qBlock">
+            <h2 id="qText"></h2>
+            <div class="options-stack" id="optBox"></div>
+            <div class="fact-box" id="expBox"></div>
+        </div>
+    </div>
+
+    <div class="footer" id="footer">
+        <button class="btn-ui btn-prev" id="prevBtn" onclick="changeQ(-1)" disabled>Previous</button>
+        <button class="btn-ui btn-next" id="nextBtn" onclick="changeQ(1)">Next Step</button>
+    </div>
+
+    <!-- Review Screen -->
+    <div class="result-screen" id="resultScreen">
+        <div class="score-radial" id="scoreCircle">
+            <div class="score-val" id="finalPct">0%</div>
+        </div>
+        <h2 style="color: var(--primary-dark);">Campaign Evaluation</h2>
+        <p id="finalMsg" style="color: #64748b; margin-bottom: 30px;">Strategic mastery over the Marathas and British archived.</p>
+        <button class="btn-ui" style="background:var(--primary); color:white; margin:0 auto;" onclick="location.reload()">Restart Campaign</button>
+        
+        <div style="text-align:left; margin-top:40px;">
+            <h3 style="color:var(--primary-dark); border-bottom:2px solid #fed7aa; padding-bottom:10px;">Strategic Analysis (Errors)</h3>
+            <div id="reviewBox"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const quizData = [
+        { 
+            q: "Which member of Shivaji's Ashtapradhan was exempt from military commands? / शिवाजी के अष्टप्रधानों में से कौन सैन्य कमान से मुक्त था?", 
+            o: ["Peshwa and Sumanta / पेशवा और सुमंत", "Pandit Rao and Nyayadhish / पंडित राव और न्यायाधीश", "Amatya and Shurunavis / अमात्य और शूरूनवीस", "Sar-i-Naubat and Pandit Rao / सर-ए-नौबत और पंडित राव"], 
+            a: 1, e: "Only the Pandit Rao (Ecclesiastical) and Nyayadhish (Chief Justice) did not lead armies. / केवल पंडित राव और न्यायाधीश सेना का नेतृत्व नहीं करते थे।" 
+        },
+        { 
+            q: "Which naval forts were built by Shivaji Maharaj to protect the Konkan? / कोंकण की रक्षा के लिए शिवाजी महाराज ने किन समुद्री किलों का निर्माण किया?", 
+            o: ["Sindhudurg and Kolaba / सिंधुदुर्ग और कोलाबा", "Suvarnadurg and Vijayadurg / सुवर्णदुर्ग और विजयदुर्ग", "All of the above / उपर्युक्त सभी", "None of these / इनमें से कोई नहीं"], 
+            a: 2, e: "He established a strong naval presence with Sindhudurg, Kolaba, Suvarnadurg, and Vijayadurg. / उन्होंने इन चारों किलों के साथ एक मजबूत नौसैनिक उपस्थिति स्थापित की।" 
+        },
+        { 
+            q: "Who signed the Treaty of Purandar (1665) with Shivaji? / 1665 में शिवाजी के साथ पुरंदर की संधि पर किसने हस्ताक्षर किए?", 
+            o: ["Afzal Khan / अफजल खान", "Shaista Khan / शाइस्ता खान", "Jai Singh I / जय सिंह प्रथम", "Dilir Khan / दिलेर खान"], 
+            a: 2, e: "Jai Singh I represented the Mughal Emperor Aurangzeb. / जय सिंह प्रथम ने मुगल सम्राट औरंगजेब का प्रतिनिधित्व किया।" 
+        },
+        { 
+            q: "In which year did Shivaji assume the title of 'Chhatrapati'? / शिवाजी ने किस वर्ष 'छत्रपति' की उपाधि धारण की थी?", 
+            o: ["1664 AD / 1664 ईस्वी", "1674 AD / 1674 ईस्वी", "1680 AD / 1680 ईस्वी", "1670 AD / 1670 ईस्वी"], 
+            a: 1, e: "The coronation took place at Raigad in 1674. / राज्याभिषेक 1674 में रायगढ़ में हुआ था।" 
+        },
+        { 
+            q: "What was 'Chauth' in the Maratha revenue system? / मराठा राजस्व प्रणाली में 'चौथ' क्या था?", 
+            o: ["1/10th of land revenue / भू-राजस्व का 1/10", "1/4th of land revenue / भू-राजस्व का 1/4", "Salt tax / नमक कर", "Religious tax / धार्मिक कर"], 
+            a: 1, e: "Chauth (1/4th) was paid to Marathas for protection from raids. / चौथ (1/4) छापों से सुरक्षा के लिए मराठों को दिया जाता था।" 
+        },
+        { 
+            q: "Who was the first Peshwa to make the office hereditary? / पद को वंशानुगत बनाने वाला प्रथम पेशवा कौन था?", 
+            o: ["Balaji Vishwanath / बालाजी विश्वनाथ", "Baji Rao I / बाजीराव प्रथम", "Balaji Baji Rao / बालाजी बाजीराव", "Madhav Rao / माधव राव"], 
+            a: 0, e: "Balaji Vishwanath was appointed in 1713 by Chhatrapati Shahu. / बालाजी विश्वनाथ को 1713 में शाहू द्वारा नियुक्त किया गया था।" 
+        },
+        { 
+            q: "Which treaty ended the First Anglo-Maratha War in 1782? / 1782 में प्रथम आंग्ल-मराठा युद्ध किस संधि के साथ समाप्त हुआ?", 
+            o: ["Treaty of Bassein / बसईन की संधि", "Treaty of Salbai / सालबाई की संधि", "Treaty of Purandar / पुरंदर की संधि", "Treaty of Surat / सूरत की संधि"], 
+            a: 1, e: "The Treaty of Salbai established 20 years of peace. / सालबाई की संधि ने 20 साल की शांति स्थापित की।" 
+        },
+        { 
+            q: "The 'Council of Barbhais' was associated with which Maratha leader? / 'बारहभाई परिषद' किस मराठा नेता से जुड़ी थी?", 
+            o: ["Nana Phadnavis / नाना फड़नवीस", "Mahadji Scindia / महादजी सिंधिया", "Ahilyabai Holkar / अहिल्याबाई होलकर", "Baji Rao II / बाजीराव द्वितीय"], 
+            a: 0, e: "Nana Phadnavis used this council to protect the young Peshwa Sawai Madhav Rao. / नाना फड़नवीस ने युवा पेशवा की रक्षा के लिए इस परिषद का उपयोग किया।" 
+        },
+        { 
+            q: "In which year did Tipu Sultan die at Seringapatam? / श्रीरंगपट्टनम में टीपू सुल्तान की मृत्यु किस वर्ष हुई थी?", 
+            o: ["1792 AD / 1792 ईस्वी", "1799 AD / 1799 ईस्वी", "1802 AD / 1802 ईस्वी", "1784 AD / 1784 ईस्वी"], 
+            a: 1, e: "He died during the Fourth Anglo-Mysore War. / उनकी मृत्यु चतुर्थ आंग्ल-मैसूर युद्ध के दौरान हुई थी।" 
+        },
+        { 
+            q: "Which region was annexed via the Treaty of Yandabo (1826)? / 1826 में यंदबो की संधि के माध्यम से किस क्षेत्र का विलय किया गया था?", 
+            o: ["Kashmir / कश्मीर", "Assam / असम", "Sindh / सिंध", "Punjab / पंजाब"], 
+            a: 1, e: "This treaty ended the First Anglo-Burmese War. / इस संधि ने प्रथम आंग्ल-बर्मी युद्ध को समाप्त किया।" 
+        },
+        { 
+            q: "Who was the founder of the Maratha Navy? / मराठा नौसेना के संस्थापक कौन थे?", 
+            o: ["Kanhoji Angre / कान्होजी आंग्रे", "Shahaji / शहाजी", "Shivaji Maharaj / शिवाजी महाराज", "Sambhaji / संभाजी"], 
+            a: 2, e: "Shivaji is called the 'Father of Indian Navy'. / शिवाजी को 'भारतीय नौसेना का जनक' कहा जाता है।" 
+        },
+        { 
+            q: "The Third Battle of Panipat was fought between Marathas and? / पानीपत का तीसरा युद्ध मराठों और किसके बीच लड़ा गया था?", 
+            o: ["Mughals / मुगल", "British / ब्रिटिश", "Ahmad Shah Abdali / अहमद शाह अब्दाली", "Nadir Shah / नादिर शाह"], 
+            a: 2, e: "It took place in 1761, a major setback for Marathas. / यह 1761 में हुआ, जो मराठों के लिए एक बड़ा झटका था।" 
+        },
+        { 
+            q: "Who introduced the 'Subsidiary Alliance' in India? / भारत में 'सहायक गठबंधन' किसने शुरू किया?", 
+            o: ["Lord Dalhousie / लॉर्ड डलहौजी", "Lord Wellesley / लॉर्ड वेलेजली", "Lord Cornwallis / लॉर्ड कॉर्नवालिस", "Lord Hastings / लॉर्ड हेस्टिंग्स"], 
+            a: 1, e: "Wellesley used this to bring Indian states under British control. / वेलेजली ने भारतीय राज्यों को ब्रिटिश नियंत्रण में लाने के लिए इसका उपयोग किया।" 
+        },
+        { 
+            q: "Which Maratha state was the last to sign the Subsidiary Alliance? / सहायक गठबंधन पर हस्ताक्षर करने वाला अंतिम मराठा राज्य कौन सा था?", 
+            o: ["Peshwa / पेशवा", "Holkar / होलकर", "Scindia / सिंधिया", "Bhonsle / भोंसले"], 
+            a: 1, e: "Holkars signed the Treaty of Rajghat in 1805. / होलकरों ने 1805 में राजघाट की संधि पर हस्ताक्षर किए।" 
+        },
+        { 
+            q: "What was the capital of the Maratha Empire under Shivaji? / शिवाजी के अधीन मराठा साम्राज्य की राजधानी क्या थी?", 
+            o: ["Pune / पुणे", "Satara / सतारा", "Raigad / रायगढ़", "Jinji / जिंजी"], 
+            a: 2, e: "Raigad was his official capital from 1674. / 1674 से रायगढ़ उनकी आधिकारिक राजधानी थी।" 
+        },
+        { 
+            q: "Who was the Maratha king captured and executed by Aurangzeb? / औरंगजेब द्वारा किस मराठा राजा को पकड़कर मार दिया गया था?", 
+            o: ["Sambhaji / संभाजी", "Rajaram / राजाराम", "Shahu / शाहू", "Shivaji II / शिवाजी द्वितीय"], 
+            a: 0, e: "Sambhaji was executed in 1689. / संभाजी को 1689 में मार दिया गया था।" 
+        },
+        { 
+            q: "The Treaty of Bassein (1802) was signed by which Peshwa? / बसईन की संधि (1802) पर किस पेशवा ने हस्ताक्षर किए थे?", 
+            o: ["Madhav Rao / माधव राव", "Baji Rao II / बाजीराव द्वितीय", "Narayan Rao / नारायण राव", "Raghunath Rao / रघुनाथ राव"], 
+            a: 1, e: "This treaty effectively made the Peshwa a British dependent. / इस संधि ने प्रभावी रूप से पेशवा को ब्रिटिश आश्रित बना दिया।" 
+        },
+        { 
+            q: "Who was the British Governor-General during the Third Anglo-Maratha War? / तृतीय आंग्ल-मराठा युद्ध के दौरान ब्रिटिश गवर्नर-जनरल कौन था?", 
+            o: ["Lord Wellesley / लॉर्ड वेलेजली", "Lord Hastings / लॉर्ड हेस्टिंग्स", "Lord Minto / लॉर्ड मिंटो", "Lord Amherst / लॉर्ड एमहर्स्ट"], 
+            a: 1, e: "The war ended in 1818 with the abolition of the Peshwa post. / युद्ध 1818 में पेशवा पद के उन्मूलन के साथ समाप्त हुआ।" 
+        },
+        { 
+            q: "Which state was annexed under the 'Doctrine of Lapse' in 1848? / 1848 में 'व्यपगत का सिद्धांत' के तहत किस राज्य का विलय हुआ?", 
+            o: ["Jhansi / झांसी", "Satara / सतारा", "Nagpur / नागपुर", "Sambalpur / संबलपुर"], 
+            a: 1, e: "Satara was the first state to be annexed via this policy. / सतारा इस नीति के तहत विलय किया गया पहला राज्य था।" 
+        },
+        { 
+            q: "The Treaty of Sagauli (1816) was signed with which country? / सुगौली की संधि (1816) किस देश के साथ हुई थी?", 
+            o: ["Burma / बर्मा", "Nepal / नेपाल", "Afghanistan / अफगानिस्तान", "Tibet / तिब्बत"], 
+            a: 1, e: "It ended the Anglo-Nepalese War. / इसने आंग्ल-नेपाली युद्ध को समाप्त किया।" 
+        },
+        { 
+            q: "Who was known as 'Nana Saheb'? / 'नाना साहब' के नाम से किसे जाना जाता था?", 
+            o: ["Baji Rao I / बाजीराव प्रथम", "Balaji Baji Rao / बालाजी बाजीराव", "Madhav Rao / माधव राव", "Baji Rao II / बाजीराव द्वितीय"], 
+            a: 1, e: "Balaji Baji Rao (1740-61) was the third Peshwa. / बालाजी बाजीराव (1740-61) तीसरे पेशवा थे।" 
+        },
+        { 
+            q: "Who was the 'Sumanta' in Shivaji's administration? / शिवाजी के प्रशासन में 'सुमंत' कौन था?", 
+            o: ["Prime Minister / प्रधान मंत्री", "Foreign Minister / विदेश मंत्री", "Finance Minister / वित्त मंत्री", "Commander-in-Chief / प्रधान सेनापति"], 
+            a: 1, e: "Sumanta handled foreign relations and protocol. / सुमंत विदेशी संबंधों और प्रोटोकॉल को संभालता था।" 
+        },
+        { 
+            q: "Where was Shivaji Maharaj born? / शिवाजी महाराज का जन्म कहाँ हुआ था?", 
+            o: ["Raigad / रायगढ़", "Shivneri / शिवनेरी", "Pratapgad / प्रतापगढ़", "Torna / तोरणा"], 
+            a: 1, e: "He was born in the Shivneri hill fort in 1630. / उनका जन्म 1630 में शिवनेरी पहाड़ी किले में हुआ था।" 
+        },
+        { 
+            q: "Who succeeded Shivaji as the Chhatrapati? / शिवाजी के बाद छत्रपति के रूप में कौन उत्तराधिकारी बना?", 
+            o: ["Rajaram / राजाराम", "Sambhaji / संभाजी", "Shahu / शाहू", "Tarabai / ताराबाई"], 
+            a: 1, e: "Sambhaji was the eldest son and successor. / संभाजी सबसे बड़े पुत्र और उत्तराधिकारी थे।" 
+        },
+        { 
+            q: "The Battle of Buxar was fought in? / बक्सर का युद्ध कब लड़ा गया था?", 
+            o: ["1757 AD / 1757 ईस्वी", "1764 AD / 1764 ईस्वी", "1761 AD / 1761 ईस्वी", "1772 AD / 1772 ईस्वी"], 
+            a: 1, e: "It established British supremacy in Bengal and North India. / इसने बंगाल और उत्तर भारत में ब्रिटिश सर्वोच्चता स्थापित की।" 
+        },
+        { 
+            q: "Who led the Maratha army in the Third Battle of Panipat? / पानीपत के तीसरे युद्ध में मराठा सेना का नेतृत्व किसने किया था?", 
+            o: ["Dattaji Scindia / दत्ताजी सिंधिया", "Sadashivrao Bhau / सदाशिवराव भाऊ", "Vishwas Rao / विश्वास राव", "Baji Rao II / बाजीराव द्वितीय"], 
+            a: 1, e: "Sadashivrao Bhau was the actual commander. / सदाशिवराव भाऊ वास्तविक कमांडर थे।" 
+        },
+        { 
+            q: "The Treaty of Amritsar (1809) was signed with? / अमृतसर की संधि (1809) किसके साथ हुई थी?", 
+            o: ["Ranjit Singh / रणजीत सिंह", "Tipu Sultan / टीपू सुल्तान", "Nizam / निजाम", "Scindia / सिंधिया"], 
+            a: 0, e: "Signed between Maharaja Ranjit Singh and the British. / महाराजा रणजीत सिंह और अंग्रेजों के बीच हस्ताक्षरित।" 
+        },
+        { 
+            q: "What was the unit of Maratha cavalry? / मराठा घुड़सवार सेना की इकाई क्या थी?", 
+            o: ["Bargir / बारगीर", "Silahdar / सिलहदार", "Both / दोनों", "None / कोई नहीं"], 
+            a: 2, e: "Bargirs were state-equipped, Silahdars were self-equipped. / बारगीर राज्य-सज्जित थे, सिलहदार स्व-सज्जित थे।" 
+        },
+        { 
+            q: "Which Peshwa won the Battle of Palkhed (1728)? / पालखेड़ का युद्ध (1728) किस पेशवा ने जीता था?", 
+            o: ["Balaji Vishwanath / बालाजी विश्वनाथ", "Baji Rao I / बाजीराव प्रथम", "Balaji Baji Rao / बालाजी बाजीराव", "Madhav Rao / माधव राव"], 
+            a: 1, e: "Baji Rao I defeated the Nizam of Hyderabad. / बाजीराव प्रथम ने हैदराबाद के निजाम को हराया था।" 
+        },
+        { 
+            q: "Who was the leader of the Maratha resistance during the Regency of Shahu? / शाहू के शासन के दौरान मराठा प्रतिरोध की नेता कौन थीं?", 
+            o: ["Ahilyabai Holkar / अहिल्याबाई होलकर", "Tarabai / ताराबाई", "Jijabai / जीजाबाई", "Radhabai / राधाबाई"], 
+            a: 1, e: "Tarabai led the resistance against the Mughals for her son. / ताराबाई ने अपने बेटे के लिए मुगलों के खिलाफ प्रतिरोध का नेतृत्व किया।" 
+        },
+        { 
+            q: "The Battle of Plassey (1757) was fought against? / प्लासी का युद्ध (1757) किसके खिलाफ लड़ा गया था?", 
+            o: ["Mir Qasim / मीर कासिम", "Siraj-ud-Daulah / सिराज-उद-दौला", "Shuja-ud-Daulah / शुजा-उद-दौला", "Shah Alam II / शाह आलम द्वितीय"], 
+            a: 1, e: "Robert Clive defeated the Nawab of Bengal. / रॉबर्ट क्लाइव ने बंगाल के नवाब को हराया था।" 
+        },
+        { 
+            q: "Who introduced the 'Permanent Settlement' in Bengal? / बंगाल में 'स्थायी बंदोबस्त' किसने शुरू किया?", 
+            o: ["Lord Cornwallis / लॉर्ड कॉर्नवालिस", "Warren Hastings / वॉरेन हेस्टिंग्स", "Lord Bentinck / लॉर्ड बेंटिक", "Lord Canning / लॉर्ड कैनिंग"], 
+            a: 0, e: "It was a land revenue system introduced in 1793. / यह 1793 में शुरू की गई एक भू-राजस्व प्रणाली थी।" 
+        },
+        { 
+            q: "The Treaty of Mandasor (1818) was signed by? / मंदसौर की संधि (1818) पर किसने हस्ताक्षर किए थे?", 
+            o: ["Scindias / सिंधिया", "Holkars / होलकर", "Bhonsles / भोंसले", "Peshwa / पेशवा"], 
+            a: 1, e: "This treaty ended the war with the Holkars. / इस संधि ने होलकरों के साथ युद्ध समाप्त किया।" 
+        },
+        { 
+            q: "Who was the last Peshwa? / अंतिम पेशवा कौन था?", 
+            o: ["Baji Rao II / बाजीराव द्वितीय", "Madhav Rao II / माधव राव द्वितीय", "Narayan Rao / नारायण राव", "Nana Saheb / नाना साहब"], 
+            a: 0, e: "He was exiled to Bithur by the British. / अंग्रेजों द्वारा उन्हें बिठूर निर्वासित कर दिया गया था।" 
+        },
+        { 
+            q: "The 'Saranjami' system was associated with? / 'सरंजामी' प्रणाली किससे संबंधित थी?", 
+            o: ["Mughal Revenue / मुगल राजस्व", "Maratha Land Grants / मराठा भूमि अनुदान", "British Trade / ब्रिटिश व्यापार", "French Army / फ्रांसीसी सेना"], 
+            a: 1, e: "It was land assigned for military service in Maratha state. / यह मराठा राज्य में सैन्य सेवा के लिए आवंटित भूमि थी।" 
+        },
+        { 
+            q: "Which state was NOT part of the Maratha Confederacy? / कौन सा राज्य मराठा परिसंघ का हिस्सा नहीं था?", 
+            o: ["Gaekwad of Baroda / बड़ौदा के गायकवाड़", "Scindia of Gwalior / ग्वालियर के सिंधिया", "Nizam of Hyderabad / हैदराबाद के निजाम", "Holkar of Indore / इंदौर के होलकर"], 
+            a: 2, e: "The Nizam was often a rival of the Marathas. / निजाम अक्सर मराठों का प्रतिद्वंद्वी था।" 
+        },
+        { 
+            q: "Who was the 'Amatya' in the Ashtapradhan? / अष्टप्रधान में 'अमात्य' कौन था?", 
+            o: ["Prime Minister / प्रधान मंत्री", "Finance Minister / वित्त मंत्री", "Foreign Minister / विदेश मंत्री", "Home Minister / गृह मंत्री"], 
+            a: 1, e: "Amatya (or Mujumdar) handled accounts and finances. / अमात्य लेखा और वित्त संभालता था।" 
+        },
+        { 
+            q: "In which year was the Third Anglo-Maratha War fought? / तृतीय आंग्ल-मराठा युद्ध किस वर्ष लड़ा गया था?", 
+            o: ["1803-05 AD / 1803-05 ईस्वी", "1817-18 AD / 1817-18 ईस्वी", "1775-82 AD / 1775-82 ईस्वी", "1845-46 AD / 1845-46 ईस्वी"], 
+            a: 1, e: "It resulted in the total collapse of the Maratha power. / इसके परिणामस्वरूप मराठा शक्ति का पूर्ण पतन हुआ।" 
+        },
+        { 
+            q: "The Battle of Kharda (1795) was between? / खरड़ा का युद्ध (1795) किसके बीच हुआ था?", 
+            o: ["Marathas and British / मराठा और ब्रिटिश", "Marathas and Nizam / मराठा और निजाम", "Marathas and Tipu / मराठा और टीपू", "Marathas and Mughals / मराठा और मुगल"], 
+            a: 1, e: "Marathas won this battle against the Nizam. / मराठों ने निजाम के खिलाफ यह युद्ध जीता था।" 
+        },
+        { 
+            q: "Which Maratha general recaptured Delhi for the Mughals in 1771? / किस मराठा सेनापति ने 1771 में मुगलों के लिए दिल्ली पर फिर से कब्जा किया?", 
+            o: ["Mahadji Scindia / महादजी सिंधिया", "Nana Phadnavis / नाना फड़नवीस", "Ahilyabai Holkar / अहिल्याबाई होलकर", "Raghunath Rao / रघुनाथ राव"], 
+            a: 0, e: "Mahadji was the most powerful Maratha leader of that time. / महादजी उस समय के सबसे शक्तिशाली मराठा नेता थे।" 
+        },
+        { 
+            q: "The 'Treaty of Sagauli' defined the boundary of India with? / 'सुगौली की संधि' ने भारत की सीमा को किसके साथ परिभाषित किया?", 
+            o: ["Burma / बर्मा", "Nepal / नेपाल", "China / चीन", "Bhutan / भूटान"], 
+            a: 1, e: "It remains the basis of the current border. / यह वर्तमान सीमा का आधार बनी हुई है।" 
+        },
+        { 
+            q: "Who was the 'Sar-i-Naubat'? / 'सर-ए-नौबत' कौन था?", 
+            o: ["Revenue Head / राजस्व प्रमुख", "Military Commander / सैन्य कमांडर", "Priest / पुजारी", "Judge / न्यायाधीश"], 
+            a: 1, e: "He was the Senapati or Commander-in-Chief. / वह सेनापति या प्रधान सेनापति था।" 
+        },
+        { 
+            q: "The 'Mavli' soldiers were associated with? / 'मावली' सैनिक किससे संबंधित थे?", 
+            o: ["Mughals / मुगल", "Shivaji / शिवाजी", "Rajputs / राजपूत", "British / ब्रिटिश"], 
+            a: 1, e: "They were hill tribes who formed the backbone of Shivaji's infantry. / वे पहाड़ी जनजातियाँ थीं जो शिवाजी की पैदल सेना की रीढ़ थीं।" 
+        },
+        { 
+            q: "In which year did the First Anglo-Burmese War begin? / प्रथम आंग्ल-बर्मी युद्ध किस वर्ष शुरू हुआ?", 
+            o: ["1824 AD / 1824 ईस्वी", "1852 AD / 1852 ईस्वी", "1885 AD / 1885 ईस्वी", "1826 AD / 1826 ईस्वी"], 
+            a: 0, e: "It ended in 1826 with the Treaty of Yandabo. / यह 1826 में यंदबो की संधि के साथ समाप्त हुआ।" 
+        },
+        { 
+            q: "Who was the first Governor-General of India? / भारत के पहले गवर्नर-जनरल कौन थे?", 
+            o: ["Warren Hastings / वॉरेन हेस्टिंग्स", "William Bentinck / विलियम बेंटिक", "Lord Canning / लॉर्ड कैनिंग", "Lord Mountbatten / लॉर्ड माउंटबेटन"], 
+            a: 1, e: "Bentinck became Governor-General of India under the 1833 Act. / बेंटिक 1833 के अधिनियम के तहत भारत के गवर्नर-जनरल बने।" 
+        },
+        { 
+            q: "What was the 'Peshwa' office originally? / 'पेशवा' पद मूलतः क्या था?", 
+            o: ["Finance Minister / वित्त मंत्री", "Chief Minister / मुख्य मंत्री", "Judge / न्यायाधीश", "Tax Collector / कर संग्रहकर्ता"], 
+            a: 1, e: "He was the Prime Minister (Mukhya Pradhan). / वह प्रधान मंत्री (मुख्य प्रधान) था।" 
+        },
+        { 
+            q: "The Battle of Assaye (1803) saw the defeat of? / असाई के युद्ध (1803) में किसकी हार हुई थी?", 
+            o: ["Peshwa / पेशवा", "Holkars / होलकर", "Scindias / सिंधिया", "British / ब्रिटिश"], 
+            a: 2, e: "Arthur Wellesley defeated the forces of Scindia and Bhonsle. / आर्थर वेलेजली ने सिंधिया और भोंसले की सेनाओं को हराया था।" 
+        },
+        { 
+            q: "Who was the regent of Shivaji in his early years? / शिवाजी के प्रारंभिक वर्षों में उनके संरक्षक कौन थे?", 
+            o: ["Jijabai / जीजाबाई", "Dadaji Kondadev / दादाजी कोंडदेव", "Shahaji / शहाजी", "Ramdas / रामदास"], 
+            a: 1, e: "Dadaji Kondadev looked after his education and administration. / दादाजी कोंडदेव ने उनकी शिक्षा और प्रशासन की देखभाल की।" 
+        },
+        { 
+            q: "The 'Treaty of Lahore' (1846) was signed with? / 'लाहौर की संधि' (1846) किसके साथ हुई थी?", 
+            o: ["Marathas / मराठा", "Sikhs / सिख", "Afghans / अफगान", "Rajputs / राजपूत"], 
+            a: 1, e: "It followed the First Anglo-Sikh War. / यह प्रथम आंग्ल-सिख युद्ध के बाद हुई थी।" 
+        },
+        { 
+            q: "Who was the Chhatrapati during the First Anglo-Maratha War? / प्रथम आंग्ल-मराठा युद्ध के दौरान छत्रपति कौन थे?", 
+            o: ["Shahu / शाहू", "Ramraja / रामराजा", "Shahu II / शाहू द्वितीय", "Pratap Singh / प्रताप सिंह"], 
+            a: 1, e: "The power had already shifted to the Peshwas. / सत्ता पहले ही पेशवाओं के पास जा चुकी थी।" 
+        },
+        { 
+            q: "Which system was replaced by 'Ryotwari' in some British territories? / कुछ ब्रिटिश क्षेत्रों में 'रैयतवाड़ी' द्वारा किस प्रणाली को प्रतिस्थापित किया गया था?", 
+            o: ["Zamindari / जमींदारी", "Mahalwari / महलवारी", "Permanent Settlement / स्थायी बंदोबस्त", "None / कोई नहीं"], 
+            a: 0, e: "Ryotwari involved direct collection from peasants. / रैयतवाड़ी में किसानों से सीधा संग्रह शामिल था।" 
+        },
+        { 
+            q: "What was 'Sardeshmukhi'? / 'सरदेशमुखी' क्या था?", 
+            o: ["10% additional levy / 10% अतिरिक्त लेवी", "25% levy / 25% लेवी", "Salt tax / नमक कर", "Cattle tax / मवेशी कर"], 
+            a: 0, e: "Shivaji claimed it as the hereditary head (Sardeshmukh). / शिवाजी ने वंशानुगत प्रमुख के रूप में इसका दावा किया।" 
+        },
+        { 
+            q: "The 'Battle of Khadki' (1817) involved? / 'खड़की का युद्ध' (1817) किससे संबंधित था?", 
+            o: ["Baji Rao II and British / बाजीराव द्वितीय और ब्रिटिश", "Scindia and Nizam / सिंधिया और निजाम", "Tipu and Marathas / टीपू और मराठा", "Gorkhas and British / गोरखा और ब्रिटिश"], 
+            a: 0, e: "It was a major battle of the Third Anglo-Maratha War. / यह तृतीय आंग्ल-मराठा युद्ध का एक प्रमुख युद्ध था।" 
+        },
+        { 
+            q: "Annexation of Punjab happened in? / पंजाब का विलय कब हुआ था?", 
+            o: ["1846 AD / 1846 ईस्वी", "1849 AD / 1849 ईस्वी", "1856 AD / 1856 ईस्वी", "1839 AD / 1839 ईस्वी"], 
+            a: 1, e: "Under Lord Dalhousie after the Second Anglo-Sikh War. / द्वितीय आंग्ल-सिख युद्ध के बाद लॉर्ड डलहौजी के अधीन।" 
+        },
+        { 
+            q: "Who succeeded Baji Rao I as the Peshwa? / बाजीराव प्रथम के बाद पेशवा कौन बना?", 
+            o: ["Balaji Baji Rao / बालाजी बाजीराव", "Madhav Rao / माधव राव", "Narayan Rao / नारायण राव", "Raghunath Rao / रघुनाथ राव"], 
+            a: 0, e: "His son Balaji Baji Rao took over in 1740. / उनके पुत्र बालाजी बाजीराव ने 1740 में पदभार संभाला।" 
+        }
+    ];
+
+    let currIdx = 0;
+    let userAns = new Array(quizData.length).fill(null);
+
+    const d = {
+        score: document.getElementById('score'),
+        qBlock: document.getElementById('qBlock'),
+        qText: document.getElementById('qText'),
+        optBox: document.getElementById('optBox'),
+        expBox: document.getElementById('expBox'),
+        nextBtn: document.getElementById('nextBtn'),
+        prevBtn: document.getElementById('prevBtn'),
+        quizContent: document.getElementById('quizContent'),
+        resultScreen: document.getElementById('resultScreen'),
+        finalPct: document.getElementById('finalPct'),
+        scoreCircle: document.getElementById('scoreCircle'),
+        reviewBox: document.getElementById('reviewBox'),
+        prog: document.getElementById('progressBar'),
+        start: document.getElementById('startScreen'),
+        header: document.getElementById('header'),
+        footer: document.getElementById('footer'),
+        progTrack: document.getElementById('progTrack')
+    };
+
+    function beginQuiz() {
+        d.start.style.display = 'none';
+        d.progTrack.style.display = 'block';
+        d.header.style.display = 'flex';
+        d.quizContent.style.display = 'block';
+        d.footer.style.display = 'flex';
+        loadQ(0);
+    }
+
+    function loadQ(idx) {
+        window.scrollTo(0,0);
+        d.qBlock.style.animation = 'none';
+        d.qBlock.offsetHeight; 
+        d.qBlock.style.animation = 'slideUp 0.4s ease-out';
+
+        const item = quizData[idx];
+        const answered = userAns[idx] !== null;
+
+        d.qText.innerHTML = item.q.split(' / ').join('<span class="lang-split">/</span>');
+        d.optBox.innerHTML = '';
+        d.expBox.style.display = 'none';
+        d.expBox.innerHTML = `💡 <b>Strategic Fact:</b> ${item.e}`;
+        d.nextBtn.style.display = answered ? 'block' : 'none';
+        
+        d.prog.style.width = `${((idx) / quizData.length) * 100}%`;
+        d.prevBtn.disabled = (idx === 0);
+
+        item.o.forEach((opt, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'opt-btn';
+            btn.innerHTML = opt.split(' / ').join('<span class="lang-split">/</span>');
+            btn.onclick = () => selectChoice(idx, i, btn);
+            
+            if(answered) {
+                btn.disabled = true;
+                if(i === item.a) btn.classList.add('correct');
+                if(i === userAns[idx] && i !== item.a) btn.classList.add('wrong');
+            }
+            d.optBox.appendChild(btn);
+        });
+
+        if(answered) {
+            d.expBox.style.display = 'block';
+            d.nextBtn.innerText = (idx === quizData.length - 1) ? 'Final Score' : 'Next Move';
+        }
+    }
+
+    function selectChoice(qIdx, oIdx, btn) {
+        userAns[qIdx] = oIdx;
+        const item = quizData[qIdx];
+        const allBtns = d.optBox.children;
+
+        if(oIdx === item.a) {
+            btn.classList.add('correct');
+        } else {
+            btn.classList.add('wrong');
+            allBtns[item.a].classList.add('correct');
+        }
+
+        for(let b of allBtns) b.disabled = true;
+
+        d.expBox.style.display = 'block';
+        d.nextBtn.style.display = 'block';
+        
+        const count = userAns.filter((a, i) => a === quizData[i].a).length;
+        d.score.innerText = count;
+
+        d.nextBtn.innerText = (qIdx === quizData.length - 1) ? 'Final Score' : 'Next Move';
+        d.expBox.scrollIntoView({behavior:'smooth', block:'nearest'});
+    }
+
+    function changeQ(dir) {
+        const newIdx = currIdx + dir;
+        if(newIdx >= 0 && newIdx < quizData.length) {
+            currIdx = newIdx;
+            loadQ(currIdx);
+        } else if (newIdx === quizData.length) {
+            conclude();
+        }
+    }
+
+    function conclude() {
+        d.header.style.display = 'none';
+        d.footer.style.display = 'none';
+        d.quizContent.style.display = 'none';
+        d.resultScreen.style.display = 'flex';
+
+        const finalCount = userAns.filter((a, i) => a === quizData[i].a).length;
+        const pct = Math.round((finalCount / quizData.length) * 100);
+        
+        d.finalPct.innerText = `${pct}%`;
+        d.scoreCircle.style.background = `conic-gradient(var(--primary) ${pct}%, #e2e8f0 0%)`;
+
+        d.reviewBox.innerHTML = '';
+        let mistakes = 0;
+        
+        quizData.forEach((item, i) => {
+            if(userAns[i] !== null && userAns[i] !== item.a) {
+                mistakes++;
+                const div = document.createElement('div');
+                div.className = 'review-item';
+                div.innerHTML = `
+                    <strong style="display:block; margin-bottom:8px; color:var(--primary-dark);">Q${i+1}: ${item.q.split(' / ')[0]}</strong>
+                    <div style="color:#b91c1c; margin-bottom:4px; font-weight:500;">✖ Attempt: ${item.o[userAns[i]].split(' / ')[0]}</div>
+                    <div style="color:#15803d; font-weight:600;">✔ Correct Fact: ${item.o[item.a].split(' / ')[0]}</div>
+                    <div style="margin-top:8px; font-size:0.85rem; color:#475569; font-style:italic;">${item.e}</div>
+                `;
+                d.reviewBox.appendChild(div);
+            }
+        });
+
+        if(mistakes === 0) d.reviewBox.innerHTML = '<div style="padding:20px; text-align:center; background:#ecfdf5; color:#15803d; border-radius:12px; font-weight:bold;">👑 Chhatrapati of Knowledge! (Perfect Score)</div>';
+    }
+</script>
+</body>
+</html>
